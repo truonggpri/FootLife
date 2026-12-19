@@ -155,6 +155,7 @@ const broadcast=(()=>{
    <div class="score79"><b>${esc(names[0])}</b><strong id="score79"></strong><b>${esc(names[1])}</b></div>
    ${field()}
    <div class="row key79"><span id="role79"></span><span id="rating79"></span></div>
+   <div id="mo90"></div>
    <div id="voice79" aria-live="polite"></div>
    <div class="tools79">
     <button id="pause79">Tạm dừng</button>
@@ -183,6 +184,7 @@ const broadcast=(()=>{
    $('voice79').textContent=scene.text??comment(a,scene,names)
    $('voice79').classList.toggle('goal79',!!scene.goal)
    $('stats79').innerHTML=matchEngine.metrics(s)
+   $('mo90').innerHTML=matchEngine.pulse(a)
    $('events79').innerHTML=a.events.slice().reverse().map(t=>'<div class=log>'+esc(t)+'</div>').join('')||'<small>Chưa có sự kiện.</small>'
   }
   function store(){
