@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.10.0
+# FootLife · Football Life V0.10.1
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -34,6 +34,24 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `js/` | 27 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Đặc điểm riêng V0.10.1
+
+Đạt cột mốc trong sự nghiệp để mở đặc điểm riêng. Mỗi đặc điểm tăng tỉ lệ thành công ở đúng loại pha.
+
+| Đặc điểm | Mở khi | Tác dụng |
+|---|---|---|
+| Sát thủ vòng cấm | 15 bàn thắng | +4% khi dứt điểm |
+| Nhạc trưởng | 10 kiến tạo | +4% khi chuyền bóng |
+| Máy quét | 40 pha tranh chấp thắng | +4% khi tranh chấp |
+| Người gác đền | 40 pha cứu thua | +4% khi cứu thua |
+| Người hùng phút cuối | 3 bàn hoặc kiến tạo từ phút 80 | +5% mọi pha từ phút 80 |
+| Ảo thuật gia | 12 pha đặc biệt thành công | +6% pha đặc biệt |
+
+- Màn hình chọn pha ghi đặc điểm đang có tác dụng. BLV nhắc biệt danh khi pha đó thành công.
+- Báo chí viết bài về biệt danh mới ngay khi mở khóa. Ở giải nước ngoài có thêm bài tiếng Anh.
+- Thẻ cầu thủ có mục **Đặc điểm riêng** với tiến độ từng mốc. Báo cáo trận ghi đặc điểm vừa mở.
+- Bộ đếm bắt đầu từ V0.10.1. Bản lưu cũ bắt đầu đếm từ trận kế tiếp.
 
 ## Kinh nghiệm từ trận đấu V0.10.0
 

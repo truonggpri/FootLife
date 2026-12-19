@@ -14,7 +14,7 @@ const opinion=(()=>{
  const voices=['tabloid','analyst','warm']
  // Giọng ưu tiên của từng sự kiện. Giọng đầu được chọn thường xuyên nhất.
  const prefer={star:[1,2,0],poor:[0,1,2],streak:[1,2,0],slump:[0,1,2],bench:[0,1,2],transfer:[0,1,2],scandal:[0,1,2],move:[2,0,1],nationHero:[2,0,1],nationFlop:[0,1,2],trophy:[2,0,1]}
- const context={star:'good',streak:'good',nationHero:'good',trophy:'good',poor:'bad',slump:'bad',bench:'bad',nationFlop:'bad',scandal:'drama',move:'move',transfer:'transfer'}
+ const context={star:'good',streak:'good',nationHero:'good',trophy:'good',trait:'good',poor:'bad',slump:'bad',bench:'bad',nationFlop:'bad',scandal:'drama',move:'move',transfer:'transfer'}
  const abroad=()=>pro()>=1&&pro()<=8
  const clubLang=()=>abroad()?'en':'vi'
  const bound=(x,lo,hi)=>Math.min(hi,Math.max(lo,Math.round(x)))||0

@@ -1,4 +1,16 @@
-# Bàn giao FootLife · V0.10.0
+# Bàn giao FootLife · V0.10.1
+
+**V0.10.1** thêm đặc điểm riêng, cũng trong `growth100` (`js/16b-growth.js`).
+
+- `traits` = `[tên, tên tiếng Anh, bộ đếm, mốc, mô tả, tác dụng]`. `g.tr = {c:[6 bộ đếm], h:[[id, ngày mở]]}`. Bộ đếm: 0 bàn, 1 kiến tạo, 2 tranh chấp thắng, 3 cứu thua, 4 bàn hoặc kiến tạo từ phút 80, 5 pha đặc biệt thành công.
+- `learn()` gọi `unlock(a, r)`: `count(a)` đọc `track.goals` và `track.plays`, cộng vào `g.tr.c`, mở đặc điểm khi đạt mốc, ghi `r.tu`, `note()` và `opinion.publish('trait', ...)` (bài `trait` trong `press81.articles`, ngữ cảnh bình luận `good`).
+- `options()` của engine gọi `growth100.bend(o, phút)` cho trận V0.9 khi còn trên sân. Trả `o.trait` (id hoặc -1). Một pha chỉ nhận một đặc điểm, ưu tiên Ảo thuật gia (pha đặc biệt), rồi Người hùng phút cuối (từ phút 80), rồi đặc điểm đúng loại pha.
+- `play()` gọi `say(a, 'trait', {n})` khi pha có đặc điểm thành công (dòng `trait` trong `commentary92`). `controls()` hiện `growth100.hint(o)`.
+- `growth100.validate` kiểm tra `g.tr` (đúng 6 bộ đếm, id hợp lệ, không trùng, ngày ≤ `day`) và `r.tu`. Khóa lưu `FL101-*`, tệp xuất version 101.
+- Hai bài `test_traits101_*` kiểm tra bộ đếm, mở khóa, bài báo, báo cáo, thẻ cầu thủ, tác dụng lên tỉ lệ, BLV, phút 80 và JSON hỏng.
+
+## V0.10.0
+
 
 **V0.10.0** thêm kinh nghiệm từ trận đấu trong `growth100` (`js/16b-growth.js`, nạp sau engine).
 
@@ -146,7 +158,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `15a-consequences.js` | Module `fx84`: hình ảnh công chúng và tác động lên chuyển nhượng, lương, tài trợ, HLV, người đại diện, gia đình |
 | `16a-commentary.js` | Chữ bình luận `commentary92` (BLV tiếng Việt và tiếng Anh) |
 | `16-match-engine.js` | Module `matchEngine` |
-| `16b-growth.js` | Kinh nghiệm từ trận đấu `growth100` (XP theo loại pha, nuôi chỉ số, lên sao chân không thuận và kỹ thuật) |
+| `16b-growth.js` | Kinh nghiệm và đặc điểm riêng `growth100` (XP theo loại pha, nuôi chỉ số, lên sao, mở đặc điểm theo cột mốc) |
 | `17-broadcast.js` | Module `broadcast` (Trực tiếp 2D) |
 | `18-boot.js` | Lệnh khởi động. Luôn nạp sau cùng |
 
@@ -203,11 +215,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.10.0 |
+| Thành phần | V0.10.1 |
 |---|---|
-| Khóa trình duyệt | `FL100-0` đến `FL100-4`, ô đang chọn là `FL100-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL100, sau đó FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":100,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL101-0` đến `FL101-4`, ô đang chọn là `FL101-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL101, sau đó FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":101,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 

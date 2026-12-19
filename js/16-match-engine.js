@@ -332,7 +332,10 @@ const matchEngine=(()=>{
    if(kind==='finish'&&g.weak>=2){special='Dứt điểm bằng chân không thuận';rates[3]=cap(rates[1]-(5-g.weak)*5+4,5,95)}
    else if((kind==='dribble'||kind==='pass')&&g.trick>=2){special='Động tác kỹ thuật '+['đảo chân','xỏ háng','đánh gót','Rabona','Elastico'][Math.min(4,g.trick-1)];rates[3]=cap(rates[1]-(5-g.trick)*5+6,5,95)}
   }
-  return {prompt,easy,hard,kind,x,y,quality,pk,safe,rates,annoyed,special,tags,id,stamina:stamina(a)}
+  const o={prompt,easy,hard,kind,x,y,quality,pk,safe,rates,annoyed,special,tags,id,stamina:stamina(a),trait:-1}
+  // V0.10.1: đặc điểm riêng cộng tỉ lệ thành công.
+  if(nine&&!a.off)o.trait=growth100.bend(o,a.times[a.i])
+  return o
  }
  function grade(a,final=0){
   const points=a.track.plays.reduce((n,p)=>n+p.delta,0)+(v9(a)?a.track.ob/100:0)
@@ -344,7 +347,7 @@ const matchEngine=(()=>{
    s.plays.push({minute,x:50,y:50,type:'duel',ok:false,label:'Đã rời sân',delta:0,msg:'Bạn không còn trên sân.'})
    a.i++;return 'Bạn không còn trên sân.'
   }
-  const {easy,hard,safe,rates,kind,quality,x,y,pk,special,id}=options(a)
+  const {easy,hard,safe,rates,kind,quality,x,y,pk,special,id,trait}=options(a)
   if(nine){s.used|=1<<id;if(k===3&&!special)k=1}
   const fancy=k===3;if(fancy)k=1
   const simple=k===2&&!pk&&kind!=='save',type=simple?(g.pos>=2?'duel':'pass'):kind
@@ -412,6 +415,8 @@ const matchEngine=(()=>{
    // V0.9.2: bình luận pha của bạn.
    const mine=s.goals.at(-1),fresh=a.us>before[0]&&mine?.[0]===minute&&mine[1]===0
    say(a,fresh&&mine[2]===g.name?'mineGoal':fresh&&mine[3]===g.name?'mineAssist':type==='save'?(ok?'mineSave':'mineConcede'):a.them>before[1]&&g.pos===3?'mineConcede':ok?'mineOk':'mineFail',{l:label.toLowerCase(),p:mine?.[2]??''},0)
+   // V0.10.1: BLV nhắc đặc điểm riêng khi pha có đặc điểm thành công.
+   if(ok&&trait>=0)say(a,'trait',{n:growth100.label(trait,s.cl)},0)
    // Chuỗi pha: rê hoặc tranh chấp thành công có thể mở ra pha dứt điểm ngay sau đó.
    if(ok&&(type==='dribble'||type==='duel'&&g.pos<2)&&k!==2&&s.cx.length<3&&rng()<.6){
     a.times.splice(a.i+1,0,minute);s.cx.push(a.i+1)
@@ -534,7 +539,7 @@ const matchEngine=(()=>{
    board(a.us+' – '+a.them)+
    `<div class=row><small>${s.derby?'DERBY · ':''}${a.plan?systems[a.plan.us]:positions[g.pos]}</small><b class=mint>${grade(a).toFixed(1)} / 10</b></div>`+
    msgs.map(t=>'<div class=log>'+esc(t)+'</div>').join('')+pulse(a)+orders(a)+
-   broadcast.field()+'<h3>'+o.prompt+'</h3>'+buttons(o)+
+   broadcast.field()+'<h3>'+o.prompt+'</h3>'+growth100.hint(o)+buttons(o)+
    '<details><summary>Thống kê trực tiếp</summary>'+metrics(s)+'</details>')
   broadcast.clip(a,{setup:true,action:o,side:g.pos>=2?1:0})
  }
