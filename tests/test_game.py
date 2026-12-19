@@ -64,18 +64,18 @@ class GameTest(unittest.TestCase):
             if (nextCup()) { kick(true); rest(matchDay() - g.day) }
             kick(false); touchBall(0);
             const old = JSON.parse(JSON.stringify(g));
-            delete old.cups;
+            delete old.nt; delete old.cups;
             delete old.media.cupFacts;
             localStorage.setItem('FL70-2', JSON.stringify(old));
             localStorage.setItem('FL70-current', '2');
-            localStorage.removeItem('FL71-current');
+            localStorage.removeItem('FL72-current');
             return [old.league, old.wallet, old.people, old.life, old.trophies];
         }""")
         self.page.reload()
         self.assertEqual(self.js("active"), 2)
         self.assertEqual(before, self.js("[L(), g.wallet, g.people, g.life, g.trophies]"))
         self.assertTrue(self.js("g.cups.legacy && g.cups.log.length === 0"))
-        self.assertTrue(self.js("!!localStorage.getItem('FL70-2') && !!localStorage.getItem('FL71-2')"))
+        self.assertTrue(self.js("!!localStorage.getItem('FL70-2') && !!localStorage.getItem('FL72-2')"))
 
     def test_penalties_and_export_import(self):
         self.js("""() => {
@@ -99,11 +99,108 @@ class GameTest(unittest.TestCase):
         path = download.value.path()
         exported = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(exported["game"], "Football Life")
+        self.assertEqual(exported["version"], 72)
         self.page.locator("input[type=file]").set_input_files(path)
         self.page.locator('button[onclick="restoreCareer(1)"]').click()
         self.page.reload()
         self.assertEqual(self.js("active"), 1)
         self.assertEqual(self.js("g.cups"), exported["data"]["cups"])
+
+    def test_vietnam_callup_reload_and_club_calendar(self):
+        before = self.js("""() => {
+            sign(9, 13); fast(4);
+            L().rounds.forEach(m => m.rating = 10);
+            g.cups.log.forEach(m => m.rating = 10);
+            fast(1);
+            if (nextCup()) { rest(matchDay()-g.day); kick(true) }
+            pop.close()
+            return [round(), table(), g.wallet, leagueDay(), g.cups.log.length]
+        }""")
+        self.assertTrue(self.js("!!nextNT()"))
+        self.page.locator('.pg7 button[onclick="ntHub()"]').click()
+        self.assertTrue(self.js("pop.scrollWidth <= pop.clientWidth"))
+        self.page.locator('dialog button[onclick="advance(true)"]').click()
+        self.page.locator('dialog button[onclick^="rest("]').click()
+        self.js("fixture(); kick(false); touchBall(0)")
+        self.page.reload()
+        self.assertEqual(self.js("L().live.i"), 1)
+        self.js("""while (L().live.i < L().live.times.length) touchBall(0,true);
+                   fixture(); render(); render()""")
+        self.page.reload()
+        self.assertEqual(self.js("""[round(), table(), g.wallet-ntSeason().games[0].paid,
+                                    matchDay(), g.cups.log.length]"""), before)
+        self.assertEqual(self.js("ntSeason().games.filter(m=>m.rating!=null).length"), 1)
+        self.assertIn("Việt Nam", self.js("matchFacts().line"))
+        self.js("cupCalendar()")
+        self.assertIn("Thái Lan", self.page.locator("dialog").text_content())
+
+    def test_missed_call_and_old_slot(self):
+        self.js("""() => {
+            sign(1,4); fast(4)
+            const old = JSON.parse(JSON.stringify(g))
+            delete old.nt
+            localStorage.setItem('FL71-3',JSON.stringify(old))
+            localStorage.setItem('FL71-current','3')
+            localStorage.removeItem('FL72-current')
+        }""")
+        self.page.reload()
+        self.assertEqual(self.js("[active,round(),ntSeason().games.length]"), [3,4,0])
+        self.js("""L().rounds.forEach(m=>m.rating=4);
+                   g.cups.log.forEach(m=>m.rating=4); fast(2); validateNT(g)""")
+        self.assertTrue(self.js("""round()===6 && !ntSeason().games[0].called &&
+                       ntSeason().games[0].rating==null && ntSeason().games[0].x!=null"""))
+
+    def test_international_json_roundtrip_and_invalid_opponent(self):
+        self.js("sign(9,0); fast(6); slots()")
+        with self.page.expect_download() as download:
+            self.page.locator('button[onclick="exportCareer()"]').click()
+        path = download.value.path()
+        data = json.loads(path.read_text(encoding="utf-8"))
+        self.page.locator("input[type=file]").set_input_files(path)
+        self.page.locator('button[onclick="restoreCareer(1)"]').click()
+        self.page.reload()
+        self.assertEqual(self.js("g.nt"), data["data"]["nt"])
+        data["data"]["nt"]["seasons"][0]["games"][0]["b"] = 1000
+        self.js("slots()")
+        self.page.locator("input[type=file]").set_input_files({
+            "name": "invalid.json", "mimeType": "application/json",
+            "buffer": json.dumps(data).encode()
+        })
+        self.page.get_by_text("Không thể nhập", exact=True).wait_for(timeout=3000)
+        self.assertEqual(self.js("[active,ntSeason().games[0].b]"), [1,1])
+
+    def test_world_cup_playoff_and_season_transition(self):
+        # Force qualification and match scores while using the normal schedule and UI.
+        self.js("""() => {
+            $('pos').selectedIndex=3; sign(9,0); fast(total()-1)
+            ntSeason().games.forEach(m=>{m.x=2;m.y=0})
+            L().rounds.forEach(m=>m.rating=10)
+            g.cups.log.forEach(m=>m.rating=10)
+            while(nextCup()){rest(matchDay()-g.day);kick(true)}
+            rest(matchDay()-g.day); kick(true)
+            nextYear(0)
+            validateNT(g)
+        }""")
+        self.assertTrue(self.js("leagueDone() && !finished() && nextNT().stage===3"))
+        self.js("""rest(matchDay()-g.day); kick(false);
+                   Object.assign(L().live,{i:L().live.times.length,extra:true,us:1,them:1});
+                   fixture()""")
+        duel = self.js("L().live.duel")
+        self.page.reload()
+        self.assertEqual(self.js("L().live.duel"), duel)
+        self.js("""fixture(); cupShoot=()=>[5,4]""")
+        self.page.locator('button[onclick="takeCupPenalty(0)"]').click()
+        self.assertEqual(self.js("nextNT().stage"), 4)
+        trophies = self.js("g.trophies")
+        self.js("""for(let i=0;i<2;i++){
+            rest(matchDay()-g.day); kick(false)
+            Object.assign(L().live,{i:L().live.times.length,us:2,them:0})
+            fixture()
+        } validateNT(g)""")
+        self.page.reload()
+        self.assertEqual(self.js("[finished(),ntSeason().champ,g.trophies]"), [True,0,trophies+1])
+        self.js("market(); nextYear(0); validateNT(g)")
+        self.assertEqual(self.js("[g.nt.seasons[0].champ,ntSeason().world,round()]"), [0,False,0])
 
     def test_leagues_cups_and_next_season(self):
         for country in range(1, 10):
@@ -120,7 +217,7 @@ class GameTest(unittest.TestCase):
                             games.every(m => cupCountry(m.a) !== cupCountry(m.b));
                     });
                     fast(total());
-                    validateCups(g);
+                    validateCups(g); validateNT(g);
                     const eligible = compIds.flatMap(c => leagueRows(seasonData(c))
                         .slice(0, quotas[c]).map(row => c*100 + row.id));
                     const all = g.cups.all;
@@ -136,7 +233,7 @@ class GameTest(unittest.TestCase):
                         scores: games.every(m => Number.isFinite(m.x+m.y)),
                         appearances: games.filter(m => cupHas(m)).length === g.cups.log.length,
                         trophies: g.trophies === g.cups.log.filter(x => x.title).length +
-                            Number(rank() === 1)
+                            Number(rank() === 1) + Number(ntSeason().games.some(m => m.title))
                     };
                     market(); nextYear(0);
                     checks.qualification = JSON.stringify(g.cups.all[0].ids) === JSON.stringify(eligible);

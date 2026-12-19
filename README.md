@@ -1,8 +1,8 @@
-# FootLife · Football Life V0.7.1
+# FootLife · Football Life V0.7.2
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
-**Tiếp tục phát triển** → [Đọc tài liệu bàn giao](HANDOFF.md) để xem kiến trúc, định dạng bản lưu, cách kiểm tra và đề xuất cho V0.7.2.
+**Tiếp tục phát triển** → [Đọc tài liệu bàn giao](HANDOFF.md) để xem kiến trúc, định dạng bản lưu, cách kiểm tra và hướng phát triển tiếp.
 
 ## Chơi trên máy
 
@@ -13,6 +13,14 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Mở [http://127.0.0.1:8000/](http://127.0.0.1:8000/) trong trình duyệt. Dùng Ctrl+C để dừng máy chủ. Toàn bộ HTML, CSS, JavaScript và đồ họa SVG nằm trong [index.html](index.html). Có thể chép riêng tệp này lên một máy chủ tĩnh. Game không cần bước build, backend hay tài khoản.
+
+## Khoác áo tuyển Việt Nam
+
+1. Vào một CLB chuyên nghiệp và mở **Tuyển** trên điện thoại. Sau vòng 5, 12 và 19, HLV xét điểm trung bình 5 trận CLB gần nhất, gồm cả cúp. Đạt từ 6,70/10 sẽ được gọi cho trận tiếp theo.
+2. Chọn **Tới trận**. Nếu có trận cúp trước ngày tập trung, hãy đá cúp trước. Sau trận tuyển, mở **Tuyển** để xem số lần ra sân, đóng góp và kết quả. Nếu vắng mặt, bạn vẫn có thể theo dõi kết quả của đội.
+3. Mùa 2027/28 và mỗi 4 mùa sau đó có World Cup rút gọn. Giành ít nhất 5 điểm trước Thái Lan, Indonesia và Nhật Bản để vào tứ kết. HLV xét lại phong độ khi kết thúc giải quốc gia, rồi giữ nguyên danh sách cho cả vòng chung kết. Các mùa khác đá giao hữu.
+
+**Mô phỏng → Đến hết mùa** tự đá cả vòng chung kết. Để tự chơi World Cup, hãy đá vòng cuối giải quốc gia bằng nút **Ra sân** rồi xem lịch tuyển.
 
 ## Thử nhanh một trận cúp
 
