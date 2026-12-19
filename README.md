@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.8.1
+# FootLife · Football Life V0.8.2
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,21 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 20 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 22 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Mạng xã hội V0.8.2
+
+Mở **Mạng XH → Bảng tin** để đăng bài và theo dõi phản ứng.
+
+- Mỗi bài có **lượt xem**, **lượt chia sẻ** và **lượt thích**, tăng dần trong 3 ngày đầu. Bài có thể **lan truyền** (🔥): lượt tương tác tăng gấp nhiều lần và kéo thêm người theo dõi. Bài thách đấu, bài đăng trong 2 ngày sau một trận hay, bài gắn hashtag thịnh hành, hoặc khi bạn đang được bàn tán nhiều sẽ dễ lan truyền hơn. Bài quảng cáo khó lan truyền.
+- **Xu hướng**: sau mỗi sự kiện lên báo, một hashtag xuất hiện, ví dụ `#MinhAnhĐỉnhNóc` hay `#CứuLấyMinhAnh`. Khi chơi ở nước ngoài có thêm hashtag tiếng Anh như `#MinhAnhMasterclass`. Chạm vào để xem mọi người đang nói gì. Khi đăng bài, có thể gắn một hashtag tích cực đang thịnh hành để tăng lượt tiếp cận. Hashtag nguội dần sau vài ngày.
+- **Tài khoản nổi bật** có dấu ✓: CLB, đồng đội, hội CĐV, trang chế ảnh và bình luận viên. Trang chế ảnh có thể đăng meme sau các sự kiện lớn của bạn.
+- **Bình luận** dưới bài của bạn đến từ các nhóm khán giả, theo quy mô và thái độ của từng nhóm. Đang khủng hoảng phong độ hoặc có ồn ào thì bình luận gắt hơn. Mỗi nhóm viết bằng ngôn ngữ của mình. Chơi ở nước ngoài thì CĐV CLB, CĐV đối thủ và khán giả quốc tế viết tiếng Anh, còn CĐV tuyển Việt Nam và người xem trung lập viết tiếng Việt.
+- **Trả lời** một bình luận mỗi bài. Cảm ơn giúp nhóm của người đó có thêm thiện cảm và giúp bạn thân hơn với đồng đội. Với bình luận chê, bạn có thể **đá xoáy** lại: tăng tranh cãi và áp lực, nhóm đó ác cảm hơn, đôi khi màn đáp trả lan truyền thành hashtag. Bạn trả lời khán giả nước ngoài bằng tiếng Anh.
+
+Chữ của mạng xã hội nằm trong [js/04c-social-text.js](js/04c-social-text.js).
 
 ## Dư luận và báo chí V0.8.1
 
