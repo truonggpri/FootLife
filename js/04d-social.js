@@ -90,6 +90,7 @@ const feed82=(()=>{
    impact(Math.round((pro()?900:60)*mult/4),topic===2?-1:1,topic===2?6:0)
   }
   s.best=Math.max(s.best,p.views)
+  if(viral)inbox83.event('viral',v)
   return viral
  }
  // Trả lời bình luận: 0 cảm ơn, 1 hẹn trên sân, 2 đá xoáy (chỉ với bình luận chê).
@@ -100,6 +101,7 @@ const feed82=(()=>{
    if(Number.isInteger(c.seg))opinion.mood(c.seg,-6)
    opinion.mood(NEUTRAL,-2)
    offPitch.shift(5,2)
+   inbox83.event('clapback',vars())
    if(Math.random()<.3){
     p.viral=true;p.likes*=2;p.views=(p.views||p.likes*10)*2;state().viral++
     trend('clapback',c.lang==='en'?'en':'vi',vars(),50)

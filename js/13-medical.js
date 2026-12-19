@@ -52,6 +52,7 @@ function newInjury(type,source){
  }
  const text=name+' • Nghỉ '+days+' ngày'+(type>=2?' • Giảm thể chất, tiềm năng và 18 điểm HLV':'')
  note(text);lifeEvent(text)
+ inbox83.event('injury')
  article('Y tế',g.name+' gặp chấn thương',name+' ('+severity.toLowerCase()+'). Dự kiến trở lại ngày '+healthDate(p.until)+'.')
  return text
 }

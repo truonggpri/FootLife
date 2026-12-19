@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.8.2
+# FootLife · Football Life V0.8.3
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,20 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 22 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 24 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Tin nhắn V0.8.3
+
+Mở **Tin nhắn** trên màn hình chính. Người thân và đồng nghiệp tự nhắn cho bạn khi có chuyện xảy ra.
+
+- **Ai nhắn**: bố mẹ, anh chị em, người yêu, bạn thân trong đội, đàn anh, người cạnh tranh vị trí, đồng đội cũ, **nhóm chat của đội** và **người đại diện** (khi bạn có đại diện).
+- **Khi nào**: sau trận hay hoặc trận tệ, chuỗi phong độ, ngồi dự bị nhiều trận, tin chuyển nhượng, tranh cãi, chuyển CLB, đá cho tuyển, vô địch, bài đăng lan truyền, khi bạn đá xoáy trên mạng và khi bị chấn thương. Mỗi sự kiện có tối đa 4 người nhắn, mỗi ngày tối đa 6 tin. Mỗi người chỉ nhắn một lần mỗi ngày, trừ khi vô địch.
+- **Giọng**: gia đình và người yêu nhắn tiếng Việt, xưng hô đúng vai (bố mẹ gọi “con”, em gái gọi “anh”, đàn anh gọi “em”). Đồng đội và nhóm chat ở CLB nước ngoài nhắn tiếng Anh. Alex Costa nhắn tiếng Anh, Mai Linh nhắn tiếng Việt.
+- **Trả lời nhanh**: tin nhắn mới có 3 cách trả lời trong 3 ngày. Trả lời ấm áp làm tăng gắn bó và tin tưởng. Trả lời hờ hững làm rạn nứt và được nhớ lại. Trả lời người đại diện thay đổi mức tin cậy với họ, áp lực, sự tự tin và có khi cả thiện cảm của CĐV nhà. Trả lời trong nhóm chat ảnh hưởng tới cả đội. Hộp thư cho biết có bao nhiêu người đang chờ bạn trả lời.
+
+Chữ của tin nhắn nằm trong [js/07a-messages-text.js](js/07a-messages-text.js).
 
 ## Mạng xã hội V0.8.2
 
