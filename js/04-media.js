@@ -332,7 +332,7 @@ function eligibility(b){
  let [name,theme,f,r,n]=networks[b],m=M()
  return !L()?'Gia nhập CLB để mở khóa':finished()?'Chờ mùa tiếp theo':L().live?'Hoàn thành trận đấu trước':m.dealDate>round()?'Mở lại sau vòng '+m.dealDate:m.heat>=65?'Cần mức tranh cãi dưới 65':m.fans<f||m.rep<r?'Cần '+digits(f)+' người theo dõi và '+r+' uy tín':total()-round()<n?'Không đủ vòng đấu còn lại':''
 }
-const adFee=b=>Math.round(networks[b][5]*(1+offPitch.agentBonus()/100)*(1+Math.min(2,M().fans/100000))*(pro()?1:.2))
+const adFee=b=>Math.round(networks[b][5]*(1+offPitch.agentBonus()/100)*fx84.sponsor()*(1+Math.min(2,M().fans/100000))*(pro()?1:.2))
 function signAd(b){
  if(eligibility(b)||M().ad||g.retired)return
  let n=networks[b],price=adFee(b),end=Math.min(total(),round()+n[4]+1)
@@ -355,7 +355,7 @@ function finishAd(){
 }
 function ads(){
  let m=M(),a=m.ad
- return `<div class=brand><small>Thu nhập quảng cáo sau phí</small><h1>${pounds(m.paid)}</h1>${m.adCount} chiến dịch đã hoàn thành</div>`+
+ return fx84.card()+`<div class=brand><small>Thu nhập quảng cáo sau phí</small><h1>${pounds(m.paid)}</h1>${m.adCount} chiến dịch đã hoàn thành</div>`+
  (a?`<div class=box><b>${networks[a.brand][0]} • ${pounds(a.fee)}</b><p>${a.done}/${networks[a.brand][4]} bài • Đăng đủ trước khi đá vòng ${a.end}.</p>${choice('Đăng bài tài trợ',postLimit()||'Có gắn nhãn quảng cáo','compose(true)',!!postLimit())}</div>`:
  networks.map(([name,t,f,r,n],b)=>choice(name+' • '+pounds(adFee(b)),t+' • '+n+' bài • '+(eligibility(b)||'Xem đề nghị →'),'signAd('+b+')',!!eligibility(b))).join(''))+choice('Sao kê tài chính','Phí đại diện hiện tại '+agents[g.agent][1]+'%','finance()')
 }

@@ -119,7 +119,7 @@ const offPitch=(()=>{
    '<p>Câu chuyện mới sau '+(s.next-g.day)+' ngày.</p>')+
    choice('Nghỉ mạng xã hội','1 giờ • −10 áp lực · +3 tự tin • Một lần mỗi ngày ngoài ngày đấu','offPitch.pause()',busy||s.rest===g.day||g.h>=22||(L()?gameDay():g.day===7))+
    (g.agent?'<p>'+agents[g.agent][0]+' • Tin cậy '+s.trust[g.agent]+'/100 · Giá hợp đồng quảng cáo '+change(agentBonus())+'%</p>':'')+
-   '<div class=row><button onclick="hub(0)">Mạng XH</button><button onclick="hub(2)">Họp báo</button><button onclick="hub(3)">Tài trợ</button></div>'+
+   '<div class=row><button onclick="hub(0)">Mạng XH</button><button onclick="hub(2)">Họp báo</button><button onclick="hub(3)">Tài trợ</button><button onclick="fx84.open()">Tác động</button></div>'+
    '<p class=tag>NHẬT KÝ</p>'+s.log.map(t=>'<div class=log>'+esc(t)+'</div>').join(''))
  }
  function agentBonus(){return g.agent?Math.round((state().trust[g.agent]-50)/5)||0:0}

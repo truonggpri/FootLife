@@ -36,11 +36,11 @@ function strength(id){return worldStrength(pro(),id)}
 
 
 let active=0,batch=false,wall=0
-const storeKey=i=>'FL83-'+i, legacy=i=>i?key+'Europe'+i:key
+const storeKey=i=>'FL84-'+i, legacy=i=>i?key+'Europe'+i:key
 function read(k){try{return localStorage.getItem(k)}catch{return null}}
-function saved(i){try{return JSON.parse(read(storeKey(i))||read('FL82-'+i)||read('FL81-'+i)||read('FL80-'+i)||read('FL79-'+i)||read('FL78-'+i)||read('FL77-'+i)||read('FL76-'+i)||read('FL75-'+i)||read('FL74-'+i)||read('FL73-'+i)||read('FL72-'+i)||read('FL71-'+i)||read('FL70-'+i)||read('FL60-'+i)||read('FL50-'+i)||read('FL40-'+i)||read('FL30-'+i)||read(legacy(i)))}catch{return null}}
+function saved(i){try{return JSON.parse(read(storeKey(i))||read('FL83-'+i)||read('FL82-'+i)||read('FL81-'+i)||read('FL80-'+i)||read('FL79-'+i)||read('FL78-'+i)||read('FL77-'+i)||read('FL76-'+i)||read('FL75-'+i)||read('FL74-'+i)||read('FL73-'+i)||read('FL72-'+i)||read('FL71-'+i)||read('FL70-'+i)||read('FL60-'+i)||read('FL50-'+i)||read('FL40-'+i)||read('FL30-'+i)||read(legacy(i)))}catch{return null}}
 function save(){
- try{localStorage.setItem(storeKey(active),JSON.stringify(g));localStorage.setItem('FL83-current',active);return true}catch{return false}
+ try{localStorage.setItem(storeKey(active),JSON.stringify(g));localStorage.setItem('FL84-current',active);return true}catch{return false}
 }
 function load(i){phonePg=0;active=i;g=saved(i);pop.close();configure();g?render():create()}
 function slots(){
@@ -142,7 +142,7 @@ function portrait(){
 const agents=[['Tự đại diện',0,0],['Mai Linh',4,10],['Alex Costa',8,22]],roles=['Ngôi sao','Đá chính','Xoay tua'],pounds=n=>'£'+Math.round(n).toLocaleString('en-GB')
 const value=()=>Math.round(1000000*Math.pow(1.127,ovr()-56)*Math.max(.12,1-Math.max(0,g.age-26)*.064)*(formLevel()/7))
 function contract(country,id,years,role){
- let wage=Math.max(1,Math.round(Math.max(2,(ovr()-45)**2/15)*(clubBase(country,id)/85)*payScale[country]*(1.12-role*.1)*formLevel()/7*10))*100
+ let wage=Math.max(1,Math.round(Math.max(2,(ovr()-45)**2/15)*(clubBase(country,id)/85)*payScale[country]*(1.12-role*.1)*formLevel()/7*fx84.wage()*10))*100
  return {country,id,years,role,wage,bonus:Math.round(wage*.12),cup:wage*3}
 }
 function bank(amount,label){return salary(amount,label)}
@@ -169,7 +169,7 @@ function market(){
  if(d)s+=`<div class=box><b>${clubName(d)} ${d.parent?'• Mượn từ '+clubName(d.parent):''}</b><p>${detail(d)}</p><small>Thưởng mỗi ${['bàn thắng','kiến tạo','pha cản phá','pha cứu thua'][g.pos]} ${pounds(d.bonus)} • Vô địch ${pounds(d.cup)}</small></div>`
  else s+='<p>Học viện • Hoàn thành mùa U17 để nhận lời mời từ các CLB chuyên nghiệp.</p>'
  if(end&&!exit)return windowMarket()
- modal('Hợp đồng',s+requestAction()+choice('Thị trường toàn cầu','Tin đồn, lịch sử và cầu thủ trẻ','marketHub()')+choice(agents[g.agent][0],'Đại diện • '+agents[g.agent][1]+'% hoa hồng','agentMenu()')+choice('Tài chính',pounds(g.wallet)+' • Xem sao kê','finance()')+'<p>'+(exit?'Đã đến lúc giải nghệ.':'Thị trường mở sau vòng '+total()+'. Hợp đồng tính cả mùa hiện tại. Lương chuyên nghiệp trả sau mỗi vòng, phần còn lại của 52 tuần trả khi kết mùa.')+'</p>')
+ modal('Hợp đồng',s+requestAction()+choice('Thị trường toàn cầu','Tin đồn, lịch sử và cầu thủ trẻ','marketHub()')+choice(agents[g.agent][0],'Đại diện • '+agents[g.agent][1]+'% hoa hồng','agentMenu()')+choice('Tác động tới sự nghiệp','Hình ảnh '+change(fx84.image())+' • Lương đề nghị '+change(Math.round((fx84.wage()-1)*100))+'%','fx84.open()')+choice('Tài chính',pounds(g.wallet)+' • Xem sao kê','finance()')+'<p>'+(exit?'Đã đến lúc giải nghệ.':'Thị trường mở sau vòng '+total()+'. Hợp đồng tính cả mùa hiện tại. Lương chuyên nghiệp trả sau mỗi vòng, phần còn lại của 52 tuần trả khi kết mùa.')+'</p>')
 }
 function getOffers(){
  let l=L(),d=g.deal
@@ -180,7 +180,7 @@ function getOffers(){
  }else{
  if(d)out.push(d.years>1?{...d,years:d.years-1,kind:'Ở lại',fixed:true}:{...contract(pro(),l.team,2,1),kind:'Gia hạn'})
  for(let c of compIds){
- let id=Math.max(0,Math.min(teams[c].length-1,Math.round((clubBase(c,0)-ovr())*.63+(7-formLevel())*2-g.agent*2)+(c===1?1:-1)))
+ let id=Math.max(0,Math.min(teams[c].length-1,Math.round((clubBase(c,0)-ovr())*.63+(7-formLevel())*2-g.agent*2-fx84.pull())+(c===1?1:-1)))
  if(c===pro()&&l.team===id)id=(id+1)%teams[c].length
  let role=ovr()>=worldStrength(c,id)?0:ovr()>worldStrength(c,id)-11?1:2
  out.push({...contract(c,id,2+(c%2),role),kind:!d?'Ký chuyên nghiệp':d.years<=1?'Chuyển nhượng tự do':'Chuyển nhượng',fee:d?.years>1?Math.min(value(),fundsFor(c*100+id)):0})
@@ -190,6 +190,7 @@ function getOffers(){
  out.push({...contract(pro(),dest,1,0),kind:'Cho mượn',parent:{...d,years:Math.max(1,d.years-2),fixed:true}})
  }
  }
+ fx84.agentOffer(out)
  addRequestedOffer(out)
  if(l.offers)out=out.map(a=>l.offers.find(b=>b.kind===a.kind&&a.country===b.country&&a.id===b.id)||a)
  l.offers=out;save();return out
@@ -203,7 +204,7 @@ function windowMarket(){
  (!pro()&&g.age<17?choice('Ở lại U17','Phát triển thêm 1 mùa','nextYear(-1)'):'')+
  choice('Đại diện • '+agents[g.agent][0],'Đổi đại diện chỉ tác động đến đàm phán và các đợt tìm CLB tiếp theo.','agentMenu()'))
 }
-function chanceDeal(){return Math.min(95,Math.round(30+agents[g.agent][2]+(formLevel()-6)*10+ovr()/6))}
+function chanceDeal(){return Math.min(95,Math.max(5,Math.round(30+agents[g.agent][2]+(formLevel()-6)*10+ovr()/6+fx84.deal())))}
 function discuss(i){
  let d=L().offers[i]
  modal(clubName(d),`<p>${d.kind} • ${leagues[d.country]}</p><div class=box>${detail(d)}<p>Thưởng đóng góp ${pounds(d.bonus)}<br>Thưởng vô địch ${pounds(d.cup)}</p>Thực nhận lương tuần ${pounds(d.wage*(1-agents[g.agent][1]/100)*(1-taxes[d.country]))}</div><p>${d.fee?'Phí giữa hai CLB '+pounds(d.fee)+'. ':''}${!pro()?'Tua đến tuổi 18 để ra mắt chuyên nghiệp. ':''}${d.parent?'Sau một mùa, bạn phải trở về và thi đấu ít nhất một mùa cho đội chủ quản. ':''}${d.neg||''}</p>`+

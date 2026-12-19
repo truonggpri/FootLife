@@ -1,4 +1,18 @@
-# Bàn giao FootLife · V0.8.3
+# Bàn giao FootLife · V0.8.4
+
+**V0.8.4** nối dư luận, mạng xã hội và quan hệ vào lối chơi trong module `fx84` (`js/15a-consequences.js`).
+
+- `fx84.image()` tính lại mỗi lần gọi từ `opinion.pulse()`, nhiệt các mạch chuyện, `M().rep` và `M().heat`, nên không lưu riêng. Các hệ số dùng `Math.trunc` để có vùng trung tính: hình ảnh trong khoảng ±19 không đổi lương, giá quảng cáo hay đàm phán.
+- Điểm nối:
+  - `contract()` nhân lương với `fx84.wage()`.
+  - `getOffers()` trừ `fx84.pull()` vào chỉ số đội và gọi `fx84.agentOffer(out)` trước `addRequestedOffer`.
+  - `chanceDeal()` cộng `fx84.deal()` (giới hạn 5–95).
+  - `adFee` nhân `fx84.sponsor()`. `ads()` hiển thị `fx84.card()`.
+  - `newInjury` rút ngắn `until` theo `fx84.recovery()`.
+- `fx84.event(ev)` được gọi ở mọi chỗ gọi `inbox83.event`. Hàm này rút hợp đồng quảng cáo khi có scandal hoặc đá xoáy (xác suất `risk`), tạo lời mời chụp ảnh nhanh (`offer`) và đếm số lần đá xoáy (`clap`).
+- `fx84.sync()` trong `render()` bỏ lời mời quá 5 ngày. Khi `g.day >= next`, hàm chạy `weekly()` một lần (HLV, gia đình, người đại diện rời đi), rồi đặt `next = g.day + 7`. Tua nhiều tuần một lúc cũng chỉ áp dụng một lần.
+- `g.fx84` = `{day,next,log,offer,clap,coach}`. Khóa lưu `FL84-*`, tệp xuất có `version: 84`. `fx84.validate` kiểm tra từ V0.8.4 trở đi.
+- Năm bài `test_fx84_*` kiểm tra đề nghị chuyển nhượng, lương, đàm phán, giá quảng cáo theo hình ảnh, scandal làm CLB lớn chùn tay, CLB do người đại diện giới thiệu, nhãn hàng rút hợp đồng, lời mời chụp ảnh và hạn 5 ngày, kiểm tra hằng tuần không lặp lại, người đại diện rời đi, hồi phục nhanh nhờ gia đình, nhập JSON hỏng và nhập bản V0.8.3.
 
 **V0.8.3** thêm tin nhắn phản ứng theo sự kiện trong module `inbox83` (`js/07b-messages.js`). Chữ nằm trong `inbox83text` (`js/07a-messages-text.js`).
 
@@ -85,6 +99,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `13-medical.js` | Chấn thương, thẻ phạt, vắng mặt |
 | `14-coaching.js` | HLV, sơ đồ và chiến thuật |
 | `15-off-pitch.js` | Module `offPitch` |
+| `15a-consequences.js` | Module `fx84`: hình ảnh công chúng và tác động lên chuyển nhượng, lương, tài trợ, HLV, người đại diện, gia đình |
 | `16-match-engine.js` | Module `matchEngine` |
 | `17-broadcast.js` | Module `broadcast` (Trực tiếp 2D) |
 | `18-boot.js` | Lệnh khởi động. Luôn nạp sau cùng |
@@ -154,7 +169,7 @@ Khi đổi phiên bản, kiểm tra đồng thời tiêu đề, hướng dẫn, 
 
 ## Xác minh trước khi phát hành
 
-[tests/test_game.py](tests/test_game.py) dùng Chromium trong ngữ cảnh riêng. 66 kiểm thử bao gồm thao tác trên giao diện điện thoại, tải lại giữa trận cúp, mô phỏng cấu trúc ô FL70 thiếu cúp, tải lại giữa loạt luân lưu, vòng xuất/nhập JSON và kết mùa ở 9 giải. Phần tuyển kiểm tra FL71, vắng mặt, tải giữa trận, lịch CLB, nhập JSON sai đối thủ, luân lưu và chuyển mùa sau World Cup. Các kiểm thử chuyển nhượng bao gồm lên chuyên nghiệp từ U17 qua 4 kỳ hè, ngân sách, đội hình, liên hệ, danh sách theo dõi, giải nghệ, yêu cầu hợp đồng, FL72 và JSON chứa ID trùng. Phần giải thưởng kiểm tra nâng cấp FL73, bảng tạm, điều kiện số trận, hòa điểm, cú đúp, chuyển CLB, giải nghệ, thời điểm chốt sau World Cup và từ chối tệp sai điểm. Phần y tế kiểm tra FL74, hồi phục, tái phát, tiền lương, thẻ và án phạt từng giải, thống kê khi vắng, nghỉ chung kết World Cup và JSON sai ngày. Phần HLV kiểm tra FL75, sơ đồ và thống kê, đổi chiến thuật khi tải lại, tổng tỷ số, đề xuất, án phạt và từ chối sơ đồ sai. Một số kịch bản cần ra sân đúng vòng dùng `no_incidents()` để loại yếu tố ngẫu nhiên. Kịch bản FL70 dùng dữ liệu tổng hợp, kịch bản luân lưu chủ động tạo tỷ số hòa. Chúng không dùng dữ liệu người chơi.
+[tests/test_game.py](tests/test_game.py) dùng Chromium trong ngữ cảnh riêng. 71 kiểm thử bao gồm thao tác trên giao diện điện thoại, tải lại giữa trận cúp, mô phỏng cấu trúc ô FL70 thiếu cúp, tải lại giữa loạt luân lưu, vòng xuất/nhập JSON và kết mùa ở 9 giải. Phần tuyển kiểm tra FL71, vắng mặt, tải giữa trận, lịch CLB, nhập JSON sai đối thủ, luân lưu và chuyển mùa sau World Cup. Các kiểm thử chuyển nhượng bao gồm lên chuyên nghiệp từ U17 qua 4 kỳ hè, ngân sách, đội hình, liên hệ, danh sách theo dõi, giải nghệ, yêu cầu hợp đồng, FL72 và JSON chứa ID trùng. Phần giải thưởng kiểm tra nâng cấp FL73, bảng tạm, điều kiện số trận, hòa điểm, cú đúp, chuyển CLB, giải nghệ, thời điểm chốt sau World Cup và từ chối tệp sai điểm. Phần y tế kiểm tra FL74, hồi phục, tái phát, tiền lương, thẻ và án phạt từng giải, thống kê khi vắng, nghỉ chung kết World Cup và JSON sai ngày. Phần HLV kiểm tra FL75, sơ đồ và thống kê, đổi chiến thuật khi tải lại, tổng tỷ số, đề xuất, án phạt và từ chối sơ đồ sai. Một số kịch bản cần ra sân đúng vòng dùng `no_incidents()` để loại yếu tố ngẫu nhiên. Kịch bản FL70 dùng dữ liệu tổng hợp, kịch bản luân lưu chủ động tạo tỷ số hòa. Chúng không dùng dữ liệu người chơi.
 
 Các bước kiểm tra tay nên bổ sung khi thay đổi luồng liên quan:
 

@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.8.3
+# FootLife · Football Life V0.8.4
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -29,11 +29,23 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | Đường dẫn | Nội dung |
 |---|---|
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
-| `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp) |
+| `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 24 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 25 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Hệ quả V0.8.4
+
+Dư luận, mạng xã hội và các mối quan hệ giờ ảnh hưởng thật tới sự nghiệp. Xem tổng hợp ở màn hình **Tác động**, mở từ Dư luận, Ngoài sân cỏ hoặc Hợp đồng.
+
+- **Hình ảnh công chúng** (−100 đến 100) tổng hợp từ thiện cảm các nhóm khán giả, mạch chuyện đang nóng, uy tín và mức tranh cãi.
+- **Chuyển nhượng**: cứ 30 điểm hình ảnh, CLB quan tâm tốt hơn hoặc kém hơn 1 bậc, tối đa 3 bậc. Scandal từ 45 trở lên làm CLB lớn chùn tay thêm 2 bậc. Cứ 20 điểm hình ảnh, lương đề nghị thay đổi 5%, từ −15% đến +25%.
+- **Đàm phán**: hình ảnh và mức tin cậy với người đại diện cộng hoặc trừ vào xác suất thương lượng thành công.
+- **Tài trợ**: cứ 20 điểm hình ảnh, giá quảng cáo thay đổi 10%. Khi hình ảnh từ 20 trở lên, sau trận hay, chuỗi phong độ, vô địch, tỏa sáng ở tuyển hoặc bài viral có thể có **lời mời chụp ảnh nhanh**: 2 giờ, nhận tiền ngay, hết hạn sau 5 ngày. Khi có tranh cãi hoặc bạn đá xoáy trên mạng, nhãn hàng đang hợp tác có thể **rút hợp đồng**.
+- **HLV** (mỗi tuần): scandal đang nóng −3, mỗi lần đá xoáy −2 (tối đa −4). CĐV nhà yêu mến và không ồn ào thì +1. Điểm HLV quyết định suất đá chính.
+- **Người đại diện**: tin cậy từ 75 thì giới thiệu thêm một CLB tốt hơn khi thị trường mở. Dưới 20 thì họ chấm dứt hợp đồng.
+- **Gia đình** (mỗi tuần): gắn bó trung bình dưới 35 thì −3 hạnh phúc và +3 áp lực. Từ 90 thì −3 áp lực. Gia đình gắn bó từ 90 rút ngắn 10% thời gian nghỉ chấn thương, người yêu gắn bó từ 80 rút thêm 5%.
 
 ## Tin nhắn V0.8.3
 

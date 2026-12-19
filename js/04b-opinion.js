@@ -130,6 +130,7 @@ const opinion=(()=>{
   }
   feed82.event(event,v)
   inbox83.event(event,v)
+  fx84.event(event)
  }
  function count(test){let n=0;for(const r of state().form.slice().reverse()){if(!test(r))break;n++}return n}
 
@@ -237,6 +238,7 @@ const opinion=(()=>{
   <p class=tag>CÁC NHÓM KHÁN GIẢ</p>${segs}
   <p class=tag>MẠCH CHUYỆN ĐANG ĐƯỢC BÀN TÁN</p>${live||'<p>Chưa có câu chuyện nào nổi bật. Phong độ, tin đồn và tranh cãi sẽ tạo ra mạch chuyện mới.</p>'}
   ${past?'<p class=tag>ĐÃ LẮNG XUỐNG</p>'+past:''}
+  ${choice('Tác động tới sự nghiệp','Chuyển nhượng, lương, tài trợ, HLV, gia đình','fx84.open()')}
   <p class=tag>QUAN HỆ VỚI BÁO CHÍ</p>${press}<p><small>Trả lời phỏng vấn khiêm tốn giúp báo chuyên môn và báo quê nhà thân thiện hơn. Phát ngôn gây chú ý được báo lá cải thích.</small></p>`+back(1))
  }
  function validate(p,version){

@@ -43,14 +43,16 @@ function injuryRisk(cost=0){
 function medicalRoll(chance){return Math.random()*100<chance}
 function newInjury(type,source){
  const [name,severity,days]=diagnoses[type]
- const p={day:g.day,until:g.day+days,type,source,rehab:0,cost:0}
+ // V0.8.4: gia đình gắn bó giúp rút ngắn thời gian nghỉ.
+ const fast=Math.round(days*fx84.recovery())
+ const p={day:g.day,until:g.day+days-fast,type,source,rehab:0,cost:0}
  medical().injuries.push(p)
  if(type>=2){
   g.attr[4]=g.attr[4].map(x=>limit(x-(type===3?4:2)))
   g.pot=Math.max(1,g.pot-(type===3?2:1));sync()
   g.c=clamp(g.c-18)
  }
- const text=name+' • Nghỉ '+days+' ngày'+(type>=2?' • Giảm thể chất, tiềm năng và 18 điểm HLV':'')
+ const text=name+' • Nghỉ '+(days-fast)+' ngày'+(fast?' (gia đình giúp nhanh hơn '+fast+' ngày)':'')+(type>=2?' • Giảm thể chất, tiềm năng và 18 điểm HLV':'')
  note(text);lifeEvent(text)
  inbox83.event('injury')
  article('Y tế',g.name+' gặp chấn thương',name+' ('+severity.toLowerCase()+'). Dự kiến trở lại ngày '+healthDate(p.until)+'.')

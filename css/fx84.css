@@ -1,0 +1,6 @@
+/* V0.8.4 • Màn hình Tác động và lời mời chụp ảnh nhanh */
+.fxrow84{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.fxrow84 .row{justify-content:space-between;gap:12px;align-items:baseline}
+.fxrow84 .row span{font-weight:700;white-space:nowrap}
+.fxrow84 small{display:block;margin-top:3px;opacity:.75}
+.fx84 h2{margin:6px 0}
