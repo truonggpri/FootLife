@@ -80,14 +80,14 @@ class GameTest(unittest.TestCase):
             delete old.media.cupFacts;
             localStorage.setItem('FL70-2', JSON.stringify(old));
             localStorage.setItem('FL70-current', '2');
-            localStorage.removeItem('FL77-current');
+            localStorage.removeItem('FL78-current');
             return [old.league, old.wallet, old.people, old.life, old.trophies];
         }""")
         self.page.reload()
         self.assertEqual(self.js("active"), 2)
         self.assertEqual(before, self.js("[L(), g.wallet, g.people, g.life, g.trophies]"))
         self.assertTrue(self.js("g.cups.legacy && g.cups.log.length === 0"))
-        self.assertTrue(self.js("!!localStorage.getItem('FL70-2') && !!localStorage.getItem('FL77-2')"))
+        self.assertTrue(self.js("!!localStorage.getItem('FL70-2') && !!localStorage.getItem('FL78-2')"))
 
     def test_penalties_and_export_import(self):
         self.no_incidents()
@@ -95,9 +95,12 @@ class GameTest(unittest.TestCase):
             sign(9, 13); cupSkip(true); kick(false);
             // Force a draw after extra time, then use the actual shootout UI.
             const a = L().live;
-            a.us = a.them = 1; a.i = a.times.length; a.extra = true;
+            a.us = a.them = 0;
+            matchEngine.goal(a,0); matchEngine.goal(a,1); a.track.minute=90
+            a.i = a.times.length; a.extra = true;
             fixture();
         }""")
+        totals = self.js("L().live.track.teams")
         duel = self.js("L().live.duel")
         self.assertIsNotNone(duel)
         self.page.reload()
@@ -106,13 +109,16 @@ class GameTest(unittest.TestCase):
         self.page.locator('button[onclick="takeCupPenalty(0)"]').click()
         self.assertTrue(self.js("!L().live && g.cups.log.length === 1"))
         self.assertIn("Luân lưu", self.js("matchFacts().line"))
+        self.assertEqual(self.js("g.reports78[0].teams"),totals)
+        self.assertEqual(self.js("g.reports78[0].score"),[1,1])
+        self.assertEqual(self.js("g.reports78[0].pk.length"),2)
         self.js("slots()")
         with self.page.expect_download() as download:
             self.page.locator('button[onclick="exportCareer()"]').click()
         path = download.value.path()
         exported = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(exported["game"], "Football Life")
-        self.assertEqual(exported["version"], 77)
+        self.assertEqual(exported["version"], 78)
         self.page.locator("input[type=file]").set_input_files(path)
         self.page.locator('button[onclick="restoreCareer(1)"]').click()
         self.page.reload()
@@ -156,7 +162,7 @@ class GameTest(unittest.TestCase):
             delete old.world.transfers; delete old.nt
             localStorage.setItem('FL71-3',JSON.stringify(old))
             localStorage.setItem('FL71-current','3')
-            localStorage.removeItem('FL77-current')
+            localStorage.removeItem('FL78-current')
         }""")
         self.page.reload()
         self.assertEqual(self.js("[active,round(),ntSeason().games.length]"), [3,4,0])
@@ -199,7 +205,7 @@ class GameTest(unittest.TestCase):
         }""")
         self.assertTrue(self.js("leagueDone() && !finished() && !g.honours && nextNT().stage===3"))
         self.js("""rest(matchDay()-g.day); kick(false);
-                   Object.assign(L().live,{i:L().live.times.length,extra:true,us:1,them:1});
+                   L().live.track.minute=90; Object.assign(L().live,{i:L().live.times.length,extra:true,us:1,them:1});
                    fixture()""")
         duel = self.js("L().live.duel")
         self.page.reload()
@@ -211,7 +217,7 @@ class GameTest(unittest.TestCase):
         trophies = self.js("g.trophies")
         self.js("""for(let i=0;i<2;i++){
             rest(matchDay()-g.day); kick(false)
-            Object.assign(L().live,{i:L().live.times.length,us:2,them:0})
+            L().live.track.minute=90; Object.assign(L().live,{i:L().live.times.length,us:2,them:0})
             fixture()
         } validateNT(g)""")
         self.page.reload()
@@ -304,7 +310,7 @@ class GameTest(unittest.TestCase):
             old.people.all.forEach(p=>delete p.playerId)
             localStorage.setItem('FL72-4',JSON.stringify(old))
             localStorage.setItem('FL72-current','4')
-            localStorage.removeItem('FL77-current')
+            localStorage.removeItem('FL78-current')
             return [L(),g.wallet,findPlayer(20300)]
         }""")
         self.page.reload()
@@ -360,7 +366,7 @@ class GameTest(unittest.TestCase):
             delete old.honours
             localStorage.setItem('FL73-2',JSON.stringify(old))
             localStorage.setItem('FL73-current','2')
-            localStorage.removeItem('FL77-current')
+            localStorage.removeItem('FL78-current')
         }""")
         self.page.reload()
         self.assertEqual(self.js("[active,round(),!!g.honours]"),[2,12,False])
@@ -388,11 +394,15 @@ class GameTest(unittest.TestCase):
         # Force dominant match performances, then use normal scoring and settlement.
         self.js("""() => {
             sign(1,0)
-            const original=quickPro
+            const original=matchEngine.quick
             try {
-                quickPro=a=>Object.assign(a,{us:3,them:0,hits:3,grade:10,i:a.times.length})
+                matchEngine.quick=a=>{
+                    a.track.minute=90
+                    for(let n=0;n<3;n++)matchEngine.goal(a,0)
+                    Object.assign(a,{hits:3,grade:10,i:a.times.length})
+                }
                 fast(total())
-            } finally {quickPro=original}
+            } finally {matchEngine.quick=original}
             validateHonours(g)
         }""")
         self.assertEqual(self.js("[winCount74('ball'),winCount74('boot')]"),[1,1])
@@ -453,7 +463,7 @@ class GameTest(unittest.TestCase):
             delete old.medical
             localStorage.setItem('FL74-2',JSON.stringify(old))
             localStorage.setItem('FL74-current','2')
-            localStorage.removeItem('FL77-current')
+            localStorage.removeItem('FL78-current')
         }""")
         self.page.reload()
         self.assertEqual(self.js("[active,medical().missed.length]"),[2,0])
@@ -566,7 +576,7 @@ class GameTest(unittest.TestCase):
             rest(matchDay()-g.day);kick(true)
             for(let i=0;i<2;i++){
                 rest(matchDay()-g.day);kick(false)
-                Object.assign(L().live,{i:L().live.times.length,us:2,them:0})
+                L().live.track.minute=90; Object.assign(L().live,{i:L().live.times.length,us:2,them:0})
                 fixture()
             }
             recordCard('N',1);render()
@@ -611,13 +621,13 @@ class GameTest(unittest.TestCase):
         self.assertEqual(self.page.locator(".xi76 .me76").count(), 1)
         xi = self.js(r"""Array.from(document.querySelectorAll('.xi76 button'),
                          b=>Number(b.getAttribute('onclick').match(/\d+/)[0]))""")
-        self.js("propose(0); kick(false); touchBall(0,true); touchBall(0,true)")
-        self.js("Object.assign(L().live,{us:2,them:0,hits:1}); fixture()")
+        self.js("propose(0); kick(false); while(L().live.times[L().live.i]<60)touchBall(0,true)")
+        self.js("L().live.track.minute=59;Object.assign(L().live,{us:2,them:0,hits:1}); fixture()")
         plan = self.js("L().live.plan")
         self.assertEqual([plan["initial"], plan["us"], plan["them"]], [style, 3, 0])
         self.page.reload()
         self.assertEqual(self.js("L().live.plan"), plan)
-        self.js("fixture(); touchBall(0,true); fixture()")
+        self.js("fixture(); while(L().live.i<L().live.times.length)touchBall(0,true); fixture()")
         self.assertEqual(self.js("L().rounds[0].events.filter(e=>e.includes('Bảo vệ')).length"),1)
         self.assertTrue(self.js("g.coaching.log[0].passed"))
         self.assertEqual(self.js("L().rounds[0].shape"), style)
@@ -654,7 +664,7 @@ class GameTest(unittest.TestCase):
                    delete g.coaching; delete L().live.plan
                    localStorage.setItem('FL75-3',JSON.stringify(g))
                    localStorage.setItem('FL75-current','3')
-                   localStorage.removeItem('FL77-current')""")
+                   localStorage.removeItem('FL78-current')""")
         live = self.js("L().live")
         self.page.reload()
         self.assertEqual(self.js("[active,L().live,g.coaching.since]"),[3,live,1])
@@ -704,14 +714,14 @@ class GameTest(unittest.TestCase):
                    delete g.offPitch
                    localStorage.setItem('FL76-2',JSON.stringify(g))
                    localStorage.setItem('FL76-current','2')
-                   localStorage.removeItem('FL77-current')""")
+                   localStorage.removeItem('FL78-current')""")
         live = self.js("L().live")
         self.page.reload()
         self.assertEqual(self.js("[active,L().live,g.offPitch.pressure]"),[2,live,25])
         self.assertTrue(self.js("""() => {
             const old=JSON.parse(localStorage.getItem('FL76-2'))
             offPitch.validate(old,76)
-            if(old.offPitch || !localStorage.getItem('FL77-2'))return false
+            if(old.offPitch || !localStorage.getItem('FL78-2'))return false
             const bad=structuredClone(g)
             bad.offPitch.event=99
             try{offPitch.validate(bad,77)}catch{return true}
@@ -726,6 +736,118 @@ class GameTest(unittest.TestCase):
         self.assertGreater(self.js("adFee(0)"),fee)
         self.js("g.offPitch.event=2;offPitch.decide(2,1)")
         self.assertTrue(self.js("M().heat>=15 && mates()[0].mem[0][1].includes('Đáp trả')"))
+
+    def test_match78_interactive_report_and_reload(self):
+        self.no_incidents()
+        self.js("sign(1,4); rest(matchDay()-g.day);kick(false)")
+        self.assertEqual(self.page.locator('dialog button[onclick^="touchBall"]').count(),3)
+        self.assertEqual(self.js("L().live.times.length"),6)
+        self.page.locator('dialog details summary').click()
+        self.assertTrue(self.js("pop.scrollWidth<=pop.clientWidth"))
+        state=self.js("L().live")
+        self.page.reload()
+        self.js("fixture();fixture()")
+        self.assertEqual(self.js("L().live"),state)
+        self.page.locator('dialog button[onclick="touchBall(2)"]').click()
+        self.assertIn("ĐIỂM CÁ NHÂN",self.page.locator("dialog").inner_text())
+        self.js("while(L().live.i<L().live.times.length)touchBall(1,true);fixture()")
+        self.page.locator('dialog button[onclick="matchEngine.report()"]').click()
+        self.assertEqual(self.page.locator("dialog .bar78").count(),5)
+        self.assertEqual(self.page.locator("dialog svg circle[r='3']").count(),6)
+        self.assertTrue(self.js("pop.scrollWidth<=pop.clientWidth"))
+        report=self.js("g.reports78[0]")
+        self.assertEqual(report["rating"],self.js("L().rounds[0].rating"))
+        self.assertEqual(report["star"][0],self.js("seasonData(1).rounds[0].find(m=>m.best).best[0]"))
+        self.assertEqual(sum(t["pos"] for t in report["teams"]),90)
+        self.page.reload()
+        self.js("profile()")
+        self.page.locator('dialog button[onclick="matchEngine.report()"]').click()
+        self.assertEqual(report,self.js("g.reports78[0]"))
+
+    def test_match78_extra_time_does_not_repeat(self):
+        self.no_incidents()
+        self.js("""sign(9,13);cupSkip(true);kick(false)
+                   const a=L().live
+                   while(a.i<a.times.length)touchBall(0,true)
+                   while(a.us!==a.them)matchEngine.goal(a,+(a.us>a.them))
+                   const rng=Math.random
+                   try{Math.random=()=>.999;fixture()}finally{Math.random=rng}""")
+        self.assertTrue(self.js("!!L().live.duel"))
+        self.assertEqual(self.js("L().live.track.minute"),120)
+        self.assertEqual(self.js("L().live.track.teams.reduce((n,t)=>n+t.pos,0)"),120)
+        state=self.js("L().live")
+        self.page.reload()
+        self.js("fixture();matchEngine.validate(g)")
+        self.assertEqual(state,self.js("L().live"))
+        self.js("takeCupPenalty(1);matchEngine.validate(g)")
+        self.assertEqual(self.js("g.reports78[0].teams"),state["track"]["teams"])
+
+    def test_match78_positions_and_penalties(self):
+        self.no_incidents()
+        for pos,kind in enumerate(["finish","pass","duel","save"]):
+            with self.subTest(pos=pos):
+                info=self.js("""pos=>{
+                    create();$('pos').selectedIndex=pos;sign(1,4);rest(matchDay()-g.day)
+                    kick(false)
+                    const a=L().live, before=[a.us,a.them,a.track.teams[0].xg,a.track.teams[1].xg]
+                    a.track.deck[0]=pos===0||pos===3?7:0
+                    const rng=Math.random
+                    try{Math.random=()=>0;touchBall(0,true)}finally{Math.random=rng}
+                    matchEngine.validate(g)
+                    return [a.track.plays[0].type,a.hits,a.us-before[0],a.them-before[1],
+                            a.track.teams[0].xg-before[2],a.track.teams[1].xg-before[3]]
+                }""",pos)
+                self.assertEqual(info,[kind,1,int(pos<2),0,[76,21,0,0][pos],76 if pos==3 else 0])
+
+    def test_match78_substitute_and_quick_history(self):
+        self.no_incidents()
+        self.js("sign(1,4);L().start=false;rest(matchDay()-g.day);kick(true)")
+        self.assertEqual(self.js("g.reports78[0].plays.map(p=>p.minute)"),[63,77,89])
+        self.assertTrue(self.js("g.reports78[0].events.some(t=>t.includes('tung vào sân'))"))
+        self.js("fast(7);matchEngine.validate(g);matchEngine.report()")
+        self.assertEqual(self.js("g.reports78.length"),5)
+        self.page.locator('dialog select').select_option("4")
+        self.assertEqual(self.page.locator('dialog select').input_value(),"4")
+        self.assertTrue(self.js("""g.reports78.every(r=>r.teams.every((t,j)=>
+           t.shots>=t.target && t.target>=r.score[j] && t.xg>=t.shots && t.corners<=t.shots))"""))
+
+    def test_match78_live_import_validation(self):
+        self.no_incidents()
+        self.js("sign(1,4);rest(matchDay()-g.day);kick(false);touchBall(0);slots()")
+        before=self.js("L().live")
+        raw=self.js("({game:'Football Life',version:78,data:g})")
+        self.page.locator("input[type=file]").set_input_files({
+            "name":"mid.json","mimeType":"application/json","buffer":json.dumps(raw).encode()
+        })
+        self.page.locator('button[onclick="restoreCareer(1)"]').click(timeout=4000)
+        self.page.reload()
+        self.assertEqual(self.js("L().live"),before)
+        raw["data"]["league"]["live"]["track"]["deck"][1]=99
+        self.js("slots()")
+        self.page.locator("input[type=file]").set_input_files({
+            "name":"invalid.json","mimeType":"application/json","buffer":json.dumps(raw).encode()
+        })
+        self.page.get_by_text("Không thể nhập",exact=True).wait_for(timeout=3000)
+        self.assertEqual(self.js("L().live"),before)
+
+    def test_match78_legacy_in_progress(self):
+        self.no_incidents()
+        old=self.js("""()=>{
+            sign(1,4);rest(matchDay()-g.day);kick(false)
+            const a=L().live
+            delete a.track
+            Object.assign(a,{times:[18,53,87],i:1,hits:1,us:1,them:0,events:['18′ • Ghi bàn!']})
+            localStorage.setItem('FL77-3',JSON.stringify(g))
+            localStorage.setItem('FL77-current','3')
+            localStorage.removeItem('FL78-current')
+            return a
+        }""")
+        self.page.reload()
+        self.assertEqual(self.js("L().live"),old)
+        self.js("fixture();touchBall(0,true);touchBall(0,true);fixture()")
+        self.assertTrue(self.js("round()===1 && !g.reports78 && !!localStorage.getItem('FL77-3')"))
+        self.js("rest(matchDay()-g.day);kick(true)")
+        self.assertEqual(self.js("g.reports78.length"),1)
 
     def test_leagues_cups_and_next_season(self):
         for country in range(1, 10):
