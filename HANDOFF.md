@@ -1,4 +1,14 @@
-# Bàn giao FootLife · V0.9.1
+# Bàn giao FootLife · V0.9.2
+
+**V0.9.2** thêm tường thuật và phân tích. Chữ bình luận nằm trong `commentary92` (`js/16a-commentary.js`, nạp trước engine).
+
+- Track mới có `cl` (`'vi'` hoặc `'en'`: tiếng Anh khi `pro()` từ 1 đến 8 và không phải trận tuyển), `blv` (0–2), `cm` = các dòng `[phút, chữ]` (tối đa 80) và `sh` = các cú sút `[phút, đội, x, y, xG, 0 chệch | 1 trúng đích | 2 bàn]` (tối đa 60, sân 0–100, đội bạn tấn công sang phải). Đều không bắt buộc: track V0.9.1 thiếu chúng thì `say()` và bản đồ cú sút bỏ qua.
+- `say(a, key, vars, team)` ghi một dòng, chọn câu bằng `seeded`. Các điểm gọi: khai cuộc trong `start`, cú sút, bàn thắng, VAR, phạt đền, thế trận vượt ±30, giờ nghỉ, hiệp hai, hết 90/120 phút trong `advance9` (khối `try/finally` để dòng cuối hiệp vẫn chạy khi phút đó `continue`), pha của bạn, thẻ, HLV rút người và xin rời sân.
+- `shot()` trả về kết quả và ghi `sh`. Pha của bạn dùng tọa độ của tình huống, cú sút nền lấy vị trí ngẫu nhiên theo xG.
+- `finish()` thêm vào báo cáo `pr` (điểm 22 cầu thủ từ `ratings()`), `sh`, `cm`, `cl`, `blv`. `star` lấy từ `pr` và điểm của bạn. `closeGame` không thay `star` bằng dữ liệu mô phỏng mùa giải khi báo cáo có `pr`.
+- `matchEngine.moment()` trả `{vi, en}` cho trận của ngày hôm nay. `opinion.match` gắn nó vào `v.moment` và `publish` nối câu đúng ngôn ngữ vào cuối bài. `opinion.publish` được xuất ra để kiểm thử.
+- Trực tiếp 2D: `capture()` trả thêm các dòng `cm` mới, `comment()` đọc chúng trước khi dùng câu mô tả thường (cũng theo ngôn ngữ của trận). `check92` kiểm tra các trường mới. Khóa lưu `FL92-*`, tệp xuất có `version: 92`.
+- Ba bài `test_match92_*` kiểm tra ngôn ngữ và BLV, mỗi bàn thắng có lời bình nhắc đúng người ghi, điểm 22 cầu thủ, người xuất sắc nhất, bản đồ cú sút khớp số cú sút và số bàn, nhập JSON hỏng, câu khoảnh khắc trong bài báo tiếng Việt và tiếng Anh, BLV trong Trực tiếp 2D.
 
 **V0.9.1** thêm chỉ đạo trong trận vào `js/16-match-engine.js`. Trận vẫn là `track.v = 9`. Các trường mới đều không bắt buộc, nên trận V0.9.0 đang đá dở vẫn chạy với giá trị mặc định.
 
@@ -122,6 +132,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `14-coaching.js` | HLV, sơ đồ và chiến thuật |
 | `15-off-pitch.js` | Module `offPitch` |
 | `15a-consequences.js` | Module `fx84`: hình ảnh công chúng và tác động lên chuyển nhượng, lương, tài trợ, HLV, người đại diện, gia đình |
+| `16a-commentary.js` | Chữ bình luận `commentary92` (BLV tiếng Việt và tiếng Anh) |
 | `16-match-engine.js` | Module `matchEngine` |
 | `17-broadcast.js` | Module `broadcast` (Trực tiếp 2D) |
 | `18-boot.js` | Lệnh khởi động. Luôn nạp sau cùng |
@@ -179,11 +190,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.9.1 |
+| Thành phần | V0.9.2 |
 |---|---|
-| Khóa trình duyệt | `FL91-0` đến `FL91-4`, ô đang chọn là `FL91-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL91, sau đó FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":91,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL92-0` đến `FL92-4`, ô đang chọn là `FL92-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL92, sau đó FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":92,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
@@ -191,7 +202,7 @@ Khi đổi phiên bản, kiểm tra đồng thời tiêu đề, hướng dẫn, 
 
 ## Xác minh trước khi phát hành
 
-[tests/test_game.py](tests/test_game.py) dùng Chromium trong ngữ cảnh riêng. 82 kiểm thử bao gồm thao tác trên giao diện điện thoại, tải lại giữa trận cúp, mô phỏng cấu trúc ô FL70 thiếu cúp, tải lại giữa loạt luân lưu, vòng xuất/nhập JSON và kết mùa ở 9 giải. Phần tuyển kiểm tra FL71, vắng mặt, tải giữa trận, lịch CLB, nhập JSON sai đối thủ, luân lưu và chuyển mùa sau World Cup. Các kiểm thử chuyển nhượng bao gồm lên chuyên nghiệp từ U17 qua 4 kỳ hè, ngân sách, đội hình, liên hệ, danh sách theo dõi, giải nghệ, yêu cầu hợp đồng, FL72 và JSON chứa ID trùng. Phần giải thưởng kiểm tra nâng cấp FL73, bảng tạm, điều kiện số trận, hòa điểm, cú đúp, chuyển CLB, giải nghệ, thời điểm chốt sau World Cup và từ chối tệp sai điểm. Phần y tế kiểm tra FL74, hồi phục, tái phát, tiền lương, thẻ và án phạt từng giải, thống kê khi vắng, nghỉ chung kết World Cup và JSON sai ngày. Phần HLV kiểm tra FL75, sơ đồ và thống kê, đổi chiến thuật khi tải lại, tổng tỷ số, đề xuất, án phạt và từ chối sơ đồ sai. Một số kịch bản cần ra sân đúng vòng dùng `no_incidents()` để loại yếu tố ngẫu nhiên. Kịch bản FL70 dùng dữ liệu tổng hợp, kịch bản luân lưu chủ động tạo tỷ số hòa. Chúng không dùng dữ liệu người chơi.
+[tests/test_game.py](tests/test_game.py) dùng Chromium trong ngữ cảnh riêng. 85 kiểm thử bao gồm thao tác trên giao diện điện thoại, tải lại giữa trận cúp, mô phỏng cấu trúc ô FL70 thiếu cúp, tải lại giữa loạt luân lưu, vòng xuất/nhập JSON và kết mùa ở 9 giải. Phần tuyển kiểm tra FL71, vắng mặt, tải giữa trận, lịch CLB, nhập JSON sai đối thủ, luân lưu và chuyển mùa sau World Cup. Các kiểm thử chuyển nhượng bao gồm lên chuyên nghiệp từ U17 qua 4 kỳ hè, ngân sách, đội hình, liên hệ, danh sách theo dõi, giải nghệ, yêu cầu hợp đồng, FL72 và JSON chứa ID trùng. Phần giải thưởng kiểm tra nâng cấp FL73, bảng tạm, điều kiện số trận, hòa điểm, cú đúp, chuyển CLB, giải nghệ, thời điểm chốt sau World Cup và từ chối tệp sai điểm. Phần y tế kiểm tra FL74, hồi phục, tái phát, tiền lương, thẻ và án phạt từng giải, thống kê khi vắng, nghỉ chung kết World Cup và JSON sai ngày. Phần HLV kiểm tra FL75, sơ đồ và thống kê, đổi chiến thuật khi tải lại, tổng tỷ số, đề xuất, án phạt và từ chối sơ đồ sai. Một số kịch bản cần ra sân đúng vòng dùng `no_incidents()` để loại yếu tố ngẫu nhiên. Kịch bản FL70 dùng dữ liệu tổng hợp, kịch bản luân lưu chủ động tạo tỷ số hòa. Chúng không dùng dữ liệu người chơi.
 
 Các bước kiểm tra tay nên bổ sung khi thay đổi luồng liên quan:
 

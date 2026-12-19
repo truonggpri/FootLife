@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.9.1
+# FootLife · Football Life V0.9.2
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -29,11 +29,18 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | Đường dẫn | Nội dung |
 |---|---|
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
-| `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo trong trận) |
+| `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 25 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 26 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Tường thuật và phân tích V0.9.2
+
+- **Bình luận trực tiếp**: mỗi trận có một BLV (nhân vật hư cấu) bình luận khai cuộc, cú sút, bàn thắng, VAR, thế trận, các pha của bạn, thẻ phạt, thay người, giờ nghỉ và hết giờ. Ở V.League, học viện, đội tuyển, BLV Việt Nam bình luận tiếng Việt. Khi bạn chơi ở giải nước ngoài, BLV đài sở tại bình luận tiếng Anh. Lời bình hiện trong Trực tiếp 2D và được lưu lại trong mục **Tường thuật** của báo cáo trận.
+- **Điểm cầu thủ**: báo cáo chấm điểm cả 22 cầu thủ còn lại theo kết quả, bàn thắng, kiến tạo, thế trận, giữ sạch lưới và pha cứu thua. Người xuất sắc nhất trận được chọn từ chính bảng điểm này.
+- **Bản đồ cú sút**: mọi cú sút của hai đội, chấm to theo xG, chấm đặc là bàn thắng, nét đứt là sút chệch.
+- **Báo chí nhắc khoảnh khắc thật**: bài báo sau trận thêm một câu về khoảnh khắc nổi bật nhất, ví dụ phút bạn ghi bàn, cú đúp, đường kiến tạo, thẻ đỏ, bị HLV rút ra, cơ hội bị bỏ lỡ hoặc bàn thắng muộn. Báo nước ngoài viết câu đó bằng tiếng Anh.
 
 ## Chỉ đạo trong trận V0.9.1
 

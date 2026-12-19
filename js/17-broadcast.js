@@ -114,12 +114,14 @@ const broadcast=(()=>{
  }
  // Compare the counters on either side of one engine step, including corners and saves.
  function capture(a,step){
-  const s=a.track,before=s.teams.map(t=>({...t})),scores=[a.us,a.them],n=a.events.length
+  const s=a.track,before=s.teams.map(t=>({...t})),scores=[a.us,a.them],n=a.events.length,c=s.cm?.length??0
   step()
   const shot=s.teams.findIndex((t,i)=>t.shots>before[i].shots)
   const side=shot>=0?shot:+(s.teams[1].pos>before[1].pos)
   const team=s.teams[side],old=before[side]
-  return {side,shot:shot>=0,goal:scores[side]!==[a.us,a.them][side],onTarget:team.target>old.target,corner:team.corners>old.corners,events:a.events.slice(n)}
+  return {side,shot:shot>=0,goal:scores[side]!==[a.us,a.them][side],onTarget:team.target>old.target,corner:team.corners>old.corners,events:a.events.slice(n),
+   // V0.9.2: dòng bình luận mới. Khi danh sách đã đầy (80 dòng) thì quay về câu mô tả thường.
+   cm:s.cm?s.cm.slice(c).map(x=>x[1]):[]}
  }
  function clip(a,scene){
   const svg=pop.querySelector('.field79')
@@ -133,18 +135,22 @@ const broadcast=(()=>{
   frame(start)
  }
  function comment(a,scene,names){
-  const m=a.track.minute,name=names[scene.side]
-  if(scene.action)return scene.action.label+' • '+scene.action.msg
+  const m=a.track.minute,name=names[scene.side],en=a.track.cl==='en'
+  // V0.9.2: pha của bạn giữ kết quả pha bóng rồi mới tới lời BLV. Các phút khác đọc lời BLV.
+  const voice=scene.cm?.length?'🎙 '+scene.cm.join(' '):''
+  if(scene.action)return scene.action.label+' • '+scene.action.msg+(voice?' '+voice:'')
+  if(voice)return voice
   if(scene.events?.length)return scene.events.map(t=>t.replace(/^\d+′ • /,'')
     .replace(/^Đồng đội /,names[0]+' ').replace(/^Đối thủ /,names[1]+' ')).join(' ')
   if(scene.shot)return name+(scene.corner?' được hưởng phạt góc sau cú sút.':scene.onTarget?' dứt điểm trúng đích, thủ môn cản phá!':' sút chệch khung thành.')
-  if(!m)return 'Trận đấu bắt đầu. Đội bạn tấn công sang phải →'
-  if(m===45)return 'Kết thúc hiệp một • '+a.us+' – '+a.them
-  if(m===46)return 'Hai đội bước vào hiệp hai.'
-  if(m===90||m===120)return 'Hết '+m+' phút • '+a.us+' – '+a.them
-  if(m===105)return 'Hai đội đổi sân trong hiệp phụ.'
-  if(m===91)return 'Hiệp phụ bắt đầu.'
-  const phrases=[' luân chuyển bóng ở giữa sân.',' triển khai bóng sang cánh.',' tìm khoảng trống sau hàng thủ.',' giữ nhịp bằng đường chuyền ngắn.',' đẩy cao đội hình.',' phối hợp ở trung lộ.']
+  // V0.9.2: phút 0 đọc lời chào của BLV. Các mốc khác theo ngôn ngữ bình luận của trận.
+  if(!m)return a.track.cm?.[0]?'🎙 '+a.track.cm[0][1]:'Trận đấu bắt đầu. Đội bạn tấn công sang phải →'
+  if(m===45)return (en?'Half-time • ':'Kết thúc hiệp một • ')+a.us+' – '+a.them
+  if(m===46)return en?'The second half is under way.':'Hai đội bước vào hiệp hai.'
+  if(m===90||m===120)return (en?'That is '+m+' minutes • ':'Hết '+m+' phút • ')+a.us+' – '+a.them
+  if(m===105)return en?'The teams change ends in extra time.':'Hai đội đổi sân trong hiệp phụ.'
+  if(m===91)return en?'Extra time is under way.':'Hiệp phụ bắt đầu.'
+  const phrases=commentary92.quiet[en?'en':'vi']
   return name+phrases[(m+scene.side*3)%phrases.length]
  }
  function open(a){
@@ -157,6 +163,7 @@ const broadcast=(()=>{
    <div class="row key79"><span id="role79"></span><span id="rating79"></span></div>
    <div id="mo90"></div>
    <div id="ord91"></div>
+   ${s.cm?`<small class=blv92>🎙 ${esc(commentary92.name(s.cl,s.blv))}</small>`:''}
    <div id="voice79" aria-live="polite"></div>
    <div class="tools79">
     <button id="pause79">Tạm dừng</button>

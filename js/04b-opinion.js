@@ -124,7 +124,9 @@ const opinion=(()=>{
    if(lang==='en'&&!abroad()&&T.outlets[i][2]==='tabloid')i=T.outlets.findIndex(([,l,s])=>l==='en'&&s==='warm')
    const [name,,voice]=T.outlets[i],[head,body]=T.articles[event][lang][voice],rel=state().press[i]
    const tail=rel<35?T.tails[lang][0]:rel>=70?T.tails[lang][1]:null
-   article(fill(name,v),fill(head,v),fill(body,v)+(tail?' '+fill(pick(tail),v):''))
+   // V0.9.2: bài sau trận nhắc một khoảnh khắc có thật của trận vừa đá.
+   const moment=v.moment?.[lang]?' '+v.moment[lang]:''
+   article(fill(name,v),fill(head,v),fill(body,v)+moment+(tail?' '+fill(pick(tail),v):''))
    Object.assign(M().news[0],{outlet:i,lang,comments:comments(event,lang,v)})
    ;state().last[lang]=[event,i,g.day]
   }
@@ -150,6 +152,7 @@ const opinion=(()=>{
    o.bench=start?0:o.bench+1
   }
   const v=vars({rival,line,r:rating,feat:hits+' '+['bàn thắng','kiến tạo','pha cản phá','pha cứu thua'][g.pos],featEn:featEn(hits),comp})
+  v.moment=matchEngine.moment()
   const news=[]
   const story=(type,heat,n)=>{const e=bump(type,heat);if(e)news.push([type,n])}
   if(kind==='nt'){
@@ -256,5 +259,5 @@ const opinion=(()=>{
    ||!Array.isArray(o.press)||o.press.length!==T.outlets.length||!o.press.every(r=>int(r,0,100))
    ||!o.last||typeof o.last!=='object'||Array.isArray(o.last)||!Object.entries(o.last).every(([l,x])=>lang(l)&&Array.isArray(x)&&x.length===3&&T.articles[x[0]]&&int(x[1],0,T.outlets.length-1)&&T.outlets[x[1]][1]===l&&day(x[2])))throw Error()
  }
- return {sync,match,season,scandal,rumor,answered,pulse,open,validate,rivalFrom,state,comments,segLang,vars,fill,mood,abroad,clubLang,storyHeat:type=>state()?.stories.find(s=>s.type===type)?.heat||0}
+ return {sync,match,season,scandal,rumor,answered,pulse,open,validate,rivalFrom,state,comments,segLang,vars,fill,mood,abroad,clubLang,publish,storyHeat:type=>state()?.stories.find(s=>s.type===type)?.heat||0}
 })()
