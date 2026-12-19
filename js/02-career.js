@@ -36,11 +36,11 @@ function strength(id){return worldStrength(pro(),id)}
 
 
 let active=0,batch=false,wall=0
-const storeKey=i=>'FL111-'+i, legacy=i=>i?key+'Europe'+i:key
+const storeKey=i=>'FL112-'+i, legacy=i=>i?key+'Europe'+i:key
 function read(k){try{return localStorage.getItem(k)}catch{return null}}
-function saved(i){try{return JSON.parse(read(storeKey(i))||read('FL110-'+i)||read('FL102-'+i)||read('FL101-'+i)||read('FL100-'+i)||read('FL92-'+i)||read('FL91-'+i)||read('FL90-'+i)||read('FL84-'+i)||read('FL83-'+i)||read('FL82-'+i)||read('FL81-'+i)||read('FL80-'+i)||read('FL79-'+i)||read('FL78-'+i)||read('FL77-'+i)||read('FL76-'+i)||read('FL75-'+i)||read('FL74-'+i)||read('FL73-'+i)||read('FL72-'+i)||read('FL71-'+i)||read('FL70-'+i)||read('FL60-'+i)||read('FL50-'+i)||read('FL40-'+i)||read('FL30-'+i)||read(legacy(i)))}catch{return null}}
+function saved(i){try{return JSON.parse(read(storeKey(i))||read('FL111-'+i)||read('FL110-'+i)||read('FL102-'+i)||read('FL101-'+i)||read('FL100-'+i)||read('FL92-'+i)||read('FL91-'+i)||read('FL90-'+i)||read('FL84-'+i)||read('FL83-'+i)||read('FL82-'+i)||read('FL81-'+i)||read('FL80-'+i)||read('FL79-'+i)||read('FL78-'+i)||read('FL77-'+i)||read('FL76-'+i)||read('FL75-'+i)||read('FL74-'+i)||read('FL73-'+i)||read('FL72-'+i)||read('FL71-'+i)||read('FL70-'+i)||read('FL60-'+i)||read('FL50-'+i)||read('FL40-'+i)||read('FL30-'+i)||read(legacy(i)))}catch{return null}}
 function save(){
- try{localStorage.setItem(storeKey(active),JSON.stringify(g));localStorage.setItem('FL111-current',active);return true}catch{return false}
+ try{localStorage.setItem(storeKey(active),JSON.stringify(g));localStorage.setItem('FL112-current',active);return true}catch{return false}
 }
 function load(i){phonePg=0;active=i;g=saved(i);pop.close();configure();g?render():create()}
 function slots(){
@@ -229,7 +229,7 @@ function negotiate(i,term){
 function archive(){
  syncHonours();archiveWorld();cupArchive()
  let l=L(),w=matches71()
- l.history.push({rank:rank(),pts:table()[rank()-1].pts,club:clubs[l.team],detail:g.age+' tuổi • '+w.length+' trận • '+w.reduce((a,b)=>a+b.hits,0)+' đóng góp • '+ovr()+' OVR'})
+ l.history.push({rank:rank(),pts:table()[rank()-1].pts,club:(l.wi?teams[l.wi.c][l.wi.t]+' → ':'')+clubs[l.team],detail:g.age+' tuổi • '+w.length+' trận • '+w.reduce((a,b)=>a+b.hits,0)+' đóng góp • '+ovr()+' OVR'})
 }
 function nextYear(i){
  if(!finished()||g.retired||i>=0&&deal110.withdrawn(L().offers?.[i]))return
@@ -242,7 +242,7 @@ function nextYear(i){
  l.opening+=364*years;g.day=l.opening+1
  if(d){l.team=d.id;l.country=d.country;g.c=same?g.c:[85,70,40][d.role]}
  deal110.paid(d)
- l.rounds=[];l.live=null;delete l.offers;delete l.extension;delete l.request;configure();if(oldCity!==here())life().home=-1;morning();g.e=100;marketNews();seasonMedia(previous);lifeEvent((previous===homeClub()?'Ở lại ':'Gia nhập ')+homeClub())
+ l.rounds=[];l.live=null;delete l.wi;delete l.offers;delete l.extension;delete l.request;configure();if(oldCity!==here())life().home=-1;morning();g.e=100;marketNews();seasonMedia(previous);lifeEvent((previous===homeClub()?'Ở lại ':'Gia nhập ')+homeClub())
  note(g.age+' tuổi • '+clubs[l.team]+' • '+ovr()+' OVR');render();profile()
 }
 function summary(){

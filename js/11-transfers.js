@@ -126,7 +126,7 @@ function marketNews(){
  if(top)article('Chuyển nhượng',cupName(top[3])+' chi '+pounds(top[4])+' cho '+transferName(top[0]),cupName(top[2])+' hoàn tất thương vụ. '+w.moves.length+' giao dịch trong kỳ, '+w.retired.length+' cầu thủ trẻ được đôn lên.')
 }
 const transferName=id=>id?identity(id,yearNo()).name:g.name
-const dealKinds={loan:'Cho mượn',return:'Trở về CLB chủ quản',transfer:'Chuyển nhượng',free:'Chuyển nhượng tự do'}
+const dealKinds={winter:'Kỳ chuyển nhượng mùa đông',loan:'Cho mượn',return:'Trở về CLB chủ quản',transfer:'Chuyển nhượng',free:'Chuyển nhượng tự do'}
 function transferRow([id,other,from,to,fee,kind],year){
  const active=findPlayer(id)
  const label=esc(transferName(id))
@@ -135,7 +135,7 @@ function transferRow([id,other,from,to,fee,kind],year){
  return active?'<button class="choice deal73" onclick="dossier('+id+')">'+line+'</button>':'<div class="log deal73">'+line+'<small>Đã giải nghệ</small></div>'
 }
 function moveHistory(id){
- const list=transferData().windows.flatMap(w=>w.moves.filter(m=>m[0]===id||m[1]===id).map(m=>transferRow(m,w.year)))
+ const list=transferData().windows.flatMap(w=>w.moves.filter(m=>m[0]===id||m[1]===id).map(m=>transferRow(m,w.year))).concat(id===0?winter112.rows():[])
  return list.length?'<details><summary>Lịch sử chuyển nhượng • '+list.length+'</summary>'+list.reverse().join('')+'</details>':''
 }
 function marketHub(tab=0,page=0,team=0){

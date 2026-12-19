@@ -20,7 +20,7 @@ const star111=(()=>{
   const key=g.day+'-'+round()+'-'+pro()+'-'+L().team
   if(cache?.owner===g&&cache.key===key)return cache.rows
   const list=[]
-  for(const c of compIds)for(const p of seasonData(c).players)list.push({p,s:score(p)})
+  for(const c of compIds)for(const p of seasonData(c).players)if(p.id!==-1)list.push({p,s:score(p)})
   list.sort((a,b)=>b.s-a.s||b.p.o-a.p.o||a.p.id-b.p.id)
   cache={owner:g,key,rows:list}
   return list
@@ -57,7 +57,7 @@ const star111=(()=>{
    if(opinion.state())opinion.publish('rank',opinion.vars({tier:tiers[m.tier].toLowerCase(),tierEn:tiersEn[m.tier],n:String(m.rank)}))
   }
   st.t=m.tier
-  if(g.ap?.y===yearNo()||round()<Math.ceil(total()/2)||m.tier>2||formLevel()<7||g.deal.years<2||g.deal.parent||g.age>=35||L().request||finished())return
+  if(L().wi||g.ap?.y===yearNo()||round()<Math.ceil(total()/2)||m.tier>2||formLevel()<7||g.deal.years<2||g.deal.parent||g.age>=35||L().request||finished())return
   const b=buyer(m.tier);if(!b)return
   const [,c,id]=b,base=contract(c,id,4,m.tier===0||ovr()>=worldStrength(c,id)?0:1)
   const wage=Math.round(Math.max(base.wage,g.deal.wage)*1.3/100)*100
@@ -76,7 +76,7 @@ const star111=(()=>{
   const a=g.ap
   return {country:a.c,id:a.id,role:a.role,years:a.years,wage:a.wage,bonus:a.bonus,cup:a.cup,fee:a.fee,kind:'Thỏa thuận giữa mùa',fixed:true}
  }
- const states=['Chờ bạn trả lời','Đã chốt ra đi ở kỳ hè','Ở lại với hợp đồng mới','Từ chối để ở lại','CLB không bán','CLB đồng ý bán sau khi bạn ép lương']
+ const states=['Chờ bạn trả lời','Đã chốt ra đi ở kỳ hè','Ở lại với hợp đồng mới','Từ chối để ở lại','CLB không bán','CLB đồng ý bán sau khi bạn ép lương','Đã chuyển ở kỳ đông']
  function open(){
   const a=g.ap
   if(!a||a.y!==yearNo())return market()
@@ -92,7 +92,7 @@ const star111=(()=>{
   }else if(a.r&&a.r.t&&a.r.t.s!==1&&a.r.t.s!==3&&a.s===0){
    body=choice('Tiếp tục đàm phán','Bàn đàm phán gia hạn','star111.press()')
   }
-  modal('Lời mời giữa mùa',`<p>${m?tiers[m.tier]+' · Hạng '+m.rank+' thế giới':''}</p>${head}<p class=tag>${states[a.s].toUpperCase()}</p>${body}${choice('Quay lại','Hợp đồng hiện tại','market()')}`)
+  modal('Lời mời giữa mùa',`<p>${m?tiers[m.tier]+' · Hạng '+m.rank+' thế giới':''}</p>${head}<p class=tag>${states[a.s].toUpperCase()}</p>${body}${winter112.button()}${choice('Quay lại','Hợp đồng hiện tại','market()')}`)
  }
  function leave(){
   const a=g.ap;if(!pending())return
@@ -154,7 +154,7 @@ const star111=(()=>{
   if(p.st!==undefined&&(!p.st||!int(p.st.b,1,1e5)||!int(p.st.t,0,3)))throw Error()
   const a=p.ap
   if(a===undefined)return
-  if(!a||!int(a.y,0,1000)||!compIds.includes(a.c)||!int(a.id,0,teams[a.c].length-1)||!int(a.role,0,2)||!int(a.years,1,5)||!int(a.wage,100,1e9)||!int(a.bonus,0,1e9)||!int(a.cup,0,1e10)||!int(a.fee,0,1e11)||![0,1].includes(a.f)||!int(a.day,0,p.day)||!int(a.s,0,5)||![0,1].includes(a.x))throw Error()
+  if(!a||!int(a.y,0,1000)||!compIds.includes(a.c)||!int(a.id,0,teams[a.c].length-1)||!int(a.role,0,2)||!int(a.years,1,5)||!int(a.wage,100,1e9)||!int(a.bonus,0,1e9)||!int(a.cup,0,1e10)||!int(a.fee,0,1e11)||![0,1].includes(a.f)||!int(a.day,0,p.day)||!int(a.s,0,6)||![0,1].includes(a.x))throw Error()
   if(a.r!==undefined&&(!a.r||typeof a.r!=='object'||!int(a.r.wage,100,1e9)))throw Error()
  }
  return {score,rows,me,after,open,leave,force,accept,loyal,press,raised,sold,view,link,offerLink,leaving,summerOffer,pending,validate,tiers}

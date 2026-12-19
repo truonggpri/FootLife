@@ -97,6 +97,8 @@ function makeLeague(c){
  let all=teams[c].map((name,t)=>{
   let squad=Array.from({length:24},(_,k)=>playerInfo(c,t,k))
   if(c===pro()&&t===L().team)squad.push({id:0,c,t,k:24,name:g.name,nation:9,pos:g.pos,age:g.age,o:ovr(),salary:g.deal.wage,worth:value(),apps:0,goals:0,assists:0,clean:0,points:0})
+  // V0.11.2: suất đóng băng ở CLB nửa đầu mùa sau kỳ chuyển nhượng mùa đông.
+  else{const old=winter112.frozen(c,t);if(old)squad.push(old)}
   return {name,id:t,w:0,d:0,l:0,gf:0,gd:0,pts:0,squad,power:worldStrength(c,t)}
  })
  return {c,all,rounds:[],players:all.flatMap(t=>t.squad)}
@@ -120,7 +122,7 @@ function lineupStats(team,scored,conceded,rnd,record,style,best){
   if(record.start)side[style==null?side.findIndex(p=>p.pos===user.pos):starterSlot(side.slice(0,11))]=user
   else side.push(user)
  }
- let field=side.filter(p=>p.id&&p.pos!==3)
+ let field=side.filter(p=>p.id>0&&p.pos!==3)
  let finish=field.flatMap(p=>Array([7,3,1][p.pos]).fill(p)),assist=field.flatMap(p=>Array([3,6,2][p.pos]).fill(p))
  let events=[]
  for(let i=0;i<scored;i++){
@@ -135,7 +137,7 @@ function lineupStats(team,scored,conceded,rnd,record,style,best){
   p.apps++
   if(!conceded&&p.pos>=2)p.clean++
   let bonus=events.reduce((n,[a,b])=>n+(a===p?1.15:b===p?.7:0),0)
-  const mark=p.id===0?record.rating:Math.min(10,Math.max(3,5.5+rnd()*1.8+bonus+(scored>conceded?.55:0)+(p.pos>=2?(conceded?-.25*conceded:.9):0)))
+  const mark=p.id<=0?record.rating:Math.min(10,Math.max(3,5.5+rnd()*1.8+bonus+(scored>conceded?.55:0)+(p.pos>=2?(conceded?-.25*conceded:.9):0)))
   p.points+=mark
   if(best&&mark>best[1]){best[0]=p.name;best[1]=mark}
  }
@@ -144,19 +146,20 @@ function lineupStats(team,scored,conceded,rnd,record,style,best){
 function runWeek(d){
  let c=d.c,r=d.rounds.length,rng=seeded(W().seed+Math.imul((yearNo()+1)*11111+c*101+r,194891))
  let results=[]
- let real=c===pro()?L().rounds[r]:null
+ // V0.11.2: kết quả thật lấy từ giải hiện tại hoặc nửa đầu mùa ở giải cũ, bản ghi cầu thủ theo từng đội.
+ let fixed=winter112.games(c,r),real=c===pro()?L().rounds[r]:null
  for(let [a,b] of schedule(c,r)){
   let A=d.all[a],B=d.all[b],plan=tacticalSeason()?duel(c*100+a,c*100+b):null,diff=A.power-B.power+(plan?.edge||0)
   const rollGoals=v=>[0,1,2,3,4].filter(()=>rng()<Math.max(.07,Math.min(.66,v))).length
   let x=rollGoals(.292+.008*diff),y=rollGoals(.245-.008*diff)
-  if(real){
-   const match=real.games.find(m=>m[0]===a&&m[1]===b)
+  if(fixed){
+   const match=fixed.find(m=>m[0]===a&&m[1]===b)
    if(match){x=match[2];y=match[3]}
   }
   let notes=[],best=real&&(a===L().team||b===L().team)?["",0]:null
   for(let [side,u,v] of [[A,x,y],[B,y,x]]){
    side.gf+=u;side.gd+=u-v;side[u>v?'w':u===v?'d':'l']++;side.pts+=u>v?3:u===v?1:0
-   notes.push(lineupStats(side,u,v,rng,real,side===A?plan?.us:plan?.them,best))
+   notes.push(lineupStats(side,u,v,rng,winter112.record(c,side.id,r),side===A?plan?.us:plan?.them,best))
   }
   results.push({a,b,x,y,notes,best})
  }
@@ -241,7 +244,7 @@ function leagueView(c,mode=0,r=-1){
  wModal(leagues[c],titleBar+html)
 }
 function playerRow(p,v,num=''){
- return `<button class="athlete ${p.id===0?'mine':''}" onclick="dossier(${p.id})"><span>${num||codes[p.pos]}</span>${emblem(p.c,p.t)}<span>${esc(p.name)}<small>${teams[p.c][p.t]} • ${codes[p.pos]} • ${p.age} tuổi</small></span><b>${v}</b></button>`
+ return `<button class="athlete ${p.id<=0?'mine':''}" onclick="dossier(${p.id})"><span>${num||codes[p.pos]}</span>${emblem(p.c,p.t)}<span>${esc(p.name)}<small>${teams[p.c][p.t]} • ${codes[p.pos]} • ${p.age} tuổi</small></span><b>${v}</b></button>`
 }
 function clubView(c,t){
  let d=seasonData(c),team=d.all[t],roster=team.squad.slice().sort((a,b)=>b.o-a.o)
@@ -266,6 +269,7 @@ function scoutAttributes(p){
  return '<details><summary>Chỉ số cầu thủ</summary>'+groups.map((name,i)=>metric(name,Math.max(5,limit(p.o+mod[i]+Math.floor(rng()*11)-5)))).join('')+'</details>'
 }
 function dossier(id){
+ if(id===-1)id=0
  const p=findPlayer(id),fav=W().favs.includes(id)
  if(!p)return worldHome()
  let number=p.id?shirtNums[p.k]:g.no

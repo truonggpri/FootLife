@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.11.1
+# FootLife · Football Life V0.11.2
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,18 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 30 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 31 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Kỳ chuyển nhượng mùa đông V0.11.2
+
+- **Thời điểm**: kỳ đông mở trong 3 vòng tính từ giữa mùa. Khi đã chốt ra đi với lời mời giữa mùa (CLB chủ quản đồng ý, bị kích hoạt điều khoản, hoặc bán sau khi bạn ép lương), màn hình lời mời có nút **Hoàn tất chuyển nhượng ngay**. Không bấm thì thỏa thuận vẫn thực hiện ở kỳ hè như V0.11.1.
+- **Chuyển giữa mùa**: hợp đồng mới có hiệu lực ngay, bạn ra mắt CLB mới ở vòng kế tiếp. Có thể chuyển sang giải khác hoặc sang CLB khác cùng giải. Ở giải mới, các vòng trước khi bạn tới được ghi là vắng mặt.
+- **Thống kê nửa đầu mùa được giữ**: phong độ, số trận, bàn thắng và kiến tạo ở CLB cũ vẫn tính vào Quả bóng vàng, Chiếc giày vàng và lịch sử mùa (ghi "CLB cũ → CLB mới"). Kết quả nửa đầu ở giải cũ không đổi khi tải lại.
+- **Cup-tied**: đã ra sân ở Champions League hoặc cúp quốc gia cho CLB cũ thì không được đá giải đó cho CLB mới trong mùa này. Cúp quốc gia của nước mới vẫn được đá.
+- Báo chí, mạng xã hội và dư luận đưa tin. CLB cũ nhận phí chuyển nhượng. Lịch sử chuyển nhượng ghi "Kỳ chuyển nhượng mùa đông".
+- Chuyển giữa mùa chưa hỏi ý kiến người yêu như kỳ hè. Nếu đổi thành phố, bạn cần tìm nhà mới.
 
 ## Ngôi sao và lời mời giữa mùa V0.11.1
 
@@ -43,7 +52,7 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
   - **Muốn ra đi**: nếu CLB mua trả được điều khoản giải phóng, CLB chủ quản phải nhả người. Nếu không, CLB chủ quản có thể giữ bạn. Khi đó bạn chọn làm căng (−20 niềm tin HLV, có báo chí tiêu cực, 55% được bán) hoặc chấp nhận ở lại.
   - **Ép tăng lương**: mở bàn đàm phán gia hạn ngay giữa mùa, vị thế +15%. Lương mới có hiệu lực luôn. Đòi quá cao đến lúc CLB hết kiên nhẫn thì CLB bán bạn.
   - **Trung thành**: +8 niềm tin HLV, +5 tinh thần, báo chí khen ngợi.
-- Thỏa thuận ra đi được thực hiện ở kỳ chuyển nhượng hè, là đề nghị duy nhất của kỳ đó. Kỳ chuyển nhượng mùa đông để chuyển ngay giữa mùa sẽ có ở V0.11.2.
+- Thỏa thuận ra đi được thực hiện ở kỳ chuyển nhượng hè, là đề nghị duy nhất của kỳ đó. Từ V0.11.2 có thể chuyển ngay ở kỳ đông.
 
 ## Bàn đàm phán V0.11.0
 
