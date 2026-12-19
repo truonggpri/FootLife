@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.7.4
+# FootLife · Football Life V0.7.5
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -13,6 +13,29 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Mở [http://127.0.0.1:8000/](http://127.0.0.1:8000/) trong trình duyệt. Dùng Ctrl+C để dừng máy chủ. Toàn bộ HTML, CSS, JavaScript và đồ họa SVG nằm trong [index.html](index.html). Có thể chép riêng tệp này lên một máy chủ tĩnh. Game không cần bước build, backend hay tài khoản.
+
+## Y tế và kỷ luật V0.7.5
+
+Sau khi ký chuyên nghiệp, mở **Sự nghiệp → Y tế** trên điện thoại. Chọn **Khám thể lực** để xem năng lượng, tải vận động và khả năng dự trận kế tiếp. **Bệnh án & kỷ luật** lưu các lần chấn thương, điều trị, thẻ phạt và trận vắng mặt qua từng mùa. Để đổi hình nền, nhấn đồng hồ rồi chọn **Hình nền**.
+
+### Chấn thương và hồi phục
+
+- Tuổi, năng lượng còn lại, cường độ tập và tải tích lũy ảnh hưởng nguy cơ chấn thương. Tải giảm 10 điểm mỗi ngày. Theo luật game, căng cơ cần 6 ngày, bong gân 18 ngày, gãy chân 84 ngày và đứt dây chằng 154 ngày nếu chỉ điều trị tại CLB.
+- CLB tự điều trị miễn phí. Thuê bác sĩ riêng một lần tốn 40% lương tuần và rút ngắn khoảng 25% thời gian còn lại. Một buổi phục hồi tốn 1 giờ, 10 năng lượng và rút ngắn một ngày. Mỗi ngày tập tối đa một buổi, tổng số buổi bị giới hạn theo chấn thương.
+- Trong phần tư cuối của quá trình hồi phục, chọn **Xem trận → Xin ra sân sớm** nếu không bị treo giò. Bạn vào sân từ ghế dự bị và có 35% nguy cơ tái phát. Tua nhanh luôn cho bạn nghỉ khi chưa lành.
+- Chấn thương nặng làm giảm thể chất, tiềm năng và niềm tin HLV. Trong 14 ngày sau khi bình phục, bạn chỉ vào sân từ ghế dự bị.
+
+### Thẻ phạt và vắng mặt
+
+Chọn **Thận trọng**, **Cân bằng** hoặc **Quyết liệt** để điều chỉnh khả năng xử lý và nguy cơ nhận thẻ. Game xét thẻ vào cuối thời gian thi đấu chính thức. Hai thẻ vàng trong trận khiến bạn nghỉ một trận, thẻ đỏ trực tiếp khiến bạn nghỉ hai trận. Phạt tiền và trừ niềm tin HLV tùy loại thẻ.
+
+| Sân chơi | Thẻ vàng tích lũy để nghỉ 1 trận |
+|---|---|
+| Mỗi giải VĐQG | 5 |
+| Mỗi cúp quốc gia và Champions League | 3 |
+| Đội tuyển, tính chung các trận quốc tế | 2 |
+
+Sang mùa, game xóa số thẻ vàng tích lũy và giữ án treo giò chưa chấp hành. Khi vắng mặt, đội tự thi đấu. Bạn vẫn nhận lương theo vòng VĐQG, nhưng trận nghỉ không có thưởng cá nhân, điểm trận hoặc lần ra sân. Vắng nhiều trận có thể khiến bạn không đủ điều kiện xét Quả bóng vàng. HLV tuyển cũng xét ngày hồi phục trước khi triệu tập.
 
 ## Giải thưởng và di sản V0.7.4
 
@@ -64,7 +87,7 @@ Game tự lưu vào 5 ô trong `localStorage` của trình duyệt. Mỗi tổ h
 2. Ở địa chỉ mới, chọn **Bản lưu** → **Nhập bản lưu từ tệp** rồi chọn một ô trống.
 3. Kiểm tra tên cầu thủ, CLB và ngày trong game trước khi xóa bản sao. Lặp lại cho từng sự nghiệp muốn giữ.
 
-V0.7.4 đọc được ô lưu và JSON của V0.7.3 cùng các phiên bản trước được liệt kê trong HANDOFF.md. Lịch sử chuyển nhượng bắt đầu từ kỳ hè kế tiếp sau khi nâng cấp. Chỉ nhập tệp từ nguồn tin cậy. Repo chứa mã game và kiểm thử. Bản lưu của người chơi nằm trên thiết bị của họ.
+V0.7.5 đọc được ô lưu và JSON của V0.7.4 cùng các phiên bản trước được liệt kê trong HANDOFF.md. Lịch sử chuyển nhượng bắt đầu từ kỳ hè kế tiếp sau khi nâng cấp. Chỉ nhập tệp từ nguồn tin cậy. Repo chứa mã game và kiểm thử. Bản lưu của người chơi nằm trên thiết bị của họ.
 
 ## Kiểm thử cho người phát triển
 

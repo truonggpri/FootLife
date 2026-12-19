@@ -1,6 +1,6 @@
-# Bàn giao FootLife · V0.7.4
+# Bàn giao FootLife · V0.7.5
 
-**Mốc hiện tại** — V0.7.4 bổ sung Quả bóng vàng, Chiếc giày vàng và di sản sự nghiệp trong [index.html](index.html). [README](README.md) hướng dẫn xem thứ hạng, điểm số và các mùa đã qua.
+**Mốc hiện tại** — V0.7.5 bổ sung chấn thương, điều trị, kỷ luật và mô phỏng trận vắng mặt cho cầu thủ chuyên nghiệp trong [index.html](index.html). [README](README.md) giải thích cách sử dụng ứng dụng Y tế và luật từng giải.
 
 ## Bắt đầu phiên làm việc mới
 
@@ -21,6 +21,7 @@
 | Truyền thông | `initMedia`, `mediaMatch`, `cupMedia`, `matchFacts`, `reaction` | Câu trả lời sau trận dùng thành tích thật. Kiểm tra riêng trường hợp lập hat-trick và trường hợp cá nhân chơi hay khi đội thua. |
 | Đời sống | `startLife`, `monthly`, `salary`, `setupPeople`, `tickPeople` | `g.life` lưu tài sản và sổ thu chi. `g.people` lưu quan hệ, tin nhắn, gia đình và nhật ký. |
 | Thế giới | `ensureWorld`, `playerInfo`, `seasonData`, `runWeek`, `archiveWorld` | `g.world` lưu hạt giống, danh sách theo dõi, lịch sử và thứ tự xét suất. `universe` là bộ nhớ tạm dựng lại khi đổi sự nghiệp hoặc mùa. |
+| Y tế | `ensureMedical`, `medicalHub`, `exertion`, `recover75`, `recordCard`, `matchIncidents`, `missedFixture`, `validateMedical` | `g.medical` lưu bệnh án, tải vận động, án phạt và lịch sử vắng mặt. |
 | Giải cá nhân | `seasonHonours`, `rankHonours`, `syncHonours`, `awardsHub`, `legacyPanel`, `validateHonours` | `g.honours` lưu top 10 mỗi giải và thành tích cá nhân khi kết mùa chuyên nghiệp. |
 | Chuyển nhượng | `ensureTransfers`, `planTransfers`, `closeWindow`, `marketHub`, `transferRequest`, `validateTransfers` | `W().transfers` lưu đội hình, số dư và các kỳ hè. Chỉ chốt khi sang mùa. |
 | Cúp | `cupNew`, `euroDraw`, `cupAdvance`, `syncCups`, `closeCupGame`, `cupArchive` | `g.cups.all[0]` là Champions League. Các chỉ số 1–9 ứng với cúp của từng giải quốc gia. `g.cups.log` lưu các trận của người chơi. |
@@ -45,11 +46,11 @@
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.7.4 |
+| Thành phần | V0.7.5 |
 |---|---|
-| Khóa trình duyệt | `FL74-0` đến `FL74-4`, ô đang chọn là `FL74-current`. Hình nền dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL74, sau đó FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":74,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL75-0` đến `FL75-4`, ô đang chọn là `FL75-current`. Hình nền dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL75, sau đó FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":75,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
@@ -57,7 +58,7 @@ Khi đổi phiên bản, kiểm tra đồng thời tiêu đề, hướng dẫn, 
 
 ## Xác minh trước khi phát hành
 
-[tests/test_game.py](tests/test_game.py) dùng Chromium trong ngữ cảnh riêng. 16 kiểm thử bao gồm thao tác trên giao diện điện thoại, tải lại giữa trận cúp, mô phỏng cấu trúc ô FL70 thiếu cúp, tải lại giữa loạt luân lưu, vòng xuất/nhập JSON và kết mùa ở 9 giải. Phần tuyển kiểm tra FL71, vắng mặt, tải giữa trận, lịch CLB, nhập JSON sai đối thủ, luân lưu và chuyển mùa sau World Cup. Các kiểm thử chuyển nhượng bao gồm lên chuyên nghiệp từ U17 qua 4 kỳ hè, ngân sách, đội hình, liên hệ, danh sách theo dõi, giải nghệ, yêu cầu hợp đồng, FL72 và JSON chứa ID trùng. Phần giải thưởng kiểm tra nâng cấp FL73, bảng tạm, điều kiện số trận, hòa điểm, cú đúp, chuyển CLB, giải nghệ, thời điểm chốt sau World Cup và từ chối tệp sai điểm. Kịch bản FL70 dùng dữ liệu tổng hợp, kịch bản luân lưu chủ động tạo tỷ số hòa. Chúng không dùng dữ liệu người chơi.
+[tests/test_game.py](tests/test_game.py) dùng Chromium trong ngữ cảnh riêng. 23 kiểm thử bao gồm thao tác trên giao diện điện thoại, tải lại giữa trận cúp, mô phỏng cấu trúc ô FL70 thiếu cúp, tải lại giữa loạt luân lưu, vòng xuất/nhập JSON và kết mùa ở 9 giải. Phần tuyển kiểm tra FL71, vắng mặt, tải giữa trận, lịch CLB, nhập JSON sai đối thủ, luân lưu và chuyển mùa sau World Cup. Các kiểm thử chuyển nhượng bao gồm lên chuyên nghiệp từ U17 qua 4 kỳ hè, ngân sách, đội hình, liên hệ, danh sách theo dõi, giải nghệ, yêu cầu hợp đồng, FL72 và JSON chứa ID trùng. Phần giải thưởng kiểm tra nâng cấp FL73, bảng tạm, điều kiện số trận, hòa điểm, cú đúp, chuyển CLB, giải nghệ, thời điểm chốt sau World Cup và từ chối tệp sai điểm. Phần y tế kiểm tra FL74, hồi phục, tái phát, tiền lương, thẻ và án phạt từng giải, thống kê khi vắng, nghỉ chung kết World Cup và JSON sai ngày. Một số kịch bản cần ra sân đúng vòng dùng `no_incidents()` để loại yếu tố ngẫu nhiên. Kịch bản FL70 dùng dữ liệu tổng hợp, kịch bản luân lưu chủ động tạo tỷ số hòa. Chúng không dùng dữ liệu người chơi.
 
 Các bước kiểm tra tay nên bổ sung khi thay đổi luồng liên quan:
 
@@ -66,6 +67,14 @@ Các bước kiểm tra tay nên bổ sung khi thay đổi luồng liên quan:
 - [ ] Mở **Cúp → Danh hiệu**, chuyển mùa và xác nhận mỗi chức vô địch chỉ được ghi một lần.
 - [ ] Kiểm tra JSON hỏng hoặc quá lớn, chọn ô đích đã có sự nghiệp và hủy thao tác. Giữ nguyên dữ liệu cũ.
 - [ ] Kiểm tra các hộp thoại trên màn hình hẹp và thử lại trên trình duyệt máy tính. Bộ tự động hiện tập trung vào Chromium.
+
+## Chấn thương và án phạt V0.7.5
+
+- `ensureMedical()` khởi tạo khi có hợp đồng chuyên nghiệp. `injuries` lưu ngày bắt đầu và ngày hồi phục `until` theo `g.day`. Đến đúng ngày đó cầu thủ được tập và thi đấu. Tải vận động tính từ `load` và `last`, tự giảm khi tua ngày hoặc qua mùa. `drillGain()` gọi `train()` để xem trước nên chỉ áp dụng rủi ro tại hành động tập thật.
+- `rules` dùng L1–L9 cho giải quốc gia, C0 cho Champions League, C1–C9 cho cúp nội địa và N cho tuyển. Đổi mùa đặt lại `yellow`, giữ `ban`. Mỗi trận vắng chỉ trừ một lần án đúng giải kể cả khi chấn thương cùng lúc. Không được gọi lên tuyển không tính là trận vắng và không xóa án.
+- `fixture()` hiển thị lựa chọn khi vắng. `kick()` kiểm tra lại trước khi đá, kể cả tua tự động. `matchIncidents()` xét thẻ và chấn thương ở phút 90, đánh dấu `L().live.checked` để không lặp khi tải lại luân lưu. Khi `off` là true, máy xử lý loạt sút thay cầu thủ rời sân.
+- `missedFixture()` ghi vòng quốc gia với `missed`, `rating:null`, trả lương và thưởng vô địch theo hợp đồng. `lineupStats()` và `matches71()` loại trận vắng khỏi số lần ra sân, điểm và phong độ. Với cúp, gọi `cupComplete()` và không gắn `m.player` hay thêm vào `g.cups.log`. Với tuyển, `ntSim()` ghi kết quả và `syncNT()` cập nhật nhánh đấu. Nếu từng thi đấu ở giải rồi nghỉ chung kết, vẫn ghi nhận danh hiệu tập thể khi thắng qua `absentTitles` hoặc `m.title`.
+- Ứng dụng Y tế dùng ô 11 trên điện thoại chuyên nghiệp. Hình nền chuyển sang màn hình khóa. U17 giữ bố cục cũ. Hệ thống áp dụng cho người chơi, chưa mô phỏng bệnh án từng cầu thủ AI.
 
 ## Giải thưởng và di sản V0.7.4
 
@@ -94,4 +103,4 @@ Các bước kiểm tra tay nên bổ sung khi thay đổi luồng liên quan:
 
 Có thể mở rộng vòng loại thành bảng đấu đầy đủ, thay đổi đối thủ theo từng kỳ và kiểm thử nhiều chu kỳ qua lộ trình U17.
 
-Mốc tiếp theo được đề xuất là **V0.7.5 — Y tế và kỷ luật**. Nếu cho phép người chơi nghỉ trận, cập nhật đồng thời số lần ra sân, thống kê cá nhân và điều kiện xét giải.
+Mốc tiếp theo được đề xuất là **V0.7.6 — AI huấn luyện viên và chiến thuật**. Khi chọn đội hình, cần xét ngày hồi phục, hạn chế ra sân sau chấn thương nặng và án treo giò đúng giải.

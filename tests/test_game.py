@@ -37,7 +37,14 @@ class GameTest(unittest.TestCase):
     def tearDown(self):
         self.assertEqual(self.errors, [])
 
+    def no_incidents(self):
+        # These fixtures require the player on the pitch at a specific round.
+        script = "window.addEventListener('load',()=>{medicalRoll=()=>false})"
+        self.page.add_init_script(script)
+        self.js("medicalRoll=()=>false")
+
     def test_mobile_cup_and_reload(self):
+        self.no_incidents()
         self.page.locator("#name").fill("Test Player")
         self.page.locator('button[onclick="europe()"]').click()
         self.page.locator(".division").first.click()
@@ -62,26 +69,28 @@ class GameTest(unittest.TestCase):
         self.assertEqual(self.js("g.cups.log.length"), 1)
 
     def test_old_slot_without_cups(self):
+        self.no_incidents()
         # Synthetic V0.7.0-shaped slot, mid-league match. No real save required.
         before = self.js("""() => {
             sign(1, 4); fast(11); rest(matchDay() - g.day);
             if (nextCup()) { kick(true); rest(matchDay() - g.day) }
             kick(false); touchBall(0);
-            const old = JSON.parse(JSON.stringify(g));
+            const old = JSON.parse(JSON.stringify(g)); delete old.medical;
             delete old.world.transfers; delete old.nt; delete old.cups;
             delete old.media.cupFacts;
             localStorage.setItem('FL70-2', JSON.stringify(old));
             localStorage.setItem('FL70-current', '2');
-            localStorage.removeItem('FL74-current');
+            localStorage.removeItem('FL75-current');
             return [old.league, old.wallet, old.people, old.life, old.trophies];
         }""")
         self.page.reload()
         self.assertEqual(self.js("active"), 2)
         self.assertEqual(before, self.js("[L(), g.wallet, g.people, g.life, g.trophies]"))
         self.assertTrue(self.js("g.cups.legacy && g.cups.log.length === 0"))
-        self.assertTrue(self.js("!!localStorage.getItem('FL70-2') && !!localStorage.getItem('FL74-2')"))
+        self.assertTrue(self.js("!!localStorage.getItem('FL70-2') && !!localStorage.getItem('FL75-2')"))
 
     def test_penalties_and_export_import(self):
+        self.no_incidents()
         self.js("""() => {
             sign(9, 13); cupSkip(true); kick(false);
             // Force a draw after extra time, then use the actual shootout UI.
@@ -103,7 +112,7 @@ class GameTest(unittest.TestCase):
         path = download.value.path()
         exported = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(exported["game"], "Football Life")
-        self.assertEqual(exported["version"], 74)
+        self.assertEqual(exported["version"], 75)
         self.page.locator("input[type=file]").set_input_files(path)
         self.page.locator('button[onclick="restoreCareer(1)"]').click()
         self.page.reload()
@@ -111,6 +120,7 @@ class GameTest(unittest.TestCase):
         self.assertEqual(self.js("g.cups"), exported["data"]["cups"])
 
     def test_vietnam_callup_reload_and_club_calendar(self):
+        self.no_incidents()
         before = self.js("""() => {
             sign(9, 13); fast(4);
             L().rounds.forEach(m => m.rating = 10);
@@ -139,13 +149,14 @@ class GameTest(unittest.TestCase):
         self.assertIn("Thái Lan", self.page.locator("dialog").text_content())
 
     def test_missed_call_and_old_slot(self):
+        self.no_incidents()
         self.js("""() => {
             sign(1,4); fast(4)
             const old = JSON.parse(JSON.stringify(g))
             delete old.world.transfers; delete old.nt
             localStorage.setItem('FL71-3',JSON.stringify(old))
             localStorage.setItem('FL71-current','3')
-            localStorage.removeItem('FL74-current')
+            localStorage.removeItem('FL75-current')
         }""")
         self.page.reload()
         self.assertEqual(self.js("[active,round(),ntSeason().games.length]"), [3,4,0])
@@ -174,6 +185,7 @@ class GameTest(unittest.TestCase):
         self.assertEqual(self.js("[active,ntSeason().games[0].b]"), [1,1])
 
     def test_world_cup_playoff_and_season_transition(self):
+        self.no_incidents()
         # Force qualification and match scores while using the normal schedule and UI.
         self.js("""() => {
             $('pos').selectedIndex=3; sign(9,0); fast(total()-1)
@@ -287,12 +299,12 @@ class GameTest(unittest.TestCase):
     def test_v72_migration_and_transfer_file(self):
         before = self.js("""() => {
             sign(2,3); fast(5); W().favs=[20300]
-            const old=JSON.parse(JSON.stringify(g))
+            const old=JSON.parse(JSON.stringify(g));delete old.medical
             delete old.world.transfers
             old.people.all.forEach(p=>delete p.playerId)
             localStorage.setItem('FL72-4',JSON.stringify(old))
             localStorage.setItem('FL72-current','4')
-            localStorage.removeItem('FL74-current')
+            localStorage.removeItem('FL75-current')
             return [L(),g.wallet,findPlayer(20300)]
         }""")
         self.page.reload()
@@ -344,11 +356,11 @@ class GameTest(unittest.TestCase):
     def test_live_awards_and_migration_from_v73(self):
         self.js("""() => {
             sign(1,4); fast(12)
-            const old=JSON.parse(JSON.stringify(g))
+            const old=JSON.parse(JSON.stringify(g));delete old.medical
             delete old.honours
             localStorage.setItem('FL73-2',JSON.stringify(old))
             localStorage.setItem('FL73-current','2')
-            localStorage.removeItem('FL74-current')
+            localStorage.removeItem('FL75-current')
         }""")
         self.page.reload()
         self.assertEqual(self.js("[active,round(),!!g.honours]"),[2,12,False])
@@ -365,13 +377,14 @@ class GameTest(unittest.TestCase):
         self.assertTrue(self.js("""() => {
             const s=g.honours[0],me=findPlayer(0)
             return s.me.leagueGoals===me.goals && s.me.shoe===2*me.goals &&
-                s.me.apps===round()+g.cups.log.length &&
+                s.me.apps===L().rounds.filter(r=>!r.missed).length+g.cups.log.length &&
                 s.me.goals===matches71().reduce((n,m)=>n+m.hits,0) &&
                 s.ball.every(p=>p.leagueApps>=p.played/2) &&
                 s.boot.every(p=>p.shoe===p.leagueGoals*bootWeights[cupCountry(p.team)])
         }"""))
 
     def test_double_award_history_and_import(self):
+        self.no_incidents()
         # Force dominant match performances, then use normal scoring and settlement.
         self.js("""() => {
             sign(1,0)
@@ -433,6 +446,157 @@ class GameTest(unittest.TestCase):
         self.assertEqual(self.js("g.honours[0].me.clean"),
                          self.js("findPlayer(0).clean + cupStats(9).players.find(p=>!p.id).clean"))
 
+    def test_clinic_rehab_and_save_migration(self):
+        self.js("""() => {
+            sign(1,4)
+            const old=JSON.parse(JSON.stringify(g))
+            delete old.medical
+            localStorage.setItem('FL74-2',JSON.stringify(old))
+            localStorage.setItem('FL74-current','2')
+            localStorage.removeItem('FL75-current')
+        }""")
+        self.page.reload()
+        self.assertEqual(self.js("[active,medical().missed.length]"),[2,0])
+        self.js("""g.wallet=500000
+                   const rolls75=[true,false,true]
+                   medicalRoll=()=>rolls75.shift()
+                   trainingMenu()""")
+        self.assertEqual(self.js("medical().injuries.length"),0)
+        self.page.locator('dialog button[onclick="act(0)"]').click()
+        self.assertEqual(self.js("[injury().type,injury().until-g.day]"),[1,18])
+        self.page.locator('button[onclick="launch(11)"]').click()
+        self.assertTrue(self.js("pop.scrollWidth<=pop.clientWidth"))
+        self.page.locator('button[onclick="recover75(1)"]').click()
+        self.page.locator('button[onclick="recover75(0)"]').click()
+        self.js("recover75(1); recover75(0); focusDrill(0,0); act(1)")
+        self.assertTrue(self.js("""g.wallet===500000-doctorFee()&&injury().rehab===1&&
+            injury().until-g.day===12&&!g.done.includes(1)&&!g.done.includes(7)"""))
+        state=self.js("[medical(),g.wallet,g.e]")
+        self.page.reload()
+        self.assertEqual(state,self.js("[medical(),g.wallet,g.e]"))
+        self.js("slots()")
+        with self.page.expect_download() as download:
+            self.page.locator('button[onclick="exportCareer()"]').click()
+        path=download.value.path()
+        self.page.locator("input[type=file]").set_input_files(path)
+        self.page.locator('button[onclick="restoreCareer(1)"]').click(timeout=4000)
+        self.page.reload()
+        self.assertEqual(state,self.js("[medical(),g.wallet,g.e]"))
+        bad=json.loads(path.read_text(encoding="utf-8"))
+        bad["data"]["medical"]["injuries"][0]["until"]=99999
+        self.js("slots()")
+        self.page.locator("input[type=file]").set_input_files({
+            "name":"invalid-medical.json","mimeType":"application/json",
+            "buffer":json.dumps(bad).encode()
+        })
+        self.page.get_by_text("Không thể nhập",exact=True).wait_for(timeout=3000)
+        self.assertEqual(state,self.js("[medical(),g.wallet,g.e]"))
+
+    def test_absence_salary_cups_and_awards(self):
+        self.no_incidents()
+        self.js("""sign(9,0); newInjury(3,'training');render();
+                   rest(matchDay()-g.day);fixture()""")
+        before=self.js("g.wallet")
+        self.page.locator('dialog button[onclick="kick(true)"]').click()
+        self.assertTrue(self.js("""before=>g.wallet===before+g.pay[0][2]&&
+            g.pay[0][2]>0&&round()===1&&findPlayer(0).apps===0&&
+            !matchFacts()&&!matches71().length&&L().rounds[0].rating===null""",before))
+        self.js("fast(21);validateMedical(g);validateCups(g)")
+        self.assertTrue(self.js("""medical().missed.some(x=>x.key==='C9')&&
+            !g.cups.log.length&&ntSeason().games.every(m=>!m.called&&m.injured)&&
+            findPlayer(0).apps===0&&matches71().length===0"""))
+        self.js("fast(total());validateHonours(g);validateNT(g)")
+        self.assertTrue(self.js("""finished()&&g.honours[0].me.leagueApps===4&&
+            !g.honours[0].me.ballRank&&L().rounds[22].start===false&&
+            medical().missed.filter(m=>m.key==='L9').length===22"""))
+
+    def test_suspensions_by_competition(self):
+        self.no_incidents()
+        self.js("""sign(1,4);g.wallet=500000;
+                   for(let i=0;i<5;i++)recordCard('L1',0)
+                   recordCard('C0',1);recordCard('N',2);render()""")
+        self.assertEqual(self.js("[banned('L1'),banned('C0'),banned('N'),banned('C1')]"),[1,1,2,0])
+        self.assertTrue(self.js("g.wallet===500000-medical().cards.reduce((n,c)=>n+c.fine,0)"))
+        self.page.reload()
+        self.js("fast(5);validateMedical(g)")
+        self.assertEqual(self.js("[banned('L1'),banned('N'),findPlayer(0).apps]"),[0,2,4])
+        self.js("""fast(total());validateMedical(g)
+                   recordCard('C1',0);recordCard('L1',2);market();nextYear(0)""")
+        self.assertTrue(self.js("""medical().rules.C1.yellow===0&&banned('L1')===2&&
+            medical().missed.filter(m=>m.key==='C0').length===1"""))
+        self.js("fast(3)")
+        self.assertEqual(self.js("[findPlayer(0).apps,banned('L1')]"),[1,0])
+
+    def test_early_return_and_relapse(self):
+        self.js("""sign(9,0);rest(1);newInjury(0,'training');render();
+                   rest(matchDay()-g.day);fixture()""")
+        self.page.locator('button[onclick="riskReturn()"]').click()
+        self.page.locator('button[onclick="kick(false,true)"]').click()
+        self.page.reload()
+        self.assertTrue(self.js("L().live.early&&!L().live.start"))
+        self.js("""medicalRoll=n=>n===35
+                   while(L().live.i<L().live.times.length)touchBall(0,true)
+                   fixture();validateMedical(g)""")
+        self.assertEqual(self.js("[findPlayer(0).apps,injury().source,medical().injuries.length]"),
+                         [1,"relapse",2])
+        self.page.reload()
+        self.assertEqual(self.js("[medical().injuries.length,medical().missed.length]"),[2,0])
+
+    def test_international_suspension_and_cup_isolation(self):
+        self.no_incidents()
+        self.js("""sign(1,4);fast(4);L().rounds.forEach(m=>m.rating=10)
+                   g.cups.log.forEach(m=>m.rating=10);fast(1)
+                   if(nextCup()){rest(matchDay()-g.day);kick(true)}
+                   recordCard('N',1);render();rest(matchDay()-g.day)""")
+        self.assertTrue(self.js("!!nextNT()"))
+        before=self.js("[g.wallet,round(),matches71().length]")
+        self.js("kick(true);validateNT(g);validateMedical(g)")
+        self.assertEqual(before,self.js("[g.wallet,round(),matches71().length]"))
+        self.assertTrue(self.js("""ntSeason().games[0].missed==='Treo giò'&&
+            ntSeason().games[0].rating==null&&banned('N')===0"""))
+
+    def test_world_cup_final_missed_through_suspension(self):
+        self.no_incidents()
+        self.js("""() => {
+            sign(9,0);fast(total()-1)
+            ntSeason().games.forEach(m=>{m.x=2;m.y=0})
+            L().rounds.forEach(m=>m.rating=10)
+            g.cups.log.forEach(m=>m.rating=10)
+            while(nextCup()){rest(matchDay()-g.day);kick(true)}
+            rest(matchDay()-g.day);kick(true)
+            for(let i=0;i<2;i++){
+                rest(matchDay()-g.day);kick(false)
+                Object.assign(L().live,{i:L().live.times.length,us:2,them:0})
+                fixture()
+            }
+            recordCard('N',1);render()
+            rest(matchDay()-g.day)
+        }""")
+        self.page.reload()
+        self.assertEqual(self.js("[nextNT().stage,absence()]"),[5,"Treo giò"])
+        before=self.js("[g.trophies,g.wallet,ntSeason().games.filter(m=>m.rating!=null).length]")
+        self.js("""sim=()=>1;cupShoot=()=>[5,4];kick(true)
+                   validateMedical(g);validateNT(g);validateHonours(g)""")
+        self.page.reload()
+        self.assertTrue(self.js("""finished()&&ntSeason().champ===0&&
+            ntSeason().games[5].missed==='Treo giò'&&!banned('N')&&g.honours.length===1"""))
+        self.assertEqual(self.js("[g.trophies,g.wallet,ntSeason().games.filter(m=>m.rating!=null).length]"),
+                         [before[0]+1,before[1],before[2]])
+
+    def test_red_card_match_and_load_risk(self):
+        self.js("""sign(1,4);rest(matchDay()-g.day);
+                   const rolls75=[true,true,false]
+                   medicalRoll=()=>rolls75.shift()
+                   kick(true)""")
+        self.assertEqual(self.js("[medical().cards[0].type,banned('L1'),findPlayer(0).apps]"),[2,2,1])
+        self.assertTrue(self.js("""() => {
+            const risk=injuryRisk()
+            g.age=34;g.e=15
+            return injuryRisk()>risk&&injuryRisk(35)>injuryRisk(15)
+        }"""))
+        self.page.reload()
+        self.assertEqual(self.js("medical().cards.length"),1)
+
     def test_leagues_cups_and_next_season(self):
         for country in range(1, 10):
             with self.subTest(country=country):
@@ -448,7 +612,7 @@ class GameTest(unittest.TestCase):
                             games.every(m => cupCountry(m.a) !== cupCountry(m.b));
                     });
                     fast(total());
-                    validateCups(g); validateNT(g); validateHonours(g);
+                    validateCups(g); validateNT(g); validateHonours(g); validateMedical(g);
                     const eligible = compIds.flatMap(c => leagueRows(seasonData(c))
                         .slice(0, quotas[c]).map(row => c*100 + row.id));
                     const all = g.cups.all;
@@ -457,13 +621,13 @@ class GameTest(unittest.TestCase):
                         drawOK,
                         participants: new Set(euro.ids).size === 36,
                         standings: euroTable().every(t => t.w+t.d+t.l === 8),
-                        league: finished() && findPlayer(0).apps === total(),
+                        league: finished() && findPlayer(0).apps === L().rounds.filter(r=>!r.missed).length,
                         winners: all.every(d => d.ids.includes(d.champ)),
                         matchCounts: all.every((d,c) => d.rounds.flat().length ===
                             (c ? teams[c].length - 1 : 189)),
                         scores: games.every(m => Number.isFinite(m.x+m.y)),
-                        appearances: games.filter(m => cupHas(m)).length === g.cups.log.length,
-                        trophies: g.trophies === g.cups.log.filter(x => x.title).length +
+                        appearances: games.filter(m => cupHas(m)).length === g.cups.log.length + medical().missed.filter(m=>m.key.startsWith("C")).length,
+                        trophies: g.trophies === g.cups.log.filter(x => x.title).length + (g.cups.absentTitles?.length||0) +
                             Number(rank() === 1) + Number(ntSeason().games.some(m => m.title))
                     };
                     market(); nextYear(0);
