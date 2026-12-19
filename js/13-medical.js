@@ -41,6 +41,8 @@ function injuryRisk(cost=0){
  return Math.min(20,cost?cost/35*(.5+fatigue*.32):1.6+fatigue)
 }
 function medicalRoll(chance){return Math.random()*100<chance}
+// V0.9.0: thẻ trong pha tranh chấp. Tách riêng để kiểm thử điều khiển được, vẫn đi qua medicalRoll.
+function matchCardRoll(chance){return medicalRoll(chance)}
 function newInjury(type,source){
  const [name,severity,days]=diagnoses[type]
  // V0.8.4: gia đình gắn bó giúp rút ngắn thời gian nghỉ.

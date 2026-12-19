@@ -333,9 +333,9 @@ const matchEngine=(()=>{
    if(a.them>before[1]){const [name]=scorer(a,1,rng);s.goals.push([minute,1,name,'']);msg+=' ⚽ '+name;nudge(s,8)}
    nudge(s,ok?5:-5)
    if(k===1)s.ex+=3
-   // Thẻ phạt khi tranh chấp mạo hiểm thất bại.
+   // Thẻ phạt khi tranh chấp mạo hiểm thất bại. Đi qua medicalRoll như mọi sự cố khác.
    if(!ok&&k===1&&(type==='duel'||g.pos>=2&&type!=='pass'&&type!=='save')&&pro()){
-    if(rng()<.35){
+    if(matchCardRoll(35)){
      const red=s.yc>=1,straight=!red&&rng()<.08
      const text=recordCard(contest(),red?1:straight?2:0)
      msg+=' 🟨 '+text

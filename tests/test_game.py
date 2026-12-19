@@ -615,6 +615,7 @@ class GameTest(unittest.TestCase):
         self.js("""sign(1,4);rest(matchDay()-g.day);
                    const rolls75=[true,true,false]
                    medicalRoll=()=>rolls75.shift()
+                   matchCardRoll=()=>false
                    kick(true)""")
         self.assertEqual(self.js("[medical().cards[0].type,banned('L1'),findPlayer(0).apps]"),[2,2,1])
         self.assertTrue(self.js("""() => {
@@ -910,7 +911,9 @@ class GameTest(unittest.TestCase):
         self.page.locator('#decide79 button').first.click()
         self.assertIn(self.js("L().live.track.plays[0].msg"), self.page.locator('#voice79').inner_text())
         self.js("frames79(100)")
-        self.assertEqual(self.js("[L().live.track.minute,L().live.i]"),[26,1])
+        # V0.9.0: pha thành công có thể mở pha nối tiếp ngay phút 9, nếu không thì dừng ở phút 26.
+        self.assertEqual(self.js("[L().live.track.minute,L().live.i]"),[self.js("L().live.times[1]"),1])
+        self.assertIn(self.js("L().live.times[1]"),[9,26])
         self.page.locator('#skip79').click()
         self.js("frames79(300)")
         # V0.9.0: pha nối tiếp có thể thêm tối đa 3 pha vào 6 pha theo lịch.
@@ -1857,9 +1860,18 @@ class GameTest(unittest.TestCase):
     def test_match90_cards_during_the_match(self):
         self.no_incidents()
         self.js("create(); $('name').value='Test Player'; $('pos').selectedIndex = 2; sign(1,4); rest(matchDay()-g.day); kick(false)")
-        self.js("L().live.track.deck[0] = 0; L().live.track.deck[1] = 2")
+        prep = "L().live.track.deck[0] = 0; L().live.track.deck[1] = 2"
+        self.js(prep)
         self.assertEqual(self.js("matchEngine.options(L().live).kind"), "duel")
-        self.seed90("(r => r() < .35 && r() >= .08)(seeded(seed + Math.imul(i + 1, 32452843))) && seeded(seed + Math.imul(i + 2, 32452843))() < .35")
+        # Thẻ trong trận đi qua medicalRoll nên no_incidents() tắt được, kể cả khi seed vốn rút ra thẻ.
+        self.seed90("seeded(seed + Math.imul(i + 1, 32452843))() < .35")
+        self.js("const r = Math.random; Math.random = () => .99; try { touchBall(1, true) } finally { Math.random = r }")
+        self.assertEqual(self.js("[L().live.track.plays[0].ok, L().live.track.yc, medical().cards.length]"), [False, 0, 0])
+        # Tải lại về trước pha đó (pha tự động chưa được lưu), rồi bật sự cố cho hai pha.
+        self.page.reload()
+        self.assertEqual(self.js("L().live.i"), 0)
+        self.js(prep + "; medicalRoll = () => true")
+        self.seed90("seeded(seed + Math.imul(i + 1, 32452843))() >= .08")
         c = self.js("g.c")
         self.js("const r = Math.random; Math.random = () => .99; try { touchBall(1, true) } finally { Math.random = r }")
         self.assertEqual(self.js("[L().live.track.yc, medical().cards.map(x => x.type)]"), [1, [0]])
