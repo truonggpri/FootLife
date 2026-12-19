@@ -56,8 +56,15 @@ const matchEngine=(()=>{
  const extraNames={1:[['Somchai','Anan','Kittisak','Nattapong','Thanawat','Phuwadol','Wichai','Sakda','Chaiwat','Pongsak'],['Srisuk','Kaewmanee','Boonmee','Thongdee','Chaiyaporn','Saetang','Wongsa','Rattana','Sukjai','Phromma']],
   2:[['Rizky','Dimas','Fajar','Bagas','Ilham','Yoga','Arif','Hendra','Rendy','Agung'],['Pratama','Saputra','Nugroho','Wijaya','Santoso','Hidayat','Setiawan','Kurniawan','Ramadhan','Firmansyah']],
   3:[['Haruto','Sota','Yuma','Riku','Kaito','Ren','Hinata','Sora','Daiki','Kenta'],['Tanaka','Sato','Suzuki','Takahashi','Watanabe','Yamamoto','Nakamura','Kobayashi','Kato','Yamada']],
-  4:[['Min-jun','Seo-jun','Do-yun','Ha-jun','Ji-ho','Joon-young','Sung-min','Tae-hyun','Woo-jin','Hyun-woo'],['Kim','Lee','Park','Choi','Jung','Kang','Cho','Yoon','Jang','Lim']]}
- const nationSet={0:9,5:6,6:5,7:2,8:1,9:2,10:4,11:6}
+  4:[['Min-jun','Seo-jun','Do-yun','Ha-jun','Ji-ho','Joon-young','Sung-min','Tae-hyun','Woo-jin','Hyun-woo'],['Kim','Lee','Park','Choi','Jung','Kang','Cho','Yoon','Jang','Lim']],
+  // V0.13.0: các đội tuyển AFF Cup và Asian Cup.
+  12:[['Hakimi','Syafiq','Faisal','Akhyar','Safawi','Arif','Haziq','Azam','Danial','Irfan'],['Rahman','Ismail','Hamid','Yusof','Rashid','Aziz','Hassan','Ibrahim','Razak','Kamal']],
+  13:[['Ikhsan','Hariss','Shawal','Faris','Song','Zulfahmi','Jacob','Adam','Hafiz','Ryhan'],['Fandi','Harun','Anuar','Ramli','Ui-young','Arshad','Mahler','Swandi','Nor','Stewart']],
+  14:[['Jose','Mark','Angel','Kevin','Sandro','Patrick','Oliver','Martin','Javier','Amani'],['Reyes','Santos','Guirado','Ingreso','Bahadoran','Reichelt','Bedic','Steuble','Aguinaldo','Ramos']],
+  16:[['Mehdi','Sardar','Alireza','Saman','Ali','Ehsan','Milad','Saeid','Majid','Hossein'],['Taremi','Azmoun','Jahanbakhsh','Ghoddos','Karimi','Hajsafi','Mohammadi','Ezatolahi','Hosseini','Rezaei']],
+  19:[['Eldor','Jaloliddin','Abbosbek','Otabek','Oston','Khojimat','Rustam','Sherzod','Jasur','Utkir'],['Shomurodov','Masharipov','Fayzullaev','Shukurov','Urunov','Erkinov','Ashurmatov','Nasrullaev','Yakhshiboev','Yusupov']],
+  20:[['Wei','Lei','Hao','Jun','Peng','Xin','Yang','Tao','Bin','Chen'],['Wu','Zhang','Wang','Li','Liu','Zhao','Chen','Yang','Huang','Zhou']]}
+ const nationSet={0:9,5:6,6:5,7:2,8:1,9:2,10:4,11:6,15:1,17:8,18:8}
  // V0.9.1: vai trò cá nhân, nói chuyện giờ nghỉ.
  const roles=['Giữ vị trí','Dâng cao','Pressing']
  const roleNote=['An toàn hơn khi chọn cách chắc chắn','Pha liều dễ thành công hơn, trận đấu mở hơn, tốn sức','Cướp bóng sớm, đẩy thế trận lên, tốn sức nhất, dễ nhận thẻ']

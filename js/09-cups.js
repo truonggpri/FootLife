@@ -241,9 +241,9 @@ function closeCupGame({c,r,m}){
  render()
  modal(outcome,(title?cupHero(c,'NHÀ VÔ ĐỊCH',homeClub(),cupNames[c]):'<p class=tag>'+label+'</p>')+'<p class=mint>'+line+'</p>'+(a.track?matchEngine.link():'')+a.events.map(e=>'<div class=log>'+esc(e)+'</div>').join('')+'<p>Điểm cá nhân '+rating+'/10 • HLV '+g.c+'/100<br>Thưởng sau thuế '+pounds(paid)+' • '+change(M().last.swing)+' người theo dõi</p><button class=cta onclick="cupView('+c+',1,'+r+')">Kết quả vòng đấu →</button>'+choice('Phỏng vấn sau trận','Trả lời phóng viên','hub(2)'))
 }
-function cupMedia({a,c,r,won,lost,title,rating,outcome,line,label,international=false}){
+function cupMedia({a,c,r,won,lost,title,rating,outcome,line,label,international=false,competition:named}){
  delete M().absent
- const team=international?'Việt Nam':homeClub(),competition=international?'World Cup':cupNames[c]
+ const team=international?'Việt Nam':homeClub(),competition=international?named??'World Cup':cupNames[c]
  const m=M(),start=m.fans,n=a.hits,hat=g.pos===0&&n>=3,feat=n+' '+['bàn thắng','kiến tạo','pha cản phá','pha cứu thua'][g.pos]
  const star=rating>=9||n>=3||won&&n>=2&&rating>=8
  const detail=label+' • '+line+' • '+feat+' • '+rating+'/10'
@@ -299,8 +299,8 @@ function cupHistory(){
  const all=[...W().past.filter(s=>s.cups)]
  if(!g.retired)all.push({year:yearNo(),club:homeClub(),cups:g.cups.all.map(d=>d.champ),won:g.cups.log.filter(x=>x.title).map(x=>x.c).concat(g.cups.absentTitles||[]),played:g.cups.log.length})
  const mine=all.flatMap(s=>s.won.map(c=>[s.year,s.club,c]))
- const worldCups=(g.nt?.seasons||[]).filter(s=>s.games.some(m=>m.title)).length
- wModal('Phòng danh hiệu',cupBack()+cupHero(1,'SỰ NGHIỆP • '+esc(g.name),g.trophies+' danh hiệu',mine.length+' cúp CLB • '+(g.trophies-mine.length-worldCups)+' VĐQG • '+worldCups+' World Cup')+
+ const worldCups=(g.nt?.seasons||[]).filter(s=>s.games.some(m=>m.title)).length,ntText=ntTitleText()
+ wModal('Phòng danh hiệu',cupBack()+cupHero(1,'SỰ NGHIỆP • '+esc(g.name),g.trophies+' danh hiệu',mine.length+' cúp CLB • '+(g.trophies-mine.length-worldCups)+' VĐQG • '+ntText)+
  honourLink()+mine.reverse().map(([year,club,c])=>'<div class=log><b class=mint>'+cupNames[c]+'</b><br><small>'+(2027+year)+' / '+(2028+year)+' • '+club+'</small></div>').join('')+
  '<p class=tag>NHÀ VÔ ĐỊCH TỪNG MÙA</p>'+all.reverse().map((s,j)=>`<details ${j?'':'open'}><summary>${2027+s.year} / ${2028+s.year} • ${s.played} trận cúp</summary>${s.cups.map((id,c)=>'<div class="row log"><small>'+cupNames[c]+'</small><b class="'+(s.won.includes(c)?'mint':'')+'">'+(id?cupName(id):'—')+'</b></div>').join('')}</details>`).join(''))
 }

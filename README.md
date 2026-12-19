@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.12.0
+# FootLife · Football Life V0.13.0
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -34,6 +34,24 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `js/` | 32 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Lịch đội tuyển V0.13.0
+
+Đội tuyển Việt Nam theo chu kỳ 4 mùa:
+
+| Mùa | Đợt FIFA (sau vòng 5, 12, 19) | Giải lớn |
+|---|---|---|
+| 2027/28, 2031/32… | Vòng loại World Cup: Thái Lan, Indonesia, Nhật Bản | World Cup 8 đội sau mùa nếu đạt 5 điểm |
+| 2028/29, 2030/31… | Giao hữu: Singapore, Hàn Quốc, Philippines | **AFF Cup giữa mùa** |
+| 2029/30, 2033/34… | Vòng loại Asian Cup: Trung Quốc, Malaysia, Singapore | **Asian Cup** 8 đội sau mùa nếu đạt 4 điểm |
+
+- **AFF Cup** bắt đầu sau vòng 14. Bảng 4 đội gồm Việt Nam, Thái Lan, Indonesia và Malaysia, mỗi tuần một trận. Hai đội đầu bảng đá chung kết. Danh sách chốt theo phong độ 5 trận gần nhất (từ 6,70).
+- AFF Cup **không nằm trong lịch FIFA**. Khi được gọi, bạn vắng mặt ở các vòng giải và trận cúp xen giữa (ghi "Tập trung AFF Cup"): 2 vòng nếu Việt Nam dừng ở vòng bảng, 3 vòng nếu vào chung kết.
+- **Asian Cup** có các đội Nhật Bản, Hàn Quốc, Úc, Iran, Ả Rập Xê Út, Qatar, Uzbekistan và Trung Quốc. Thể thức giống World Cup: tứ kết, bán kết, chung kết, có hiệp phụ và luân lưu.
+- Mở **Tuyển** để xem bảng AFF Cup, lịch đấu, nhánh đấu và danh hiệu theo từng giải. Phòng danh hiệu và hồ sơ di sản đếm riêng World Cup, Asian Cup và AFF Cup.
+- Đối thủ mới có tên cầu thủ theo quốc tịch. Báo chí ghi đúng tên giải.
+- Mùa cũ trong bản lưu giữ nguyên thể thức cũ. Lịch mới áp dụng từ mùa kế tiếp.
+- Bản lưu dùng khóa FL130 và version 130.
 
 ## Trực tiếp 2D mới V0.12.0
 
@@ -328,7 +346,7 @@ Trong mô phỏng này, mỗi năm có một kỳ hè. Các CLB AI trao đổi h
 
 1. Vào một CLB chuyên nghiệp và mở **Tuyển** trên màn hình sự nghiệp. Sau vòng 5, 12 và 19, HLV xét điểm trung bình 5 trận CLB gần nhất, gồm cả cúp. Đạt từ 6,70/10 sẽ được gọi cho trận tiếp theo.
 2. Chọn **Tới trận**. Nếu có trận cúp trước ngày tập trung, hãy đá cúp trước. Sau trận tuyển, mở **Tuyển** để xem số lần ra sân, đóng góp và kết quả. Nếu vắng mặt, bạn vẫn có thể theo dõi kết quả của đội.
-3. Mùa 2027/28 và mỗi 4 mùa sau đó có World Cup rút gọn. Giành ít nhất 5 điểm trước Thái Lan, Indonesia và Nhật Bản để vào tứ kết. HLV xét lại phong độ khi kết thúc giải quốc gia, rồi giữ nguyên danh sách cho cả vòng chung kết. Các mùa khác đá giao hữu.
+3. Mùa 2027/28 và mỗi 4 mùa sau đó có World Cup rút gọn. Từ V0.13.0 có thêm AFF Cup và Asian Cup, xem mục Lịch đội tuyển ở trên. Giành ít nhất 5 điểm trước Thái Lan, Indonesia và Nhật Bản để vào tứ kết. HLV xét lại phong độ khi kết thúc giải quốc gia, rồi giữ nguyên danh sách cho cả vòng chung kết. Các mùa khác đá giao hữu.
 
 **Mô phỏng → Đến hết mùa** tự đá cả vòng chung kết. Để tự chơi World Cup, hãy đá vòng cuối giải quốc gia bằng nút **Ra sân** rồi xem lịch tuyển.
 

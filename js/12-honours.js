@@ -150,7 +150,7 @@ function legacyPanel(list){
  (recordSeason?.me[stat]?'<br>Kỷ lục một mùa • '+recordSeason.me[stat]+' '+unit+' ('+awardYear(recordSeason.year)+')':'')+
  (apps?'<br>Gắn bó nhất • '+cupName(club[0])+' ('+club[1]+' trận)':'')+
  record('Quả bóng vàng',best,'ballRank')+record('Chiếc giày vàng',topBoot,'bootRank')+'</p>'+personalAwards(0)+
- choice('Việt Nam • '+caps.length+' trận',caps.reduce((n,m)=>n+m.hits,0)+' '+['bàn','kiến tạo','pha cản phá','pha cứu thua'][g.pos]+' • '+g.nt.seasons.filter(y=>y.games.some(m=>m.title)).length+' World Cup','ntHub()')+
+ choice('Việt Nam • '+caps.length+' trận',caps.reduce((n,m)=>n+m.hits,0)+' '+['bàn','kiến tạo','pha cản phá','pha cứu thua'][g.pos]+' • '+ntTitleText(),'ntHub()')+
  '<p class=tag>CỘT MỐC</p>'+milestones.map(([n,label,v])=>'<div class="log row"><span>'+n+' '+label+'</span><b class=mint>'+(v>=n?'Đã đạt ✓':v+' / '+n)+'</b></div>').join('')+
  '<p class=tag>HÀNH TRÌNH TỪNG MÙA</p>'+list.slice().reverse().map(s=>choice(awardYear(s.year)+' • '+cupName(s.me.team)+(finals.includes(s)?'':' • Đang đấu'),s.age+' tuổi • '+s.ovr+' OVR • Hạng '+s.place+' • '+s.me.apps+' trận • '+s.me[stat]+' '+unit,'awardsHub(0,'+s.year+')')).join('')+
  choice('Lịch sử thi đấu','Chuyển nhượng và các mùa trước khi nâng cấp','historyView()')

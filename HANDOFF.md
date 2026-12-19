@@ -1,4 +1,20 @@
-# Bàn giao FootLife · V0.12.0
+# Bàn giao FootLife · V0.13.0
+
+**V0.13.0** viết lại lịch đội tuyển trong `js/10-national-team.js`.
+
+- `s.kind = ntKindOf(year)`: `world` (năm chia 4 dư 0), `asia` (dư 2), `aff` (dư 1 hoặc 3). Mùa cũ không có `kind`, nên `ntKind(s)` trả `world` hoặc `null`. Mỗi trận mới cũng mang `kind`. `ntStage`, `ntKO`, `ntFinal` đọc `m.kind ?? (m.world ? 'world' : null)`.
+- `ntCups` giữ đối thủ đợt FIFA, điểm cần, nhánh tứ kết và tiền thưởng. `nations` và `ntPower` thêm mã 12–20. Tên cầu thủ ở `extraNames` và `nationSet` (`16-match-engine.js`).
+- `s.games` sắp theo ngày, không theo chỉ số stage, nên phải tìm trận bằng `ntGame(s, stage)`.
+  - AFF Cup: stage 3–5 là vòng bảng từ `ntAffDay(s)` (sau vòng `ntAff` = 14), stage 6 là chung kết. `s.group` giữ 3 trận còn lại, `affTable(s)` tính bảng. `s.bracket = [[tie]]`.
+- `ntPending` chỉ trả trận tuyển khi `m.day <= leagueDay()` (hoặc giải đã xong), nhờ vậy trận AFF xen giữa các vòng giải. `absence()` thêm `ntBusy()` ("Tập trung AFF Cup").
+- `ntTitles` / `ntTitleText` đếm danh hiệu theo giải. `cupMedia` nhận `competition`.
+- `validateNT` kiểm tra:
+  - stage không trùng, ngày theo `ntDay`, trận sắp theo ngày, các trận chưa đá nằm cuối danh sách;
+  - đối thủ theo `ntCups`, `group` và `bracket` theo từng loại giải.
+- Khóa lưu `FL130-*`, tệp xuất version 130. Hai bài `test_nt130_*`.
+
+## V0.12.0
+
 
 **V0.12.0** viết lại phần vẽ sân trong `js/17-broadcast.js` (`director`). Bản lưu không đổi.
 
@@ -297,11 +313,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.12.0 |
+| Thành phần | V0.13.0 |
 |---|---|
-| Khóa trình duyệt | `FL113-0` đến `FL113-4`, ô đang chọn là `FL113-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL113, sau đó FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":113,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL130-0` đến `FL130-4`, ô đang chọn là `FL130-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL130, sau đó FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":130,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
