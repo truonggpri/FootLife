@@ -30,7 +30,7 @@ function ensureMedical(){
 function absence(day=matchDay()){
  if(!pro()||finished()||L().live||g.retired)return ''
  const ban=banned(contest())
- return hurting(day)?(ban?'Chấn thương và treo giò':'Chấn thương'):ban?'Treo giò':loan113.blocked()
+ return hurting(day)?(ban?'Chấn thương và treo giò':'Chấn thương'):ban?'Treo giò':loan113.blocked()||ntBusy()
 }
 function canRisk(){
  const p=injury()
@@ -182,10 +182,10 @@ function missedFixture(reason){
  let line,paid=0
  if(nt){
   nt.missed=reason
-  ntSim(nt,nt.stage>=3)
+  ntSim(nt,ntKO(nt))
   line=ntLine(nt)
-  if(nt.stage===5&&ntWinner(nt)===0&&ntSeason().games.some(x=>x.rating!=null)){
-   nt.title=true;g.trophies++;lifeEvent('Cùng Việt Nam vô địch World Cup!')
+  if(ntFinal(nt)&&ntWinner(nt)===0&&ntSeason().games.some(x=>x.rating!=null)){
+   nt.title=true;g.trophies++;lifeEvent('Cùng Việt Nam vô địch '+ntCups[nt.kind??'world'].name+'!')
   }
  }else if(cup){
   const {c,m:game}=cup
