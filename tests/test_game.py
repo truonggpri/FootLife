@@ -80,14 +80,14 @@ class GameTest(unittest.TestCase):
             delete old.media.cupFacts;
             localStorage.setItem('FL70-2', JSON.stringify(old));
             localStorage.setItem('FL70-current', '2');
-            localStorage.removeItem('FL76-current');
+            localStorage.removeItem('FL77-current');
             return [old.league, old.wallet, old.people, old.life, old.trophies];
         }""")
         self.page.reload()
         self.assertEqual(self.js("active"), 2)
         self.assertEqual(before, self.js("[L(), g.wallet, g.people, g.life, g.trophies]"))
         self.assertTrue(self.js("g.cups.legacy && g.cups.log.length === 0"))
-        self.assertTrue(self.js("!!localStorage.getItem('FL70-2') && !!localStorage.getItem('FL76-2')"))
+        self.assertTrue(self.js("!!localStorage.getItem('FL70-2') && !!localStorage.getItem('FL77-2')"))
 
     def test_penalties_and_export_import(self):
         self.no_incidents()
@@ -112,7 +112,7 @@ class GameTest(unittest.TestCase):
         path = download.value.path()
         exported = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(exported["game"], "Football Life")
-        self.assertEqual(exported["version"], 76)
+        self.assertEqual(exported["version"], 77)
         self.page.locator("input[type=file]").set_input_files(path)
         self.page.locator('button[onclick="restoreCareer(1)"]').click()
         self.page.reload()
@@ -156,7 +156,7 @@ class GameTest(unittest.TestCase):
             delete old.world.transfers; delete old.nt
             localStorage.setItem('FL71-3',JSON.stringify(old))
             localStorage.setItem('FL71-current','3')
-            localStorage.removeItem('FL76-current')
+            localStorage.removeItem('FL77-current')
         }""")
         self.page.reload()
         self.assertEqual(self.js("[active,round(),ntSeason().games.length]"), [3,4,0])
@@ -304,7 +304,7 @@ class GameTest(unittest.TestCase):
             old.people.all.forEach(p=>delete p.playerId)
             localStorage.setItem('FL72-4',JSON.stringify(old))
             localStorage.setItem('FL72-current','4')
-            localStorage.removeItem('FL76-current')
+            localStorage.removeItem('FL77-current')
             return [L(),g.wallet,findPlayer(20300)]
         }""")
         self.page.reload()
@@ -360,7 +360,7 @@ class GameTest(unittest.TestCase):
             delete old.honours
             localStorage.setItem('FL73-2',JSON.stringify(old))
             localStorage.setItem('FL73-current','2')
-            localStorage.removeItem('FL76-current')
+            localStorage.removeItem('FL77-current')
         }""")
         self.page.reload()
         self.assertEqual(self.js("[active,round(),!!g.honours]"),[2,12,False])
@@ -453,7 +453,7 @@ class GameTest(unittest.TestCase):
             delete old.medical
             localStorage.setItem('FL74-2',JSON.stringify(old))
             localStorage.setItem('FL74-current','2')
-            localStorage.removeItem('FL76-current')
+            localStorage.removeItem('FL77-current')
         }""")
         self.page.reload()
         self.assertEqual(self.js("[active,medical().missed.length]"),[2,0])
@@ -654,7 +654,7 @@ class GameTest(unittest.TestCase):
                    delete g.coaching; delete L().live.plan
                    localStorage.setItem('FL75-3',JSON.stringify(g))
                    localStorage.setItem('FL75-current','3')
-                   localStorage.removeItem('FL76-current')""")
+                   localStorage.removeItem('FL77-current')""")
         live = self.js("L().live")
         self.page.reload()
         self.assertEqual(self.js("[active,L().live,g.coaching.since]"),[3,live,1])
@@ -667,6 +667,65 @@ class GameTest(unittest.TestCase):
             try{validateCoaching(bad)}catch{return true}
             return false
         }"""))
+
+    def test_off_pitch_mobile_and_recovery(self):
+        self.page.locator("#name").fill("Thanh")
+        self.page.locator("#f .cta").click()
+        self.js("pop.close()")
+        self.page.locator(".pulse77").click()
+        self.assertTrue(self.js("pop.scrollWidth<=pop.clientWidth"))
+        self.page.locator('dialog button[onclick="offPitch.pause()"]').click()
+        self.js("offPitch.pause()")
+        self.assertEqual(self.js("[g.h,g.offPitch.pressure,g.offPitch.confidence]"), [8,15,58])
+        self.page.locator('dialog button[onclick^="offPitch.decide"]').first.click()
+        state = self.js("g.offPitch")
+        self.assertEqual(state["event"], -1)
+        self.page.reload()
+        self.assertEqual(self.js("g.offPitch"), state)
+        self.js("g.day+=7; render()")
+        self.assertTrue(self.js("g.offPitch.event>=0"))
+
+    def test_off_pitch_pledge_and_match_lock(self):
+        self.no_incidents()
+        self.js("""sign(1,4); rest(matchDay()-g.day)
+                   g.offPitch.event=6;offPitch.decide(6,0);kick(false)""")
+        self.page.reload()
+        self.assertTrue(self.js("g.offPitch.pledge"))
+        self.js("""g.offPitch.event=0; offPitch.decide(0,0)
+                   offPitch.shift(100,-100)""")
+        self.assertEqual(self.js("[g.offPitch.event,offPitch.bonus()]"),[0,-5])
+        self.js("""while(L().live.i<L().live.times.length)touchBall(0,true)
+                   L().live.grade=8;fixture()""")
+        self.assertTrue(self.js("!g.offPitch.pledge && g.offPitch.log[0].includes('Giữ lời')"))
+        self.assertTrue(self.js("M().news.some(n=>n.tag==='Thử thách')"))
+
+    def test_fl76_off_pitch_migration(self):
+        self.js("""sign(1,4);rest(matchDay()-g.day);kick(false);touchBall(0,true)
+                   delete g.offPitch
+                   localStorage.setItem('FL76-2',JSON.stringify(g))
+                   localStorage.setItem('FL76-current','2')
+                   localStorage.removeItem('FL77-current')""")
+        live = self.js("L().live")
+        self.page.reload()
+        self.assertEqual(self.js("[active,L().live,g.offPitch.pressure]"),[2,live,25])
+        self.assertTrue(self.js("""() => {
+            const old=JSON.parse(localStorage.getItem('FL76-2'))
+            offPitch.validate(old,76)
+            if(old.offPitch || !localStorage.getItem('FL77-2'))return false
+            const bad=structuredClone(g)
+            bad.offPitch.event=99
+            try{offPitch.validate(bad,77)}catch{return true}
+            return false
+        }"""))
+
+    def test_story_effects_and_agent(self):
+        self.js("sign(1,4);g.agent=1;g.offPitch.event=5")
+        fee = self.js("adFee(0)")
+        self.js("offPitch.decide(5,0);offPitch.decide(5,0)")
+        self.assertEqual(self.js("g.offPitch.trust[1]"),60)
+        self.assertGreater(self.js("adFee(0)"),fee)
+        self.js("g.offPitch.event=2;offPitch.decide(2,1)")
+        self.assertTrue(self.js("M().heat>=15 && mates()[0].mem[0][1].includes('Đáp trả')"))
 
     def test_leagues_cups_and_next_season(self):
         for country in range(1, 10):

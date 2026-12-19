@@ -1,6 +1,8 @@
-# Bàn giao FootLife · V0.7.6
+# Bàn giao FootLife · V0.7.7
 
-**Mốc hiện tại** — V0.7.6 bổ sung HLV, bảng chiến thuật, đề xuất trước trận và đánh giá sau trận CLB trong [index.html](index.html). Xem [README](README.md) để biết cách chơi.
+**V0.7.7** thêm mục Ngoài sân cỏ. Module `offPitch` nằm cuối script trong `index.html` để game vẫn có thể chạy bằng một tệp. `sync()` khởi tạo `g.offPitch` khi tải bản cũ, phục hồi tâm lý theo ngày và chọn chuyện mỗi 7 ngày. Giữ nguyên thứ tự `stories` khi thêm tình huống vì save ghi chỉ số. `decide()` ghi nhận lựa chọn, `bonus()` đi vào `odds()`, `result()` xử lý lần ra sân trong `friendMatch` và `closeNT`. Không gọi khi vắng mặt. Nhật ký riêng giữ 12 dòng. Độ tin cậy lưu theo chỉ số đại diện.
+
+V0.7.6 bổ sung HLV, bảng chiến thuật, đề xuất trước trận và đánh giá sau trận CLB trong [index.html](index.html). Xem [README](README.md) để biết cách chơi.
 
 ## Bắt đầu phiên làm việc mới
 
@@ -47,11 +49,11 @@
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.7.6 |
+| Thành phần | V0.7.7 |
 |---|---|
-| Khóa trình duyệt | `FL76-0` đến `FL76-4`, ô đang chọn là `FL76-current`. Hình nền dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL76, sau đó FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":76,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL77-0` đến `FL77-4`, ô đang chọn là `FL77-current`. Hình nền dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL77, sau đó FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":77,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
