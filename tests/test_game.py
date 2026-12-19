@@ -98,14 +98,14 @@ class GameTest(unittest.TestCase):
             delete old.media.cupFacts;
             localStorage.setItem('FL70-2', JSON.stringify(old));
             localStorage.setItem('FL70-current', '2');
-            localStorage.removeItem('FL83-current');
+            localStorage.removeItem('FL84-current');
             return [old.league, old.wallet, old.people, old.life, old.trophies];
         }""")
         self.page.reload()
         self.assertEqual(self.js("active"), 2)
         self.assertEqual(before, self.js("[L(), g.wallet, g.people, g.life, g.trophies]"))
         self.assertTrue(self.js("g.cups.legacy && g.cups.log.length === 0"))
-        self.assertTrue(self.js("!!localStorage.getItem('FL70-2') && !!localStorage.getItem('FL83-2')"))
+        self.assertTrue(self.js("!!localStorage.getItem('FL70-2') && !!localStorage.getItem('FL84-2')"))
 
     def test_penalties_and_export_import(self):
         self.no_incidents()
@@ -136,7 +136,7 @@ class GameTest(unittest.TestCase):
         path = download.value.path()
         exported = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(exported["game"], "Football Life")
-        self.assertEqual(exported["version"], 83)
+        self.assertEqual(exported["version"], 84)
         self.page.locator("input[type=file]").set_input_files(path)
         self.page.locator('button[onclick="restoreCareer(1)"]').click()
         self.page.reload()
@@ -180,7 +180,7 @@ class GameTest(unittest.TestCase):
             delete old.world.transfers; delete old.nt
             localStorage.setItem('FL71-3',JSON.stringify(old))
             localStorage.setItem('FL71-current','3')
-            localStorage.removeItem('FL83-current')
+            localStorage.removeItem('FL84-current')
         }""")
         self.page.reload()
         self.assertEqual(self.js("[active,round(),ntSeason().games.length]"), [3,4,0])
@@ -328,7 +328,7 @@ class GameTest(unittest.TestCase):
             old.people.all.forEach(p=>delete p.playerId)
             localStorage.setItem('FL72-4',JSON.stringify(old))
             localStorage.setItem('FL72-current','4')
-            localStorage.removeItem('FL83-current')
+            localStorage.removeItem('FL84-current')
             return [L(),g.wallet,findPlayer(20300)]
         }""")
         self.page.reload()
@@ -384,7 +384,7 @@ class GameTest(unittest.TestCase):
             delete old.honours
             localStorage.setItem('FL73-2',JSON.stringify(old))
             localStorage.setItem('FL73-current','2')
-            localStorage.removeItem('FL83-current')
+            localStorage.removeItem('FL84-current')
         }""")
         self.page.reload()
         self.assertEqual(self.js("[active,round(),!!g.honours]"),[2,12,False])
@@ -481,7 +481,7 @@ class GameTest(unittest.TestCase):
             delete old.medical
             localStorage.setItem('FL74-2',JSON.stringify(old))
             localStorage.setItem('FL74-current','2')
-            localStorage.removeItem('FL83-current')
+            localStorage.removeItem('FL84-current')
         }""")
         self.page.reload()
         self.assertEqual(self.js("[active,medical().missed.length]"),[2,0])
@@ -682,7 +682,7 @@ class GameTest(unittest.TestCase):
                    delete g.coaching; delete L().live.plan
                    localStorage.setItem('FL75-3',JSON.stringify(g))
                    localStorage.setItem('FL75-current','3')
-                   localStorage.removeItem('FL83-current')""")
+                   localStorage.removeItem('FL84-current')""")
         live = self.js("L().live")
         self.page.reload()
         self.assertEqual(self.js("[active,L().live,g.coaching.since]"),[3,live,1])
@@ -732,14 +732,14 @@ class GameTest(unittest.TestCase):
                    delete g.offPitch
                    localStorage.setItem('FL76-2',JSON.stringify(g))
                    localStorage.setItem('FL76-current','2')
-                   localStorage.removeItem('FL83-current')""")
+                   localStorage.removeItem('FL84-current')""")
         live = self.js("L().live")
         self.page.reload()
         self.assertEqual(self.js("[active,L().live,g.offPitch.pressure]"),[2,live,25])
         self.assertTrue(self.js("""() => {
             const old=JSON.parse(localStorage.getItem('FL76-2'))
             offPitch.validate(old,76)
-            if(old.offPitch || !localStorage.getItem('FL83-2'))return false
+            if(old.offPitch || !localStorage.getItem('FL84-2'))return false
             const bad=structuredClone(g)
             bad.offPitch.event=99
             try{offPitch.validate(bad,77)}catch{return true}
@@ -857,7 +857,7 @@ class GameTest(unittest.TestCase):
             Object.assign(a,{times:[18,53,87],i:1,hits:1,us:1,them:0,events:['18′ • Ghi bàn!']})
             localStorage.setItem('FL77-3',JSON.stringify(g))
             localStorage.setItem('FL77-current','3')
-            localStorage.removeItem('FL83-current')
+            localStorage.removeItem('FL84-current')
             return a
         }""")
         self.page.reload()
@@ -999,11 +999,11 @@ class GameTest(unittest.TestCase):
         self.js("""delete L().live.live79;fixture();touchBall(0)
                    localStorage.setItem('FL78-3',JSON.stringify(g))
                    localStorage.setItem('FL78-current','3')
-                   localStorage.removeItem('FL83-current')""")
+                   localStorage.removeItem('FL84-current')""")
         old=self.js("L().live")
         self.page.reload()
         self.assertEqual(self.js("[active,L().live]"),[3,old])
-        self.assertTrue(self.js("!!localStorage.getItem('FL78-3')&&!!localStorage.getItem('FL83-3')"))
+        self.assertTrue(self.js("!!localStorage.getItem('FL78-3')&&!!localStorage.getItem('FL84-3')"))
         self.js("fixture()")
         self.assertEqual(self.page.locator('dialog button[onclick^="touchBall"]').count(),3)
 
@@ -1082,11 +1082,11 @@ class GameTest(unittest.TestCase):
         self.js("""sign(1,4);rest(matchDay()-g.day);kick(false,false,true);frames79(20)
                    localStorage.setItem('FL79-2',JSON.stringify(g))
                    localStorage.setItem('FL79-current','2')
-                   localStorage.removeItem('FL83-current')""")
+                   localStorage.removeItem('FL84-current')""")
         old = self.js("({game:'Football Life',version:79,data:g})")
         self.page.reload()
         self.assertEqual(self.js("[active,L().live]"), [2, old["data"]["league"]["live"]])
-        self.assertTrue(self.js("!!localStorage.getItem('FL79-2') && !!localStorage.getItem('FL83-2')"))
+        self.assertTrue(self.js("!!localStorage.getItem('FL79-2') && !!localStorage.getItem('FL84-2')"))
         self.page.locator("header .world").click()
         self.page.locator("input[type=file]").set_input_files({
             "name": "old.json", "mimeType": "application/json", "buffer": json.dumps(old).encode()
@@ -1273,7 +1273,7 @@ class GameTest(unittest.TestCase):
         self.page.locator('button[onclick="restoreCareer(2)"]').click(timeout=4000)
         self.assertEqual(self.js("g.opinion.seg.length"), 6)
         self.assertEqual(self.js("g.opinion.stories"), [])
-        self.assertTrue(self.js("!!localStorage.getItem('FL83-2')"))
+        self.assertTrue(self.js("!!localStorage.getItem('FL84-2')"))
 
     # V0.8.2 • Mạng xã hội
     def post(self, text="Buổi tập hôm nay rất tốt!", topic=0, tag=None, rnd=None):
@@ -1397,7 +1397,7 @@ class GameTest(unittest.TestCase):
         self.js("create(); $('name').value='Test Player'; sign(1,3); render()")
         self.opinion_match(rating=9.2, won=True, hits=2, line="Chelsea 3 – 0 Rival FC")
         state = self.js("g.social82")
-        raw = self.js("({game:'Football Life',version:83,data:g})")
+        raw = self.js("({game:'Football Life',version:84,data:g})")
         for bad in (("heat", 500), ("event", "riot"), ("tag", "no-hash")):
             broken = json.loads(json.dumps(raw))
             broken["data"]["social82"]["trends"][0][bad[0]] = bad[1]
@@ -1414,7 +1414,7 @@ class GameTest(unittest.TestCase):
             "name": "v81.json", "mimeType": "application/json", "buffer": json.dumps(legacy).encode()})
         self.page.locator('button[onclick="restoreCareer(2)"]').click(timeout=4000)
         self.assertEqual(self.js("g.social82.trends"), [])
-        self.assertTrue(self.js("!!localStorage.getItem('FL83-2')"))
+        self.assertTrue(self.js("!!localStorage.getItem('FL84-2')"))
 
     # V0.8.3 • Tin nhắn
     def lucky(self, code):
@@ -1450,7 +1450,9 @@ class GameTest(unittest.TestCase):
             else:
                 # Đồng đội ở Anh và người đại diện nước ngoài nhắn tiếng Anh.
                 self.assertEqual(a["lang"], "en")
-                self.assertFalse(self.has_marks(text.replace("Minh Anh", "")), text)
+                # Tên đồng đội nước ngoài có thể có dấu (José…), nên chỉ xét phần nội dung.
+                body = text.split(": ", 1)[1] if a["who"] == "group" else text
+                self.assertFalse(self.has_marks(body.replace("Minh Anh", "")), text)
             if a["who"] == "group":
                 self.assertEqual(c["role"], "Nhóm")
                 self.assertEqual(c["name"], "Chelsea • Squad chat")
@@ -1564,7 +1566,7 @@ class GameTest(unittest.TestCase):
         self.js("create(); $('name').value='Test Player'; sign(1,3); g.agent=2; render()")
         self.lucky("opinion.scandal()")
         state = self.js("g.inbox83")
-        raw = self.js("({game:'Football Life',version:83,data:g})")
+        raw = self.js("({game:'Football Life',version:84,data:g})")
         for bad in (("who", "stranger"), ("pid", 999), ("ctx", "good"), ("lang", "fr")):
             broken = json.loads(json.dumps(raw))
             broken["data"]["inbox83"]["asks"][0][bad[0]] = bad[1]
@@ -1581,7 +1583,160 @@ class GameTest(unittest.TestCase):
             "name": "v82.json", "mimeType": "application/json", "buffer": json.dumps(legacy).encode()})
         self.page.locator('button[onclick="restoreCareer(2)"]').click(timeout=4000)
         self.assertEqual(self.js("g.inbox83.asks"), [])
-        self.assertTrue(self.js("!!localStorage.getItem('FL83-2')"))
+        self.assertTrue(self.js("!!localStorage.getItem('FL84-2')"))
+
+    # V0.8.4 • Hệ quả
+    def set_image(self, mood, rep, heat=0, scandal=0):
+        self.js("""([mood, rep, heat, scandal]) => {
+            g.opinion.seg.forEach(s => s[1] = mood); M().rep = rep; M().heat = heat
+            g.opinion.stories = scandal ? [{id: ++g.opinion.id, type: 'scandal', heat: scandal, day: g.day, last: g.day, peak: scandal, peaked: scandal >= 70, data: {}}] : []
+        }""", [mood, rep, heat, scandal])
+        return self.js("fx84.image()")
+
+    def test_fx84_image_shapes_offers_and_negotiation(self):
+        self.no_incidents()
+        self.js("create(); $('name').value='Test Player'; sign(1,3); g.agent=1; render(); fast(total())")
+        self.assertTrue(self.js("finished()"))
+        def offers():
+            return self.js("""L().offers = null; getOffers().filter(d => d.kind === 'Chuyển nhượng' || d.kind === 'Chuyển nhượng tự do')
+                .map(d => ({c: d.country, id: d.id, wage: d.wage}))""")
+        self.js("g.offPitch.trust[1] = 50")
+        self.assertEqual(self.set_image(0, 50), 0)
+        self.assertEqual(self.js("[fx84.pull(), fx84.wage(), fx84.sponsor(), fx84.deal()]"), [0, 1, 1, 0])
+        base, chance = offers(), self.js("chanceDeal()")
+        ad = self.js("adFee(1)")
+        # Được yêu mến: CLB tốt hơn (chỉ số nhỏ hơn), lương cao hơn, đàm phán và quảng cáo dễ hơn.
+        self.assertGreaterEqual(self.set_image(100, 100), 90)
+        self.assertEqual(self.js("fx84.pull()"), 3)
+        good = offers()
+        for a, b in zip(base, good):
+            self.assertEqual(a["c"], b["c"])
+            self.assertLessEqual(b["id"], a["id"])
+        self.assertTrue(any(b["id"] < a["id"] for a, b in zip(base, good)))
+        self.assertEqual(self.js("fx84.wage()"), 1.25)
+        self.assertGreater(self.js("chanceDeal()"), chance)
+        self.assertGreater(self.js("adFee(1)"), ad)
+        # Scandal đang nóng: CLB lớn chùn tay, lương và quảng cáo giảm.
+        self.assertLess(self.set_image(-100, 0, heat=100, scandal=90), -90)
+        self.assertEqual(self.js("fx84.pull()"), -3)
+        self.assertEqual(self.js("fx84.wage()"), 0.85)
+        bad = offers()
+        self.assertTrue(any(b["id"] > a["id"] for a, b in zip(base, bad)))
+        self.assertLess(self.js("chanceDeal()"), chance)
+        self.assertLess(self.js("adFee(1)"), ad)
+        # Scandal từ 45 trở lên tự nó khiến CLB lớn chùn tay 2 bậc, dù hình ảnh chỉ hơi tiêu cực.
+        self.assertGreater(self.set_image(0, 50, scandal=50), -30)
+        self.assertEqual(self.js("fx84.pull()"), -2)
+        self.set_image(0, 50, scandal=40)
+        self.assertEqual(self.js("fx84.pull()"), 0)
+        # Người đại diện rất tin bạn giới thiệu thêm một CLB tốt hơn.
+        self.set_image(0, 50)
+        self.assertFalse(self.js("L().offers = null; getOffers().some(d => d.agentPick)"))
+        self.js("g.offPitch.trust[1] = 80")
+        pickd = self.js("L().offers = null; getOffers().find(d => d.agentPick) || null")
+        self.assertIsNotNone(pickd)
+        self.assertEqual(pickd["kind"], "Đại diện giới thiệu")
+        self.assertLess(pickd["id"], min(o["id"] for o in base if o["c"] == pickd["country"]))
+        self.js("market()")
+        self.assertTrue(self.page.get_by_text("Đại diện giới thiệu").first.is_visible())
+
+    def test_fx84_sponsors_pull_out_and_flash_offers(self):
+        self.js("create(); $('name').value='Test Player'; sign(1,3); g.agent=2; render()")
+        self.js("M().ad = {brand: 1, fee: 1000, done: 0, end: 5}")
+        self.set_image(0, 50, scandal=60)
+        rep = self.js("M().rep")
+        self.lucky("opinion.scandal()")
+        self.assertIsNone(self.js("M().ad"))
+        self.assertEqual(self.js("M().rep"), rep - 3)
+        self.assertIn("Mạch Sân rút hợp đồng", self.js("g.fx84.log[0]"))
+        self.assertIn("tạm dừng hợp tác", self.js("M().news[0].headline"))
+        # Hình ảnh tốt sau trận hay: lời mời chụp ảnh nhanh, người đại diện nhắn tin báo.
+        self.js("g.day++; render()")
+        self.set_image(60, 80)
+        self.lucky("opinion.match({kind:'league',rating:9.3,won:true,lost:false,hits:2,start:true,rival:'R',line:'A 3 – 0 R'})")
+        offer = self.js("g.fx84.offer")
+        self.assertIsNotNone(offer)
+        self.assertIn(offer["brand"], ["Volt Energy", "Pulse Audio", "QuickBite", "Northline Watches"])
+        self.assertTrue(self.js("b => R().all.find(p => p.role === 'Đại diện').chat.some(c => c[1].startsWith(b))", offer["brand"]))
+        self.js("render(); hub(3)")
+        self.assertTrue(self.page.get_by_text("LỜI MỜI NHANH").is_visible())
+        wallet, hour = self.js("[g.wallet, g.h]")
+        self.js("fx84.take()")
+        self.assertIsNone(self.js("g.fx84.offer"))
+        self.assertEqual(self.js("g.h"), hour + 2)
+        self.assertGreater(self.js("g.wallet"), wallet)
+        # Lời mời hết hạn sau 5 ngày.
+        self.js("g.day++; render()")
+        self.lucky("fx84.event('viral')")
+        self.assertIsNotNone(self.js("g.fx84.offer"))
+        self.js("g.day += 6; render()")
+        self.assertIsNone(self.js("g.fx84.offer"))
+        self.assertTrue(self.js("g.fx84.log.slice(0, 3).some(t => t.includes('hết hạn'))"))
+
+    def test_fx84_weekly_coach_family_and_agent(self):
+        self.js("create(); $('name').value='Test Player'; sign(9,0); g.agent=1; render()")
+        self.lucky("opinion.scandal()")
+        self.set_image(0, 50, scandal=80)
+        self.js("g.c = 60; feed82.replied && fx84.event('clapback')")
+        self.js("person(0).bond = person(1).bond = 20; g.offPitch.trust[1] = 10")
+        joy = self.js("R().joy")
+        self.js("g.day = g.fx84.next; render()")
+        # Scandal −3 và một lần đá xoáy −2 điểm HLV.
+        self.assertEqual(self.js("g.c"), 55)
+        self.assertEqual(self.js("g.fx84.coach"), -5)
+        self.assertEqual(self.js("R().joy"), max(0, joy - 3))
+        self.assertEqual(self.js("g.agent"), 0)
+        self.assertTrue(self.js("R().all.find(p => p.role === 'Đại diện').chat.at(-1)[1].includes('kết thúc')"))
+        self.assertIn("ngừng đại diện", self.js("g.fx84.log[0]"))
+        # Kiểm tra hằng tuần không lặp lại khi render nhiều lần.
+        state = self.js("[g.c, R().joy, g.fx84]")
+        self.js("render(); render(); g.day++; render()")
+        self.assertEqual(self.js("[g.c, R().joy, g.fx84.log]"), [state[0], state[1], state[2]["log"]])
+        # CĐV nhà yêu mến, không ồn ào: HLV +1.
+        self.set_image(60, 60)
+        self.js("g.day = g.fx84.next; render()")
+        self.assertEqual(self.js("g.c"), 56)
+        self.js("fx84.open()")
+        self.assertTrue(self.page.get_by_text("ĐANG TÁC ĐỘNG TỚI SỰ NGHIỆP").is_visible())
+
+    def test_fx84_family_speeds_recovery(self):
+        self.no_incidents()
+        self.js("create(); $('name').value='Test Player'; sign(9,0); render()")
+        self.js("person(0).bond = person(1).bond = 70")
+        self.assertEqual(self.js("fx84.recovery()"), 0)
+        self.js("newInjury(1, 'training')")
+        self.assertEqual(self.js("injury().until - injury().day"), 18)
+        self.js("g.day += 30; person(0).bond = person(1).bond = 95")
+        self.assertEqual(self.js("fx84.recovery()"), 0.1)
+        self.js("newInjury(1, 'training')")
+        self.assertEqual(self.js("injury().until - injury().day"), 16)
+        self.assertIn("gia đình giúp nhanh hơn 2 ngày", self.js("R().book[0][2]"))
+        self.js("validateMedical(g)")
+
+    def test_fx84_import_and_legacy(self):
+        self.js("create(); $('name').value='Test Player'; sign(1,3); render()")
+        self.set_image(60, 80)
+        self.lucky("fx84.event('viral')")
+        state = self.js("g.fx84")
+        self.assertIsNotNone(state["offer"])
+        raw = self.js("({game:'Football Life',version:84,data:g})")
+        for bad in (("brand", "Fake Corp"), ("fee", -5), ("lang", "fr")):
+            broken = json.loads(json.dumps(raw))
+            broken["data"]["fx84"]["offer"][bad[0]] = bad[1]
+            self.js("slots()")
+            self.page.locator("input[type=file]").set_input_files({
+                "name": "bad.json", "mimeType": "application/json", "buffer": json.dumps(broken).encode()})
+            self.page.get_by_text("Không thể nhập", exact=True).wait_for(timeout=3000)
+            self.assertEqual(self.js("g.fx84"), state)
+        legacy = json.loads(json.dumps(raw))
+        legacy["version"] = 83
+        del legacy["data"]["fx84"]
+        self.js("slots()")
+        self.page.locator("input[type=file]").set_input_files({
+            "name": "v83.json", "mimeType": "application/json", "buffer": json.dumps(legacy).encode()})
+        self.page.locator('button[onclick="restoreCareer(2)"]').click(timeout=4000)
+        self.assertIsNone(self.js("g.fx84.offer"))
+        self.assertTrue(self.js("!!localStorage.getItem('FL84-2')"))
 
     def fonts_ready(self, page):
         page.evaluate("document.fonts.ready")
