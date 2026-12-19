@@ -31,3 +31,7 @@
 .tr101 small,.tr101 span{opacity:.8}.tr101.on b,small.tr101{color:#ffd36b}small.tr101{display:block;margin:-4px 0 8px;opacity:1}
 /* V0.10.2 · tiềm năng và đường cong tuổi */
 .pot102 b:last-child{color:#ffd36b}.age102{width:100%;height:auto;display:block;margin:4px 0}
+/* V0.11.0 · bàn đàm phán */
+.row110{display:flex;justify-content:space-between;align-items:center;gap:8px}.row110>div:first-child{display:flex;flex-direction:column;min-width:0}.row110 small{opacity:.7}
+.ctl110{display:flex;align-items:center;gap:6px;flex:none}.ctl110 b{white-space:nowrap;margin-right:2px}
+dialog .st110,.st110{display:inline-block;width:auto;min-width:34px;margin:0;padding:4px 9px;border-radius:9px;border:1px solid #9cffec66;background:#9cffec14;color:inherit;font:inherit}.st110:disabled{opacity:.35}.pat110{color:#ffd36b;letter-spacing:2px}

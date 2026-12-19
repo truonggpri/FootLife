@@ -1,4 +1,17 @@
-# Bàn giao FootLife · V0.10.2
+# Bàn giao FootLife · V0.11.0
+
+**V0.11.0** thêm bàn đàm phán `deal110` (`js/11a-negotiation.js`, nạp sau `11-transfers.js`).
+
+- Đề nghị trong `L().offers` có thể có `t = {o, a, c, p, n, s, l, log}`. `o` = [lương, mùa, vai trò] gốc. `a` và `c` = [lương %, mùa, vai trò, phí lót tay theo tuần, điều khoản 0/1]. `p` = kiên nhẫn. `n` = số vòng. `s`: 0 đang bàn, 1 đã chốt, 2 đề nghị cuối, 3 rút lời mời. `l` = `chanceDeal()` lúc mở bàn, cố định trong cả cuộc đàm phán.
+- `limits(d, lv)`: lương tối đa `100+round(10+40lv)`%, phí lót tay `floor(4lv)×2` tuần, thời hạn ±1 (tối đa 2 mùa nếu ≥31 tuổi), vai trò cải thiện 1 bậc khi lv ≥ 0,6 và 2 bậc khi ≥ 0,85, điều khoản giải phóng khi lv ≥ 0,4.
+- `send()`: đúng giới hạn thì chốt. Nếu không, đề nghị ngược nhượng `min(1, .55+.15n)` phần khoảng lương, mất 1 kiên nhẫn (2 nếu `far`). Hết kiên nhẫn: rút lời mời nếu `far` và không phải `Gia hạn`/`Ở lại`, còn lại về `s=2`. `take()` nhận `c`.
+- `seal()` ghi `wage`, `bonus`, `cup`, `years`, `role`, `sb` (£) và `rc` (£, theo giá trị và vị thế, tối thiểu 1,5× giá trị). `d.neg` khóa nút đàm phán cũ (`negotiate` vẫn giữ để tương thích, bị chặn khi đã có `t`).
+- `nextYear` từ chối đề nghị đã rút, chép `rc` vào `g.deal` và gọi `deal110.paid(d)` để trả phí lót tay sau khi đổi CLB. `windowMarket` hiện đề nghị đã rút ở trạng thái khóa.
+- `deal110.validate` kiểm tra `sb`, `rc` và `t` trong `g.deal` và `L().offers`. Khóa lưu `FL110-*`, tệp xuất version 110.
+- Hai bài `test_deal110_*`.
+
+## V0.10.2
+
 
 **V0.10.2** thêm `dev102` (`js/16c-development.js`, nạp sau `16b-growth.js`).
 
@@ -162,6 +175,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `09-cups.js` | Cúp quốc gia và Champions League |
 | `10-national-team.js` | Đội tuyển Việt Nam và World Cup |
 | `11-transfers.js` | Chuyển nhượng toàn cầu và học viện |
+| `11a-negotiation.js` | Bàn đàm phán hợp đồng `deal110` (đề nghị ngược, kiên nhẫn, phí lót tay, điều khoản giải phóng) |
 | `12-honours.js` | Quả bóng vàng, Chiếc giày vàng, di sản |
 | `13-medical.js` | Chấn thương, thẻ phạt, vắng mặt |
 | `14-coaching.js` | HLV, sơ đồ và chiến thuật |
@@ -227,11 +241,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.10.2 |
+| Thành phần | V0.11.0 |
 |---|---|
-| Khóa trình duyệt | `FL102-0` đến `FL102-4`, ô đang chọn là `FL102-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL102, sau đó FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":102,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL110-0` đến `FL110-4`, ô đang chọn là `FL110-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL110, sau đó FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":110,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
