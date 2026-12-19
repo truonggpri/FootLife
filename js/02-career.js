@@ -36,11 +36,11 @@ function strength(id){return worldStrength(pro(),id)}
 
 
 let active=0,batch=false,wall=0
-const storeKey=i=>'FL110-'+i, legacy=i=>i?key+'Europe'+i:key
+const storeKey=i=>'FL111-'+i, legacy=i=>i?key+'Europe'+i:key
 function read(k){try{return localStorage.getItem(k)}catch{return null}}
-function saved(i){try{return JSON.parse(read(storeKey(i))||read('FL102-'+i)||read('FL101-'+i)||read('FL100-'+i)||read('FL92-'+i)||read('FL91-'+i)||read('FL90-'+i)||read('FL84-'+i)||read('FL83-'+i)||read('FL82-'+i)||read('FL81-'+i)||read('FL80-'+i)||read('FL79-'+i)||read('FL78-'+i)||read('FL77-'+i)||read('FL76-'+i)||read('FL75-'+i)||read('FL74-'+i)||read('FL73-'+i)||read('FL72-'+i)||read('FL71-'+i)||read('FL70-'+i)||read('FL60-'+i)||read('FL50-'+i)||read('FL40-'+i)||read('FL30-'+i)||read(legacy(i)))}catch{return null}}
+function saved(i){try{return JSON.parse(read(storeKey(i))||read('FL110-'+i)||read('FL102-'+i)||read('FL101-'+i)||read('FL100-'+i)||read('FL92-'+i)||read('FL91-'+i)||read('FL90-'+i)||read('FL84-'+i)||read('FL83-'+i)||read('FL82-'+i)||read('FL81-'+i)||read('FL80-'+i)||read('FL79-'+i)||read('FL78-'+i)||read('FL77-'+i)||read('FL76-'+i)||read('FL75-'+i)||read('FL74-'+i)||read('FL73-'+i)||read('FL72-'+i)||read('FL71-'+i)||read('FL70-'+i)||read('FL60-'+i)||read('FL50-'+i)||read('FL40-'+i)||read('FL30-'+i)||read(legacy(i)))}catch{return null}}
 function save(){
- try{localStorage.setItem(storeKey(active),JSON.stringify(g));localStorage.setItem('FL110-current',active);return true}catch{return false}
+ try{localStorage.setItem(storeKey(active),JSON.stringify(g));localStorage.setItem('FL111-current',active);return true}catch{return false}
 }
 function load(i){phonePg=0;active=i;g=saved(i);pop.close();configure();g?render():create()}
 function slots(){
@@ -120,7 +120,7 @@ function profile(){
  let l=L(),w=matches71()
  modal('Thẻ cầu thủ',`<div class=card><div class=row><strong>${ovr()} OVR</strong><b>${codes[g.pos]} • #${g.no}</b></div>${portrait()}<h2>${esc(g.name)}</h2>${g.age} tuổi • ${phase()} • ${styles[g.style]}<br>Chân thuận ‒ ${g.foot}<br>Chân yếu ${g.weak}★ • Kỹ thuật ${g.trick}★</div>
  ${l?`<p>${clubs[l.team]} • ${w.length} trận • ${w.filter(x=>x.start).length} đá chính<br>${w.reduce((a,b)=>a+b.hits,0)} ${['bàn','kiến tạo','pha cản phá','pha cứu thua'][g.pos]} • Phong độ ${w.length?formLevel().toFixed(1):'—'}</p>`:''}
- ${matchEngine.link()}${honourLink()}${pro()?cupSummary()+choice('Đội tuyển Việt Nam','Lịch và thống kê quốc tế','ntHub()'):''}
+ ${matchEngine.link()}${star111.link()}${honourLink()}${pro()?cupSummary()+choice('Đội tuyển Việt Nam','Lịch và thống kê quốc tế','ntHub()'):''}
  ${growth100.card()}${dev102.potential()}${dev102.curve()}<p class=tag>42 CHỈ SỐ</p>
  ${groups.map((t,i)=>`<details><summary>${t} · ${mean(g.attr[i]).toFixed(1)}</summary>${facets[i].map((s,j)=>metric(s,Math.round(g.attr[i][j]))).join('')}</details>`).join('')}
  <p>Tập luyện hiệu quả nhất trước tuổi 22. Thể chất bắt đầu giảm từ tuổi 30, kỹ thuật từ 31, tâm lý còn tăng đến 33.</p>
@@ -169,10 +169,12 @@ function market(){
  if(d)s+=`<div class=box><b>${clubName(d)} ${d.parent?'• Mượn từ '+clubName(d.parent):''}</b><p>${detail(d)}</p><small>Thưởng mỗi ${['bàn thắng','kiến tạo','pha cản phá','pha cứu thua'][g.pos]} ${pounds(d.bonus)} • Vô địch ${pounds(d.cup)}${d.rc?' • Điều khoản giải phóng '+pounds(d.rc):''}</small></div>`
  else s+='<p>Học viện • Hoàn thành mùa U17 để nhận lời mời từ các CLB chuyên nghiệp.</p>'
  if(end&&!exit)return windowMarket()
- modal('Hợp đồng',s+requestAction()+choice('Thị trường toàn cầu','Tin đồn, lịch sử và cầu thủ trẻ','marketHub()')+choice(agents[g.agent][0],'Đại diện • '+agents[g.agent][1]+'% hoa hồng','agentMenu()')+choice('Tác động tới sự nghiệp','Hình ảnh '+change(fx84.image())+' • Lương đề nghị '+change(Math.round((fx84.wage()-1)*100))+'%','fx84.open()')+choice('Tài chính',pounds(g.wallet)+' • Xem sao kê','finance()')+'<p>'+(exit?'Đã đến lúc giải nghệ.':'Thị trường mở sau vòng '+total()+'. Hợp đồng tính cả mùa hiện tại. Lương chuyên nghiệp trả sau mỗi vòng, phần còn lại của 52 tuần trả khi kết mùa.')+'</p>')
+ modal('Hợp đồng',s+star111.offerLink()+star111.link()+requestAction()+choice('Thị trường toàn cầu','Tin đồn, lịch sử và cầu thủ trẻ','marketHub()')+choice(agents[g.agent][0],'Đại diện • '+agents[g.agent][1]+'% hoa hồng','agentMenu()')+choice('Tác động tới sự nghiệp','Hình ảnh '+change(fx84.image())+' • Lương đề nghị '+change(Math.round((fx84.wage()-1)*100))+'%','fx84.open()')+choice('Tài chính',pounds(g.wallet)+' • Xem sao kê','finance()')+'<p>'+(exit?'Đã đến lúc giải nghệ.':'Thị trường mở sau vòng '+total()+'. Hợp đồng tính cả mùa hiện tại. Lương chuyên nghiệp trả sau mỗi vòng, phần còn lại của 52 tuần trả khi kết mùa.')+'</p>')
 }
 function getOffers(){
  let l=L(),d=g.deal
+ // V0.11.1: đã chốt ra đi giữa mùa thì chỉ còn thỏa thuận đó.
+ if(star111.leaving()){if(l.offers?.[0]?.kind!=='Thỏa thuận giữa mùa'){l.offers=[star111.summerOffer()];save()}return l.offers}
  if(l.offers&&(d?.parent||l.offers.length>=9))return l.offers
  let out=[]
  if(d?.parent){

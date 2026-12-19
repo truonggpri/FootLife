@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.11.0
+# FootLife · Football Life V0.11.1
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,19 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 29 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 30 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Ngôi sao và lời mời giữa mùa V0.11.1
+
+- **Xếp hạng thế giới**: tính sau mỗi vòng từ OVR, phong độ, đóng góp và đẳng cấp giải đấu, cho mọi cầu thủ ở 9 giải. Các bậc: Siêu sao thế giới (top 10), Đẳng cấp thế giới (top 50), Ngôi sao giải đấu (top 3 của giải), Cầu thủ chuyên nghiệp. Báo chí viết bài khi bạn lên bậc. Xem ở Thẻ cầu thủ hoặc Hợp đồng.
+- **Lời mời giữa mùa**: từ nửa mùa, nếu bạn là Ngôi sao giải đấu trở lên, phong độ 5 trận từ 7,0 và hợp đồng còn từ 2 mùa, một CLB mạnh gửi lời mời. Lương mới cao hơn 30%, hợp đồng 4 mùa, phí chuyển nhượng 1,15–1,5 lần giá trị (không vượt ngân sách CLB mua). Báo chí đưa tin ngay.
+- **Ba lựa chọn**:
+  - **Muốn ra đi**: nếu CLB mua trả được điều khoản giải phóng, CLB chủ quản phải nhả người. Nếu không, CLB chủ quản có thể giữ bạn. Khi đó bạn chọn làm căng (−20 niềm tin HLV, có báo chí tiêu cực, 55% được bán) hoặc chấp nhận ở lại.
+  - **Ép tăng lương**: mở bàn đàm phán gia hạn ngay giữa mùa, vị thế +15%. Lương mới có hiệu lực luôn. Đòi quá cao đến lúc CLB hết kiên nhẫn thì CLB bán bạn.
+  - **Trung thành**: +8 niềm tin HLV, +5 tinh thần, báo chí khen ngợi.
+- Thỏa thuận ra đi được thực hiện ở kỳ chuyển nhượng hè, là đề nghị duy nhất của kỳ đó. Kỳ chuyển nhượng mùa đông để chuyển ngay giữa mùa sẽ có ở V0.11.2.
 
 ## Bàn đàm phán V0.11.0
 
