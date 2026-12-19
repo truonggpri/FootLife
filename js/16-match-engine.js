@@ -418,7 +418,7 @@ const matchEngine=(()=>{
     msg+=' Bóng vẫn trong chân bạn!'
    }
   }
-  s.plays.push({minute,x,y,type,ok,label,delta:+delta.toFixed(2),msg})
+  s.plays.push({minute,x,y,type,ok,label,delta:+delta.toFixed(2),msg,k:fancy?3:k})
   a.events.push(clock(minute)+' • '+label+' • '+msg)
   a.i++
   if(minute>=46)g.h=16
@@ -625,7 +625,7 @@ const matchEngine=(()=>{
    <small>HLV · ${coach}</small><p class=tag>CÁC PHA BẠN XỬ LÝ</p>${stats}
    <h3>Bản đồ nhiệt</h3>${map(r)}<small>Vị trí các pha bạn xử lý · Tấn công →</small>
    <h3>Điểm từng pha</h3>${r.plays.map(p=>`<div class=log><div class=row><b>${clock(p.minute)} · ${esc(p.label)}</b><b class="${p.delta>=0?'mint':'warm'}">${change(p.delta)}</b></div>${esc(p.msg)}</div>`).join('')}
-   ${r.v===9?`<div class="row log">Đóng góp không bóng · ${r.obn} pha<b>${change(+(r.ob/100).toFixed(2))}</b></div><div class="row log">Thể lực cuối trận<b>${r.st}/100</b></div>`+directions(r):''}
+   ${growth100.report(r)}${r.v===9?`<div class="row log">Đóng góp không bóng · ${r.obn} pha<b>${change(+(r.ob/100).toFixed(2))}</b></div><div class="row log">Thể lực cuối trận<b>${r.st}/100</b></div>`+directions(r):''}
    <div class="row log">Điều chỉnh cuối trận<b>${change(r.adjustment)}</b></div>
    <small>Điểm khởi đầu 6,1. Kết quả trận đấu, giữ sạch lưới và thẻ đỏ ảnh hưởng đến điểm cuối. Điểm được làm tròn và giới hạn từ 4 đến 10.</small>
    ${r.cm?`<details><summary>Tường thuật · ${esc(commentary92.name(r.cl,r.blv))}</summary>${r.cm.map(([m,t])=>'<div class=log><b>'+clock(m)+'</b> '+esc(t)+'</div>').join('')}</details>`:''}
@@ -690,7 +690,7 @@ const matchEngine=(()=>{
   function check(s){
    if(!list(s.teams,2)||s.teams.length!==2||!list(s.plays,9)||typeof s.derby!=='boolean')throw Error()
    for(const t of s.teams)if(!num(t.pos,120)||!num(t.shots,150)||!num(t.target,t.shots)||!num(t.xg,t.shots*100)||!num(t.corners,t.shots))throw Error()
-   for(const z of s.plays)if(!num(z.x,100)||!num(z.y,100)||!num(z.minute,90)||!Object.hasOwn(kinds,z.type)||!str(z.label)||!str(z.msg)||typeof z.ok!=='boolean'||!Number.isFinite(z.delta)||Math.abs(z.delta)>2)throw Error()
+   for(const z of s.plays)if(!num(z.x,100)||!num(z.y,100)||!num(z.minute,90)||!Object.hasOwn(kinds,z.type)||!str(z.label)||!str(z.msg)||typeof z.ok!=='boolean'||z.k!==undefined&&![0,1,2,3].includes(z.k)||!Number.isFinite(z.delta)||Math.abs(z.delta)>2)throw Error()
   }
   // Trường riêng của V0.9.0, dùng cho cả trận đang đá và báo cáo.
   const int=(x,lo,hi)=>Number.isInteger(x)&&x>=lo&&x<=hi

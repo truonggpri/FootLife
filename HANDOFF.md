@@ -1,4 +1,16 @@
-# Bàn giao FootLife · V0.9.2
+# Bàn giao FootLife · V0.10.0
+
+**V0.10.0** thêm kinh nghiệm từ trận đấu trong `growth100` (`js/16b-growth.js`, nạp sau engine).
+
+- Pha trong `track.plays` có thêm `k` (0 dễ, 1 liều, 2 an toàn, 3 đặc biệt). `check()` nhận `k` không bắt buộc. Pha "Đã rời sân" không có `k` nên không cho XP.
+- `growth100.learn(a, kind)` chạy ngay sau `assess` ở `closeGame` (kind 0), `closeCupGame` (1 cúp quốc gia, 2 Champions League) và `closeNT` (3). Hàm chỉ chạy một lần cho báo cáo của ngày hôm nay.
+- XP mỗi pha: thành công `[4,8,2,10][k]`, hỏng `[1,3,0,4][k]`, nhân `scale(kind, derby)`. Mỗi loại nuôi 3 chỉ số con trong `feeds`, tăng `XP × 0,015 × hệ số tuổi`, giảm nửa từ 85 và giới hạn bởi `g.pot`.
+- `g.xp = {t:[5 tổng XP], w, k}`. `w` (chân không thuận) nhận XP từ pha dứt điểm đặc biệt, `k` (kỹ thuật) nhận XP từ pha đặc biệt khác và rê bóng liều thành công (+3). Cần `30 × cấp` để lên sao. Đã bỏ việc tự tăng ở vòng 12 và 24 trong `settle`.
+- Báo cáo có `xp` (5 số), `xm` (hệ số ×100) và `xl` (bit 1 chân không thuận, bit 2 kỹ thuật). `growth100.validate` kiểm tra `g.xp` và các trường này khi nhập JSON.
+- Hai bài `test_growth100_*` kiểm tra XP khớp các pha, chỉ số được nuôi tăng, hệ số trận lớn, lên sao từ pha đặc biệt, giao diện và JSON hỏng.
+
+## V0.9.2
+
 
 **V0.9.2** thêm tường thuật và phân tích. Chữ bình luận nằm trong `commentary92` (`js/16a-commentary.js`, nạp trước engine).
 
@@ -134,6 +146,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `15a-consequences.js` | Module `fx84`: hình ảnh công chúng và tác động lên chuyển nhượng, lương, tài trợ, HLV, người đại diện, gia đình |
 | `16a-commentary.js` | Chữ bình luận `commentary92` (BLV tiếng Việt và tiếng Anh) |
 | `16-match-engine.js` | Module `matchEngine` |
+| `16b-growth.js` | Kinh nghiệm từ trận đấu `growth100` (XP theo loại pha, nuôi chỉ số, lên sao chân không thuận và kỹ thuật) |
 | `17-broadcast.js` | Module `broadcast` (Trực tiếp 2D) |
 | `18-boot.js` | Lệnh khởi động. Luôn nạp sau cùng |
 
@@ -190,11 +203,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.9.2 |
+| Thành phần | V0.10.0 |
 |---|---|
-| Khóa trình duyệt | `FL92-0` đến `FL92-4`, ô đang chọn là `FL92-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL92, sau đó FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":92,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL100-0` đến `FL100-4`, ô đang chọn là `FL100-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL100, sau đó FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":100,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 

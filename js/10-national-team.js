@@ -100,7 +100,7 @@ function closeNT(m){
  const won=m.pk?ntWinner(m)===0:a.us>a.them,lost=m.pk?!won:a.us<a.them
  const title=m.stage===5&&won,rating=matchEngine.finish(a,won,lost,ntStage(m),'Việt Nam',nations[m.b],m.pk)
  const label=ntStage(m),outcome=title?'Vô địch World Cup!':m.stage>=3?(won?'Giành vé đi tiếp':'Dừng bước'):(won?'Chiến thắng':lost?'Thất bại':'Hòa trận')
- offPitch.result(rating)
+ offPitch.result(rating);growth100.learn(a,3)
  Object.assign(m,{x:a.us,y:a.them,rating,start:a.start,hits:a.hits,title})
  L().live=null
  g.h=20;g.e=clamp(g.e-tacticalCost(a)-(a.extra?12:0));g.m=clamp(g.m+(won?12:lost?-12:0))

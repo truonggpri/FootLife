@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.9.2
+# FootLife · Football Life V0.10.0
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,19 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 26 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 27 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Kinh nghiệm từ trận đấu V0.10.0
+
+Cầu thủ của bạn giỏi lên nhờ chính những gì bạn làm trên sân.
+
+- **XP theo loại kỹ năng**: mỗi pha cho kinh nghiệm dứt điểm, chuyền bóng, rê bóng, tranh chấp hoặc cứu thua. Pha thành công cho 4 XP (dễ), 8 XP (liều), 2 XP (an toàn) hoặc 10 XP (đặc biệt). Pha hỏng vẫn cho 1, 3 hoặc 4 XP.
+- **Trận lớn**: cúp quốc gia ×1,15, Champions League ×1,4, đội tuyển ×1,5, derby nhân thêm ×1,25.
+- **Thành chỉ số**: XP nuôi ba chỉ số con của đúng kỹ năng. Ví dụ rê bóng nuôi Rê bóng, Giữ bóng và Nhanh nhẹn. Mức tăng giảm theo tuổi, chậm lại từ 85 và không vượt tiềm năng ẩn.
+- **Chân không thuận và kỹ thuật**: không còn tự lên sao ở vòng 12 và 24. Chân không thuận lên sao khi bạn dứt điểm bằng chân đó. Kỹ thuật lên sao khi bạn dùng động tác kỹ thuật hoặc rê bóng liều thành công. Mỗi sao cần 30 × cấp hiện tại.
+- Thẻ cầu thủ có mục **Kinh nghiệm thi đấu** với XP tích lũy và thanh tiến độ. Báo cáo trận có XP từng loại và thông báo khi lên sao.
 
 ## Tường thuật và phân tích V0.9.2
 

@@ -1,0 +1,81 @@
+// V0.10.0 • Kinh nghiệm từ trận đấu.
+// Mỗi pha bạn xử lý cho kinh nghiệm (XP) đúng loại kỹ năng. Kinh nghiệm nuôi thẳng các chỉ số con liên quan,
+// theo tuổi và tiềm năng. Chân không thuận và kỹ thuật chỉ lên sao khi bạn dám dùng chúng trong trận.
+// g.xp = {t:[XP tích lũy theo loại], w: tiến độ chân không thuận, k: tiến độ kỹ thuật}
+// Báo cáo trận có thêm xp (XP theo loại, đã nhân hệ số trận), xm (hệ số trận ×100) và xl (1 chân yếu lên sao, 2 kỹ thuật lên sao).
+const growth100=(()=>{
+ const types=['finish','pass','dribble','duel','save']
+ const names=['Dứt điểm','Chuyền bóng','Rê bóng','Tranh chấp','Cứu thua']
+ // Chỉ số con được từng loại kinh nghiệm nuôi: [nhóm, chỉ số] trong g.attr.
+ const feeds=[[[0,0],[0,1],[0,6]],[[1,0],[1,1],[1,3]],[[1,4],[1,5],[4,6]],[[2,3],[2,6],[2,1]],[[3,0],[3,1],[3,5]]]
+ // XP mỗi pha theo lựa chọn: dễ, liều, an toàn, đặc biệt. Pha hỏng vẫn cho một ít.
+ const won=[4,8,2,10],tried=[1,3,0,4]
+ const need=level=>30*level
+ const state=()=>g.xp??={t:[0,0,0,0,0],w:0,k:0}
+ const rate=()=>g.age<=21?1:g.age<=27?.74:g.age<=31?.42:.17
+ // Hệ số trận: giải 1, cúp 1,15, Champions League 1,4, đội tuyển 1,5. Derby nhân thêm 1,25.
+ // kind: 0 giải, 1 cúp, 2 Champions League, 3 đội tuyển.
+ const scale=(kind,derby)=>+([1,1.15,1.4,1.5][kind]*(derby?1.25:1)).toFixed(2)
+ function gain(p){
+  if(p.k==null)return 0
+  return p.ok?won[p.k]:tried[p.k]
+ }
+ function learn(a,kind=0){
+  const r=a.track&&g.reports78?.[0]
+  if(!r||r.day!==g.day||r.xp)return null
+  const x=state(),m=scale(kind,a.track.derby),sum=[0,0,0,0,0]
+  let w=0,k=0
+  for(const p of a.track.plays){
+   const i=types.indexOf(p.type),n=gain(p)
+   if(i<0||!n)continue
+   sum[i]+=n*m
+   if(p.k===3){if(p.type==='finish')w+=n*m;else k+=n*m}
+   else if(p.k===1&&p.ok&&p.type==='dribble')k+=3*m
+  }
+  const pace=rate()
+  sum.forEach((n,i)=>{
+   if(!n)return
+   x.t[i]=+(x.t[i]+n).toFixed(1)
+   for(const [j,f] of feeds[i]){
+    const v=g.attr[j][f]
+    g.attr[j][f]=limit(v+Math.max(0,Math.min(g.pot-v,n*.015*pace*(v>=85?.5:1))))
+   }
+  })
+  let xl=0
+  x.w=+(x.w+w).toFixed(1);x.k=+(x.k+k).toFixed(1)
+  if(g.weak<5&&x.w>=need(g.weak)){x.w=+(x.w-need(g.weak)).toFixed(1);g.weak++;xl|=1;note('Chân không thuận lên '+g.weak+'★ nhờ kinh nghiệm thi đấu')}
+  if(g.trick<5&&x.k>=need(g.trick)){x.k=+(x.k-need(g.trick)).toFixed(1);g.trick++;xl|=2;note('Kỹ thuật lên '+g.trick+'★ nhờ kinh nghiệm thi đấu')}
+  if(g.weak>=5)x.w=0
+  if(g.trick>=5)x.k=0
+  sync()
+  r.xp=sum.map(n=>Math.round(n));r.xm=Math.round(m*100);r.xl=xl
+  return r.xp
+ }
+ function bar(label,v,max){
+  return `<div class=xp100><div class=row><span>${label}</span><b>${max?Math.floor(v)+'/'+max:'Tối đa'}</b></div><i style="width:${max?Math.min(100,Math.round(100*v/max)):100}%"></i></div>`
+ }
+ // Phần kinh nghiệm trong thẻ cầu thủ.
+ function card(){
+  const x=g.xp
+  return `<p class=tag>KINH NGHIỆM THI ĐẤU</p>${x?names.map((n,i)=>x.t[i]?`<div class="row log">${n}<b>${Math.round(x.t[i])} XP</b></div>`:'').join(''):''}
+  ${bar('Chân không thuận '+g.weak+'★ → '+Math.min(5,g.weak+1)+'★',x?.w??0,g.weak<5?need(g.weak):0)}
+  ${bar('Kỹ thuật '+g.trick+'★ → '+Math.min(5,g.trick+1)+'★',x?.k??0,g.trick<5?need(g.trick):0)}
+  <small>Mỗi pha trong trận cho kinh nghiệm đúng loại kỹ năng. Pha liều hoặc đặc biệt thành công cho nhiều nhất. Cúp, đội tuyển và derby cho thêm. Chân không thuận lên sao khi bạn dứt điểm bằng chân đó, kỹ thuật lên sao khi bạn dùng động tác kỹ thuật.</small>`
+ }
+ // Phần kinh nghiệm trong báo cáo trận.
+ function report(r){
+  if(!r.xp)return ''
+  const rows=r.xp.map((n,i)=>n?`<div class="row log">${names[i]}<b class=mint>+${n} XP</b></div>`:'').join('')
+  return `<p class=tag>KINH NGHIỆM${r.xm!==100?' · TRẬN LỚN ×'+(r.xm/100).toLocaleString('vi-VN'):''}</p>${rows||'<small>Trận này bạn chưa có pha đáng kể.</small>'}
+  ${r.xl&1?'<p class=mint>Chân không thuận lên sao!</p>':''}${r.xl&2?'<p class=mint>Kỹ thuật lên sao!</p>':''}`
+ }
+ function validate(p){
+  const n=v=>Number.isFinite(v)&&v>=0&&v<=1e6
+  if(p.xp!==undefined&&(!p.xp||typeof p.xp!=='object'||!Array.isArray(p.xp.t)||p.xp.t.length!==5||!p.xp.t.every(n)||!n(p.xp.w)||!n(p.xp.k)))throw Error()
+  for(const r of p.reports78??[]){
+   if(r.xp===undefined)continue
+   if(!Array.isArray(r.xp)||r.xp.length!==5||!r.xp.every(n)||!Number.isInteger(r.xm)||r.xm<100||r.xm>200||![0,1,2,3].includes(r.xl))throw Error()
+  }
+ }
+ return {learn,card,report,validate,scale,need,names}
+})()
