@@ -108,6 +108,7 @@ const growth100=(()=>{
   if(g.trick>=5)x.k=0
   sync()
   unlock(a,r)
+  dev102.learn(2)
   r.xp=sum.map(n=>Math.round(n));r.xm=Math.round(m*100);r.xl=xl
   return r.xp
  }

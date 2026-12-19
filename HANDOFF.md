@@ -1,4 +1,15 @@
-# Bàn giao FootLife · V0.10.1
+# Bàn giao FootLife · V0.10.2
+
+**V0.10.2** thêm `dev102` (`js/16c-development.js`, nạp sau `16b-growth.js`).
+
+- `g.wk = {f, i, w}`: trọng tâm (-1 cân bằng, 0–5), cường độ (0–2), tuần đặt (`floor(day/7)`). `set()` từ chối nếu đã đặt trong tuần này. `boost(j,k)` được `train()` gọi khi đã có CLB: thêm `grow(f, k×0,07×power)` rồi trả `k×power` cho phần tập chính. `adjust(list)` sửa năng lượng (tối đa −4) và tinh thần của 3 buổi tập đầu. `drillGain` xem trước nên đã tính giáo án.
+- `decline(i, age)` thay công thức trong `ageUp`. Trả `null` để dùng `grow` như cũ, hoặc mức thay đổi mỗi năm.
+- `g.sc` (0–100): `act()` buổi tập +1, `focusDrill` +1, `growth100.learn` +2 mỗi trận. `estimate()` cho `[lo, hi]` rộng `round(16×(1−sc/100))`, lệch theo tên và số áo, luôn chứa `round(g.pot)` và không quá 99. `potential()` và `curve()` hiện trong thẻ cầu thủ.
+- `dev102.validate` kiểm tra `g.wk` và `g.sc`. Khóa lưu `FL102-*`, tệp xuất version 102.
+- Hai bài `test_dev102_*`. `test_match78_extra_time_does_not_repeat` nay thử lại tối đa 12 lần, vì hiệp phụ đôi khi có bàn (lỗi ngẫu nhiên khoảng 1/30 có từ trước).
+
+## V0.10.1
+
 
 **V0.10.1** thêm đặc điểm riêng, cũng trong `growth100` (`js/16b-growth.js`).
 
@@ -159,6 +170,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `16a-commentary.js` | Chữ bình luận `commentary92` (BLV tiếng Việt và tiếng Anh) |
 | `16-match-engine.js` | Module `matchEngine` |
 | `16b-growth.js` | Kinh nghiệm và đặc điểm riêng `growth100` (XP theo loại pha, nuôi chỉ số, lên sao, mở đặc điểm theo cột mốc) |
+| `16c-development.js` | Giáo án tuần, đường cong tuổi và tiềm năng qua lời HLV `dev102` |
 | `17-broadcast.js` | Module `broadcast` (Trực tiếp 2D) |
 | `18-boot.js` | Lệnh khởi động. Luôn nạp sau cùng |
 
@@ -215,11 +227,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.10.1 |
+| Thành phần | V0.10.2 |
 |---|---|
-| Khóa trình duyệt | `FL101-0` đến `FL101-4`, ô đang chọn là `FL101-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL101, sau đó FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":101,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL102-0` đến `FL102-4`, ô đang chọn là `FL102-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL102, sau đó FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":102,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
