@@ -253,7 +253,8 @@ function closeGame(){
  let text=clubs[id]+' '+a.us+' – '+a.them+' '+clubs[opponent(r)]
  assess(a,rating)
  l.rounds.push({...(a.plan?{shape:a.plan.initial}:{}),games,rating,hits:a.hits,start:a.start,events:a.events})
- if(a.track&&pro()){
+ // V0.9.2: báo cáo có điểm 22 cầu thủ thì giữ người xuất sắc nhất tính từ trận thật.
+ if(a.track&&pro()&&!g.reports78[0].pr){
   const best=seasonData(pro()).rounds[r].find(m=>m.best)?.best
   if(best)g.reports78[0].star=[best[0],+best[1].toFixed(1)]
  }
