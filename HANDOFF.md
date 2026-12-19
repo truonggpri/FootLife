@@ -1,4 +1,16 @@
-# Bàn giao FootLife · V0.13.0
+# Bàn giao FootLife · V0.13.1
+
+**V0.13.1** thêm `js/10a-nt-squad.js` (`nt131`), nạp ngay sau `10-national-team.js`.
+
+- `coach(year)` chọn HLV theo `floor(year/4) + W().seed`. `style()` là chỉ số chiến thuật trong `tactics`/`formation`.
+- `pool()` quét mọi CLB, lấy cầu thủ `nation === 9` (bỏ người chơi), sắp theo OVR. Kết quả được cache theo mùa và số kỳ chuyển nhượng, mất khoảng 7ms.
+- `score()` / `depth()` xếp bạn với 4 người giỏi nhất cùng vị trí. `slots()` đếm vị trí đó trong 11 người của sơ đồ HLV. `starter()` thay `first()` khi `nextNT()`.
+- Trong `16-match-engine.js`, đội hình tuyển ở `squads` dùng `nt131.eleven(xi, mine)`.
+- `after()` chạy trong `closeNT` sau mỗi trận tuyển. Hàm ghi cột mốc vào `g.nt.ms` (`c1…c100`, `g1…g50`, `rc`, `rg`), rồi gọi `captainCheck()`, hàm này đặt `g.nt.cap = g.day`.
+- `card()` là phần thêm vào `ntHub`. `validate(p)` kiểm tra `nt.cap` và `nt.ms`.
+- Khóa lưu `FL131-*`, tệp xuất version 131. Bài `test_nt131_depth_captain_milestones`.
+
+## V0.13.0
 
 **V0.13.0** viết lại lịch đội tuyển trong `js/10-national-team.js`.
 
@@ -243,6 +255,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `08-world.js` | `registerLeague`, `ensureWorld`, mô phỏng giải, tra cứu cầu thủ (`W()`) |
 | `09-cups.js` | Cúp quốc gia và Champions League |
 | `10-national-team.js` | Đội tuyển Việt Nam và World Cup |
+| `10a-nt-squad.js` | HLV tuyển, cạnh tranh vị trí, băng đội trưởng, cột mốc (V0.13.1) |
 | `11-transfers.js` | Chuyển nhượng toàn cầu và học viện |
 | `11a-negotiation.js` | Bàn đàm phán hợp đồng `deal110` (đề nghị ngược, kiên nhẫn, phí lót tay, điều khoản giải phóng) |
 | `11b-stars.js` | Xếp hạng cầu thủ thế giới và lời mời giữa mùa `star111` |
@@ -313,11 +326,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.13.0 |
+| Thành phần | V0.13.1 |
 |---|---|
-| Khóa trình duyệt | `FL130-0` đến `FL130-4`, ô đang chọn là `FL130-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL130, sau đó FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":130,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL131-0` đến `FL131-4`, ô đang chọn là `FL131-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL131, sau đó FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":131,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 

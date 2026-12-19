@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.13.0
+# FootLife · Football Life V0.13.1
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,18 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 32 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 33 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Vị trí trong đội tuyển V0.13.1
+
+- **HLV tuyển** đổi theo chu kỳ 4 mùa. Mỗi người có sơ đồ và tiêu chí riêng: Phong độ, Kỷ luật, Kinh nghiệm hoặc Trẻ hóa.
+- **Cạnh tranh suất đá chính**: đội tuyển gồm các cầu thủ Việt Nam đang chơi ở mọi CLB trong game. Điểm tuyển của bạn tính từ OVR, phong độ CLB, số trận quốc tế và tiêu chí HLV. Nếu xếp trong nhóm đủ suất đá chính ở vị trí của bạn (theo sơ đồ HLV) và còn từ 50 thể lực, bạn đá chính. Nếu không, bạn ngồi dự bị.
+- Trong trận tuyển trực tiếp, đồng đội là các tuyển thủ Việt Nam thật trong danh sách.
+- **Băng đội trưởng**: từ 20 trận quốc tế, 25 tuổi, chỉ số tâm lý trung bình từ 68 và đang đá chính.
+- **Cột mốc**: ra mắt, 10/25/50/75/100 trận, bàn đầu tiên, 10/25/50 bàn. Phá kỷ lục đội tuyển (110 trận, 45 bàn) có bài báo và sự kiện đời sống.
+- Mở **Tuyển** để xem HLV, bảng cạnh tranh vị trí, cột mốc và danh sách triệu tập gần nhất.
 
 ## Lịch đội tuyển V0.13.0
 
