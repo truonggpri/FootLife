@@ -194,6 +194,10 @@ textarea{width:100%;background:#142942;color:white;font:16px/1.5 Arial;border:1p
 .bar78>div{height:5px;background:#55ebc6}
 .field79{display:block;width:100%;border-radius:12px;margin:10px 0;box-shadow:0 0 0 1px #62f9b449}
 .mine79 circle{stroke:#ffe263;stroke-width:6;fill:#143973}
+.tired120 circle{stroke:#ffb35c;stroke-dasharray:6 4}
+.banner120{font-size:34px;font-weight:900;fill:#ffe263;stroke:#041927;stroke-width:6px;paint-order:stroke;letter-spacing:3px}
+.names120 text{pointer-events:none}
+#cam120{grid-column:1/-1;min-height:34px;padding:6px 1px}
 dialog:has(#live79){width:600px;padding:18px}
 #live79{margin-top:10px}
 .top79,.key79{font-size:13px;color:#b9cfe6}
@@ -216,3 +220,4 @@ dialog:has(#live79){width:600px;padding:18px}
 #live79 details{margin-top:6px}
 #stats79{margin-top:12px}
 @media(max-width:420px){dialog:has(#live79){padding:13px}.score79{font-size:13px}.tools79 button{font-size:12px}}
+#cam120[aria-pressed=true]{background:#11383f;color:#52ffd0}

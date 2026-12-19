@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.11.3
+# FootLife · Football Life V0.12.0
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -34,6 +34,24 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `js/` | 32 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Trực tiếp 2D mới V0.12.0
+
+Sân 2D giờ vẽ theo đúng dữ liệu trận do game tính. Kết quả trận vẫn do phần mô phỏng quyết định, sân 2D không tự tạo kết quả.
+
+- **Thế trận lên sân**: đội đang ép dâng cả khối đội hình lên cao, đội bị ép lùi sâu. Sau phút 70, khi HLV thêm hậu vệ hoặc tiền đạo, đội hình đổi theo. Đổi sơ đồ bằng chỉ đạo thì các tuyến chuyển sang sơ đồ mới.
+- **Cú sút đúng vị trí**: mỗi cú sút xuất phát từ tọa độ game ghi lại, cũng là tọa độ trên bản đồ cú sút của báo cáo trận.
+- **Pha bóng có kịch bản**:
+  - Tạt bóng từ biên khi sút gần khung thành, chọc khe khi sút từ xa.
+  - Phản công từ phần sân nhà.
+  - Phạt đền: mọi người đứng ngoài vòng cấm, thủ môn trên vạch.
+  - Bóng đi ra cột cờ khi có phạt góc. Thủ môn bay ra khi cú sút trúng đích.
+- **Tên trên sân**: người chuyền, người dứt điểm và thủ môn hiện tên. Bàn thắng dùng đúng người ghi bàn và người kiến tạo trong bình luận.
+- **Bàn thắng** có ba nhịp: pha ghi bàn, **phát lại** chậm, rồi **ăn mừng** (người ghi bàn chạy về cột cờ, đồng đội kéo đến).
+- **Thể lực**: vòng của bạn chuyển sang nét đứt màu cam khi thể lực dưới 45.
+- **Camera theo bóng** trên màn hình hẹp, phóng to quanh bóng. Nút **Camera** chuyển sang xem toàn sân. Lựa chọn lưu trong trình duyệt, không thuộc bản lưu.
+- Sửa lỗi báo cáo trận bị tràn ngang khi tên cầu thủ quá dài.
+- Bản lưu không đổi (FL113, version 113).
 
 ## Cho mượn V0.11.3
 

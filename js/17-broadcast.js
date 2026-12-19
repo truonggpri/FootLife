@@ -6,6 +6,8 @@ const broadcast=(()=>{
  const ease=t=>t*t*(3-2*t)
  const owns=(node,a)=>node.isConnected&&pop.open&&L()?.live===a
  const center=[360,228]
+ // V0.12.0: camera theo bóng trên màn hình hẹp, lưu trong trình duyệt (không thuộc bản lưu).
+ const cam=()=>read('fl-cam')!=='0'
  function field(){
   return `<svg class="field79" viewBox="0 0 720 456" role="img" aria-label="Sân 2D, đội bạn tấn công sang phải">
    <defs>
@@ -22,104 +24,198 @@ const broadcast=(()=>{
    <g stroke="#e3fff0" stroke-width="2" fill="none"><rect x="24" y="24" width="672" height="408"/><path d="M360 24V432"/><circle cx="360" cy="228" r="58"/><circle cx="360" cy="228" r="3" fill="white"/></g>
    <use href="#end79"/><use href="#end79" transform="translate(720 0) scale(-1 1)"/>
    <g class="sides79"></g>
+   <g class="names120" stroke="#041927" stroke-width="4" paint-order="stroke"></g>
    <ellipse class="shade79" rx="9" ry="5" fill="#041927" opacity=".45"/>
+   <text class="banner120" text-anchor="middle" x="360" y="68"></text>
    <g class="ball79"><circle r="9" fill="white" stroke="#142332" stroke-width="2"/><path d="M0 -5L5 -1L3 4H-3L-5 -1Z" fill="#142332"/></g>
   </svg>`
  }
  // One row per tactical line. The goalkeeper remains near the goal.
- function lineup(style,away){
+ // V0.12.0: change = s.change sau phút 70 (−1 thêm hậu vệ, 1 thêm tiền đạo) đẩy một tiền vệ lên hoặc xuống.
+ function lineup(style,away,change=0){
   const rows=tactics[style].split('-').map(Number)
+  if(change&&rows.length>2){const mid=rows.length-2;if(rows[mid]>1){rows[mid]--;rows[change<0?0:rows.length-1]++}}
   const points=[[38,228]]
   rows.forEach((n,i)=>{
    for(let j=0;j<n;j++)points.push([161+316*i/(rows.length-1),45+366*(j+.5)/n])
   })
   return away?points.map(([x,y])=>[720-x,456-y]):points
  }
+ // Sân 0–100 (đội bạn tấn công sang phải) sang tọa độ SVG.
+ const spot=(x,y)=>[24+x*6.72,24+y*4.08]
+ const short=n=>String(n||'').split(' ').filter(Boolean).at(-1)||''
+ // V0.12.0 • Đạo diễn sân 2D: đội hình theo thế trận, pha bóng theo kịch bản, tên người chạm bóng,
+ // phát lại bàn thắng và camera theo bóng. Chỉ đọc kết quả đã tính, không gọi Math.random.
  function director(svg,a){
   const group=svg.querySelector('.sides79'),ball=svg.querySelector('.ball79'),shadow=svg.querySelector('.shade79')
+  const tags=svg.querySelector('.names120'),banner=svg.querySelector('.banner120')
   const numbers=[1,2,4,5,3,6,8,10,7,9,11,12].filter(n=>n!==+g.no)
   const players=Array.from({length:22},(_,i)=>{
    const fill=i===0?'#8752d7':i===11?'#ffad23':i<11?'#115fe6':'#e0414f'
    return `<g class="player79"><ellipse cy="9" rx="14" ry="9" fill="#05223266"/><circle r="14" stroke="white" stroke-width="2" fill="${fill}"/><text text-anchor="middle" y="6" font-weight="bold" font-size="17" fill="white"></text></g>`
   })
   group.innerHTML=players.join('')
-  const nodes=[...group.children]
-  let previous,origin=center
+  tags.innerHTML=Array.from({length:22},()=>'<text text-anchor="middle" font-size="15" font-weight="bold"></text>').join('')
+  const nodes=[...group.children],labels=[...tags.children]
+  let previous,origin=center,view=[0,0,720,456]
+  const s=a.track
+  const slotOf=()=>formation(a.plan?.us??0).slice(0,11).lastIndexOf(g.pos)
+  // Tên theo ô trên sân: đội bạn bỏ ô của bạn trong s.sq[0].
+  function nameAt(i,slot){
+   const sq=s.sq
+   if(i<11){
+    if(i===slot)return g.name
+    return sq?.[0]?.[i<slot?i:i-1]?.[0]??''
+   }
+   return sq?.[1]?.[i-11]?.[0]??''
+  }
+  function indexOf(team,name,slot){
+   if(!name||!s.sq)return -1
+   if(!team&&name===g.name)return slot
+   const j=s.sq[team].findIndex(x=>x[0]===name)
+   if(j<0)return -1
+   return team?11+j:j<slot?j:j+1
+  }
+  const camera=()=>cam()&&svg.clientWidth<560
   return scene=>{
-   const m=a.track.minute,style=a.plan?.us??0,away=a.plan?.them??3
-   const slot=formation(style).slice(0,11).lastIndexOf(g.pos)
+   const m=s.minute,style=a.plan?.us??0,away=a.plan?.them??3
+   const slot=slotOf()
    const me=(a.start||m>=60)&&!a.off?slot:-1
    const side=scene.side??0,sign=side?-1:1
-   const wing=Math.sin(m*1.63)
-   const points=[...lineup(style,false),...lineup(away,true)].map(([x,y],i)=>{
+   // Thế trận kéo cả hai khối đội hình: đội đang ép dâng cao, đội bị ép lùi sâu.
+   const mo=Math.max(-60,Math.min(60,s.mo??0)),tilt=mo*1.5
+   const wing=Math.sin(m*1.63),lane=wing>0?1:-1
+   const change=m>=70?s.change||0:0
+   const back=scene.counter?-sign*70:0
+   const points=[...lineup(style,false,change),...lineup(away,true)].map(([x,y],i)=>{
     const keeper=i%11===0
-    const push=(scene.shot?94:52)+29*Math.cos(m*.83)
-    return [x+sign*push*(keeper ? .06 : 1)+Math.sin(i*7+m)*9,y+wing*(keeper?14:31)+Math.sin(i*3+m)*14]
+    const push=(scene.shot?70:34)+18*Math.cos(m*.83)
+    return [x+(sign*push+tilt+back)*(keeper?.08:1)+Math.sin(i*7+m)*7,y+wing*(keeper?12:26)+Math.sin(i*3+m)*11]
    })
    const p=scene.action
-   if(p&&me>=0)points[me]=[24+p.x*6.72,24+p.y*4.08]
-   const target=side?0:11
-   const lane=wing>0?1:-1
-   let runner=side*11+8+m%3
-   if(runner===me&&p&&p.type!=='finish')runner=8+(m+1)%3
-   const passer=side*11+5+(m+1)%3
-   if(scene.shot&&runner!==me)points[runner]=[360+sign*192,228+wing*87]
-   if(scene.shot&&target!==me)points[target]=[360+sign*302,228+lane*(scene.goal?6:22)]
-   // Separate nearby markers without moving the selected player.
+   if(p&&me>=0)points[me]=spot(p.x,p.y)
+   const keeper=side?0:11
+   // Người chạm bóng: ưu tiên người ghi bàn và kiến tạo thật của trận.
+   const pickSide=(base,k)=>side*11+base+k%3
+   let shooter=indexOf(side,scene.scorer,slot),helper=indexOf(side,scene.assist,slot)
+   if(shooter<0)shooter=pickSide(8,m)
+   if(shooter===me&&p&&p.type!=='finish'&&!scene.scorer)shooter=pickSide(8,m+1)
+   if(helper<0||helper===shooter)helper=pickSide(5,m+1)
+   if(helper===shooter)helper=side*11+4
+   const at=i=>[points[i][0]+sign*14,points[i][1]+9]
+   const goalMouth=[360+sign*344,228+lane*16]
+   let route,actors=[helper,shooter],pen=false
+   const where=scene.sh?spot(scene.sh[2],scene.sh[3]):null
+   if(scene.pen&&scene.shot){
+    // Phạt đền: mọi người đứng ngoài vòng cấm, thủ môn trên vạch.
+    pen=true
+    const spotXY=[360+sign*266,228]
+    points.forEach((q,i)=>{if(i!==keeper&&i!==shooter){q[0]=360+sign*(150+(i%5)*14);q[1]=228+((i*37)%220-110)}})
+    points[shooter]=[spotXY[0]-sign*16,spotXY[1]]
+    points[keeper]=[360+sign*328,228]
+    route=[spotXY,spotXY,scene.goal?goalMouth:[360+sign*326,228+lane*10]]
+    actors=[shooter,keeper]
+   }else if(scene.shot){
+    const from=where??[360+sign*(200+(m%5)*18),228+wing*70]
+    points[shooter]=[from[0]-sign*12,from[1]]
+    // Tạt bóng khi cú sút ở trung lộ gần khung thành, chọc khe khi sút ngoài vòng cấm.
+    const cross=Math.abs(from[1]-228)<70&&Math.abs(from[0]-360)>230
+    points[helper]=cross?[360+sign*296,228+lane*165]:[from[0]-sign*130,from[1]-lane*60]
+    const end=scene.goal?goalMouth:scene.corner?[360+sign*331,228+lane*198]:scene.onTarget?[360+sign*326,228+lane*8]:[360+sign*340,228+lane*70]
+    if(scene.onTarget&&!scene.goal)points[keeper]=[360+sign*322,228+lane*8]
+    const start=scene.counter?[360-sign*150,228-lane*40]:origin
+    route=p?.type==='finish'||p?.type==='save'?[at(shooter),mix(at(shooter),end,.5),end]:[start,at(helper),from,end]
+    if(p?.type==='save'&&p.ok)route=[at(shooter),points[me],scene.corner?end:points[me]]
+    actors=scene.onTarget?[helper,shooter,keeper]:[helper,shooter]
+   }else if(scene.setup){
+    route=[origin,at(helper),me>=0?at(me):center]
+    actors=[helper,me]
+   }else if(p){
+    const hero=me>=0?at(me):center
+    route=[hero,mix(hero,at(helper),.46),at(helper)]
+    actors=[me,helper]
+   }else{
+    route=[origin,at(helper),at(shooter)]
+   }
+   // Tách các chấm quá gần, không đẩy người đang chạm bóng.
+   const fixed=new Set([me,...(scene.shot?[shooter,keeper]:[])])
    for(let pass=0;pass<4;pass++)for(let i=0;i<22;i++)for(let j=0;j<i;j++){
     const q=points[i],r=points[j],dx=q[0]-r[0],dy=q[1]-r[1],d=Math.hypot(dx,dy)||1
-    if(d>=37)continue
-    const shift=(37-d)/d/(i===me||j===me?1:2)
-    if(i!==me){q[0]+=dx*shift;q[1]+=dy*shift}
-    if(j!==me){r[0]-=dx*shift;r[1]-=dy*shift}
+    if(d>=34)continue
+    const shift=(34-d)/d/(fixed.has(i)||fixed.has(j)?1:2)
+    if(!fixed.has(i)){q[0]+=dx*shift;q[1]+=dy*shift}
+    if(!fixed.has(j)){r[0]-=dx*shift;r[1]-=dy*shift}
    }
+   for(const xy of points){xy[0]=Math.max(37,Math.min(683,xy[0]));xy[1]=Math.max(39,Math.min(417,xy[1]))}
+   // Ăn mừng: người ghi bàn chạy về cột cờ, đồng đội kéo đến.
+   const flag=[360+sign*300,228+lane*170]
+   const party=points.map((q,i)=>{
+    if(Math.floor(i/11)!==side)return [q[0]-sign*40,q[1]]
+    if(i===shooter)return flag
+    const k=i%11
+    return k===0?q:[flag[0]-sign*(26+(k%3)*22),flag[1]-lane*(12+Math.floor(k/3)*20)]
+   })
+   const stamina=me>=0&&s.v===9?matchEngine.stamina(a):100
    let index=0
-   nodes.forEach((node,i)=>{
-    const xy=points[i]
-    xy[0]=Math.max(37,Math.min(683,xy[0]));xy[1]=Math.max(39,Math.min(417,xy[1]))
+   const names=nodes.map((node,i)=>{
     node.style.display=a.sentOff&&i===slot?'none':''
     node.classList.toggle('mine79',i===me)
+    node.classList.toggle('tired120',i===me&&stamina<45)
     node.querySelector('text').textContent=i===me?g.no:i>=11?i-10:numbers[index++]??g.no
+    return nameAt(i,slot)
    })
+   const show=new Set(actors.filter(i=>i>=0))
+   labels.forEach((t,i)=>{t.textContent=show.has(i)?short(i===me?g.name:names[i]):'';t.setAttribute('fill',i<11?'#d8e8ff':'#ffd9dc')})
    const from=previous||points.map(([x,y],i)=>[x+(i%11===0?0:i<11?-20:20),y])
-   const atBall=i=>[points[i][0]+sign*14,points[i][1]+9]
-   const hero=me>=0?atBall(me):center
-   let route=[origin,atBall(passer),atBall(runner)]
-   if(scene.setup)route=[origin,atBall(passer),hero]
-   else if(p)route=[hero,atBall(passer),atBall(runner)]
-   if(scene.shot){
-    const goal=[360+sign*344,228+lane*16]
-    const end=scene.goal?goal:scene.corner?[360+sign*331,228+lane*198]:
-      scene.onTarget?atBall(target):[360+sign*332,228+lane*63]
-    const direct=p?.type==='finish'||p?.type==='save'
-    const start=p?.type==='finish'?hero:atBall(runner)
-    route=direct?[start,mix(start,end,.47),end]:[p?hero:origin,atBall(runner),end]
-    if(p?.type==='save'&&p.ok)route=[start,hero,scene.corner?end:hero]
-   }else if(p&&!scene.setup)route=[hero,mix(hero,atBall(passer),.46),atBall(passer)]
    const high=scene.shot||p?.type==='pass'
-   return t=>{
-    const u=ease(clamp01(t*1.55))
+   const segs=route.length-1
+   function place(pos,t,replay){
     nodes.forEach((node,i)=>{
-     const [x,y]=mix(from[i],points[i],u)
+     const [x,y]=pos[i]
      node.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+')')
+     const tag=labels[i];tag.setAttribute('x',x.toFixed(1));tag.setAttribute('y',(y+33).toFixed(1))
     })
-    const k=t<.5?0:1,v=t*2-k
-    const [x,y]=mix(route[k],route[k+1],1-(1-v)**1.2)
-    const h=Math.sin(Math.PI*(scene.shot?t:v))*(high?16:3)
-    shadow.setAttribute('transform','translate('+x+' '+(y+5)+')')
-    ball.setAttribute('transform','translate('+x+' '+(y-h)+') rotate('+(t*660)+') scale('+(1+h/70)+')')
-    if(t===1){previous=points;origin=route[2]}
+    const k=Math.min(segs-1,Math.floor(t*segs)),v=t*segs-k
+    const [x,y]=pen&&k===0?route[0]:mix(route[k],route[k+1],1-(1-v)**1.2)
+    const last=scene.shot&&k===segs-1
+    const h=Math.sin(Math.PI*v)*(high&&(last||k>0)?16:3)
+    shadow.setAttribute('transform','translate('+x.toFixed(1)+' '+(y+5).toFixed(1)+')')
+    ball.setAttribute('transform','translate('+x.toFixed(1)+' '+(y-h).toFixed(1)+') rotate('+Math.round(t*660)+') scale('+(1+h/70).toFixed(3)+')')
+    banner.textContent=replay
+    // Camera: phóng to quanh bóng trên màn hình hẹp.
+    const target=camera()?[Math.max(0,Math.min(240,x-240)),Math.max(0,Math.min(152,y-152)),480,304]:[0,0,720,456]
+    view=view.map((n,j)=>n+(target[j]-n)*(reduced.matches?1:.18))
+    svg.setAttribute('viewBox',view.map(n=>n.toFixed(1)).join(' '))
+    banner.setAttribute('x',(view[0]+view[2]/2).toFixed(1));banner.setAttribute('y',(view[1]+44).toFixed(1))
+   }
+   const lerp=u=>points.map((q,i)=>mix(from[i],q,u))
+   return t=>{
+    if(scene.goal&&scene.shot){
+     // Bàn thắng: diễn ra, phát lại chậm, rồi ăn mừng.
+     if(t<.42){const u=t/.42;place(lerp(ease(clamp01(u*1.55))),u,'')}
+     else if(t<.8){const u=(t-.42)/.38;place(lerp(ease(clamp01(u*1.55))),u,'PHÁT LẠI')}
+     else{const u=ease((t-.8)/.2);place(points.map((q,i)=>mix(q,party[i],u)),1,'VÀO!')}
+     if(t===1){previous=party;origin=goalMouth}
+     return
+    }
+    place(lerp(ease(clamp01(t*1.55))),t,'')
+    if(t===1){previous=points;origin=route.at(-1)}
    }
   }
  }
  // Compare the counters on either side of one engine step, including corners and saves.
  function capture(a,step){
   const s=a.track,before=s.teams.map(t=>({...t})),scores=[a.us,a.them],n=a.events.length,c=s.cm?.length??0
+  const lastShot=s.sh?.at(-1),lastGoal=s.goals?.at(-1)
   step()
   const shot=s.teams.findIndex((t,i)=>t.shots>before[i].shots)
   const side=shot>=0?shot:+(s.teams[1].pos>before[1].pos)
   const team=s.teams[side],old=before[side]
-  return {side,shot:shot>=0,goal:scores[side]!==[a.us,a.them][side],onTarget:team.target>old.target,corner:team.corners>old.corners,events:a.events.slice(n),
+  // V0.12.0: vị trí cú sút, người ghi bàn, kiến tạo và loại pha (phạt đền, phản công) từ dữ liệu trận.
+  const events=a.events.slice(n),text=events.join(' '),sh=s.sh?.at(-1)!==lastShot?s.sh.at(-1):null,gl=s.goals?.at(-1)!==lastGoal?s.goals.at(-1):null
+  return {side,shot:shot>=0,goal:scores[side]!==[a.us,a.them][side],onTarget:team.target>old.target,corner:team.corners>old.corners,events,
+   sh:sh&&sh[1]===side?sh:null,scorer:gl&&gl[1]===side?gl[2]:null,assist:gl&&gl[1]===side?gl[3]:null,
+   pen:/11 m|penalty/i.test(text),counter:/phản công|counter/i.test(text),
    // V0.9.2: dòng bình luận mới. Khi danh sách đã đầy (80 dòng) thì quay về câu mô tả thường.
    cm:s.cm?s.cm.slice(c).map(x=>x[1]):[]}
  }
@@ -169,6 +265,7 @@ const broadcast=(()=>{
     <button id="pause79">Tạm dừng</button>
     ${[1,2,4].map(n=>`<button data-speed="${n}">${n}×</button>`).join('')}
     <button id="skip79">Tua hết</button>
+    <button id="cam120"></button>
    </div>
    <label class="mode79"><input id="auto79" type="checkbox"> Tự động xử lý các pha của tôi</label>
    <div id="decide79"></div>
@@ -247,7 +344,7 @@ const broadcast=(()=>{
    const scene=capture(a,()=>touchBall(k,true))
    scene.action=s.plays.at(-1)
    if(!scene.shot&&!scene.action.ok)scene.side=1
-   show(scene,2400)
+   show(scene,scene.goal&&scene.shot?4600:2400)
    store();scheduleFrame()
   }
   function decision(){
@@ -265,7 +362,7 @@ const broadcast=(()=>{
    if(due())return decision()
    if(s.minute>=(a.extra?120:90))return finish(false)
    const scene=capture(a,()=>matchEngine.advance(a,s.minute+1))
-   show(scene,scene.goal?2900:scene.shot||scene.events.length?1850:1050)
+   show(scene,scene.goal&&scene.shot?5200:scene.shot||scene.events.length?1850:1050)
    store()
   }
   function tick(now){
@@ -289,6 +386,9 @@ const broadcast=(()=>{
    stamp=0;scheduleFrame()
   }
   $('skip79').onclick=()=>finish(true)
+  const camLabel=()=>{$('cam120').textContent=cam()?'Camera: theo bóng':'Camera: toàn sân';$('cam120').setAttribute('aria-pressed',String(cam()))}
+  $('cam120').onclick=()=>{try{localStorage.setItem('fl-cam',cam()?'0':'1')}catch{};camLabel()}
+  camLabel()
   auto.checked=mode.auto
   auto.onchange=()=>{
    mode.auto=auto.checked;store()
