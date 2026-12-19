@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.7.9
+# FootLife · Football Life V0.8.0
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -14,13 +14,22 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Mở [http://127.0.0.1:8000/](http://127.0.0.1:8000/) trong trình duyệt. Dùng Ctrl+C để dừng máy chủ. Toàn bộ HTML, CSS, JavaScript và đồ họa SVG nằm trong [index.html](index.html). Có thể chép riêng tệp này lên một máy chủ tĩnh. Game không cần bước build, backend hay tài khoản.
 
+## Giao diện V0.8.0
+
+- **Tạo cầu thủ** cho xem trước tên, số áo, màu áo và vị trí. Chọn một trong bốn sơ đồ sân rồi bắt đầu tại U17 hoặc ký với CLB chuyên nghiệp ở tuổi 18. Khi vào CLB, cầu thủ mặc màu áo của đội.
+- **Màn hình sự nghiệp** hiển thị thẻ cầu thủ, thể trạng, lịch đấu và tin mới. Chạm chỉ số OVR để xem hồ sơ, số dư để mở ngân hàng hoặc đồng hồ để khóa màn hình và đổi chủ đề.
+- **Sự nghiệp** và **Đời sống** có 12 mục mỗi trang. Kính lúp hoặc `Ctrl + K` (`⌘ + K` trên Mac) mở tìm nhanh từ màn hình chính. Gõ `doi hinh`, `y te` hoặc `hop dong`, rồi nhấn Enter để mở kết quả khả dụng đầu tiên. Mục tạm khóa vẫn tuân theo lịch thi đấu và cấp độ sự nghiệp.
+- Trên điện thoại, các menu mở từ cạnh dưới. Trên màn hình rộng hơn 800 px, thẻ cầu thủ và bảng điều khiển nằm cạnh nhau. Nút **?** mở hướng dẫn theo chủ đề.
+
+Hai phông chữ [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro) và [Barlow Condensed](https://github.com/jpt/barlow) được nhúng dưới dạng WOFF2 với bộ ký tự tiếng Việt. Bản quyền và giấy phép SIL Open Font License 1.1 nằm trong `index.html`. Game không cần tải phông từ mạng.
+
 ## Trực tiếp 2D V0.7.9
 
 Chọn **Ra sân → Trực tiếp 2D** để xem trận từ phút đầu. Đội bạn mặc áo xanh và tấn công sang phải. Vòng vàng đánh dấu cầu thủ của bạn sau khi vào sân. Bình luận bằng chữ, tỷ số, đồng hồ và thống kê cập nhật theo diễn biến.
 
 - **Tạm dừng** giữ nguyên pha hiện tại. Chọn **1×**, **2×** hoặc **4×** để đổi tốc độ xem. **Tua hết** để máy xử lý toàn bộ phần còn lại, gồm cả luân lưu nếu có.
 - Trận đấu dừng ở các pha của bạn. Chọn một trong ba cách xử lý để tiếp tục. Bật **Tự động xử lý các pha của tôi** để xem liên tục. Có thể tắt trong trận.
-- Mở **Thống kê trực tiếp** và **Diễn biến chính** để xem lại các sự kiện. Nếu đóng màn hình, chọn **Tiếp tục** trên điện thoại trong game để trở lại phút đã lưu.
+- Mở **Thống kê trực tiếp** và **Diễn biến chính** để xem lại các sự kiện. Nếu đóng màn hình, chọn **Tiếp tục** trên màn hình sự nghiệp để trở lại phút đã lưu.
 - Sân 2D minh họa các pha theo đội hình, vị trí và kết quả do game tính. Đường chạy giữa các pha được dựng để xem, không dùng để chấm điểm. Khi thiết bị bật giảm chuyển động, sân cập nhật theo từng pha bằng hình tĩnh.
 - **Thi đấu** vẫn đi thẳng tới các pha cá nhân và có hoạt cảnh ngắn. **Mô phỏng nhanh** trả kết quả ngay. Trận đang lưu từ V0.7.8 tiếp tục theo chế độ đã chọn.
 
@@ -37,7 +46,7 @@ Từ màn hình **Ra sân**, chọn **Thi đấu** để tự xử lý 6 pha khi
 
 ## Ngoài sân cỏ V0.7.7
 
-Chạm **Ngoài sân cỏ** dưới thanh năng lượng trên điện thoại hoặc trong màn hình trước trận. Dấu chấm báo có chuyện mới. Cứ 7 ngày trong game, một trong 8 câu chuyện sẽ xuất hiện tùy hoàn cảnh. Bạn có thể bỏ qua mà không bị phạt. Mô phỏng nhanh không tự chọn thay bạn.
+Chạm **Ngoài sân cỏ** dưới các chỉ số thể trạng hoặc trong màn hình trước trận. Dấu chấm báo có chuyện mới. Cứ 7 ngày trong game, một trong 8 câu chuyện sẽ xuất hiện tùy hoàn cảnh. Bạn có thể bỏ qua mà không bị phạt. Mô phỏng nhanh không tự chọn thay bạn.
 
 - Mỗi lựa chọn cho biết trước tác động dự kiến. Mở Mạng XH và Báo chí để đọc phản hồi về những quyết định công khai. Các lựa chọn riêng tư có thể thay đổi quan hệ với gia đình, người yêu và đồng đội.
 - Khi nhận thử thách 7/10, lời hứa có hiệu lực ở lần ra sân tiếp theo, kể cả trận cúp hoặc tuyển. Vắng mặt không tính. Kết quả được ghi vào nhật ký.
@@ -62,7 +71,7 @@ Mở **Đội hình → HLV & chiến thuật** hoặc xem kế hoạch trước
 
 ## Y tế và kỷ luật V0.7.5
 
-Sau khi ký chuyên nghiệp, mở **Sự nghiệp → Y tế** trên điện thoại. Chọn **Khám thể lực** để xem năng lượng, tải vận động và khả năng dự trận kế tiếp. **Bệnh án & kỷ luật** lưu các lần chấn thương, điều trị, thẻ phạt và trận vắng mặt qua từng mùa. Để đổi hình nền, nhấn đồng hồ rồi chọn **Hình nền**.
+Sau khi ký chuyên nghiệp, mở **Sự nghiệp → Y tế** trên màn hình sự nghiệp. Chọn **Khám thể lực** để xem năng lượng, tải vận động và khả năng dự trận kế tiếp. **Bệnh án & kỷ luật** lưu các lần chấn thương, điều trị, thẻ phạt và trận vắng mặt qua từng mùa. Để đổi hình nền, nhấn đồng hồ rồi chọn **Hình nền**.
 
 ### Chấn thương và hồi phục
 
@@ -104,7 +113,7 @@ Trong mô phỏng này, mỗi năm có một kỳ hè. Các CLB AI trao đổi h
 
 ## Khoác áo tuyển Việt Nam
 
-1. Vào một CLB chuyên nghiệp và mở **Tuyển** trên điện thoại. Sau vòng 5, 12 và 19, HLV xét điểm trung bình 5 trận CLB gần nhất, gồm cả cúp. Đạt từ 6,70/10 sẽ được gọi cho trận tiếp theo.
+1. Vào một CLB chuyên nghiệp và mở **Tuyển** trên màn hình sự nghiệp. Sau vòng 5, 12 và 19, HLV xét điểm trung bình 5 trận CLB gần nhất, gồm cả cúp. Đạt từ 6,70/10 sẽ được gọi cho trận tiếp theo.
 2. Chọn **Tới trận**. Nếu có trận cúp trước ngày tập trung, hãy đá cúp trước. Sau trận tuyển, mở **Tuyển** để xem số lần ra sân, đóng góp và kết quả. Nếu vắng mặt, bạn vẫn có thể theo dõi kết quả của đội.
 3. Mùa 2027/28 và mỗi 4 mùa sau đó có World Cup rút gọn. Giành ít nhất 5 điểm trước Thái Lan, Indonesia và Nhật Bản để vào tứ kết. HLV xét lại phong độ khi kết thúc giải quốc gia, rồi giữ nguyên danh sách cho cả vòng chung kết. Các mùa khác đá giao hữu.
 
@@ -133,7 +142,7 @@ Game tự lưu vào 5 ô trong `localStorage` của trình duyệt. Mỗi tổ h
 2. Ở địa chỉ mới, chọn **Bản lưu** → **Nhập bản lưu từ tệp** rồi chọn một ô trống.
 3. Kiểm tra tên cầu thủ, CLB và ngày trong game trước khi xóa bản sao. Lặp lại cho từng sự nghiệp muốn giữ.
 
-V0.7.9 đọc được ô lưu và JSON của V0.7.8 cùng các phiên bản trước được liệt kê trong HANDOFF.md. Lịch sử chuyển nhượng bắt đầu từ kỳ hè kế tiếp sau khi nâng cấp. Chỉ nhập tệp từ nguồn tin cậy. Repo chứa mã game và kiểm thử. Bản lưu của người chơi nằm trên thiết bị của họ.
+V0.8.0 đọc được ô lưu và JSON của V0.7.9 cùng các phiên bản trước được liệt kê trong HANDOFF.md. Lịch sử chuyển nhượng bắt đầu từ kỳ hè kế tiếp sau khi nâng cấp. Chỉ nhập tệp từ nguồn tin cậy. Repo chứa mã game và kiểm thử. Bản lưu của người chơi nằm trên thiết bị của họ.
 
 ## Kiểm thử cho người phát triển
 
