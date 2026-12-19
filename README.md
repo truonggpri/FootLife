@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.7.7
+# FootLife · Football Life V0.7.8
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -13,6 +13,17 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Mở [http://127.0.0.1:8000/](http://127.0.0.1:8000/) trong trình duyệt. Dùng Ctrl+C để dừng máy chủ. Toàn bộ HTML, CSS, JavaScript và đồ họa SVG nằm trong [index.html](index.html). Có thể chép riêng tệp này lên một máy chủ tĩnh. Game không cần bước build, backend hay tài khoản.
+
+## Thi đấu và phân tích trận đấu V0.7.8
+
+Từ màn hình **Ra sân**, chọn **Thi đấu** để tự xử lý 6 pha khi đá chính hoặc 3 pha khi vào sân từ phút 60. Chế độ **Mô phỏng nhanh** tự chọn phương án và dùng chung cách tính cơ hội. Tuần tuyển chọn U17 giữ nguyên luật cũ.
+
+- Mỗi vị trí có 8 tình huống. Ví dụ, tiền đạo có thể chọn dứt điểm hoặc chuyền về giữ bóng. Thủ môn có thể bắt dính hoặc chủ động đẩy bóng ra phạt góc. Tỷ lệ trên nút là xác suất thực hiện thành công. Một đường chuyền tốt vẫn có thể bị đồng đội bỏ lỡ.
+- Mở **Thống kê trực tiếp** giữa trận để so sánh kiểm soát bóng, cú sút, cú sút trúng đích, xG và phạt góc. xG cộng chất lượng ước tính của từng cú sút trong game. VAR có thể hủy bàn do việt vị. Các pha bị hủy và loạt luân lưu không cộng vào xG.
+- Derby có nhịp độ cao hơn. HLV điều chỉnh chiến thuật từ phút 60 và thay người ở phút 70 theo tỷ số. Thay người ở đây mô phỏng tác động chiến thuật lên toàn đội.
+- Sau trận, mở **Phân tích trận đấu** hoặc vào **Hồ sơ** để xem lại 5 lần ra sân gần nhất. Điểm bắt đầu từ 6,1 và thay đổi theo từng pha. Kết quả trận, giữ sạch lưới ở vị trí hậu vệ hoặc thủ môn và thẻ đỏ ảnh hưởng đến điểm cuối.
+- Bản đồ nhiệt đánh dấu nơi bạn xử lý bóng. Thống kê cá nhân tính trên các pha đó. Giải VĐQG chuyên nghiệp chọn cầu thủ xuất sắc từ điểm của hai đội. Cúp, tuyển và giải U17 dùng điểm ước tính theo vị trí cho các ứng viên khác.
+- Trận đang đá từ V0.7.7 tiếp tục theo luật cũ. Báo cáo chi tiết bắt đầu từ trận mới tiếp theo.
 
 ## Ngoài sân cỏ V0.7.7
 
@@ -112,7 +123,7 @@ Game tự lưu vào 5 ô trong `localStorage` của trình duyệt. Mỗi tổ h
 2. Ở địa chỉ mới, chọn **Bản lưu** → **Nhập bản lưu từ tệp** rồi chọn một ô trống.
 3. Kiểm tra tên cầu thủ, CLB và ngày trong game trước khi xóa bản sao. Lặp lại cho từng sự nghiệp muốn giữ.
 
-V0.7.7 đọc được ô lưu và JSON của V0.7.6 cùng các phiên bản trước được liệt kê trong HANDOFF.md. Lịch sử chuyển nhượng bắt đầu từ kỳ hè kế tiếp sau khi nâng cấp. Chỉ nhập tệp từ nguồn tin cậy. Repo chứa mã game và kiểm thử. Bản lưu của người chơi nằm trên thiết bị của họ.
+V0.7.8 đọc được ô lưu và JSON của V0.7.7 cùng các phiên bản trước được liệt kê trong HANDOFF.md. Lịch sử chuyển nhượng bắt đầu từ kỳ hè kế tiếp sau khi nâng cấp. Chỉ nhập tệp từ nguồn tin cậy. Repo chứa mã game và kiểm thử. Bản lưu của người chơi nằm trên thiết bị của họ.
 
 ## Kiểm thử cho người phát triển
 
