@@ -129,6 +129,7 @@ const opinion=(()=>{
    ;state().last[lang]=[event,i,g.day]
   }
   feed82.event(event,v)
+  inbox83.event(event,v)
  }
  function count(test){let n=0;for(const r of state().form.slice().reverse()){if(!test(r))break;n++}return n}
 

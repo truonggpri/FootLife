@@ -98,14 +98,14 @@ class GameTest(unittest.TestCase):
             delete old.media.cupFacts;
             localStorage.setItem('FL70-2', JSON.stringify(old));
             localStorage.setItem('FL70-current', '2');
-            localStorage.removeItem('FL82-current');
+            localStorage.removeItem('FL83-current');
             return [old.league, old.wallet, old.people, old.life, old.trophies];
         }""")
         self.page.reload()
         self.assertEqual(self.js("active"), 2)
         self.assertEqual(before, self.js("[L(), g.wallet, g.people, g.life, g.trophies]"))
         self.assertTrue(self.js("g.cups.legacy && g.cups.log.length === 0"))
-        self.assertTrue(self.js("!!localStorage.getItem('FL70-2') && !!localStorage.getItem('FL82-2')"))
+        self.assertTrue(self.js("!!localStorage.getItem('FL70-2') && !!localStorage.getItem('FL83-2')"))
 
     def test_penalties_and_export_import(self):
         self.no_incidents()
@@ -136,7 +136,7 @@ class GameTest(unittest.TestCase):
         path = download.value.path()
         exported = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(exported["game"], "Football Life")
-        self.assertEqual(exported["version"], 82)
+        self.assertEqual(exported["version"], 83)
         self.page.locator("input[type=file]").set_input_files(path)
         self.page.locator('button[onclick="restoreCareer(1)"]').click()
         self.page.reload()
@@ -180,7 +180,7 @@ class GameTest(unittest.TestCase):
             delete old.world.transfers; delete old.nt
             localStorage.setItem('FL71-3',JSON.stringify(old))
             localStorage.setItem('FL71-current','3')
-            localStorage.removeItem('FL82-current')
+            localStorage.removeItem('FL83-current')
         }""")
         self.page.reload()
         self.assertEqual(self.js("[active,round(),ntSeason().games.length]"), [3,4,0])
@@ -328,7 +328,7 @@ class GameTest(unittest.TestCase):
             old.people.all.forEach(p=>delete p.playerId)
             localStorage.setItem('FL72-4',JSON.stringify(old))
             localStorage.setItem('FL72-current','4')
-            localStorage.removeItem('FL82-current')
+            localStorage.removeItem('FL83-current')
             return [L(),g.wallet,findPlayer(20300)]
         }""")
         self.page.reload()
@@ -384,7 +384,7 @@ class GameTest(unittest.TestCase):
             delete old.honours
             localStorage.setItem('FL73-2',JSON.stringify(old))
             localStorage.setItem('FL73-current','2')
-            localStorage.removeItem('FL82-current')
+            localStorage.removeItem('FL83-current')
         }""")
         self.page.reload()
         self.assertEqual(self.js("[active,round(),!!g.honours]"),[2,12,False])
@@ -481,7 +481,7 @@ class GameTest(unittest.TestCase):
             delete old.medical
             localStorage.setItem('FL74-2',JSON.stringify(old))
             localStorage.setItem('FL74-current','2')
-            localStorage.removeItem('FL82-current')
+            localStorage.removeItem('FL83-current')
         }""")
         self.page.reload()
         self.assertEqual(self.js("[active,medical().missed.length]"),[2,0])
@@ -682,7 +682,7 @@ class GameTest(unittest.TestCase):
                    delete g.coaching; delete L().live.plan
                    localStorage.setItem('FL75-3',JSON.stringify(g))
                    localStorage.setItem('FL75-current','3')
-                   localStorage.removeItem('FL82-current')""")
+                   localStorage.removeItem('FL83-current')""")
         live = self.js("L().live")
         self.page.reload()
         self.assertEqual(self.js("[active,L().live,g.coaching.since]"),[3,live,1])
@@ -732,14 +732,14 @@ class GameTest(unittest.TestCase):
                    delete g.offPitch
                    localStorage.setItem('FL76-2',JSON.stringify(g))
                    localStorage.setItem('FL76-current','2')
-                   localStorage.removeItem('FL82-current')""")
+                   localStorage.removeItem('FL83-current')""")
         live = self.js("L().live")
         self.page.reload()
         self.assertEqual(self.js("[active,L().live,g.offPitch.pressure]"),[2,live,25])
         self.assertTrue(self.js("""() => {
             const old=JSON.parse(localStorage.getItem('FL76-2'))
             offPitch.validate(old,76)
-            if(old.offPitch || !localStorage.getItem('FL82-2'))return false
+            if(old.offPitch || !localStorage.getItem('FL83-2'))return false
             const bad=structuredClone(g)
             bad.offPitch.event=99
             try{offPitch.validate(bad,77)}catch{return true}
@@ -857,7 +857,7 @@ class GameTest(unittest.TestCase):
             Object.assign(a,{times:[18,53,87],i:1,hits:1,us:1,them:0,events:['18′ • Ghi bàn!']})
             localStorage.setItem('FL77-3',JSON.stringify(g))
             localStorage.setItem('FL77-current','3')
-            localStorage.removeItem('FL82-current')
+            localStorage.removeItem('FL83-current')
             return a
         }""")
         self.page.reload()
@@ -999,11 +999,11 @@ class GameTest(unittest.TestCase):
         self.js("""delete L().live.live79;fixture();touchBall(0)
                    localStorage.setItem('FL78-3',JSON.stringify(g))
                    localStorage.setItem('FL78-current','3')
-                   localStorage.removeItem('FL82-current')""")
+                   localStorage.removeItem('FL83-current')""")
         old=self.js("L().live")
         self.page.reload()
         self.assertEqual(self.js("[active,L().live]"),[3,old])
-        self.assertTrue(self.js("!!localStorage.getItem('FL78-3')&&!!localStorage.getItem('FL82-3')"))
+        self.assertTrue(self.js("!!localStorage.getItem('FL78-3')&&!!localStorage.getItem('FL83-3')"))
         self.js("fixture()")
         self.assertEqual(self.page.locator('dialog button[onclick^="touchBall"]').count(),3)
 
@@ -1082,11 +1082,11 @@ class GameTest(unittest.TestCase):
         self.js("""sign(1,4);rest(matchDay()-g.day);kick(false,false,true);frames79(20)
                    localStorage.setItem('FL79-2',JSON.stringify(g))
                    localStorage.setItem('FL79-current','2')
-                   localStorage.removeItem('FL82-current')""")
+                   localStorage.removeItem('FL83-current')""")
         old = self.js("({game:'Football Life',version:79,data:g})")
         self.page.reload()
         self.assertEqual(self.js("[active,L().live]"), [2, old["data"]["league"]["live"]])
-        self.assertTrue(self.js("!!localStorage.getItem('FL79-2') && !!localStorage.getItem('FL82-2')"))
+        self.assertTrue(self.js("!!localStorage.getItem('FL79-2') && !!localStorage.getItem('FL83-2')"))
         self.page.locator("header .world").click()
         self.page.locator("input[type=file]").set_input_files({
             "name": "old.json", "mimeType": "application/json", "buffer": json.dumps(old).encode()
@@ -1273,7 +1273,7 @@ class GameTest(unittest.TestCase):
         self.page.locator('button[onclick="restoreCareer(2)"]').click(timeout=4000)
         self.assertEqual(self.js("g.opinion.seg.length"), 6)
         self.assertEqual(self.js("g.opinion.stories"), [])
-        self.assertTrue(self.js("!!localStorage.getItem('FL82-2')"))
+        self.assertTrue(self.js("!!localStorage.getItem('FL83-2')"))
 
     # V0.8.2 • Mạng xã hội
     def post(self, text="Buổi tập hôm nay rất tốt!", topic=0, tag=None, rnd=None):
@@ -1397,7 +1397,7 @@ class GameTest(unittest.TestCase):
         self.js("create(); $('name').value='Test Player'; sign(1,3); render()")
         self.opinion_match(rating=9.2, won=True, hits=2, line="Chelsea 3 – 0 Rival FC")
         state = self.js("g.social82")
-        raw = self.js("({game:'Football Life',version:82,data:g})")
+        raw = self.js("({game:'Football Life',version:83,data:g})")
         for bad in (("heat", 500), ("event", "riot"), ("tag", "no-hash")):
             broken = json.loads(json.dumps(raw))
             broken["data"]["social82"]["trends"][0][bad[0]] = bad[1]
@@ -1414,7 +1414,174 @@ class GameTest(unittest.TestCase):
             "name": "v81.json", "mimeType": "application/json", "buffer": json.dumps(legacy).encode()})
         self.page.locator('button[onclick="restoreCareer(2)"]').click(timeout=4000)
         self.assertEqual(self.js("g.social82.trends"), [])
-        self.assertTrue(self.js("!!localStorage.getItem('FL82-2')"))
+        self.assertTrue(self.js("!!localStorage.getItem('FL83-2')"))
+
+    # V0.8.3 • Tin nhắn
+    def lucky(self, code):
+        # Mọi xác suất đều trúng để biết chắc ai sẽ nhắn.
+        self.js("c => { const r = Math.random; Math.random = () => 0.01; try { eval(c) } finally { Math.random = r } }", code)
+
+    def chats(self):
+        return self.js("R().all.filter(p => p.chat.length).map(p => ({id: p.id, name: p.name, role: p.role, lang: p.lang83 || null, chat: p.chat.map(c => c[1]), mine: p.chat.map(c => c[2])}))")
+
+    def has_marks(self, text):
+        return any(ch in self.VI_MARKS for ch in text.lower())
+
+    def test_msg83_star_game_messages_abroad(self):
+        self.js("create(); $('name').value='Nguyễn Minh Anh'; sign(1,3); g.agent=2; render()")
+        before = {c["id"]: len(c["chat"]) for c in self.chats()}
+        self.lucky("opinion.match({kind:'league',rating:9.2,won:true,lost:false,hits:2,start:true,rival:'Rival FC',line:'Chelsea 3 – 0 Rival FC'})")
+        s = self.js("g.inbox83")
+        # Tối đa 4 người nhắn sau một sự kiện, theo thứ tự ưu tiên của trận hay.
+        # Chưa có người yêu nên vai partner bị bỏ qua.
+        self.assertEqual([a["who"] for a in s["asks"]], ["parent", "group", "buddy", "agent"])
+        self.assertEqual(s["today"], 4)
+        new = {c["id"]: c for c in self.chats() if len(c["chat"]) > before.get(c["id"], 0)}
+        self.assertEqual(len(new), 4)
+        mates = self.js("mates().map(p => p.name)")
+        for a in s["asks"]:
+            c = new[a["pid"]]
+            text = c["chat"][-1]
+            self.assertNotRegex(text, r"\{\w+\}")
+            if a["who"] == "parent":
+                self.assertEqual(a["lang"], "vi")
+                self.assertTrue(self.has_marks(text), text)
+                self.assertIn("con", text.lower())
+            else:
+                # Đồng đội ở Anh và người đại diện nước ngoài nhắn tiếng Anh.
+                self.assertEqual(a["lang"], "en")
+                self.assertFalse(self.has_marks(text.replace("Minh Anh", "")), text)
+            if a["who"] == "group":
+                self.assertEqual(c["role"], "Nhóm")
+                self.assertEqual(c["name"], "Chelsea • Squad chat")
+                lines = c["chat"][-2:]
+                self.assertEqual(len({l.split(": ")[0] for l in lines}), 2)
+                self.assertTrue(all(l.split(": ")[0] in mates for l in lines))
+            if a["who"] == "agent":
+                self.assertEqual(c["name"], "Alex Costa")
+        # Cùng ngày: người đã nhắn không nhắn lại, và cả ngày tối đa 6 tin.
+        sizes = {c["id"]: len(c["chat"]) for c in self.chats()}
+        self.lucky("opinion.scandal()")
+        s = self.js("g.inbox83")
+        self.assertLessEqual(s["today"], 6)
+        self.assertEqual(s["got"], s["today"])
+        for c in self.chats():
+            if c["id"] in new and c["role"] != "Mẹ" and c["role"] != "Bố":
+                self.assertEqual(len(c["chat"]), sizes[c["id"]], c["name"])
+        # Bố nhắn sau trận thì mẹ nhắn khi có tranh cãi (hoặc ngược lại).
+        parents = self.js("g.inbox83.asks.filter(a => a.who === 'parent').map(a => a.pid)")
+        self.assertEqual(sorted(parents), [0, 1])
+        self.lucky("inbox83.event('trophy'); inbox83.event('trophy')")
+        self.assertEqual(self.js("g.inbox83.today"), 6)
+        # Hộp thư báo số người chờ trả lời, và render nhiều lần không sinh thêm tin.
+        count = self.js("R().all.reduce((n, p) => n + p.chat.length, 0)")
+        self.js("render(); render(); messages()")
+        self.assertEqual(self.js("R().all.reduce((n, p) => n + p.chat.length, 0)"), count)
+        self.assertTrue(self.page.get_by_text("NGƯỜI ĐANG CHỜ BẠN TRẢ LỜI").is_visible())
+        self.page.reload()
+        self.js("render()")
+        self.assertEqual(self.js("R().all.reduce((n, p) => n + p.chat.length, 0)"), count)
+
+    def test_msg83_vleague_vietnamese_and_pronouns(self):
+        self.js("create(); $('name').value='Nguyễn Minh Anh'; sign(9,0); g.agent=1; render()")
+        self.lucky("for (let k = 0; k < 3; k++) opinion.match({kind:'league',rating:5,won:false,lost:true,hits:0,start:true,rival:'Rival FC',line:'Home FC 0 – 2 Rival FC'})")
+        self.js("g.day++; render()")
+        self.lucky("opinion.scandal()")
+        self.js("g.day++; render()")
+        self.lucky("opinion.rumor('Big Club FC')")
+        for c in self.chats():
+            for text in c["chat"]:
+                self.assertNotRegex(text, r"\{\w+\}")
+            if c["role"] in ("Nhóm", "Đại diện", "team") and c["lang"]:
+                self.assertEqual(c["lang"], "vi")
+        agent = next(c for c in self.chats() if c["role"] == "Đại diện")
+        self.assertEqual(agent["name"], "Mai Linh")
+        # Người đại diện là chị Mai Linh: xưng chị, gọi em.
+        self.assertTrue(any("chị" in t.lower() or "em" in t.lower() for t in agent["chat"]), agent)
+        group = next(c for c in self.chats() if c["role"] == "Nhóm")
+        self.assertTrue(group["name"].startswith("Nhóm đội "))
+        self.assertTrue(all(self.has_marks(t) for t in group["chat"]))
+        # Tin chuyển nhượng nhắc đúng tên CLB đang quan tâm.
+        self.assertTrue(any("Big Club FC" in t for t in agent["chat"]))
+        # Nhóm chat và người đại diện không nằm trong danh bạ gia đình.
+        self.js("directory(0)")
+        names = self.page.locator("#pop .contact").all_inner_texts()
+        self.assertFalse(any("Mai Linh" in n or "Nhóm đội" in n for n in names))
+
+    def test_msg83_quick_replies_change_relationships(self):
+        self.js("create(); $('name').value='Test Player'; sign(9,0); g.agent=1; render()")
+        self.lucky("opinion.scandal()")
+        agent = self.js("g.inbox83.asks.find(a => a.who === 'agent')")
+        self.assertEqual(agent["ctx"], "drama")
+        pid = agent["pid"]
+        before = self.js("({trust: g.offPitch.trust[1], pressure: g.offPitch.pressure, home: g.opinion.seg[0][1]})")
+        self.js("id => chatWith(id)", pid)
+        self.assertTrue(self.page.get_by_text("TRẢ LỜI NHANH").is_visible())
+        self.page.locator("#pop .choice").nth(2).click()
+        after = self.js("({trust: g.offPitch.trust[1], pressure: g.offPitch.pressure, home: g.opinion.seg[0][1]})")
+        self.assertEqual(after["trust"], max(0, before["trust"] - 6))
+        self.assertEqual(after["pressure"], min(100, before["pressure"] + 3))
+        self.assertEqual(after["home"], before["home"] - 2)
+        chat = self.js("id => person(id).chat.slice(-2)", pid)
+        self.assertEqual(chat[0][1], "Em sẽ nói thẳng, mặc kệ.")
+        self.assertTrue(chat[0][2])
+        self.assertFalse(chat[1][2])
+        self.assertIsNone(self.js("id => inbox83.pending(id) || null", pid))
+        self.assertFalse(self.page.get_by_text("TRẢ LỜI NHANH").is_visible())
+        self.assertEqual(self.js("g.inbox83.answered"), 1)
+        # Trả lời nhóm chat ảnh hưởng cả đội, bằng một nửa mức gắn bó.
+        group = self.js("g.inbox83.asks.find(a => a.who === 'group')")
+        if group:
+            bonds = self.js("mates().map(p => p.bond)")
+            self.js("id => inbox83.answer(id, 0)", group["pid"])
+            self.assertEqual(self.js("mates().map(p => p.bond)"), [min(100, b + 2) for b in bonds])
+            self.assertTrue(self.js("id => person(id).chat.at(-1)[1].includes(': ')", group["pid"]))
+        # Câu hỏi chưa trả lời hết hạn sau 3 ngày.
+        self.assertGreater(len(self.js("g.inbox83.asks")), 0)
+        self.js("g.day += 4; render()")
+        self.assertEqual(self.js("g.inbox83.asks"), [])
+        self.assertEqual(self.js("g.inbox83.today"), 0)
+
+    def test_msg83_move_and_injury(self):
+        self.no_incidents()
+        self.js("create(); $('name').value='Test Player'; sign(1,0); render()")
+        self.js("mates().forEach(p => p.bond = 60)")
+        self.lucky("L().team=5; configure(); seasonMedia('Arsenal')")
+        former = self.js("g.inbox83.asks.find(a => a.who === 'former')")
+        self.assertIsNotNone(former)
+        self.assertEqual(former["lang"], "en")
+        p = self.js("id => person(id)", former["pid"])
+        self.assertEqual(p["club"], "Arsenal")
+        self.assertIn(p["chat"][-1][1], [t.replace("{club}", self.js("homeClub()")) for t in self.js("inbox83text.lines.move.former.en")])
+        self.assertFalse(self.has_marks(p["chat"][-1][1]))
+        self.js("g.day += 1")
+        self.lucky("newInjury(1, 'training')")
+        asks = self.js("g.inbox83.asks.filter(a => a.ev === 'injury')")
+        self.assertIn("parent", [a["who"] for a in asks])
+        self.assertTrue(all(a["ctx"] == "hurt" for a in asks))
+
+    def test_msg83_import_and_legacy(self):
+        self.js("create(); $('name').value='Test Player'; sign(1,3); g.agent=2; render()")
+        self.lucky("opinion.scandal()")
+        state = self.js("g.inbox83")
+        raw = self.js("({game:'Football Life',version:83,data:g})")
+        for bad in (("who", "stranger"), ("pid", 999), ("ctx", "good"), ("lang", "fr")):
+            broken = json.loads(json.dumps(raw))
+            broken["data"]["inbox83"]["asks"][0][bad[0]] = bad[1]
+            self.js("slots()")
+            self.page.locator("input[type=file]").set_input_files({
+                "name": "bad.json", "mimeType": "application/json", "buffer": json.dumps(broken).encode()})
+            self.page.get_by_text("Không thể nhập", exact=True).wait_for(timeout=3000)
+            self.assertEqual(self.js("g.inbox83"), state)
+        legacy = json.loads(json.dumps(raw))
+        legacy["version"] = 82
+        del legacy["data"]["inbox83"]
+        self.js("slots()")
+        self.page.locator("input[type=file]").set_input_files({
+            "name": "v82.json", "mimeType": "application/json", "buffer": json.dumps(legacy).encode()})
+        self.page.locator('button[onclick="restoreCareer(2)"]').click(timeout=4000)
+        self.assertEqual(self.js("g.inbox83.asks"), [])
+        self.assertTrue(self.js("!!localStorage.getItem('FL83-2')"))
 
     def fonts_ready(self, page):
         page.evaluate("document.fonts.ready")

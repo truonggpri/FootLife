@@ -1,4 +1,15 @@
-# Bàn giao FootLife · V0.8.2
+# Bàn giao FootLife · V0.8.3
+
+**V0.8.3** thêm tin nhắn phản ứng theo sự kiện trong module `inbox83` (`js/07b-messages.js`). Chữ nằm trong `inbox83text` (`js/07a-messages-text.js`).
+
+- Tin nhắn chỉ được gửi ở bước chốt sự kiện: `opinion.publish` gọi `inbox83.event(event,v)` ngay sau `feed82.event`. `feed82.afterPost` gọi `inbox83.event('viral')` khi bài lan truyền, `feed82.replied` gọi `inbox83.event('clapback')` khi đá xoáy, còn `newInjury` gọi `inbox83.event('injury')`.
+- `inbox83text.senders[event]` liệt kê vai và xác suất: `parent`, `sib`, `partner`, `buddy`, `mentor`, `rival`, `former`, `agent`, `group`. Mỗi sự kiện có tối đa 4 người nhắn (`EVENT_CAP`), mỗi ngày tối đa 6 (`DAY_CAP`). Ai đã nhắn trong ngày (`p.in83`) thì không nhắn lại, trừ `trophy`. Câu có biến rỗng, ví dụ `{n}`, bị loại khi chọn.
+- Xưng hô do `pron(p,who)` quyết định qua các biến `{ta}`, `{mi}`, `{toi}`, `{ban}`, `{a}`. Viết hoa chữ đầu biến, ví dụ `{Ta}`, để viết hoa giá trị. Ngôn ngữ của mỗi liên hệ được ghi một lần vào `p.lang83`: đồng đội lấy theo CLB lúc nhắn, đồng đội cũ lấy theo `opinion.state().formerLang`. Gia đình và người yêu luôn nhắn tiếng Việt.
+- Người đại diện (vai `'Đại diện'`, trường `agent`) và nhóm chat đội (vai `'Nhóm'`, trường `club`) được tạo bằng `npc()` khi cần lần đầu. Hai vai này không nằm trong danh bạ `directory`. Nhóm chat không có hồ sơ và các nút nhắn thường. Mỗi dòng trong nhóm có dạng `Tên: nội dung`.
+- `g.inbox83` = `{day,today,asks,got,answered}`. Mỗi `ask` là `{pid,who,cls,ctx,ev,lang,day}`, mỗi người tối đa 1, tổng tối đa 8. `sync()` trong `render()` chỉ đặt lại `today` khi sang ngày và bỏ `ask` quá 3 ngày.
+- `chatWith` hiển thị `inbox83.quick(p)`. `inbox83.answer(id,k)` gửi câu trả lời, nhận câu đáp lại, rồi áp tác động `{b,t,j,p,c,a,h}`: gắn bó, tin tưởng, hạnh phúc, áp lực (`offPitch.shift`), tự tin, tin cậy đại diện (`g.offPitch.trust`) và thiện cảm CĐV nhà (`opinion.mood(0,…)`). Với nhóm chat, gắn bó và tin tưởng chia đôi rồi áp cho mọi đồng đội.
+- Khóa lưu `FL83-*`, tệp xuất có `version: 83`. `inbox83.validate` kiểm tra tệp JSON từ V0.8.3 trở đi. Bản cũ tự tạo `g.inbox83` rỗng khi tải.
+- Năm bài `test_msg83_*` kiểm tra người nhắn và ngôn ngữ khi chơi ở Anh, giới hạn theo sự kiện, theo ngày và theo người, V.League nhắn tiếng Việt với xưng hô đúng, trả lời nhanh và hạn 3 ngày, tin từ đồng đội cũ sau khi chuyển CLB, tin khi chấn thương, nhập JSON hỏng và nhập bản V0.8.2.
 
 **V0.8.2** làm lại mạng xã hội trong module `feed82` (`js/04d-social.js`). Chữ nằm trong `feed82text` (`js/04c-social-text.js`).
 
@@ -64,6 +75,8 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `05-career-file.js` | `exportCareer`, `importCareer`, `restoreCareer` |
 | `06-life.js` | Tài chính, mua sắm, tài sản, chứng khoán, giải trí (`life()`) |
 | `07-people.js` | Quan hệ, gia đình, tin nhắn, `decide`, `relocate` (`R()`) |
+| `07a-messages-text.js` | `inbox83text`: người nhắn theo sự kiện, câu nhắn tiếng Việt và tiếng Anh, câu trả lời nhanh |
+| `07b-messages.js` | Module `inbox83`: tin nhắn theo sự kiện, nhóm chat đội, người đại diện, trả lời nhanh |
 | `08-world.js` | `registerLeague`, `ensureWorld`, mô phỏng giải, tra cứu cầu thủ (`W()`) |
 | `09-cups.js` | Cúp quốc gia và Champions League |
 | `10-national-team.js` | Đội tuyển Việt Nam và World Cup |
@@ -141,7 +154,7 @@ Khi đổi phiên bản, kiểm tra đồng thời tiêu đề, hướng dẫn, 
 
 ## Xác minh trước khi phát hành
 
-[tests/test_game.py](tests/test_game.py) dùng Chromium trong ngữ cảnh riêng. 61 kiểm thử bao gồm thao tác trên giao diện điện thoại, tải lại giữa trận cúp, mô phỏng cấu trúc ô FL70 thiếu cúp, tải lại giữa loạt luân lưu, vòng xuất/nhập JSON và kết mùa ở 9 giải. Phần tuyển kiểm tra FL71, vắng mặt, tải giữa trận, lịch CLB, nhập JSON sai đối thủ, luân lưu và chuyển mùa sau World Cup. Các kiểm thử chuyển nhượng bao gồm lên chuyên nghiệp từ U17 qua 4 kỳ hè, ngân sách, đội hình, liên hệ, danh sách theo dõi, giải nghệ, yêu cầu hợp đồng, FL72 và JSON chứa ID trùng. Phần giải thưởng kiểm tra nâng cấp FL73, bảng tạm, điều kiện số trận, hòa điểm, cú đúp, chuyển CLB, giải nghệ, thời điểm chốt sau World Cup và từ chối tệp sai điểm. Phần y tế kiểm tra FL74, hồi phục, tái phát, tiền lương, thẻ và án phạt từng giải, thống kê khi vắng, nghỉ chung kết World Cup và JSON sai ngày. Phần HLV kiểm tra FL75, sơ đồ và thống kê, đổi chiến thuật khi tải lại, tổng tỷ số, đề xuất, án phạt và từ chối sơ đồ sai. Một số kịch bản cần ra sân đúng vòng dùng `no_incidents()` để loại yếu tố ngẫu nhiên. Kịch bản FL70 dùng dữ liệu tổng hợp, kịch bản luân lưu chủ động tạo tỷ số hòa. Chúng không dùng dữ liệu người chơi.
+[tests/test_game.py](tests/test_game.py) dùng Chromium trong ngữ cảnh riêng. 66 kiểm thử bao gồm thao tác trên giao diện điện thoại, tải lại giữa trận cúp, mô phỏng cấu trúc ô FL70 thiếu cúp, tải lại giữa loạt luân lưu, vòng xuất/nhập JSON và kết mùa ở 9 giải. Phần tuyển kiểm tra FL71, vắng mặt, tải giữa trận, lịch CLB, nhập JSON sai đối thủ, luân lưu và chuyển mùa sau World Cup. Các kiểm thử chuyển nhượng bao gồm lên chuyên nghiệp từ U17 qua 4 kỳ hè, ngân sách, đội hình, liên hệ, danh sách theo dõi, giải nghệ, yêu cầu hợp đồng, FL72 và JSON chứa ID trùng. Phần giải thưởng kiểm tra nâng cấp FL73, bảng tạm, điều kiện số trận, hòa điểm, cú đúp, chuyển CLB, giải nghệ, thời điểm chốt sau World Cup và từ chối tệp sai điểm. Phần y tế kiểm tra FL74, hồi phục, tái phát, tiền lương, thẻ và án phạt từng giải, thống kê khi vắng, nghỉ chung kết World Cup và JSON sai ngày. Phần HLV kiểm tra FL75, sơ đồ và thống kê, đổi chiến thuật khi tải lại, tổng tỷ số, đề xuất, án phạt và từ chối sơ đồ sai. Một số kịch bản cần ra sân đúng vòng dùng `no_incidents()` để loại yếu tố ngẫu nhiên. Kịch bản FL70 dùng dữ liệu tổng hợp, kịch bản luân lưu chủ động tạo tỷ số hòa. Chúng không dùng dữ liệu người chơi.
 
 Các bước kiểm tra tay nên bổ sung khi thay đổi luồng liên quan:
 
