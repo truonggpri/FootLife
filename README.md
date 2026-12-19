@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.7.6
+# FootLife · Football Life V0.7.7
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -13,6 +13,15 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Mở [http://127.0.0.1:8000/](http://127.0.0.1:8000/) trong trình duyệt. Dùng Ctrl+C để dừng máy chủ. Toàn bộ HTML, CSS, JavaScript và đồ họa SVG nằm trong [index.html](index.html). Có thể chép riêng tệp này lên một máy chủ tĩnh. Game không cần bước build, backend hay tài khoản.
+
+## Ngoài sân cỏ V0.7.7
+
+Chạm **Ngoài sân cỏ** dưới thanh năng lượng trên điện thoại hoặc trong màn hình trước trận. Dấu chấm báo có chuyện mới. Cứ 7 ngày trong game, một trong 8 câu chuyện sẽ xuất hiện tùy hoàn cảnh. Bạn có thể bỏ qua mà không bị phạt. Mô phỏng nhanh không tự chọn thay bạn.
+
+- Mỗi lựa chọn cho biết trước tác động dự kiến. Mở Mạng XH và Báo chí để đọc phản hồi về những quyết định công khai. Các lựa chọn riêng tư có thể thay đổi quan hệ với gia đình, người yêu và đồng đội.
+- Khi nhận thử thách 7/10, lời hứa có hiệu lực ở lần ra sân tiếp theo, kể cả trận cúp hoặc tuyển. Vắng mặt không tính. Kết quả được ghi vào nhật ký.
+- Điểm trận đấu, phỏng vấn, bài đăng, đi chơi và tài trợ tác động lên áp lực hoặc tự tin. Cùng với hạnh phúc và mức tranh cãi, tâm lý điều chỉnh xác suất xử lý tối đa 5 điểm phần trăm mỗi chiều trước khi áp trần. Cả thi đấu thủ công và mô phỏng đều dùng chỉ số này.
+- Nghỉ mạng xã hội tốn 1 giờ, mỗi ngày một lần trước 22 giờ, ngoài ngày đấu. Mỗi đại diện có mức tin cậy riêng, điều chỉnh giá đề nghị quảng cáo mới từ −10% đến +10%.
 
 ## HLV và chiến thuật V0.7.6
 
@@ -103,7 +112,7 @@ Game tự lưu vào 5 ô trong `localStorage` của trình duyệt. Mỗi tổ h
 2. Ở địa chỉ mới, chọn **Bản lưu** → **Nhập bản lưu từ tệp** rồi chọn một ô trống.
 3. Kiểm tra tên cầu thủ, CLB và ngày trong game trước khi xóa bản sao. Lặp lại cho từng sự nghiệp muốn giữ.
 
-V0.7.6 đọc được ô lưu và JSON của V0.7.5 cùng các phiên bản trước được liệt kê trong HANDOFF.md. Lịch sử chuyển nhượng bắt đầu từ kỳ hè kế tiếp sau khi nâng cấp. Chỉ nhập tệp từ nguồn tin cậy. Repo chứa mã game và kiểm thử. Bản lưu của người chơi nằm trên thiết bị của họ.
+V0.7.7 đọc được ô lưu và JSON của V0.7.6 cùng các phiên bản trước được liệt kê trong HANDOFF.md. Lịch sử chuyển nhượng bắt đầu từ kỳ hè kế tiếp sau khi nâng cấp. Chỉ nhập tệp từ nguồn tin cậy. Repo chứa mã game và kiểm thử. Bản lưu của người chơi nằm trên thiết bị của họ.
 
 ## Kiểm thử cho người phát triển
 
