@@ -60,7 +60,7 @@ function newInjury(type,source){
  article('Y tế',g.name+' gặp chấn thương',name+' ('+severity.toLowerCase()+'). Dự kiến trở lại ngày '+healthDate(p.until)+'.')
  return text
 }
-function exertion(cost,early=false){
+function exertion(cost,early=false,scale=1){
  const h=medical(),chance=injuryRisk(cost)
  h.load=Math.min(100,fitLoad()+(cost||38));h.last=g.day
  if(early){
@@ -70,7 +70,7 @@ function exertion(cost,early=false){
   p.until=g.day
   return 'Tái phát • '+newInjury(p.type,'relapse')
  }
- if(!medicalRoll(chance))return ''
+ if(!medicalRoll(chance*scale))return ''
  return newInjury(medicalRoll(65)?0:medicalRoll(80)?1:medicalRoll(65)?2:3,cost?'training':'match')
 }
 function recordCard(key,type){
@@ -98,7 +98,7 @@ function matchIncidents(a){
  // V0.9.0: trận có track.v=9 xử lý thẻ phạt ngay trong pha tranh chấp. Phút 90 chỉ còn lỗi ngoài pha bóng,
  // xác suất bằng một nửa và chỉ khi bạn chưa nhận thẻ nào trong trận.
  const nine=a.track?.v===9
- if(!(nine&&(a.track.yc||a.sentOff))&&medicalRoll(nine?chance/2:chance)){
+ if(!(nine&&(a.track.yc||a.off))&&medicalRoll(nine?chance/2:chance)){
   const type=medicalRoll(6)?2:medicalRoll(9)?1:0
   a.events.push('90′ • '+recordCard(contest(),type))
   if(type){
@@ -106,7 +106,9 @@ function matchIncidents(a){
    if(medicalRoll(23)){matchEngine.goal(a,1);a.events.push('90+3′ • Đội bạn tận dụng lợi thế hơn người.')}
   }
  }
- const result=exertion(0,a.early)
+ // V0.9.1: đá tiếp khi kiệt sức tăng nguy cơ chấn thương, xin rời sân khi mệt thì giảm.
+ const st=nine?matchEngine.stamina(a):100,scale=!nine?1:a.track.out?.[1]===0?.6:!a.off&&st<30?1.5:1
+ const result=exertion(0,a.early,scale)
  if(a.plan)medical().load=Math.min(100,medical().load+tacticalCost(a)-(a.start?72:36))
  if(result){
   a.events.push(result)

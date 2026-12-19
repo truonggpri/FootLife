@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.9.0
+# FootLife · Football Life V0.9.1
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -29,11 +29,28 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | Đường dẫn | Nội dung |
 |---|---|
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
-| `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận) |
+| `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo trong trận) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
 | `js/` | 25 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Chỉ đạo trong trận V0.9.1
+
+Bạn không chỉ chọn cách xử lý từng pha mà còn điều khiển cách mình chơi suốt trận.
+
+- **Chỉ đạo cá nhân**: đổi bất cứ lúc nào khi còn trên sân, tối đa 8 lần mỗi trận, ở màn hình Thi đấu hoặc Trực tiếp 2D.
+  - **Giữ vị trí** (mặc định): lựa chọn chắc chắn +3%. Hậu vệ và thủ môn giúp đối thủ bớt cơ hội.
+  - **Dâng cao**: lựa chọn liều +4%, lựa chọn thường +2%, lựa chọn chắc chắn mất phần thưởng của Giữ vị trí. Trận đấu mở hơn cho cả hai đội. Tốn thêm 1 điểm thể lực mỗi 10 phút.
+  - **Pressing**: đẩy thế trận về phía đội nhà mỗi phút, tranh chấp và rê bóng liều +3%. Tốn thêm 2 điểm thể lực mỗi 10 phút. Tranh chấp liều thất bại có 45% bị thẻ thay vì 35%.
+- **Giờ nghỉ**: trận dừng ở phút 45 để bạn nói chuyện trong phòng thay đồ.
+  - *Động viên mọi người*: thế trận +6 khi hòa hoặc thua, +3 khi dẫn. Gắn bó với đồng đội +1.
+  - *Đòi hỏi cả đội phải hơn thế*: thành công theo **tiếng nói** của bạn (tuổi, băng đội trưởng, niềm tin HLV, uy tín). Thành công thì thế trận +14, HLV +2, gắn bó +1. Thất bại thì thế trận −6, HLV −1, gắn bó −2.
+  - *Im lặng, tập trung hồi sức*: +8 thể lực.
+  - Mô phỏng nhanh hoặc tự động xử lý thì coi như không phát biểu.
+- **Xin rời sân**: khi thể lực dưới 50. Dưới 35 thì HLV đồng ý (+1 niềm tin), còn lại HLV không vui (−1). Rời sân giảm 40% nguy cơ chấn thương sau trận. Cố đá đến hết trận với thể lực dưới 30 thì nguy cơ tăng 50%.
+- **HLV rút người**: ở phút 70, nếu bạn đá chính mà điểm dưới 5,4 hoặc thể lực dưới 20, HLV thay bạn ra (−1 niềm tin). Từ phút 55, thanh thế trận báo “HLV đang cho người khởi động” khi bạn có nguy cơ bị thay.
+- Báo cáo trận ghi lại chỉ đạo cá nhân, cách nói giờ nghỉ và phút rời sân.
 
 ## Trận đấu V0.9.0
 

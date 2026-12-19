@@ -156,6 +156,7 @@ const broadcast=(()=>{
    ${field()}
    <div class="row key79"><span id="role79"></span><span id="rating79"></span></div>
    <div id="mo90"></div>
+   <div id="ord91"></div>
    <div id="voice79" aria-live="polite"></div>
    <div class="tools79">
     <button id="pause79">Tạm dừng</button>
@@ -184,8 +185,33 @@ const broadcast=(()=>{
    $('voice79').textContent=scene.text??comment(a,scene,names)
    $('voice79').classList.toggle('goal79',!!scene.goal)
    $('stats79').innerHTML=matchEngine.metrics(s)
-   $('mo90').innerHTML=matchEngine.pulse(a)
+   panel()
    $('events79').innerHTML=a.events.slice().reverse().map(t=>'<div class=log>'+esc(t)+'</div>').join('')||'<small>Chưa có sự kiện.</small>'
+  }
+  // V0.9.1: thế trận, thể lực và nút chỉ đạo. Gắn sự kiện lại mỗi lần vẽ.
+  function panel(){
+   $('mo90').innerHTML=matchEngine.pulse(a)
+   const box91=$('ord91')
+   box91.innerHTML=matchEngine.orders(a,'live')
+   box91.querySelectorAll('[data-ord]').forEach(b=>b.onclick=()=>{if(matchEngine.order(a,+b.dataset.ord)){store();panel()}})
+   box91.querySelectorAll('[data-leave]').forEach(b=>b.onclick=()=>{
+    if(!matchEngine.leave(a))return
+    store();panel()
+    $('role79').textContent='Đã rời sân'
+    if(waiting)act(0)
+   })
+  }
+  function halftime(){
+   waiting=true;pause.disabled=true
+   show({side:0,text:'Giờ nghỉ • Phòng thay đồ. Bạn muốn nói gì với cả đội?'},900)
+   box.innerHTML=matchEngine.talkButtons('live')
+   box.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+    const text=matchEngine.talk(a,i)
+    if(!text)return
+    waiting=false;pause.disabled=false;box.replaceChildren()
+    show({side:0,text},1800)
+    store();scheduleFrame()
+   })
   }
   function store(){
    if(!save())$('voice79').textContent='Không thể lưu. Hãy kiểm tra bộ nhớ trình duyệt.'
@@ -219,6 +245,8 @@ const broadcast=(()=>{
   }
   function decision(){
    if(mode.auto)return act(matchEngine.autoChoice(a))
+   // Đã rời sân: các pha còn lại tự bỏ qua.
+   if(a.off&&s.v===9)return act(0)
    waiting=true;pause.disabled=true
    const o=matchEngine.options(a)
    show({setup:true,side:g.pos>=2?1:0,action:o,text:'Đến lượt bạn • '+o.prompt},900)
@@ -226,6 +254,7 @@ const broadcast=(()=>{
    box.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>act(i))
   }
   function next(){
+   if(!mode.auto&&matchEngine.talkDue(a))return halftime()
    if(due())return decision()
    if(s.minute>=(a.extra?120:90))return finish(false)
    const scene=capture(a,()=>matchEngine.advance(a,s.minute+1))
@@ -260,6 +289,7 @@ const broadcast=(()=>{
   }
   for(const b of root.querySelectorAll('[data-speed]'))b.onclick=()=>{setSpeed(+b.dataset.speed);store()}
   setSpeed(mode.speed)
+  if(!mode.auto&&matchEngine.talkDue(a)){halftime();scheduleFrame();return}
   if(due())decision()
   else show({side:0,text:a.extra&&s.minute===90?'Tỷ số vẫn cân bằng. Bắt đầu hiệp phụ.':s.minute?'Tiếp tục trận đấu • '+s.minute+'′':undefined},800)
   scheduleFrame()
