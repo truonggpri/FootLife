@@ -27,6 +27,42 @@ const press81={
     warm:['Vietnam\u2019s {p} shines for {club}','Another big night for one of Southeast Asia\u2019s brightest talents. {featEn}, {r}/10, and a lot of new admirers.']
    }
   },
+  rank:{
+   vi:{
+    tabloid:['CHÍNH THỨC: số {no} là {tier}!','Bảng xếp hạng thế giới vừa gọi tên {p} ở vị trí {n}. Fan {club} đòi ban lãnh đạo giữ chân bằng mọi giá.'],
+    analyst:['{p} vào nhóm {tier}','Hạng {n} thế giới không đến từ may mắn. Phong độ ổn định và đóng góp đều đặn đưa số {no} của {club} lên tầm mới.'],
+    warm:['Niềm tự hào {city} vươn tầm thế giới','Người con {city} giờ đứng hạng {n} thế giới. Ở quê nhà, ai cũng khoe về {p}.']
+   },
+   en:{
+    tabloid:['{p} IS NOW A {tierEn}','Number {no} has climbed to {n} in the world rankings. The {club} faithful are already worried about bids.'],
+    analyst:['{p} ranked {n} in the world','Consistency and end product have taken the {club} number {no} to a new level.'],
+    warm:['Vietnam\u2019s {p} climbs to {n} in the world','A {tierEn} from Southeast Asia. The rise of {p} keeps going.']
+   }
+  },
+  approach:{
+   vi:{
+    tabloid:['NÓNG: {rival} hỏi mua số {no}!','Nguồn tin thân cận xác nhận {rival} sẵn sàng chi {n} để có {p} ngay giữa mùa. Fan {club} đang dậy sóng.'],
+    analyst:['{rival} muốn có {p}: vì sao?','Lời đề nghị {n} cho thấy giá trị thật của {p}. {club} sẽ phải chọn giữa tiền và tham vọng.'],
+    warm:['Người con {city} được {rival} săn đón','{rival} gửi lời mời trị giá {n}. Gia đình {p} nói quyết định là của anh ấy.']
+   },
+   en:{
+    tabloid:['{rival} MAKE MOVE FOR {p}','Sources say {rival} are ready to pay {n} for the {club} star in the middle of the season.'],
+    analyst:['Why {rival} want {p}','A {n} bid shows how far {p} has come. {club} face a choice between money and ambition.'],
+    warm:['{rival} come calling for {p}','A {n} offer from {rival}. The decision now belongs to Vietnam\u2019s rising star.']
+   }
+  },
+  loyal:{
+   vi:{
+    tabloid:['TRUNG THÀNH: số {no} nói KHÔNG với {rival}','{p} từ chối lời mời của {rival} để ở lại {club}. Fan gọi đây là “chung thủy hiếm có thời nay”.'],
+    analyst:['{p} chọn ở lại {club}','Từ chối {rival} giữa mùa là quyết định dũng cảm. Số {no} đặt dự án của {club} lên trước.'],
+    warm:['{p} ở lại với {club}','Người con {city} chọn trung thành. Khán đài sân nhà hẳn sẽ đón anh bằng tràng pháo tay lớn nhất.']
+   },
+   en:{
+    tabloid:['{p} SNUBS {rival}','The {club} star turned down {rival} in the middle of the season. The fans are loving it.'],
+    analyst:['{p} commits to {club}','Rejecting {rival} mid-season says a lot about the project at {club}.'],
+    warm:['{p} stays loyal to {club}','No move to {rival}. Vietnam\u2019s star is staying put.']
+   }
+  },
   trait:{
    vi:{
     tabloid:['“{trait}” chính thức gọi tên số {no}','{n} {what} là đủ để dân mạng đặt biệt danh mới cho {p}: “{trait}”. Fan {club} khẳng định đây mới chỉ là bắt đầu.'],

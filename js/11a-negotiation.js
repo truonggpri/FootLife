@@ -13,6 +13,9 @@ const deal110=(()=>{
   final:['Đây là đề nghị cuối cùng. Ký hoặc thôi.','Chúng tôi đã nhượng bộ hết mức. Không thể hơn được nữa.'],
   gone:['Yêu cầu quá cao. CLB rút lời mời.','Chúng tôi sẽ tìm phương án khác. Chúc bạn may mắn.']
  }
+ // i = -1: gia hạn giữa mùa của V0.11.1 (g.ap.r). Còn lại là đề nghị trong L().offers.
+ const get=i=>i===-1?g.ap?.r:L().offers?.[i]
+ const back=i=>i===-1?star111.open():discuss(i)
  const pickLine=(k,n)=>lines[k][n%lines[k].length]
  const lever=()=>chanceDeal()/100
  const open0=d=>!d.fixed&&!d.parent&&!d.neg&&(!d.t||d.t.s===0||d.t.s===2)
@@ -40,8 +43,8 @@ const deal110=(()=>{
   return {m,bad,far:a[W]-m.w>20||bad.length>=3}
  }
  function open(i){
-  const d=L().offers?.[i]
-  if(!d||!open0(d))return discuss(i)
+  const d=get(i)
+  if(!d||!open0(d))return back(i)
   start(d);save();table(i)
  }
  const stars=n=>'●'.repeat(Math.max(0,n))+'○'.repeat(Math.max(0,3+g.agent-n))
@@ -55,7 +58,7 @@ const deal110=(()=>{
   return [pounds(wageOf(t,x[W]))+' ('+x[W]+'%)',x[Y]+' mùa',roles[x[R]],x[S]?x[S]+' tuần lương':'Không',x[C]?'Có':'Không']
  }
  function table(i){
-  const d=L().offers[i],t=d.t,names=['Lương tuần','Thời hạn','Vai trò','Phí lót tay','Điều khoản giải phóng']
+  const d=get(i),t=d.t,names=['Lương tuần','Thời hạn','Vai trò','Phí lót tay','Điều khoản giải phóng']
   const mine=terms(t,t.a),theirs=terms(t,t.c),live=t.s===0
   const step=(k,v,txt)=>`<button class=st110 aria-label="${names[k]} ${txt}" onclick="deal110.tweak(${i},${k},${v})" ${live?'':'disabled'}>${txt}</button>`
   const ctl=k=>k===C?step(k,t.a[C]?-1:1,t.a[C]?'Bỏ':'Đòi'):k===R?step(k,1,'▼')+step(k,-1,'▲'):step(k,-1,'−')+step(k,1,'+')
@@ -67,10 +70,10 @@ const deal110=(()=>{
   ${t.log.slice(-3).map(([w,s])=>`<div class=log>${w?'🏢':'🗣'} ${esc(s)}</div>`).join('')}
   ${live?choice('Gửi đề xuất','CLB trả lời ngay · Đòi quá cao làm CLB mất kiên nhẫn nhanh hơn','deal110.send('+i+')'):''}
   ${choice('Chấp nhận đề nghị của CLB',theirs[0]+' · '+theirs[1]+' · '+theirs[2],'deal110.take('+i+')')}
-  ${choice('Rời bàn đàm phán',live?'Giữ đề nghị hiện tại, quay lại sau':'Đề nghị cuối vẫn còn hiệu lực','discuss('+i+')')}`)
+  ${choice('Rời bàn đàm phán',live?'Giữ đề nghị hiện tại, quay lại sau':'Đề nghị cuối vẫn còn hiệu lực','deal110.back('+i+')')}`)
  }
  function tweak(i,k,v){
-  const d=L().offers?.[i],t=d?.t
+  const d=get(i),t=d?.t
   if(!t||t.s!==0)return
   const a=t.a
   if(k===W)a[W]=Math.max(100,Math.min(160,a[W]+5*v))
@@ -81,7 +84,7 @@ const deal110=(()=>{
   table(i)
  }
  function send(i){
-  const d=L().offers?.[i],t=d?.t
+  const d=get(i),t=d?.t
   if(!t||t.s!==0)return
   t.n++
   t.log.push([0,'Đề xuất '+terms(t,t.a).slice(0,3).join(' · ')])
@@ -96,25 +99,27 @@ const deal110=(()=>{
   c[S]=Math.min(t.a[S],m.s)
   c[C]=t.a[C]&&m.c?1:0
   if(t.p<=0){
-   if(far&&!home(d)){t.s=3;d.neg='CLB đã rút lời mời.';t.log.push([1,pickLine('gone',t.n)]);note(clubName(d)+' rút lời mời');save();return discuss(i)}
+   if(far&&i===-1){t.s=3;t.log.push([1,pickLine('gone',t.n)]);save();return star111.sold()}
+   if(far&&!home(d)){t.s=3;d.neg='CLB đã rút lời mời.';t.log.push([1,pickLine('gone',t.n)]);note(clubName(d)+' rút lời mời');save();return back(i)}
    t.s=2;t.p=0;t.log.push([1,pickLine('final',t.n)])
   }else t.log.push([1,pickLine('counter',t.n)])
   save();table(i)
  }
  function take(i){
-  const d=L().offers?.[i],t=d?.t
+  const d=get(i),t=d?.t
   if(!t||t.s===1||t.s===3)return
   t.log.push([0,'Đồng ý đề nghị của CLB.']);seal(i)
  }
  // Chốt hợp đồng theo t.c.
  function seal(i){
-  const d=L().offers[i],t=d.t,c=t.c
+  const d=get(i),t=d.t,c=t.c
   d.wage=wageOf(t,c[W]);d.bonus=Math.round(d.wage*.12);d.cup=d.wage*3
   d.years=c[Y];d.role=c[R]
   if(c[S])d.sb=d.wage*c[S];else delete d.sb
   if(c[C])d.rc=clauseOf(t);else delete d.rc
   t.s=1;d.neg='Đã chốt sau '+t.n+' vòng đàm phán.'
-  note('Chốt điều khoản với '+clubName(d));save();discuss(i)
+  if(i===-1)return star111.raised()
+  note('Chốt điều khoản với '+clubName(d));save();back(i)
  }
  // Gọi khi hợp đồng có hiệu lực: trả phí lót tay một lần.
  function paid(d){if(d?.sb)bank(d.sb,'Phí lót tay • '+clubName(d))}
@@ -122,7 +127,7 @@ const deal110=(()=>{
  const withdrawn=d=>d?.t?.s===3
  function validate(p){
   const money=v=>Number.isSafeInteger(v)&&v>0&&v<=1e10
-  const deals=[p.deal,...(p.league?.offers??[])].filter(Boolean)
+  const deals=[p.deal,...(p.league?.offers??[]),p.ap?.r].filter(Boolean)
   for(const d of deals){
    if(d.sb!==undefined&&!money(d.sb)||d.rc!==undefined&&!money(d.rc))throw Error()
    const t=d.t
@@ -131,5 +136,5 @@ const deal110=(()=>{
    if(!t||!Array.isArray(t.o)||t.o.length!==3||!row(t.a)||!row(t.c)||!Number.isInteger(t.p)||t.p<-1||t.p>5||!Number.isInteger(t.n)||t.n<0||t.n>50||![0,1,2,3].includes(t.s)||!Number.isInteger(t.l)||t.l<5||t.l>95||!Array.isArray(t.log)||t.log.length>120||!t.log.every(x=>Array.isArray(x)&&[0,1].includes(x[0])&&typeof x[1]==='string'))throw Error()
   }
  }
- return {open,table,tweak,send,take,paid,extra,withdrawn,validate,limits,judge,start,open0,clauseOf}
+ return {back,get,open,table,tweak,send,take,paid,extra,withdrawn,validate,limits,judge,start,open0,clauseOf}
 })()

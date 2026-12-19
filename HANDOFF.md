@@ -1,4 +1,17 @@
-# Bàn giao FootLife · V0.11.0
+# Bàn giao FootLife · V0.11.1
+
+**V0.11.1** thêm `star111` (`js/11b-stars.js`, nạp sau `11a-negotiation.js`).
+
+- `rows()` chấm điểm mọi cầu thủ trong `seasonData(c).players` của 9 giải: OVR, độ sâu giải (`depth`), điểm trung bình so với 6,5 và đóng góp mỗi trận, hai phần sau nhân `min(1, apps/5)`. Có bộ nhớ tạm theo ngày, vòng, giải và CLB. `me()` trả hạng, hạng trong giải và bậc.
+- `after()` chạy sau `mediaMatch` trong `closeGame`. Khi mô phỏng nhanh (`batch`), chỉ chạy ở vòng giữa mùa và cuối mùa. Hàm cập nhật `g.st` và đăng bài `rank` khi lên bậc. Lời mời được tạo khi đủ điều kiện (xem README) và chưa có lời mời trong năm.
+- `g.ap` (xem đầu tệp) có `s` từ 0 đến 5. `getOffers` trả về đúng một đề nghị "Thỏa thuận giữa mùa" (cố định) khi `leaving()`. Phí đi qua `closeWindow` như mọi thương vụ.
+- `press()` tạo `g.ap.r` (kind `Gia hạn`) và dùng bàn đàm phán với `i = -1`. `deal110` có `get(i)` và `back(i)`. Chốt thì gọi `star111.raised()` (áp vào `g.deal` ngay). Hết kiên nhẫn khi `far` thì gọi `star111.sold()`.
+- Bài báo mới trong `press81.articles`: `rank`, `approach`, `loyal`. Làm căng dùng bài `scandal`.
+- `star111.validate` kiểm tra `g.st` và `g.ap`. `deal110.validate` kiểm tra thêm `g.ap.r`. Khóa lưu `FL111-*`, tệp xuất version 111.
+- Hai bài `test_star111_*`.
+
+## V0.11.0
+
 
 **V0.11.0** thêm bàn đàm phán `deal110` (`js/11a-negotiation.js`, nạp sau `11-transfers.js`).
 
@@ -176,6 +189,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `10-national-team.js` | Đội tuyển Việt Nam và World Cup |
 | `11-transfers.js` | Chuyển nhượng toàn cầu và học viện |
 | `11a-negotiation.js` | Bàn đàm phán hợp đồng `deal110` (đề nghị ngược, kiên nhẫn, phí lót tay, điều khoản giải phóng) |
+| `11b-stars.js` | Xếp hạng cầu thủ thế giới và lời mời giữa mùa `star111` |
 | `12-honours.js` | Quả bóng vàng, Chiếc giày vàng, di sản |
 | `13-medical.js` | Chấn thương, thẻ phạt, vắng mặt |
 | `14-coaching.js` | HLV, sơ đồ và chiến thuật |
@@ -241,11 +255,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.11.0 |
+| Thành phần | V0.11.1 |
 |---|---|
-| Khóa trình duyệt | `FL110-0` đến `FL110-4`, ô đang chọn là `FL110-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL110, sau đó FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":110,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL111-0` đến `FL111-4`, ô đang chọn là `FL111-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL111, sau đó FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":111,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
