@@ -1,0 +1,60 @@
+# FootLife · Football Life V0.7.1
+
+Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
+
+**Tiếp tục phát triển** → [Đọc tài liệu bàn giao](HANDOFF.md) để xem kiến trúc, định dạng bản lưu, cách kiểm tra và đề xuất cho V0.7.2.
+
+## Chơi trên máy
+
+Từ thư mục gốc của repo, chạy máy chủ tĩnh bằng Python 3.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Mở [http://127.0.0.1:8000/](http://127.0.0.1:8000/) trong trình duyệt. Dùng Ctrl+C để dừng máy chủ. Toàn bộ HTML, CSS, JavaScript và đồ họa SVG nằm trong [index.html](index.html). Có thể chép riêng tệp này lên một máy chủ tĩnh. Game không cần bước build, backend hay tài khoản.
+
+## Thử nhanh một trận cúp
+
+1. Tạo cầu thủ, chọn **Chọn 1 trong 9 giải chuyên nghiệp** → **Premier League** → **Manchester United**. CLB này có suất Champions League ở mùa khởi đầu.
+2. Mở **Cúp** → **Đến trận cúp kế tiếp**. Sau khi xác nhận, máy mô phỏng các trận quốc gia xen giữa và dừng trước trận cúp. Trận đầu có thể là FA Cup tùy kết quả bốc thăm.
+3. Chọn **Thi đấu** để tự xử lý các tình huống. Xem **Cúp** → **Champions League** để theo dõi bảng điểm, lịch, nhánh đấu và thống kê.
+4. Nếu muốn đá ở Việt Nam, chọn **V.League** → **Cần Thơ FC** để tranh Cúp Quốc gia.
+
+## Nội dung hiện có
+
+- 9 giải vô địch quốc gia, 164 CLB, 3.936 cầu thủ mô phỏng và 9 cúp quốc gia.
+- Champions League 36 đội, vòng phân hạng, play-off, đấu hai lượt, chung kết, hiệp phụ và luân lưu.
+- Hợp đồng, chuyển nhượng, tập luyện, thu nhập, tài sản, truyền thông, tài trợ, gia đình và quan hệ với đồng đội.
+
+Đội hình, lịch, cách phân suất và tài chính được mô phỏng theo luật trong game. Mục **Thể thức & tiền thưởng** giải thích từng giải cúp.
+
+## Giữ sự nghiệp khi đổi máy hoặc địa chỉ chơi
+
+Game tự lưu vào 5 ô trong `localStorage` của trình duyệt. Mỗi tổ hợp giao thức, tên miền và cổng có vùng lưu riêng. Vì vậy, khi đổi từ bản xem trước sang localhost, các ô có thể trông như đang trống.
+
+1. Ở địa chỉ cũ, mở **Bản lưu** → **Xuất bản lưu hiện tại** và giữ tệp JSON.
+2. Ở địa chỉ mới, chọn **Bản lưu** → **Nhập bản lưu từ tệp** rồi chọn một ô trống.
+3. Kiểm tra tên cầu thủ, CLB và ngày trong game trước khi xóa bản sao. Lặp lại cho từng sự nghiệp muốn giữ.
+
+Chỉ nhập tệp từ nguồn tin cậy. Repo chứa mã game và kiểm thử. Bản lưu của người chơi nằm trên thiết bị của họ.
+
+## Kiểm thử cho người phát triển
+
+Dùng Python 3.10 trở lên và Chromium. Các lệnh sau dùng shell trên Linux hoặc macOS.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+python -m playwright install chromium
+python -m unittest discover -s tests -v
+```
+
+Nếu đã có Chromium hệ thống, có thể bỏ qua bước tải trình duyệt và chỉ đường dẫn thực thi khi chạy.
+
+```sh
+CHROMIUM_PATH=/usr/bin/chromium python -m unittest discover -s tests -v
+```
+
+Bộ kiểm thử mở trình duyệt biệt lập và phục vụ trực tiếp `index.html` bằng Playwright. Không cần khởi động máy chủ trước.
