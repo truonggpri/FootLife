@@ -56,11 +56,12 @@ function planTransfers(year,signing=null){
   }
  }
  if(signing&&pro()){
-  const from=cupId(),to=signing.country*100+signing.id
+  // V0.11.3: khi đang mượn, cầu thủ thuộc CLB chủ quản (trừ khi trở về).
+  const owner=loan113.owner(),to=signing.country*100+signing.id,ret=!!g.deal.parent&&to===owner,from=ret?cupId():owner
   if(from!==to){
    const fee=Math.min(funds[to],Math.max(0,Math.round(signing.fee||0)))
    funds[to]-=fee;funds[from]+=fee
-   const kind=signing.parent?'loan':g.deal.parent?'return':fee?'transfer':'free'
+   const kind=signing.parent?'loan':ret?'return':fee?'transfer':'free'
    moves.push([0,null,from,to,fee,kind])
   }
  }
@@ -126,7 +127,7 @@ function marketNews(){
  if(top)article('Chuyển nhượng',cupName(top[3])+' chi '+pounds(top[4])+' cho '+transferName(top[0]),cupName(top[2])+' hoàn tất thương vụ. '+w.moves.length+' giao dịch trong kỳ, '+w.retired.length+' cầu thủ trẻ được đôn lên.')
 }
 const transferName=id=>id?identity(id,yearNo()).name:g.name
-const dealKinds={winter:'Kỳ chuyển nhượng mùa đông',loan:'Cho mượn',return:'Trở về CLB chủ quản',transfer:'Chuyển nhượng',free:'Chuyển nhượng tự do'}
+const dealKinds={winter:'Kỳ chuyển nhượng mùa đông',wloan:'Cho mượn ở kỳ đông',recall:'Gọi về ở kỳ đông',loan:'Cho mượn',return:'Trở về CLB chủ quản',transfer:'Chuyển nhượng',free:'Chuyển nhượng tự do'}
 function transferRow([id,other,from,to,fee,kind],year){
  const active=findPlayer(id)
  const label=esc(transferName(id))

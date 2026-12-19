@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.11.2
+# FootLife · Football Life V0.11.3
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,29 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 31 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 32 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Cho mượn V0.11.3
+
+- **Kỳ hè**: khi hợp đồng còn từ 2 mùa, có 3 lời mượn một mùa từ các CLB vừa sức, trong nhiều giải. Mỗi lời có điều khoản riêng:
+  - CLB mượn trả 100%, 75% hoặc 50% lương.
+  - Cam kết đá chính 70%, 50% hoặc không cam kết.
+  - Phí mượn.
+  - Điều khoản mua đứt.
+  - Quyền gọi về ở kỳ đông.
+- **Lương và thưởng**: lương giữ nguyên theo hợp đồng gốc, thưởng tính theo CLB mượn.
+- **Cam kết đá chính**: HLV CLB mượn phải cho bạn đá chính khi tỷ lệ đá chính thấp hơn mức cam kết, kể cả khi bạn chưa đủ niềm tin.
+- **Không đá với CLB chủ quản**: các trận gặp CLB chủ quản (giải quốc gia và cúp) được ghi là vắng mặt theo điều khoản.
+- **Cho mượn nửa mùa**: ở kỳ đông, nếu bạn đá chính dưới 40% số vòng, CLB chủ quản đề xuất 2 nơi mượn đến hết mùa. Bạn chuyển ngay như kỳ đông V0.11.2.
+- **Báo cáo cho mượn** (mục Hợp đồng): số trận, số lần đá chính, điểm và đánh giá của CLB chủ quản. Giữa mùa có bài báo cáo.
+- **Gọi về sớm**: nếu hợp đồng có điều khoản gọi về, CLB chủ quản đồng ý khi bạn đá tốt (từ 7 điểm) hoặc khi CLB mượn không giữ cam kết.
+- **Hết hạn mượn**: có 3 hướng.
+  - Trở về: điểm trung bình từ 7,2 được nâng vai trò, từ 7,5 được tăng 15% lương.
+  - Mua đứt: CLB mượn kích hoạt điều khoản nếu bạn đá tốt (từ 6,8 điểm).
+  - Mượn thêm một mùa: khi còn 23 tuổi trở xuống.
+- Lịch sử chuyển nhượng ghi "Cho mượn ở kỳ đông" và "Gọi về ở kỳ đông".
 
 ## Kỳ chuyển nhượng mùa đông V0.11.2
 
