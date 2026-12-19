@@ -1,4 +1,16 @@
-# Bàn giao FootLife · V0.8.4
+# Bàn giao FootLife · V0.9.0
+
+**V0.9.0** nâng lõi mô phỏng trận đấu trong `js/16-match-engine.js`. Trận mới có `track.v = 9`. Track không có `v` (trận dở từ bản cũ) vẫn đi đường V0.7.8, báo cáo cũ không có `v`.
+
+- `start()` thêm `{v,seed,mo,mh,goals,ob,obn,yc,ex,used,cx,home,st0,dr,tn,sq}`. `sq` = [10 đồng đội, 11 đối thủ], mỗi người là `[tên, vị trí]`, lấy từ `playerInfo`, `rosterName` hoặc tên tạo bằng `invent()` theo quốc tịch.
+- `advance()` chuyển sang `advance9` cho v9. Mỗi phút: `nudge` thế trận (nguội 10%, derby 6%, sân nhà ±0,8, đội bị dẫn từ phút 75 ±3), lưu `mh` mỗi 5 phút, kiểm soát bóng cộng `mo·0,22`, đóng góp không bóng ±5 vào `ob` (giới hạn ±80). Bàn thắng gọi `goalLine` với tên từ `scorer()`.
+- `situation(a)` trả các thẻ ngữ cảnh: `chain`, `chasing`, `protecting`, `tired`, `ontop`, `pressed`, `early`, `derby`. `options()` dùng chúng để đổi câu dẫn và tỷ lệ, thêm `rates[3]` và `special` cho động tác ★ (`touchBall(3)`).
+- Pha theo lịch dùng `s.deck[a.i - số pha chuỗi trước đó]`, nên ép `track.deck` trong kiểm thử vẫn đúng. Pha chuỗi chèn vào `a.times` ngay sau pha hiện tại, cùng phút, chỉ số lưu trong `s.cx` (tối đa 3). Lá bài của pha chuỗi chọn theo `seeded` nên tải lại vẫn ra cùng tình huống.
+- `stamina(a)` tính lại từ `st0`, `dr`, phút đã đá và `ex`, không cộng dồn. `fatigue(a)` dùng nó cho v9.
+- Thẻ trong trận gọi `recordCard(contest(), 0|1|2)`. Thẻ đỏ đặt `a.off` và `a.sentOff`. `controls()` tự bỏ qua các pha còn lại. `matchIncidents` (`13-medical.js`) bỏ thẻ phút 90 nếu trận v9 đã có thẻ, nếu không thì giảm một nửa xác suất.
+- `grade()` cộng `ob/100`. `finish()` lưu `v, goals, mh, ob, obn, st, off` vào báo cáo. `pulse(a)` vẽ thanh thế trận và thể lực, dùng ở bảng điều khiển và `#mo90` trong Trực tiếp 2D.
+- `validate` gọi `check9` cho trận đang đá và báo cáo v9: phạm vi `mo`, `seed`, `sq`, `cx` tăng dần, `goals` khớp đội, lịch `times` khớp pha chuỗi. Khóa lưu `FL90-*`, tệp xuất có `version: 90`.
+- Năm bài `test_match90_*` kiểm tra tên đội hình và người ghi bàn, thế trận nguội dần và ảnh hưởng tỷ lệ, thể lực, ngữ cảnh đang thua/đang dẫn, đóng góp không bóng, động tác ★ và chuỗi pha khi tải lại, thẻ vàng thứ hai và bỏ qua pha khi bị đuổi, nhập JSON hỏng và trận dở từ V0.8.4.
 
 **V0.8.4** nối dư luận, mạng xã hội và quan hệ vào lối chơi trong module `fx84` (`js/15a-consequences.js`).
 
@@ -157,11 +169,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.8.0 |
+| Thành phần | V0.9.0 |
 |---|---|
-| Khóa trình duyệt | `FL80-0` đến `FL80-4`, ô đang chọn là `FL80-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL80, sau đó FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":80,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL90-0` đến `FL90-4`, ô đang chọn là `FL90-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL90, sau đó FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":90,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
@@ -169,7 +181,7 @@ Khi đổi phiên bản, kiểm tra đồng thời tiêu đề, hướng dẫn, 
 
 ## Xác minh trước khi phát hành
 
-[tests/test_game.py](tests/test_game.py) dùng Chromium trong ngữ cảnh riêng. 71 kiểm thử bao gồm thao tác trên giao diện điện thoại, tải lại giữa trận cúp, mô phỏng cấu trúc ô FL70 thiếu cúp, tải lại giữa loạt luân lưu, vòng xuất/nhập JSON và kết mùa ở 9 giải. Phần tuyển kiểm tra FL71, vắng mặt, tải giữa trận, lịch CLB, nhập JSON sai đối thủ, luân lưu và chuyển mùa sau World Cup. Các kiểm thử chuyển nhượng bao gồm lên chuyên nghiệp từ U17 qua 4 kỳ hè, ngân sách, đội hình, liên hệ, danh sách theo dõi, giải nghệ, yêu cầu hợp đồng, FL72 và JSON chứa ID trùng. Phần giải thưởng kiểm tra nâng cấp FL73, bảng tạm, điều kiện số trận, hòa điểm, cú đúp, chuyển CLB, giải nghệ, thời điểm chốt sau World Cup và từ chối tệp sai điểm. Phần y tế kiểm tra FL74, hồi phục, tái phát, tiền lương, thẻ và án phạt từng giải, thống kê khi vắng, nghỉ chung kết World Cup và JSON sai ngày. Phần HLV kiểm tra FL75, sơ đồ và thống kê, đổi chiến thuật khi tải lại, tổng tỷ số, đề xuất, án phạt và từ chối sơ đồ sai. Một số kịch bản cần ra sân đúng vòng dùng `no_incidents()` để loại yếu tố ngẫu nhiên. Kịch bản FL70 dùng dữ liệu tổng hợp, kịch bản luân lưu chủ động tạo tỷ số hòa. Chúng không dùng dữ liệu người chơi.
+[tests/test_game.py](tests/test_game.py) dùng Chromium trong ngữ cảnh riêng. 76 kiểm thử bao gồm thao tác trên giao diện điện thoại, tải lại giữa trận cúp, mô phỏng cấu trúc ô FL70 thiếu cúp, tải lại giữa loạt luân lưu, vòng xuất/nhập JSON và kết mùa ở 9 giải. Phần tuyển kiểm tra FL71, vắng mặt, tải giữa trận, lịch CLB, nhập JSON sai đối thủ, luân lưu và chuyển mùa sau World Cup. Các kiểm thử chuyển nhượng bao gồm lên chuyên nghiệp từ U17 qua 4 kỳ hè, ngân sách, đội hình, liên hệ, danh sách theo dõi, giải nghệ, yêu cầu hợp đồng, FL72 và JSON chứa ID trùng. Phần giải thưởng kiểm tra nâng cấp FL73, bảng tạm, điều kiện số trận, hòa điểm, cú đúp, chuyển CLB, giải nghệ, thời điểm chốt sau World Cup và từ chối tệp sai điểm. Phần y tế kiểm tra FL74, hồi phục, tái phát, tiền lương, thẻ và án phạt từng giải, thống kê khi vắng, nghỉ chung kết World Cup và JSON sai ngày. Phần HLV kiểm tra FL75, sơ đồ và thống kê, đổi chiến thuật khi tải lại, tổng tỷ số, đề xuất, án phạt và từ chối sơ đồ sai. Một số kịch bản cần ra sân đúng vòng dùng `no_incidents()` để loại yếu tố ngẫu nhiên. Kịch bản FL70 dùng dữ liệu tổng hợp, kịch bản luân lưu chủ động tạo tỷ số hòa. Chúng không dùng dữ liệu người chơi.
 
 Các bước kiểm tra tay nên bổ sung khi thay đổi luồng liên quan:
 

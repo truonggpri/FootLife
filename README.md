@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.8.4
+# FootLife · Football Life V0.9.0
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -29,11 +29,25 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | Đường dẫn | Nội dung |
 |---|---|
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
-| `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động) |
+| `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
 | `js/` | 25 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Trận đấu V0.9.0
+
+Mỗi trận giờ là một trận bóng có người thật và có diễn biến, không còn là chuỗi pha rời rạc.
+
+- **Cầu thủ có tên**: đồng đội lấy từ đội hình xuất phát của CLB (học viện dùng tên bạn cùng lứa), đối thủ là đội hình đội khách. Trận tuyển đặt tên theo quốc tịch. Bàn thắng ghi rõ người ghi bàn và kiến tạo, ví dụ `67′ • ⚽ Nguyễn Văn A ghi bàn cho Hà Nội (kiến tạo: Trần B) • 1 – 0`. Báo cáo trận có mục **BÀN THẮNG**.
+- **Thế trận** (−60 đến 60): bàn thắng, cơ hội và các pha của bạn đẩy thế trận về một phía. Thế trận nguội dần mỗi phút, sân nhà kéo nhẹ về đội chủ nhà, đội bị dẫn từ phút 75 dồn lên. Đội đang ép có nhiều bóng và nhiều cơ hội hơn, nhưng đội dẫn bàn bị ép lại có phản công nguy hiểm hơn. Cứ 12 điểm thế trận cộng hoặc trừ 1% vào mọi lựa chọn của bạn. Báo cáo trận có biểu đồ **Thế trận** theo từng 5 phút.
+- **Tình huống theo ngữ cảnh**: câu dẫn thay đổi khi đang thua cuối trận (lựa chọn liều +5%, an toàn −5%), đang dẫn (ngược lại), đuối sức, đội đang ép hoặc bị ép, đầu trận và trận derby.
+- **Chuỗi pha**: rê bóng hoặc tranh chấp thành công có thể mở ra ngay một pha dứt điểm hoặc chuyền quyết định trong cùng phút, tối đa 3 lần mỗi trận.
+- **Thể lực**: bắt đầu từ thể lực ngoài đời, giảm theo phút thi đấu, nhanh hơn khi đội pressing hoặc khi bạn từ 31 tuổi. Mỗi lựa chọn liều tốn thêm 3 điểm. Dưới 60 thì kỹ năng giảm dần.
+- **Động tác đặc biệt** (nút ★): chân không thuận từ 2 sao mở cú dứt điểm bằng chân không thuận, kỹ thuật từ 2 sao mở động tác kỹ thuật khi rê hoặc chuyền. Thành công được thưởng thêm điểm.
+- **Thẻ trong trận**: ở giải chuyên nghiệp, tranh chấp liều thất bại có 35% bị thẻ vàng, 8% trong số đó là thẻ đỏ trực tiếp. Thẻ vàng thứ hai là thẻ đỏ. Bị đuổi thì các pha còn lại bị bỏ qua và đội chịu thế trận bất lợi.
+- **Đóng góp không bóng**: chạy chỗ, pressing và lùi về hỗ trợ được tính âm thầm vào điểm cá nhân, tối đa ±0,8.
+- Trận đang đá dở từ bản cũ vẫn chơi tiếp theo luật V0.8.4.
 
 ## Hệ quả V0.8.4
 

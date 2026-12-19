@@ -93,7 +93,10 @@ function matchIncidents(a){
  a.checked=true
  const style=medical().style
  const chance=[.55,1,1.6][style]*[11,15,19,5][g.pos]*(a.start?1:.6)+(a.hard||0)*2
- if(medicalRoll(chance)){
+ // V0.9.0: trận có track.v=9 xử lý thẻ phạt ngay trong pha tranh chấp. Phút 90 chỉ còn lỗi ngoài pha bóng,
+ // xác suất bằng một nửa và chỉ khi bạn chưa nhận thẻ nào trong trận.
+ const nine=a.track?.v===9
+ if(!(nine&&(a.track.yc||a.sentOff))&&medicalRoll(nine?chance/2:chance)){
   const type=medicalRoll(6)?2:medicalRoll(9)?1:0
   a.events.push('90′ • '+recordCard(contest(),type))
   if(type){
