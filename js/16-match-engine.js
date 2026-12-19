@@ -86,7 +86,8 @@ const matchEngine=(()=>{
   try{
    if(nextNT()){
     const m=nextNT()
-    return [without(invent(rng,0,xi)),invent(rng,m.b,formation(1).slice(0,11))]
+    // V0.13.1: đồng đội là cầu thủ Việt Nam thật trong thế giới giả lập.
+    return [nt131.eleven(xi,mine),invent(rng,m.b,formation(1).slice(0,11))]
    }
    const x=nextCup(),other=x?cupOther(x.m):pro()*100+opponent(round())
    const team=(c,t)=>{

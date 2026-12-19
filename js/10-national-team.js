@@ -193,6 +193,7 @@ function closeNT(m){
  const label=ntStage(m),outcome=title?'Vô địch '+cup.name+'!':ntKO(m)?(won?'Giành vé đi tiếp':'Dừng bước'):(won?'Chiến thắng':lost?'Thất bại':'Hòa trận')
  offPitch.result(rating);growth100.learn(a,3)
  Object.assign(m,{x:a.us,y:a.them,rating,start:a.start,hits:a.hits,title})
+ nt131.after()
  L().live=null
  g.h=20;g.e=clamp(g.e-tacticalCost(a)-(a.extra?12:0));g.m=clamp(g.m+(won?12:lost?-12:0))
  if(title){g.trophies++;lifeEvent('Cùng Việt Nam vô địch '+cup.name+'!')}
@@ -284,7 +285,7 @@ function ntHub(){
    '<p>Đạt '+cup.need+' điểm sau 3 trận để dự vòng chung kết '+cup.name+' 8 đội sau mùa giải.'+(y.bracket.length?(ntPoints(y)<cup.need?' Việt Nam bị loại.':y.squad?' Bạn có tên trong danh sách.':y.injured?' Bạn vắng mặt vì chấn thương.':' Bạn không được triệu tập.'):'')+'</p>'+bracket(y)+(y.champ!=null?'<p class=mint>Vô địch '+cup.name+' • '+nations[y.champ]+'</p>':'')
  }
  const cup=ntCups[ntKind(s)]
- wModal('Đội tuyển Việt Nam','<div class="card nt72"><small>★ &nbsp; VIỆT NAM • SỰ NGHIỆP</small><h2>'+caps.length+' trận • '+caps.reduce((n,m)=>n+m.hits,0)+' '+feat+'</h2>'+caps.filter(m=>m.start).length+' đá chính • '+ntTitleText()+'</div>'+action+
+ wModal('Đội tuyển Việt Nam','<div class="card nt72"><small>★ &nbsp; VIỆT NAM • SỰ NGHIỆP</small><h2>'+caps.length+' trận • '+caps.reduce((n,m)=>n+m.hits,0)+' '+feat+'</h2>'+caps.filter(m=>m.start).length+' đá chính • '+ntTitleText()+(g.nt.cap?' • Đội trưởng':'')+'</div>'+action+(g.retired?'':nt131.card())+
  '<p>Phong độ CLB '+(round()?formLevel().toFixed(2):'—')+' / 10. Cần từ 6,70 trong 5 trận gần nhất khi chốt danh sách sau vòng 5, 12, 19, trước AFF Cup và trước vòng chung kết. Lịch 4 mùa: World Cup, AFF Cup, Asian Cup, AFF Cup.</p>'+season(s)+
  ntWindows.map((r,i)=>ntGame(s,i)||g.retired?'':'<div class=log>'+date(ntDay(s,i))+' • '+nations[cup&&s.kind?cup.opp[i]:i+1]+' • Chờ xét tuyển</div>').join('')+
  g.nt.seasons.slice(0,-1).reverse().map(y=>'<details><summary>Mùa '+(2027+Math.floor(y.opening/364))+(ntKind(y)?' • '+ntCups[ntKind(y)].name:'')+'</summary>'+season(y)+'</details>').join(''))
