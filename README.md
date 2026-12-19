@@ -260,18 +260,20 @@ python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 python -m playwright install chromium
-python -m unittest discover -s tests -v
+python -m pytest -q
 ```
+
+`pytest` chạy song song theo số nhân CPU (cấu hình trong `pytest.ini`, cần `pytest-xdist`). Trên máy 4 nhân, cả bộ mất khoảng 35 giây thay vì 70 giây. Khi chỉ chạy một vài bài, thêm `-n 0` để khỏi mở nhiều trình duyệt, ví dụ `python -m pytest -q -n 0 -k match92`. Lệnh cũ `python -m unittest discover -s tests -v` vẫn chạy được, nhưng chạy tuần tự.
 
 Nếu đã có Chromium hệ thống, có thể bỏ qua bước tải trình duyệt và chỉ đường dẫn thực thi khi chạy.
 
 ```sh
-CHROMIUM_PATH=/usr/bin/chromium python -m unittest discover -s tests -v
+CHROMIUM_PATH=/usr/bin/chromium python -m pytest -q
 ```
 
 Bộ kiểm thử mở trình duyệt biệt lập và phục vụ thư mục repo bằng Playwright. Không cần khởi động máy chủ trước. Để chạy cả bộ trên bản một tệp:
 
 ```sh
 python3 tools/build.py
-FOOTLIFE_HTML=dist/footlife.html python -m unittest discover -s tests -v
+FOOTLIFE_HTML=dist/footlife.html python -m pytest -q
 ```
