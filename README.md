@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.7.5
+# FootLife · Football Life V0.7.6
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -13,6 +13,22 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Mở [http://127.0.0.1:8000/](http://127.0.0.1:8000/) trong trình duyệt. Dùng Ctrl+C để dừng máy chủ. Toàn bộ HTML, CSS, JavaScript và đồ họa SVG nằm trong [index.html](index.html). Có thể chép riêng tệp này lên một máy chủ tĩnh. Game không cần bước build, backend hay tài khoản.
+
+## HLV và chiến thuật V0.7.6
+
+Mở **Đội hình → HLV & chiến thuật** hoặc xem kế hoạch trước trận CLB. Chạm vào một trong 11 cầu thủ trên sân để xem hồ sơ. Vòng vàng đánh dấu bạn khi đá chính. Sau trận ra mắt, HLV xét năng lượng, tải vận động, phong độ, vai trò hợp đồng và đối thủ cùng vị trí. Án treo giò và hạn chế y tế được ưu tiên.
+
+| Sơ đồ | Lối chơi | Khi nào có lợi |
+|---|---|---|
+| 4-3-3 | Pressing cao | Gây sức ép lên đội kiểm soát bóng. Tăng nhịp trận đấu và tốn thêm thể lực. |
+| 4-2-3-1 | Kiểm soát bóng | Kéo giãn đội phòng ngự thấp. |
+| 3-5-2 | Phản công | Khai thác khoảng trống khi đối thủ pressing cao. |
+| 4-4-2 | Khối thấp | Hạn chế phản công, giảm số cơ hội của cả hai đội. |
+
+- HLV chọn lối chơi theo sở trường, chênh lệch sức mạnh, sân đấu và kết quả lượt đi. Bạn có thể đề xuất một lần trước mỗi trận đủ điều kiện ra sân. Cần 60 điểm niềm tin hoặc 85 nếu phương án kém hiệu quả hơn trước lối chơi của đối thủ.
+- Ở tình huống đầu tiên từ phút 60, đội đang thua sẽ pressing, đội dẫn sẽ lùi thấp. Trận lượt về tính tổng tỷ số. Quyết định này áp dụng cho cả tự chơi và mô phỏng trận của bạn.
+- Đạt 7,5 điểm hoặc có ít nhất một lần ghi bàn, kiến tạo, cắt bóng hay cứu thua đúng vị trí để nhận thêm 3 điểm niềm tin. Nếu trượt mục tiêu, bạn mất 1 điểm. HLV lưu nhận xét của 8 trận CLB gần nhất bạn ra sân.
+- U17 và đội tuyển giữ cơ chế riêng. Khi nâng cấp giữa mùa, bạn nhận kế hoạch từ trận CLB kế tiếp. Mô phỏng các đội khác chuyển sang hệ thống mới từ mùa sau để bảo toàn kết quả cũ.
 
 ## Y tế và kỷ luật V0.7.5
 
@@ -87,7 +103,7 @@ Game tự lưu vào 5 ô trong `localStorage` của trình duyệt. Mỗi tổ h
 2. Ở địa chỉ mới, chọn **Bản lưu** → **Nhập bản lưu từ tệp** rồi chọn một ô trống.
 3. Kiểm tra tên cầu thủ, CLB và ngày trong game trước khi xóa bản sao. Lặp lại cho từng sự nghiệp muốn giữ.
 
-V0.7.5 đọc được ô lưu và JSON của V0.7.4 cùng các phiên bản trước được liệt kê trong HANDOFF.md. Lịch sử chuyển nhượng bắt đầu từ kỳ hè kế tiếp sau khi nâng cấp. Chỉ nhập tệp từ nguồn tin cậy. Repo chứa mã game và kiểm thử. Bản lưu của người chơi nằm trên thiết bị của họ.
+V0.7.6 đọc được ô lưu và JSON của V0.7.5 cùng các phiên bản trước được liệt kê trong HANDOFF.md. Lịch sử chuyển nhượng bắt đầu từ kỳ hè kế tiếp sau khi nâng cấp. Chỉ nhập tệp từ nguồn tin cậy. Repo chứa mã game và kiểm thử. Bản lưu của người chơi nằm trên thiết bị của họ.
 
 ## Kiểm thử cho người phát triển
 
