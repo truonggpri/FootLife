@@ -30,7 +30,7 @@ function ensureMedical(){
 function absence(day=matchDay()){
  if(!pro()||finished()||L().live||g.retired)return ''
  const ban=banned(contest())
- return hurting(day)?(ban?'Chấn thương và treo giò':'Chấn thương'):ban?'Treo giò':''
+ return hurting(day)?(ban?'Chấn thương và treo giò':'Chấn thương'):ban?'Treo giò':loan113.blocked()
 }
 function canRisk(){
  const p=injury()

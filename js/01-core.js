@@ -146,7 +146,7 @@ function join(){
  g.day=8;morning();seasonMedia('Học viện '+g.city);lifeEvent('Gia nhập U17 '+clubs[L().team]);note('Gia nhập U17 '+clubs[L().team]);render();inbox()
 }
 function morning(){monthly();if(ntSeason()&&ntWindows.includes(round()))syncNT();if(R())tickPeople();maturePosts();if(g.offPitch)offPitch.sync();Object.assign(g,{done:[],h:7,e:clamp(g.e+55+(hasUp(2)?8:0)),m:clamp(g.m+5+(hasUp(0)?2:0)),read:false,reply:''})}
-const round=()=>L().rounds.length,leagueDone=()=>round()===total(),finished=()=>leagueDone()&&!ntPending(),matchDay=()=>nextCup()?.day??ntPending()?.day??leagueDay(),gameDay=()=>finished()||g.day===matchDay(),date=d=>new Date(Date.UTC(2027,6,11+d)).toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',timeZone:'UTC'}),first=()=>L().live?.start??(limitedReturn()||absence()?false:round()===0&&!L().history.length?L().start:g.e>=60&&g.c>=threshold())
+const round=()=>L().rounds.length,leagueDone=()=>round()===total(),finished=()=>leagueDone()&&!ntPending(),matchDay=()=>nextCup()?.day??ntPending()?.day??leagueDay(),gameDay=()=>finished()||g.day===matchDay(),date=d=>new Date(Date.UTC(2027,6,11+d)).toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',timeZone:'UTC'}),first=()=>L().live?.start??(limitedReturn()||absence()?false:round()===0&&!L().history.length?L().start:g.e>=60&&(g.c>=threshold()||loan113.must()))
 function pairs(r){
  if(pro())return schedule(pro(),r)
  let a=[0,1,2,3,4,5]
@@ -259,7 +259,7 @@ function closeGame(){
   if(best)g.reports78[0].star=[best[0],+best[1].toFixed(1)]
  }
  l.live=null;g.c=clamp(g.c+a.trust+(rating>=8?4:-2));if(!pro())g.cash+=reward;g.e=clamp(g.e-tacticalCost(a)+(g.style===2?8:0));g.m=clamp(g.m+(win?12:draw?0:-12));g.h=17;note(text+' • '+rating+'/10')
- let payout=settle(a,rating);mediaMatch(a,rating,text);star111.after();syncNT();if(!finished()){g.day++;morning()}if(batch)return
+ let payout=settle(a,rating);mediaMatch(a,rating,text);star111.after();loan113.after();syncNT();if(!finished()){g.day++;morning()}if(batch)return
  render()
  modal(win?'Chiến thắng!':draw?'Hòa trận':'Thất bại',`<p class=mint>${text}</p>${a.track?matchEngine.link():''}${a.events.map(e=>'<div class=log>'+esc(e)+'</div>').join('')}<p>Điểm cá nhân ${rating}/10 • HLV ${g.c}/100<br>${pro()?"Thực nhận +"+pounds(payout):"Thưởng +"+money(reward)} • Hạng ${rank()}/${clubs.length}<br>Người theo dõi ${change(M().last.swing)}</p><button class=cta onclick="${finished()?'summary()':'standings()'}">${finished()?'Tổng kết mùa giải':'Xem bảng xếp hạng'} →</button>`+choice('Phỏng vấn sau trận','Trả lời câu hỏi của phóng viên','hub(2)'))
 }

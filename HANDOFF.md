@@ -1,4 +1,17 @@
-# Bàn giao FootLife · V0.11.2
+# Bàn giao FootLife · V0.11.3
+
+**V0.11.3** thêm `loan113` (`js/11d-loan.js`, nạp sau `11c-winter.js`).
+
+- `g.deal.parent` là hợp đồng gốc (fixed). `g.deal.ln = {fee, share, min, buy, recall, day, r?}`. Lương lấy theo hợp đồng gốc. Bản lưu cũ có `parent` nhưng không có `ln` vẫn chạy (không cam kết, không mua đứt).
+- `getOffers`: kỳ hè gọi `loan113.summer(d)` (3 lời mượn). Khi đang mượn gọi `loan113.back(d)`, trong đó `[0]` luôn là "Trở về CLB chủ quản". Không có lời giới thiệu của đại diện khi đang mượn. `nextYear` chép `ln`, gọi `loan113.signed` và xóa `L().lo`.
+- `first()` thêm `loan113.must()` (cam kết đá chính). `absence()` thêm `loan113.blocked()`, dùng `missedFixture` để ghi trận vắng mặt khi gặp CLB chủ quản.
+- `winter112.move` tách thành `shift(t)` để dùng chung. `loan113.out(i)` (cho mượn nửa mùa, kind `wloan`) và `loan113.home()` (gọi về, kind `recall`) đều đi qua `shift`. `transferData().winter` có thêm phần tử thứ 5 là loại.
+- `planTransfers`: khi đang mượn, bên bán là CLB chủ quản (`loan113.owner()`), trừ trường hợp trở về.
+- `L().lo = {day, offers:[{c, id, role, ln}]}` giữ 2 lời mượn nửa mùa. `loan113.validate` kiểm tra `ln`, `parent` và `lo`. Khóa lưu `FL113-*`, tệp xuất version 113.
+- Hai bài `test_loan113_*`.
+
+## V0.11.2
+
 
 **V0.11.2** thêm `winter112` (`js/11c-winter.js`, nạp sau `11b-stars.js`). Đây là bản sửa lõi mùa giải, các điểm dưới đây cần giữ khi sửa.
 
@@ -205,6 +218,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `11a-negotiation.js` | Bàn đàm phán hợp đồng `deal110` (đề nghị ngược, kiên nhẫn, phí lót tay, điều khoản giải phóng) |
 | `11b-stars.js` | Xếp hạng cầu thủ thế giới và lời mời giữa mùa `star111` |
 | `11c-winter.js` | Kỳ chuyển nhượng mùa đông `winter112` (chuyển giữa mùa, suất đóng băng, cup-tied) |
+| `11d-loan.js` | Cho mượn `loan113` (điều khoản, cam kết đá chính, gọi về, mua đứt) |
 | `12-honours.js` | Quả bóng vàng, Chiếc giày vàng, di sản |
 | `13-medical.js` | Chấn thương, thẻ phạt, vắng mặt |
 | `14-coaching.js` | HLV, sơ đồ và chiến thuật |
@@ -270,11 +284,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.11.2 |
+| Thành phần | V0.11.3 |
 |---|---|
-| Khóa trình duyệt | `FL112-0` đến `FL112-4`, ô đang chọn là `FL112-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL112, sau đó FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":112,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL113-0` đến `FL113-4`, ô đang chọn là `FL113-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL113, sau đó FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":113,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
