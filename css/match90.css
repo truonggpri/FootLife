@@ -7,3 +7,12 @@
 .bar90 i{position:absolute;top:0;bottom:0;background:#4affa9;border-radius:6px}
 .bar90 i.them90{background:#ff9b74}
 .chart90{width:100%;height:auto;display:block;margin:6px 0;border-radius:8px}
+
+/* V0.9.1 • Chỉ đạo cá nhân và xin rời sân */
+.ord91{margin:8px 0;display:grid;gap:6px}
+.ord91 small{opacity:.8}
+.ord91 .row{gap:6px}
+.ord91 .row button{flex:1;min-height:40px;padding:6px 4px;font-size:13px;border-radius:10px}
+.ord91 [aria-pressed=true]{background:#50ecc2;color:#062437}
+.ord91 button:disabled{opacity:.45}
+.ord91 .leave91{min-height:40px;border-radius:10px;background:#ff9b7426;color:inherit}

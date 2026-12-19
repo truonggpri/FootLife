@@ -2,6 +2,8 @@
 // V0.9.0 • Trận mới có track.v=9: cầu thủ có tên, thế trận (mo), thể lực, tình huống theo bối cảnh,
 // chuỗi pha, thẻ phạt trong trận và điểm đóng góp không bóng. Trận cũ (không có v) giữ nguyên cách tính V0.7.8.
 // Mọi lựa chọn ngẫu nhiên của tình huống đều lấy từ seed + số pha, nên tải lại hay mở lại không làm đổi tình huống.
+// V0.9.1 • Chỉ đạo trong trận: vai trò cá nhân (role, rl, rx), nói chuyện giờ nghỉ (ht) và thay người (out).
+// Các trường này không bắt buộc: trận V0.9.0 đang đá dở thiếu chúng vẫn chạy với giá trị mặc định.
 const matchEngine=(()=>{
  const kinds={finish:'Dứt điểm',pass:'Chuyền bóng',dribble:'Rê bóng',duel:'Tranh chấp',save:'Cứu thua'}
  // Prompt, two approaches, action, pitch coordinates, chance quality (%).
@@ -54,6 +56,13 @@ const matchEngine=(()=>{
   3:[['Haruto','Sota','Yuma','Riku','Kaito','Ren','Hinata','Sora','Daiki','Kenta'],['Tanaka','Sato','Suzuki','Takahashi','Watanabe','Yamamoto','Nakamura','Kobayashi','Kato','Yamada']],
   4:[['Min-jun','Seo-jun','Do-yun','Ha-jun','Ji-ho','Joon-young','Sung-min','Tae-hyun','Woo-jin','Hyun-woo'],['Kim','Lee','Park','Choi','Jung','Kang','Cho','Yoon','Jang','Lim']]}
  const nationSet={0:9,5:6,6:5,7:2,8:1,9:2,10:4,11:6}
+ // V0.9.1: vai trò cá nhân, nói chuyện giờ nghỉ.
+ const roles=['Giữ vị trí','Dâng cao','Pressing']
+ const roleNote=['An toàn hơn khi chọn cách chắc chắn','Pha liều dễ thành công hơn, trận đấu mở hơn, tốn sức','Cướp bóng sớm, đẩy thế trận lên, tốn sức nhất, dễ nhận thẻ']
+ const role=s=>s.role??0
+ // ht: 0 không phát biểu, 1 động viên, 2 đòi hỏi và cả đội hưởng ứng, 3 đòi hỏi nhưng đồng đội phật ý, 4 im lặng hồi sức.
+ const talks=[['Động viên mọi người','Cả đội bình tĩnh lại, thế trận nhích về phía đội nhà'],['Đòi hỏi cả đội phải hơn thế','Cú hích lớn nếu mọi người nghe bạn, phản tác dụng nếu không'],['Im lặng, tập trung hồi sức','Hồi 8 điểm thể lực cho bản thân']]
+ const talkText=['Không phát biểu','Động viên mọi người','Đòi hỏi · Cả đội hưởng ứng','Đòi hỏi · Đồng đội phật ý','Im lặng hồi sức']
  const tidy=n=>String(n).replaceAll('_',' ')
  function invent(rng,nation,shape){
   const set=extraNames[nation]||nameSets[nationSet[nation]??9],[a,b]=set,vn=set===nameSets[9]
@@ -100,8 +109,8 @@ const matchEngine=(()=>{
  function stamina(a){
   const s=a.track
   if(!v9(a))return 100
-  const on=a.start?0:60,played=Math.max(0,Math.min(s.minute,a.extra?120:90)-on)
-  return cap(Math.round(s.st0-s.dr*played/100-s.ex),0,100)
+  const on=a.start?0:60,played=Math.max(0,Math.min(s.out?.[0]??s.minute,a.extra?120:90)-on)
+  return cap(Math.round(s.st0-s.dr*played/100-s.ex-Math.floor((s.rx??0)/10)+(s.ht===4?8:0)),0,100)
  }
  const fatigue=a=>v9(a)?Math.max(0,Math.round((60-stamina(a))/4)):Math.max(0,a.i-2)*2
  const nudge=(s,d)=>{s.mo=cap(Math.round(s.mo+d),-60,60)}
@@ -167,30 +176,42 @@ const matchEngine=(()=>{
    const m=++s.minute,lead=a.us-a.them
    if(m===60){
     adjustPlan(a,m)
-    if(!a.start)a.events.push('60′ • Bạn được tung vào sân.')
+    if(!a.start&&!a.off)a.events.push('60′ • Bạn được tung vào sân.')
    }
    if(m===70){
     s.change=lead>0?-1:1
     a.events.push('70′ • HLV '+(s.change<0?'thêm một hậu vệ để giữ tỷ số.':'tung tiền đạo mới vào sân để tăng sức ép.'))
+    // HLV rút bạn ra khi chơi kém hoặc kiệt sức.
+    if(a.start&&!a.off&&!a.extra){
+     const st=stamina(a)
+     if(grade(a)<5.4||st<20){
+      a.off=true;s.out=[70,1];a.trust-=1
+      a.events.push('70′ • HLV rút '+g.name+' ra nghỉ'+(st<20?' vì đã kiệt sức.':' sau màn trình diễn kém.'))
+     }
+    }
    }
+   const onPitch=!a.off&&(a.start||m>=60),r=role(s)
+   // Vai trò tốn thêm sức (phần mười điểm mỗi phút). Pressing đẩy thế trận lên.
+   if(onPitch&&m<=(a.extra?120:90))s.rx=Math.min(400,(s.rx??0)+[0,1,2][r])
    // Thế trận nguội dần về 0, sân nhà kéo nhẹ về đội chủ nhà, đội bị dẫn cuối trận dồn lên.
-   nudge(s,-s.mo*(s.derby?.06:.1)+s.home*.8+(m>=75&&lead?(lead<0?3:-3):0))
+   nudge(s,-s.mo*(s.derby?.06:.1)+s.home*.8+(m>=75&&lead?(lead<0?3:-3):0)+(onPitch&&r===2?1:0))
    if(m%5===0&&m<=120)s.mh.push(s.mo)
    const p=a.plan,edge=gap+(p?.edge||0)
    const control=style=>style===1?6:style===3?-5:0
    const team=roll(cap(50+(a.sentOff?-10:0)+edge*.62+control(p?.us)-control(p?.them)+s.change*3+s.mo*.22,25,75))?0:1
    s.teams[team].pos++
-   const onPitch=!a.off&&(a.start||m>=60)
    // Đóng góp không bóng: chạy chỗ, pressing, bọc lót, hoặc mắc lỗi khi đuối sức.
    if(onPitch&&m<=(a.extra?120:90)){
     const st=stamina(a),attack=g.pos<2
-    if((team===0)===attack&&roll([5,6,7,3][g.pos])){s.ob+=st<30?-5:5;s.obn+=st<30?0:1}
+    if((team===0)===attack&&roll([5,6,7,3][g.pos]+(r?2:0))){s.ob+=st<30?-5:5;s.obn+=st<30?0:1}
     s.ob=cap(s.ob,-80,80)
    }
    const tempo=tempoBias(p)+(p?.them===0?2:p?.them===3?-2:0)
    const involved=m<=90&&onPitch&&team===(g.pos<2?0:1)
    const push=team===0?s.mo:-s.mo
-   if(!roll(21+tempo+(s.derby?4:0)+s.change*2+push/8-(involved?[12,9,9,12][g.pos]:0)))continue
+   // Dâng cao làm trận đấu mở cho cả hai đội. Hậu vệ giữ vị trí bớt cơ hội cho đối thủ.
+   const exposure=onPitch?(r===1?2:r===0&&g.pos>=2&&team===1?-1:0):0
+   if(!roll(21+tempo+(s.derby?4:0)+s.change*2+push/8+exposure-(involved?[12,9,9,12][g.pos]:0)))continue
    // Phản công: đội đang dẫn bị dồn ép có cơ hội ngon hơn.
    const counter=(team===0?lead>0:lead<0)&&push<-20
    const penalty=roll(1),xg=penalty?76:counter?pick([11,14,19,24]):pick([4,6,8,11,14,19])
@@ -260,6 +281,11 @@ const matchEngine=(()=>{
    if(tags.includes('chasing')){bend(1,5);bend(2,-5)}
    if(tags.includes('protecting')){bend(2,5);bend(1,-5)}
    const mo=Math.round(s.mo/12);[0,1,2].forEach(k=>bend(k,mo))
+   // Vai trò cá nhân.
+   const r=role(s)
+   if(r===1){bend(1,4);bend(0,2)}
+   else if(r===2){if(kind==='duel'||kind==='dribble')bend(1,3)}
+   else bend(2,3)
   }
   // Kỹ năng đặc biệt từ cấp 2: chân không thuận khi dứt điểm, động tác kỹ thuật khi rê hoặc chuyền.
   let special=''
@@ -335,7 +361,7 @@ const matchEngine=(()=>{
    if(k===1)s.ex+=3
    // Thẻ phạt khi tranh chấp mạo hiểm thất bại. Đi qua medicalRoll như mọi sự cố khác.
    if(!ok&&k===1&&(type==='duel'||g.pos>=2&&type!=='pass'&&type!=='save')&&pro()){
-    if(matchCardRoll(35)){
+    if(matchCardRoll(role(s)===2?45:35)){
      const red=s.yc>=1,straight=!red&&rng()<.08
      const text=recordCard(contest(),red?1:straight?2:0)
      msg+=' 🟨 '+text
@@ -356,6 +382,72 @@ const matchEngine=(()=>{
   return msg
  }
  const autoChoice=a=>roll(a.us<a.them?48:22)?1:0
+ // V0.9.1 • Đổi vai trò cá nhân, tối đa 8 lần mỗi trận.
+ function order(a,r){
+  const s=a.track
+  if(!v9(a)||a.off||![0,1,2].includes(r)||r===role(s)||(s.rl??[]).length>=8||s.minute>=(a.extra?120:90))return false
+  s.role=r;(s.rl??=[]).push([s.minute,r])
+  a.events.push(clock(s.minute)+' • Bạn chuyển sang '+roles[r].toLowerCase()+'.')
+  return true
+ }
+ // Xin rời sân khi đã mệt (thể lực dưới 50). HLV đồng ý vui vẻ nếu bạn thật sự kiệt sức.
+ const canLeave=a=>v9(a)&&!a.off&&!a.extra&&(a.start||a.track.minute>=60)&&a.track.minute<90&&stamina(a)<50
+ function leave(a){
+  if(!canLeave(a))return false
+  const s=a.track,st=stamina(a)
+  a.off=true;s.out=[s.minute,0];a.trust+=st<35?1:-1
+  a.events.push(clock(s.minute)+' • '+g.name+' xin rời sân'+(st<35?'. HLV đồng ý vì bạn đã quá mệt.':'. HLV không vui nhưng vẫn thay người.'))
+  return true
+ }
+ // Giờ nghỉ: dừng ở phút 45 cho đến khi bạn chọn cách nói chuyện.
+ const talkDue=a=>v9(a)&&a.track.ht==null&&!a.extra&&!a.sentOff&&a.track.minute===45
+ const voice=()=>cap(Math.round(30+(g.age-18)*2+(captain()?25:0)+(g.c-60)/2+((M()?.rep??40)-40)/4),10,90)
+ function talk(a,k){
+  const s=a.track
+  if(!talkDue(a)||![0,1,2].includes(k))return ''
+  const bond=d=>{for(const p of R()?mates():[])p.bond=clamp(p.bond+d)}
+  let text
+  if(k===0){
+   s.ht=1;nudge(s,a.us<=a.them?6:3);bond(1)
+   text='Bạn động viên mọi người giữ bình tĩnh. Cả đội trở lại sân với tinh thần tốt hơn.'
+  }else if(k===1){
+   const ok=seeded(s.seed+356455)()*100<voice()
+   s.ht=ok?2:3;nudge(s,ok?14:-6);bond(ok?1:-2);a.trust+=ok?2:-1
+   text=ok?'Bạn đập tay vào tủ đồ, đòi hỏi cả đội phải hơn thế. Mọi người gật đầu, đội nhà vào hiệp hai đầy khí thế.':'Bạn lớn tiếng đòi hỏi, nhưng vài đồng đội phật ý. Không khí phòng thay đồ chùng xuống.'
+  }else{
+   s.ht=4
+   text='Bạn ngồi im, uống nước, hít thở sâu và hồi lại sức cho hiệp hai.'
+  }
+  a.events.push('45′ • Giờ nghỉ • '+text)
+  return text
+ }
+ // Nút chỉ đạo: vai trò và xin rời sân. Chế độ live gắn sự kiện bằng data-*, các chế độ khác gọi hàm toàn cục.
+ function orders(a,mode){
+  if(!v9(a)||a.off)return ''
+  const s=a.track,r=role(s),full=(s.rl??[]).length>=8
+  return `<div class=ord91><small>CHỈ ĐẠO CÁ NHÂN · ${esc(roleNote[r])}</small><div class=row>${roles.map((t,k)=>`<button aria-pressed="${k===r}" ${full&&k!==r?'disabled':''} ${mode==='live'?`data-ord="${k}"`:`onclick="matchEngine.setRole(${k})"`}>${t}</button>`).join('')}</div>`+
+   (canLeave(a)?`<button class=leave91 ${mode==='live'?'data-leave="1"':'onclick="matchEngine.askLeave()"'}>Xin rời sân · Thể lực ${stamina(a)}/100</button>`:'')+'</div>'
+ }
+ function talkButtons(mode){
+  return talks.map(([t,note],k)=>choice(t,note+(k===1?' · Tiếng nói của bạn '+voice()+'%':''),mode==='live'?'':'matchEngine.speak('+k+')')).join('')
+ }
+ function halftime(a){
+  modal('45′ • Giờ nghỉ',board(a.us+' – '+a.them)+pulse(a)+'<h3>Phòng thay đồ. Bạn muốn nói gì với cả đội?</h3>'+talkButtons())
+ }
+ // Lệnh từ giao diện Thi đấu.
+ function setRole(r){const a=L()?.live;if(a&&order(a,r)){save();fixture()}}
+ function askLeave(){
+  const a=L()?.live
+  if(!a||!canLeave(a))return
+  modal('Xin rời sân?','<p>Thể lực của bạn còn '+stamina(a)+'/100. Bạn sẽ không xử lý các pha còn lại. Rời sân khi kiệt sức giúp giảm nguy cơ chấn thương sau trận.</p>'+choice('Xin thay người','Rời sân ngay','matchEngine.leaveNow()')+choice('Đá tiếp','Quay lại trận đấu','fixture()'))
+ }
+ function leaveNow(){const a=L()?.live;if(a&&leave(a)){save();fixture()}}
+ function speak(k){
+  const a=L()?.live,text=a&&talk(a,k)
+  if(!text)return
+  save()
+  modal('45′ • Giờ nghỉ',board(a.us+' – '+a.them)+'<div class=hero78><small>PHÒNG THAY ĐỒ</small><p>'+esc(text)+'</p></div>'+pulse(a)+'<button class=cta onclick="fixture()">Vào hiệp hai →</button>')
+ }
  function quick(a){
   while(a.i<a.times.length){
    advance(a,a.times[a.i])
@@ -375,8 +467,10 @@ const matchEngine=(()=>{
   const s=a.track
   if(!v9(a))return ''
   const w=Math.abs(s.mo)*5/6,st=stamina(a)
+  // Cảnh báo trước khi HLV rút người ở phút 70.
+  const warn=a.start&&!a.off&&!a.extra&&s.minute>=55&&s.minute<70&&(grade(a)<5.6||st<26)?'<small class=warm>⚠ HLV đang cho người khởi động</small>':''
   return `<div class=mo90><div class=row><small>${esc(s.tn[1])}</small><small>THẾ TRẬN</small><small>${esc(s.tn[0])}</small></div><div class=bar90><i style="left:${s.mo<0?50-w:50}%;width:${w}%" class="${s.mo<0?'them90':''}"></i></div>
-   <div class=row><small>Thể lực ${st}/100${st<40?' • Đuối sức':''}</small><small>${s.yc?'🟨 Đã có thẻ vàng':''}${a.off?' Đã rời sân':''}</small></div></div>`
+   <div class=row><small>Thể lực ${st}/100${st<40?' • Đuối sức':''}</small><small>${s.yc?'🟨 Đã có thẻ vàng':''}${a.off?' Đã rời sân':''}</small></div>${warn}</div>`
  }
  function buttons(o,mode){
   return (o.annoyed?'<small class=warm>Đối thủ khiêu khích • Giảm 5 điểm kỹ năng ở pha này.</small>':'')+
@@ -384,6 +478,9 @@ const matchEngine=(()=>{
    (o.special?choice('★ '+o.special,o.rates[3]+'% thành công · Thưởng thêm điểm khi thành công',mode==='live'?'':'touchBall(3)'):'')
  }
  function controls(a){
+  const t=a.track
+  // V0.9.1: dừng ở giờ nghỉ nếu pha tiếp theo thuộc hiệp hai.
+  if(v9(a)&&t.ht==null&&!a.extra&&!a.sentOff&&t.minute<=45&&(a.times[a.i]??90)>45){advance(a,45);save();return halftime(a)}
   advance(a,a.times[a.i])
   if(v9(a)&&a.off){while(a.i<a.times.length){advance(a,a.times[a.i]);play(a,0)}save();return fixture()}
   save()
@@ -393,7 +490,7 @@ const matchEngine=(()=>{
   modal(clock(m)+' • Pha '+(a.i+1)+'/'+a.times.length,
    board(a.us+' – '+a.them)+
    `<div class=row><small>${s.derby?'DERBY · ':''}${a.plan?systems[a.plan.us]:positions[g.pos]}</small><b class=mint>${grade(a).toFixed(1)} / 10</b></div>`+
-   msgs.map(t=>'<div class=log>'+esc(t)+'</div>').join('')+pulse(a)+
+   msgs.map(t=>'<div class=log>'+esc(t)+'</div>').join('')+pulse(a)+orders(a)+
    broadcast.field()+'<h3>'+o.prompt+'</h3>'+buttons(o)+
    '<details><summary>Thống kê trực tiếp</summary>'+metrics(s)+'</details>')
   broadcast.clip(a,{setup:true,action:o,side:g.pos>=2?1:0})
@@ -434,7 +531,7 @@ const matchEngine=(()=>{
   const reports=g.reports78??=[]
   reports.unshift({day:g.day,competition,us,them,score:[a.us,a.them],pk,rating,adjustment,star:star(a,rating,us,them),
    teams:s.teams,plays:s.plays,events:a.events,extra:!!a.extra,derby:s.derby,
-   ...(v9(a)?{v:9,goals:s.goals,mh:s.mh,ob:s.ob,obn:s.obn,st:stamina(a),off:!!a.sentOff}:{})})
+   ...(v9(a)?{v:9,goals:s.goals,mh:s.mh,ob:s.ob,obn:s.obn,st:stamina(a),off:!!a.sentOff,rl:s.rl??[],ht:s.ht??0,out:s.out??null}:{})})
   reports.length=Math.min(reports.length,5)
   return rating
  }
@@ -467,7 +564,7 @@ const matchEngine=(()=>{
    <small>HLV · ${coach}</small><p class=tag>CÁC PHA BẠN XỬ LÝ</p>${stats}
    <h3>Bản đồ nhiệt</h3>${map(r)}<small>Vị trí các pha bạn xử lý · Tấn công →</small>
    <h3>Điểm từng pha</h3>${r.plays.map(p=>`<div class=log><div class=row><b>${clock(p.minute)} · ${esc(p.label)}</b><b class="${p.delta>=0?'mint':'warm'}">${change(p.delta)}</b></div>${esc(p.msg)}</div>`).join('')}
-   ${r.v===9?`<div class="row log">Đóng góp không bóng · ${r.obn} pha<b>${change(+(r.ob/100).toFixed(2))}</b></div><div class="row log">Thể lực cuối trận<b>${r.st}/100</b></div>`:''}
+   ${r.v===9?`<div class="row log">Đóng góp không bóng · ${r.obn} pha<b>${change(+(r.ob/100).toFixed(2))}</b></div><div class="row log">Thể lực cuối trận<b>${r.st}/100</b></div>`+directions(r):''}
    <div class="row log">Điều chỉnh cuối trận<b>${change(r.adjustment)}</b></div>
    <small>Điểm khởi đầu 6,1. Kết quả trận đấu, giữ sạch lưới và thẻ đỏ ảnh hưởng đến điểm cuối. Điểm được làm tròn và giới hạn từ 4 đến 10.</small>
    <details><summary>Diễn biến trận đấu</summary>${r.events.map(t=>'<div class=log>'+esc(t)+'</div>').join('')}</details>
@@ -476,6 +573,13 @@ const matchEngine=(()=>{
  function scorers(r){
   if(!r.goals.length)return ''
   return '<p class=tag>BÀN THẮNG</p>'+r.goals.map(([m,t,n,h])=>'<div class="log row"><span>'+clock(m)+' · ⚽ '+esc(n)+(h?' <small>(kiến tạo: '+esc(h)+')</small>':'')+'</span><small>'+esc(t?r.them:r.us)+'</small></div>').join('')
+ }
+ // V0.9.1: chỉ đạo cá nhân, giờ nghỉ và thay người trong báo cáo.
+ function directions(r){
+  if(!r.rl)return ''
+  const path=[roles[0],...r.rl.map(([m,k])=>roles[k]+' '+clock(m))].join(' → ')
+  return `<div class="row log">Chỉ đạo cá nhân<b>${esc(path)}</b></div><div class="row log">Giờ nghỉ<b>${talkText[r.ht]}</b></div>`+
+   (r.out?`<div class="row log">Rời sân<b>${clock(r.out[0])} · ${r.out[1]?'HLV rút ra':'Bạn xin ra'}</b></div>`:'')
  }
  // Biểu đồ thế trận theo từng 5 phút.
  function moChart(r){
@@ -503,6 +607,12 @@ const matchEngine=(()=>{
     ||!num(s.st0,100)||!num(s.dr,100)||!list(s.tn,2)||s.tn.length!==2||!s.tn.every(str)
     ||!list(s.sq,2)||s.sq.length!==2||s.sq[0].length!==10||s.sq[1].length!==11||!s.sq.every(t=>t.every(x=>list(x,2)&&str(x[0])&&num(x[1],3)))))throw Error()
   }
+  // Trường riêng của V0.9.1, đều không bắt buộc để nhận trận và báo cáo V0.9.0.
+  function check91(s){
+   if(s.role!==undefined&&!int(s.role,0,2)||s.rx!==undefined&&!num(s.rx,400)||s.ht!=null&&!int(s.ht,0,4)
+    ||s.rl!==undefined&&(!list(s.rl,8)||!s.rl.every((x,j)=>list(x,2)&&x.length===2&&num(x[0],120)&&int(x[1],0,2)&&(!j||x[0]>=s.rl[j-1][0]&&x[1]!==s.rl[j-1][1])))
+    ||s.out!=null&&(!list(s.out,2)||s.out.length!==2||!num(s.out[0],90)||!int(s.out[1],0,1)))throw Error()
+  }
   const a=p.league?.live,s=a?.track
   if(a?.live79!=null){
    if(!s||!Array.isArray(a.times)||typeof a.start!=='boolean'||!num(a.i,a.times.length)||
@@ -516,7 +626,8 @@ const matchEngine=(()=>{
       !num(s.minute,a.extra?120:90)||!list(s.deck,6)||s.deck.length!==times.length||!s.deck.every(n=>num(n,7))||s.plays.length!==a.i||![-1,0,1].includes(s.change)||![-1,1].includes(s.taunt)||typeof s.auto!=='boolean')throw Error()
    // Trận V0.9.0 có thể chèn thêm pha nối tiếp vào lịch, các trận cũ phải đúng lịch gốc.
    if(s.v===9){
-    check9(s,true)
+    check9(s,true);check91(s)
+    if((s.rl?.at(-1)?.[1]??0)!==role(s)||s.out!=null&&(!a.off||s.out[0]>s.minute)||s.ht!=null&&s.minute<45)throw Error()
     // Bỏ các pha nối tiếp thì phải còn đúng lịch gốc.
     const base=a.times.filter((_,j)=>!s.cx.includes(j))
     if(a.times.length!==times.length+s.cx.length||!base.every((n,j)=>n===times[j])||!s.cx.every(j=>a.times[j]===a.times[j-1]))throw Error()
@@ -526,7 +637,7 @@ const matchEngine=(()=>{
   if(!list(p.reports78,5))throw Error()
   for(const r of p.reports78){
    check(r)
-   if(r.v!==undefined){if(r.v!==9||typeof r.off!=='boolean'||!num(r.st,100))throw Error();check9(r,false)}
+   if(r.v!==undefined){if(r.v!==9||typeof r.off!=='boolean'||!num(r.st,100))throw Error();check9(r,false);check91(r)}
    if(r.pk!=null&&(!list(r.pk,2)||r.pk.length!==2||!r.pk.every(n=>num(n,40))||r.pk[0]===r.pk[1]))throw Error()
    if(!Number.isFinite(r.adjustment)||Math.abs(r.adjustment)>2||!num(r.day,p.day)||![r.competition,r.us,r.them].every(str)||!score(r.rating)||!list(r.star,2)||!str(r.star[0])||!score(r.star[1])||!list(r.score,2)||r.score.length!==2||!r.score.every((n,j)=>num(n,r.teams[j].target))||!list(r.events,150)||!r.events.every(str))throw Error()
   }
@@ -536,6 +647,7 @@ const matchEngine=(()=>{
   if(a.track){shot(a,team,25,true);if(v9(a))a.track.goals.push([a.track.minute,team,scorer(a,team)[0],''])}
   else a[team?'them':'us']++
  }
- return {start,schedule,advance,goal,controls,choose,quick,finish,link,report,validate,autoChoice,options,buttons,metrics,grade,pulse,stamina}
+ return {start,schedule,advance,goal,controls,choose,quick,finish,link,report,validate,autoChoice,options,buttons,metrics,grade,pulse,stamina,
+  order,leave,canLeave,talk,talkDue,talkButtons,orders,voice,setRole,askLeave,leaveNow,speak}
 })()
 
