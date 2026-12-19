@@ -12,7 +12,28 @@ Từ thư mục gốc của repo, chạy máy chủ tĩnh bằng Python 3.
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Mở [http://127.0.0.1:8000/](http://127.0.0.1:8000/) trong trình duyệt. Dùng Ctrl+C để dừng máy chủ. Toàn bộ HTML, CSS, JavaScript và đồ họa SVG nằm trong [index.html](index.html). Có thể chép riêng tệp này lên một máy chủ tĩnh. Game không cần bước build, backend hay tài khoản.
+Mở [http://127.0.0.1:8000/](http://127.0.0.1:8000/) trong trình duyệt. Dùng Ctrl+C để dừng máy chủ. Cũng có thể mở thẳng `index.html` bằng trình duyệt. Game không cần bước build, backend hay tài khoản.
+
+### Bản một tệp
+
+Mã nguồn được chia thành nhiều tệp trong `css/`, `fonts/` và `js/`. Để có một tệp HTML độc lập, chứa đủ CSS, JavaScript và phông chữ, chạy:
+
+```sh
+python3 tools/build.py
+```
+
+Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một máy chủ tĩnh hoặc gửi cho người khác mở trực tiếp. Không sửa tệp trong `dist/`: tệp đó được tạo lại mỗi lần build và không đưa vào Git.
+
+### Cấu trúc mã nguồn
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `index.html` | Khung trang, thứ tự nạp CSS và JS |
+| `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp) |
+| `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
+| `js/` | 18 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
+| `tests/` | Kiểm thử trình duyệt bằng Playwright |
 
 ## Giao diện V0.8.0
 
@@ -21,7 +42,7 @@ Mở [http://127.0.0.1:8000/](http://127.0.0.1:8000/) trong trình duyệt. Dùn
 - **Sự nghiệp** và **Đời sống** có 12 mục mỗi trang. Kính lúp hoặc `Ctrl + K` (`⌘ + K` trên Mac) mở tìm nhanh từ màn hình chính. Gõ `doi hinh`, `y te` hoặc `hop dong`, rồi nhấn Enter để mở kết quả khả dụng đầu tiên. Mục tạm khóa vẫn tuân theo lịch thi đấu và cấp độ sự nghiệp.
 - Trên điện thoại, các menu mở từ cạnh dưới. Trên màn hình rộng hơn 800 px, thẻ cầu thủ và bảng điều khiển nằm cạnh nhau. Nút **?** mở hướng dẫn theo chủ đề.
 
-Hai phông chữ [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro) và [Barlow Condensed](https://github.com/jpt/barlow) được nhúng dưới dạng WOFF2 với bộ ký tự tiếng Việt. Bản quyền và giấy phép SIL Open Font License 1.1 nằm trong `index.html`. Game không cần tải phông từ mạng.
+Hai phông chữ [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro) và [Barlow Condensed](https://github.com/jpt/barlow) đi kèm dưới dạng WOFF2 trong `fonts/` với bộ ký tự tiếng Việt. Bản quyền và giấy phép SIL Open Font License 1.1 nằm trong `css/fonts.css`. Game không cần tải phông từ mạng.
 
 ## Trực tiếp 2D V0.7.9
 
@@ -162,4 +183,9 @@ Nếu đã có Chromium hệ thống, có thể bỏ qua bước tải trình du
 CHROMIUM_PATH=/usr/bin/chromium python -m unittest discover -s tests -v
 ```
 
-Bộ kiểm thử mở trình duyệt biệt lập và phục vụ trực tiếp `index.html` bằng Playwright. Không cần khởi động máy chủ trước.
+Bộ kiểm thử mở trình duyệt biệt lập và phục vụ thư mục repo bằng Playwright. Không cần khởi động máy chủ trước. Để chạy cả bộ trên bản một tệp:
+
+```sh
+python3 tools/build.py
+FOOTLIFE_HTML=dist/footlife.html python -m unittest discover -s tests -v
+```

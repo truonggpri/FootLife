@@ -1,0 +1,101 @@
+function render(){
+ pop.close();configure();init();initMedia();startLife();ensureWorld();ensureMedical();ensureCoaching();setupPeople();advanceWorld();syncCups();syncNT();monthly();tickPeople();syncHonours();offPitch.sync()
+ let nx=nextNT(),cx=nextCup(),ok=save(),l=L(),f=l&&finished(),on=l?gameDay():g.day===7,live=l?.live
+ document.body.className='playing'+(on?' bigday':'')
+ panel.className='phone w'+wall
+ preview(g)
+ $('readout80').innerHTML=g.retired?'':`
+  <div class="vitals80"><div class="row"><h2>Thể trạng</h2><button class=bare onclick="profile()">Hồ sơ ↗</button></div>
+   ${metric('Năng lượng',g.e)}${metric('Tinh thần',g.m)}${metric('Hạnh phúc',R().joy)}
+   ${offPitch.link()}
+  </div>`
+ if(g.retired){panel.innerHTML=`<div class=card><div class=tag>SỰ NGHIỆP</div><h1>${esc(g.name)}</h1>Giải nghệ • 40 tuổi<p>${l.history.length} mùa • ${g.trophies} cúp • ${pounds(g.wallet)}</p></div>`+choice('Y tế & kỷ luật','Xem bệnh án và thẻ phạt','medicalHub()')+choice('Di sản sự nghiệp','Giải thưởng, kỷ lục và cột mốc','awardsHub(2)')+(ntSeason()?choice('Đội tuyển Việt Nam','Thống kê quốc tế','ntHub()'):'')+choice('Phòng danh hiệu','Xem lịch sử đấu cúp','cupHistory()')+choice('Thế giới bóng đá','Xem 9 giải quốc gia','worldHome()')+choice('Lịch sử sự nghiệp','Xem thành tích từng mùa','historyView()')+choice('Thẻ cầu thủ','Xem chỉ số cuối cùng','profile()')+choice('Nhật ký cuộc đời','Gia đình và sự nghiệp','diary()')+choice('Gia đình','Xem người thân','directory(0)')+choice('Tài sản','Tổng kết tài chính','finance()')+choice('Truyền thông','Xem lại hành trình','hub()')+choice('Bản lưu','Bắt đầu sự nghiệp mới','slots()');resize();return}
+ let status=l?(f?'Vô địch • '+table()[0].name:(first()?'Đá chính':'Dự bị')+' • HLV '+g.c+'/100'+(nx?' • Tuyển thủ':captain()?' • Đội trưởng':'')):'Ngày '+g.day+'/7 • HLV '+g.c+'/100'
+ const unavailable=pro()&&!f?absence():''
+ if(unavailable)status=unavailable+' • '+contestName(contest())
+ const apps=menu80()
+ const badges=[...paths,...morePaths,...mediaIcons,...extraIcons,...familyIcons]
+ if(pro())badges[11]='M9 3H15V9H21V15H15V21H9V15H3V9H9Z'
+ const nextAction=l?(on?'fixture()':'advance(true)'):'next()'
+ const label=l?(f?'Tổng kết mùa':live?'Tiếp tục':on?(unavailable?'Xem trận':'Ra sân'):'Tới trận'):on?(g.stage===3?'Kết quả':'Tuyển chọn'):'Ngủ đến sáng mai'
+ const contest80=nx?'Việt Nam':cx?cupNames[cx.c]:l?title():'Học viện'
+ const stage80=nx?ntStage(nx):cx?cupLabel(cx.c,cx.r):l?(f?'Chung cuộc':'Vòng '+(round()+1)+' / '+total()):'Tuần thử việc'
+ panel.innerHTML=`<div class="season">
+  <div class="date80">
+   <button onclick="lockPhone()" aria-label="Khóa màn hình lúc ${watch()}">${icon('M6 10H18V21H6ZM8 10V7A4 4 0 0 1 16 7V10')} ${watch()}</button>
+   <span>${fullDate()}</span>
+   <button onclick="finance()" aria-label="Tài chính">${icon(morePaths[1])} ${pro()?pounds(g.wallet):money(g.cash)}</button>
+  </div>
+  <section class="match80 ${nx?'national80':cx?'cup80':''}">
+   <button class="fixture" onclick="${nx?'ntHub()':cx?'cupView('+cx.c+',1,'+cx.r+')':l?'standings()':'calendar()'}">
+    <div class=row><span class=tag>${contest80}</span><small>${stage80} ›</small></div>
+    ${l?(f?'<h2>Hạng '+rank()+' / '+clubs.length+'</h2>':board(live?live.us+' – '+live.them:on?'15:00':date(matchDay()))):
+     '<div class="trial80"><h2>'+esc(g.city)+' · U17</h2><div>'+Array.from({length:7},(_,i)=>'<b class="'+(i+1===g.day?'today':i<g.day?'done':'')+'">'+(i+1)+'</b>').join('')+'</div></div>'}
+    <div class="status80">${status}</div>
+   </button>
+   <div class="dock">${l&&!on?'<button onclick="advance()">Qua ngày</button>':''}<button class=cta onclick="${nextAction}">${label} ${icon('M4 12H20 M14 6L20 12L14 18')}</button></div>
+  </section>
+  <button class=ticker onclick="notifications()"><b>Tin mới</b><span>${esc(g.log[0].split(' — ').slice(1).join(' — '))}</span>${icon('M9 6L15 12L9 18')}</button>
+  <div class="pages7">
+   <div class=pg7>
+    <button onclick="setPage7(0)">Sự nghiệp</button>
+    <button onclick="setPage7(1)">Đời sống</button>
+    <button class=globe7 onclick="worldHome()">Thế giới</button>
+    ${l?'<button class=cups71 onclick="cupHub()">Cúp</button>':''}
+    ${pro()?'<button onclick="ntHub()">Tuyển</button>':''}
+    <button id=find80 aria-label="Tìm nhanh" onclick="search80()">${icon('M17 17L22 22M19 11A8 8 0 1 1 3 11A8 8 0 1 1 19 11')}</button>
+   </div>
+   <div class=apps>${apps.map((n,i)=>{
+    const unread=i===1&&(!g.read&&!on||R().all.some(p=>p.unread))||i===11&&(hurting()||unavailable)||i===6&&f||i>=12&&M().unread[i-12]
+    return `<button class=app onclick="launch(${i})" ${(on&&[0,4].includes(i))||(!l&&[8,9].includes(i))||((live||f)&&i===9)?'disabled':''}>
+     <span class=tile>${icon(badges[i])}${unread?'<i aria-label="Tin mới"></i>':''}</span><span>${n}</span>
+    </button>`
+   }).join('')}</div>
+  </div>
+  <div id=save>${ok?'Đã lưu · Ô '+(active+1):'Không lưu được • Kiểm tra bộ nhớ trình duyệt'}</div>
+ </div>`
+ setPage7(phonePg)
+}
+function menu80(){
+ return ['Tập luyện','Tin nhắn','Hồ sơ',L()?'Lịch & BXH':'Lịch','Đời sống','Nhật ký','Hợp đồng','Tài chính','Đội hình','Mô phỏng','Thông báo',pro()?'Y tế':'Chủ đề','Mạng XH','Báo chí','Họp báo','Quảng cáo','Nhà đất','Garage','Mua sắm','Đầu tư','Gia đình','Hẹn hò','Bạn bè','Cuộc đời']
+}
+function search80(){
+ const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d')
+ const apps=panel.querySelectorAll('.app')
+ const results=menu80().map((label,i)=>[label,'launch('+i+')',apps[i].disabled])
+ results.push(['Thế giới','worldHome()'],['Ngoài sân cỏ','offPitch.open()'],['Bản lưu','slots()'])
+ if(L())results.push(['Cúp','cupHub()'])
+ if(pro())results.push(['Đội tuyển Việt Nam','ntHub()'],['HLV & chiến thuật','coachRoom()'])
+ if(g.reports78?.length)results.push(['Phân tích trận đấu','matchEngine.report()'])
+ modal('Tìm nhanh','<input id="query80" type="search" aria-label="Tên chức năng" placeholder="Tên chức năng…" autocomplete="off"><div id="links80" aria-live="polite"></div>')
+ const field=$('query80')
+ field.oninput=()=>{
+  const q=clean(field.value.trim())
+  $('links80').innerHTML=results.filter(([s])=>clean(s).includes(q)).map(([s,fn,off])=>choice(s,off?'Tạm khóa':'Mở →',fn,off)).join('')||'<p>Không tìm thấy mục phù hợp.</p>'
+ }
+ field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('links80').querySelector('button:enabled')?.click()}
+ field.oninput();field.focus()
+}
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!pop.open&&$('find80')){
+  e.preventDefault();search80()
+ }
+})
+function setPage7(n){
+ phonePg=n
+ panel.querySelectorAll('.app').forEach((e,i)=>e.hidden=(Math.floor(i/12)!==n))
+ panel.querySelectorAll('.pg7 button').forEach((e,i)=>{e.classList.toggle('sel7',n===i);if(i<2)e.setAttribute('aria-pressed',String(n===i))})
+ resize()
+}
+function launch(i){if(i===11&&pro())return medicalHub();if(i>=20)return directory(i-20);if(i>=16)return shop(i-16);if(i===4)return leisure();if(i>=12)return hub(i-12);if(i<6)openApp(i);else [market,finance,squad,fastMenu,notifications,wallpaper][i-6]()}
+function lockPhone(){
+ document.querySelector('.ovr80')?.remove()
+ $('readout80').replaceChildren()
+ panel.innerHTML=`<div class=locked><div class=tag>FOOTBALL LIFE</div><h1>${watch()}</h1>${fullDate()}<p class=box>${esc(g.log[0])}</p><button class=cta onclick="render()">Mở khóa ↑</button><button onclick="wallpaper()">Chủ đề giao diện</button></div>`
+ resize()
+}
+function wallpaper(){modal('Chủ đề giao diện',['Đêm sân cỏ','Hoàng hôn','Bắc cực quang'].map((x,i)=>`<button class="choice w${i}" onclick="wall=${i};try{localStorage.setItem('fl-wall',wall)}catch{}render()">${x} ${wall===i?'✓':''}</button>`).join(''))}
+function notifications(){modal('Thông báo',choice('Truyền thông',digits(M().fans)+' người theo dõi • '+questions().length+' câu hỏi','hub(2)')+(M().ad?choice('Hợp đồng quảng cáo','Hạn trước vòng '+M().ad.end,'hub(3)'):'')+(!g.read&&!(L()?gameDay():g.day===7)?choice('Tin nhắn mới','Nhấn để xem','messages()'):'')+(L()&&finished()?choice('Mùa giải đã kết thúc','Xem bước tiếp theo','summary()'):'')+g.log.slice(0,6).map(x=>'<div class=log>'+esc(x)+'</div>').join(''))}
+function help(){
+ modal('Cách chơi V0.8.0','<details class=help80 open><summary>Điều khiển và thi đấu</summary><p>Nhấn kính lúp hoặc Ctrl + K để tìm nhanh một chức năng. Chọn Trực tiếp 2D khi ra sân để xem cả trận, thay đổi tốc độ hoặc tự xử lý pha bóng. Mở Hồ sơ → Phân tích trận đấu để xem 5 trận gần nhất. Mở Ngoài sân cỏ để xử lý chuyện trong tuần và theo dõi tâm lý. Vào Đội hình → HLV & chiến thuật để xem sơ đồ, đề xuất lối chơi và nhận mục tiêu. Khi ký chuyên nghiệp, mở Y tế để kiểm tra chấn thương và án treo giò. Tua nhanh sẽ nghỉ các trận bị cấm hoặc chưa bình phục. Nhấn đồng hồ để khóa màn hình hoặc đổi chủ đề giao diện.</p></details><details class=help80><summary>Danh hiệu</summary><p>Vào Thế giới → Giải thưởng & di sản để xem hai cuộc đua cá nhân, cách tính điểm và hành trình sự nghiệp. Kết quả được chốt khi hoàn tất mùa chuyên nghiệp.</p></details><details class=help80><summary>Chuyển nhượng</summary><p>Vào Thế giới → Chuyển nhượng để xem tin đồn và cầu thủ trẻ. Trong Hợp đồng, chọn giải muốn đến trước khi ký. Mỗi đề nghị cho phép thương lượng một điều khoản.</p></details><details class=help80><summary>Đội tuyển Việt Nam</summary><p>Mở Tuyển để theo dõi lịch triệu tập và World Cup. Đạt phong độ 6,70 trở lên sau vòng 5, 12 và 19 để khoác áo Việt Nam.</p></details><details class=help80><summary>Bắt đầu sự nghiệp</summary><p>Tạo cầu thủ ở U17 hoặc ra mắt tại một trong 9 giải quốc gia. Mỗi ô lưu giữ một sự nghiệp trên trình duyệt này. Bấm Bản lưu để đổi cầu thủ.</p></details><details class=help80><summary>Tuần thử việc</summary><p>Trong tuần thử việc, tập cùng đội để tăng niềm tin HLV. Ngày 7 cần 65 điểm để đá chính. Mở Lịch để xem công thức.</p></details><details class=help80><summary>Tập luyện</summary><p>Sau khi gia nhập CLB, mở Đội hình để xem điều kiện ra sân. Tập luyện tăng dần chỉ số. Sau vòng 12 và 24, kỹ thuật và chân yếu lần lượt tăng một sao, tối đa 5 sao.</p></details><details class=help80><summary>Lịch và giải đấu</summary><p>Mô phỏng cho phép chơi nhanh đến cuối mùa. Sau mùa U17 bạn có thể ký chuyên nghiệp ở tuổi 18. Mở Cúp để xem Champions League và cúp quốc gia. Lịch & BXH hiển thị các trận giữa tuần. Nhấn Tới trận để tới trận kế tiếp ở mọi đấu trường. Mở Thế giới để xem bảng điểm, lịch đấu, danh sách cầu thủ và những mùa đã qua. Các giải có 26, 34 hoặc 38 vòng. Cuối mùa, vào Hợp đồng để chọn CLB và thương lượng.</p></details><details class=help80><summary>Đời sống và bản lưu</summary><p>Ở trang Đời sống, hàng cuối mở gia đình, hẹn hò từ 18 tuổi, bạn bè và nhật ký. Giữ liên lạc để duy trì tin tưởng và hạnh phúc. Khi có con, chi phí học tập trừ theo tháng. Hàng trên mở nhà đất, xe, mua sắm và đầu tư. Thuế và chi phí là giả lập. Khi chuyển thành phố bạn trở về ký túc xá, vẫn giữ nhà đã mua. Mở Bản lưu để tải hoặc nhập tệp JSON. Bốn ứng dụng đầu trang Đời sống dành cho truyền thông. Bấm số người theo dõi để xem lượng CĐV và anti-fan. Bạn có thể đăng bài một lần mỗi ngày, trả lời phỏng vấn và nhận quảng cáo. Mức tranh cãi từ 65 sẽ chặn hợp đồng quảng cáo mới. Tất cả bài đăng và bình luận chỉ tồn tại trong game.</p></details><details class=help80><summary>Cài đặt</summary><p>Nhấn đồng hồ để khóa màn hình hoặc đổi chủ đề giao diện. Bật hoặc tắt âm thanh bằng nút loa. Lịch, đội hình, tiền tệ và hợp đồng đều được mô phỏng.</p></details>')
+}

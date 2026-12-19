@@ -1,15 +1,32 @@
 """Browser regression checks for the standalone Football Life game."""
 
 import json
+import mimetypes
 import os
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
 
-GAME = Path(__file__).resolve().parents[1] / "index.html"
+ROOT = Path(__file__).resolve().parents[1]
+# FOOTLIFE_HTML chạy cả bộ kiểm thử trên một tệp khác, ví dụ dist/footlife.html sau khi build.
+GAME = Path(os.environ.get("FOOTLIFE_HTML") or ROOT / "index.html").resolve()
 URL = "http://footlife.test/"
+TYPES = {".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2", ".html": "text/html"}
+
+
+def serve(route):
+    """Phục vụ thư mục repo dưới một origin ổn định để localStorage không đổi giữa các lần tải."""
+    path = route.request.url.split("?", 1)[0][len(URL):]
+    target = GAME if path in ("", "index.html") else (ROOT / path).resolve()
+    if not target.is_file() or ROOT not in target.parents and target != GAME:
+        return route.fulfill(status=404, body="not found")
+    kind = TYPES.get(target.suffix) or mimetypes.guess_type(target.name)[0] or "application/octet-stream"
+    route.fulfill(path=target, content_type=kind)
 
 
 class GameTest(unittest.TestCase):
@@ -28,8 +45,9 @@ class GameTest(unittest.TestCase):
         self.page = context.new_page()
         self.errors = []
         self.page.on("pageerror", lambda exc: self.errors.append(str(exc)))
+        self.page.on("response", lambda r: r.status >= 400 and self.errors.append(f"{r.status} {r.url}"))
         # Give localStorage a stable origin without starting a server.
-        self.page.route(URL, lambda route: route.fulfill(path=GAME, content_type="text/html"))
+        self.page.route(URL + "**", serve)
         self.page.goto(URL)
         self.js = self.page.evaluate
         self.assertIn("Football Life", self.page.title())
@@ -1118,6 +1136,45 @@ class GameTest(unittest.TestCase):
                 }""", country)
                 self.assertEqual([key for key, ok in report.items() if not ok], [])
 
+    def fonts_ready(self, page):
+        page.evaluate("document.fonts.ready")
+        return page.evaluate("""() => ['800 italic 20px "FL Display"', '400 15px "FL Sans"', '700 15px "FL Sans"']
+            .filter(font => !document.fonts.check(font, 'Đội tuyển'))""")
+
+    def test_split_sources_load_in_order(self):
+        # Every module shares one global scope, so a late file must see helpers from earlier files.
+        self.assertEqual(self.js("[typeof render, typeof matchEngine, typeof broadcast, typeof offPitch]"),
+                         ["function", "object", "object", "object"])
+        self.page.locator("#name").fill("Test Player")
+        self.page.locator('button[onclick="europe()"]').click()
+        self.assertEqual(self.fonts_ready(self.page), [])
+
+    def test_bundle_is_standalone(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bundle = Path(tmp) / "footlife.html"
+            subprocess.run([sys.executable, str(ROOT / "tools" / "build.py"), "-o", str(bundle)],
+                           check=True, capture_output=True)
+            html = bundle.read_text(encoding="utf-8")
+            self.assertNotIn('<script src=', html)
+            self.assertNotIn('<link rel=stylesheet', html)
+            context = self.browser.new_context(viewport={"width": 390, "height": 844})
+            self.addCleanup(context.close)
+            page, extra = context.new_page(), []
+            page.on("pageerror", lambda exc: self.errors.append(str(exc)))
+
+            def only_bundle(route):
+                if route.request.url == URL:
+                    return route.fulfill(path=bundle, content_type="text/html")
+                extra.append(route.request.url)
+                route.abort()
+
+            page.route("**/*", only_bundle)
+            page.goto(URL)
+            self.assertIn("Football Life", page.title())
+            page.locator("#name").fill("Test Player")
+            page.locator('button[onclick="europe()"]').click()
+            self.assertEqual(self.fonts_ready(page), [])
+            self.assertEqual(extra, [])
 
 if __name__ == "__main__":
     unittest.main()

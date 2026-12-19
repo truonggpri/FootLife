@@ -1,6 +1,8 @@
 # Bàn giao FootLife · V0.8.0
 
-**V0.8.0** thay giao diện tạo cầu thủ và màn hình sự nghiệp. Toàn bộ mã, hình SVG, phông chữ và giấy phép vẫn nằm trong `index.html`.
+**Tách mã nguồn (sau V0.8.0).** `index.html` cũ được chia thành `css/`, `fonts/` và `js/` mà không đổi logic. Ghép lại bằng `tools/build.py` cho ra đúng từng byte tệp V0.8.0 cũ, trừ một thay đổi: `new ResizeObserver(resize)` chuyển từ `01-core.js` sang `18-boot.js`, ngay sau `art()`. Khi tách tệp, trình duyệt có thể dàn trang giữa hai script, nên observer gọi `resize` lúc `#scene` còn trống. Xem [Cấu trúc tệp](#cấu-trúc-tệp).
+
+**V0.8.0** thay giao diện tạo cầu thủ và màn hình sự nghiệp.
 
 - `preview` cập nhật áo và thẻ từ `draft()` hoặc cầu thủ đang chơi. `ResizeObserver` gọi `resize` để căn khung SVG theo vùng hiển thị. CSS đổi từ hai cột sang một cột ở 800 px.
 - `render` cập nhật thể trạng, lịch, tin và hai trang chức năng. Thứ tự trong `menu80()` khớp với biểu tượng và chỉ số của `launch(i)`. Tìm nhanh dùng trạng thái vô hiệu hóa của từng nút trên màn hình chính.
@@ -25,16 +27,49 @@
 
 V0.7.6 bổ sung HLV, bảng chiến thuật, đề xuất trước trận và đánh giá sau trận CLB trong [index.html](index.html). Xem [README](README.md) để biết cách chơi.
 
+## Cấu trúc tệp
+
+Các tệp JS là script thường, không phải ES module. Chúng dùng chung một phạm vi toàn cục, nên giao diện vẫn gọi được hàm qua `onclick` và mọi tệp thấy hàm, `const`, `let` của nhau khi game đã chạy.
+
+| Tệp | Nội dung chính |
+|---|---|
+| `01-core.js` | `$`, `g`, âm thanh, `art`, `resize`, tạo cầu thủ, `modal`, lịch tuần U17, `fixture`, `kick`, `touchBall`, `closeGame` |
+| `02-career.js` | Dữ liệu giải và đội, `sign`, lưu và tải (`save`, `load`, `slots`), phát triển, hợp đồng, ngân hàng, thị trường, `nextYear`, `retire`, tập luyện |
+| `03-home.js` | `render`, `menu80`, `search80`, `launch`, khóa màn hình, hướng dẫn |
+| `04-media.js` | Mạng xã hội, báo chí, phỏng vấn, quảng cáo (`M()`) |
+| `05-career-file.js` | `exportCareer`, `importCareer`, `restoreCareer` |
+| `06-life.js` | Tài chính, mua sắm, tài sản, chứng khoán, giải trí (`life()`) |
+| `07-people.js` | Quan hệ, gia đình, tin nhắn, `decide`, `relocate` (`R()`) |
+| `08-world.js` | `registerLeague`, `ensureWorld`, mô phỏng giải, tra cứu cầu thủ (`W()`) |
+| `09-cups.js` | Cúp quốc gia và Champions League |
+| `10-national-team.js` | Đội tuyển Việt Nam và World Cup |
+| `11-transfers.js` | Chuyển nhượng toàn cầu và học viện |
+| `12-honours.js` | Quả bóng vàng, Chiếc giày vàng, di sản |
+| `13-medical.js` | Chấn thương, thẻ phạt, vắng mặt |
+| `14-coaching.js` | HLV, sơ đồ và chiến thuật |
+| `15-off-pitch.js` | Module `offPitch` |
+| `16-match-engine.js` | Module `matchEngine` |
+| `17-broadcast.js` | Module `broadcast` (Trực tiếp 2D) |
+| `18-boot.js` | Lệnh khởi động. Luôn nạp sau cùng |
+
+Quy tắc khi sửa:
+
+- Thứ tự `<script>` trong `index.html` là thứ tự chạy. Mã chạy ngay khi nạp tệp (khai báo `const` có gọi hàm, `registerLeague(...)`, IIFE như `matchEngine`) chỉ được dùng thứ đã có trong cùng tệp hoặc tệp trước. Hàm chỉ gọi khi người chơi thao tác thì dùng được mọi tệp.
+- Tên ở cấp cao nhất phải duy nhất trên mọi tệp. Khai báo `const` hoặc `let` trùng tên ở hai tệp sẽ gây lỗi khi nạp tệp sau.
+- Khi thêm tệp, đặt số theo vị trí, thêm `<script src>` vào `index.html` trước `18-boot.js`. `tools/build.py` đọc danh sách từ `index.html` nên không cần sửa.
+- CSS nạp theo thứ tự `<link>`. Quy tắc ở tệp sau ghi đè tệp trước khi cùng độ ưu tiên.
+- `test_split_sources_load_in_order` kiểm tra bản tách. `test_bundle_is_standalone` build vào thư mục tạm và xác nhận bản một tệp không tải thêm tài nguyên nào.
+
 ## Bắt đầu phiên làm việc mới
 
 1. Đọc [README](README.md), kiểm tra `git status` và `git log -1 --oneline` để biết mình đang sửa phiên bản nào.
 2. Chạy game và bộ kiểm thử theo README. Kiểm tra giao diện điện thoại ở chiều rộng 390 px, đặc biệt là các nút trong hộp thoại và lịch đấu.
-3. Mở `index.html` và tìm các tên hàm ở bảng dưới. Đây là tệp nguồn có thể sửa trực tiếp. Các script từng ghép phiên bản trong quá trình thử nghiệm không cần cho việc chạy hay phát triển tiếp.
+3. Tìm tệp theo bảng [Cấu trúc tệp](#cấu-trúc-tệp), hoặc tìm tên hàm ở bảng dưới bằng `grep -n "function render" js/*.js`. Các tệp trong `js/` và `css/` là nguồn để sửa. Không sửa `dist/footlife.html`. Các script từng ghép phiên bản trong quá trình thử nghiệm không cần cho việc chạy hay phát triển tiếp.
 4. Trước khi đổi định dạng dữ liệu, xuất một sự nghiệp thử từ bản cũ. Dùng dữ liệu giả lập khi viết kiểm thử. Không đưa bản lưu cá nhân vào Git.
 
 ## Bản đồ mã nguồn
 
-| Phần | Tìm trong `index.html` | Điều cần biết |
+| Phần | Tìm trong `js/` | Điều cần biết |
 |---|---|---|
 | Khởi động | `art`, `load`, `create`, `sign`, `join` | Lệnh khởi động ở cuối script. Có hai lối vào, thử việc U17 và ký chuyên nghiệp. |
 | Giao diện | `render`, `menu80`, `search80`, `setPage7`, `launch`, `modal`, `wModal` | HTML tạo bằng chuỗi và các thuộc tính `onclick`. Nếu tách module, cần giữ các hàm được gọi từ giao diện trong phạm vi truy cập được hoặc đổi cách gắn sự kiện. |
@@ -82,7 +117,7 @@ Khi đổi phiên bản, kiểm tra đồng thời tiêu đề, hướng dẫn, 
 
 ## Xác minh trước khi phát hành
 
-[tests/test_game.py](tests/test_game.py) dùng Chromium trong ngữ cảnh riêng. 47 kiểm thử bao gồm thao tác trên giao diện điện thoại, tải lại giữa trận cúp, mô phỏng cấu trúc ô FL70 thiếu cúp, tải lại giữa loạt luân lưu, vòng xuất/nhập JSON và kết mùa ở 9 giải. Phần tuyển kiểm tra FL71, vắng mặt, tải giữa trận, lịch CLB, nhập JSON sai đối thủ, luân lưu và chuyển mùa sau World Cup. Các kiểm thử chuyển nhượng bao gồm lên chuyên nghiệp từ U17 qua 4 kỳ hè, ngân sách, đội hình, liên hệ, danh sách theo dõi, giải nghệ, yêu cầu hợp đồng, FL72 và JSON chứa ID trùng. Phần giải thưởng kiểm tra nâng cấp FL73, bảng tạm, điều kiện số trận, hòa điểm, cú đúp, chuyển CLB, giải nghệ, thời điểm chốt sau World Cup và từ chối tệp sai điểm. Phần y tế kiểm tra FL74, hồi phục, tái phát, tiền lương, thẻ và án phạt từng giải, thống kê khi vắng, nghỉ chung kết World Cup và JSON sai ngày. Phần HLV kiểm tra FL75, sơ đồ và thống kê, đổi chiến thuật khi tải lại, tổng tỷ số, đề xuất, án phạt và từ chối sơ đồ sai. Một số kịch bản cần ra sân đúng vòng dùng `no_incidents()` để loại yếu tố ngẫu nhiên. Kịch bản FL70 dùng dữ liệu tổng hợp, kịch bản luân lưu chủ động tạo tỷ số hòa. Chúng không dùng dữ liệu người chơi.
+[tests/test_game.py](tests/test_game.py) dùng Chromium trong ngữ cảnh riêng. 49 kiểm thử bao gồm thao tác trên giao diện điện thoại, tải lại giữa trận cúp, mô phỏng cấu trúc ô FL70 thiếu cúp, tải lại giữa loạt luân lưu, vòng xuất/nhập JSON và kết mùa ở 9 giải. Phần tuyển kiểm tra FL71, vắng mặt, tải giữa trận, lịch CLB, nhập JSON sai đối thủ, luân lưu và chuyển mùa sau World Cup. Các kiểm thử chuyển nhượng bao gồm lên chuyên nghiệp từ U17 qua 4 kỳ hè, ngân sách, đội hình, liên hệ, danh sách theo dõi, giải nghệ, yêu cầu hợp đồng, FL72 và JSON chứa ID trùng. Phần giải thưởng kiểm tra nâng cấp FL73, bảng tạm, điều kiện số trận, hòa điểm, cú đúp, chuyển CLB, giải nghệ, thời điểm chốt sau World Cup và từ chối tệp sai điểm. Phần y tế kiểm tra FL74, hồi phục, tái phát, tiền lương, thẻ và án phạt từng giải, thống kê khi vắng, nghỉ chung kết World Cup và JSON sai ngày. Phần HLV kiểm tra FL75, sơ đồ và thống kê, đổi chiến thuật khi tải lại, tổng tỷ số, đề xuất, án phạt và từ chối sơ đồ sai. Một số kịch bản cần ra sân đúng vòng dùng `no_incidents()` để loại yếu tố ngẫu nhiên. Kịch bản FL70 dùng dữ liệu tổng hợp, kịch bản luân lưu chủ động tạo tỷ số hòa. Chúng không dùng dữ liệu người chơi.
 
 Các bước kiểm tra tay nên bổ sung khi thay đổi luồng liên quan:
 
