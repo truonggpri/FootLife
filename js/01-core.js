@@ -251,7 +251,7 @@ function closeGame(){
  let games=pairs(r).map(([u,v])=>[u,v,...(u===id?[a.us,a.them]:v===id?[a.them,a.us]:pro()?leagueGoals(u,v):[sim(45),sim(38)])])
  let win=a.us>a.them,draw=a.us===a.them,reward=win?150000:draw?75000:30000,rating=matchEngine.finish(a,win,!win&&!draw,title()+' · Vòng '+(r+1),clubs[id],clubs[opponent(r)])
  let text=clubs[id]+' '+a.us+' – '+a.them+' '+clubs[opponent(r)]
- assess(a,rating)
+ assess(a,rating);growth100.learn(a,0)
  l.rounds.push({...(a.plan?{shape:a.plan.initial}:{}),games,rating,hits:a.hits,start:a.start,events:a.events})
  // V0.9.2: báo cáo có điểm 22 cầu thủ thì giữ người xuất sắc nhất tính từ trận thật.
  if(a.track&&pro()&&!g.reports78[0].pr){

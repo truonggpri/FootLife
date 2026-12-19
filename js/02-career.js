@@ -36,11 +36,11 @@ function strength(id){return worldStrength(pro(),id)}
 
 
 let active=0,batch=false,wall=0
-const storeKey=i=>'FL92-'+i, legacy=i=>i?key+'Europe'+i:key
+const storeKey=i=>'FL100-'+i, legacy=i=>i?key+'Europe'+i:key
 function read(k){try{return localStorage.getItem(k)}catch{return null}}
-function saved(i){try{return JSON.parse(read(storeKey(i))||read('FL91-'+i)||read('FL90-'+i)||read('FL84-'+i)||read('FL83-'+i)||read('FL82-'+i)||read('FL81-'+i)||read('FL80-'+i)||read('FL79-'+i)||read('FL78-'+i)||read('FL77-'+i)||read('FL76-'+i)||read('FL75-'+i)||read('FL74-'+i)||read('FL73-'+i)||read('FL72-'+i)||read('FL71-'+i)||read('FL70-'+i)||read('FL60-'+i)||read('FL50-'+i)||read('FL40-'+i)||read('FL30-'+i)||read(legacy(i)))}catch{return null}}
+function saved(i){try{return JSON.parse(read(storeKey(i))||read('FL92-'+i)||read('FL91-'+i)||read('FL90-'+i)||read('FL84-'+i)||read('FL83-'+i)||read('FL82-'+i)||read('FL81-'+i)||read('FL80-'+i)||read('FL79-'+i)||read('FL78-'+i)||read('FL77-'+i)||read('FL76-'+i)||read('FL75-'+i)||read('FL74-'+i)||read('FL73-'+i)||read('FL72-'+i)||read('FL71-'+i)||read('FL70-'+i)||read('FL60-'+i)||read('FL50-'+i)||read('FL40-'+i)||read('FL30-'+i)||read(legacy(i)))}catch{return null}}
 function save(){
- try{localStorage.setItem(storeKey(active),JSON.stringify(g));localStorage.setItem('FL92-current',active);return true}catch{return false}
+ try{localStorage.setItem(storeKey(active),JSON.stringify(g));localStorage.setItem('FL100-current',active);return true}catch{return false}
 }
 function load(i){phonePg=0;active=i;g=saved(i);pop.close();configure();g?render():create()}
 function slots(){
@@ -119,7 +119,7 @@ function profile(){
  modal('Thẻ cầu thủ',`<div class=card><div class=row><strong>${ovr()} OVR</strong><b>${codes[g.pos]} • #${g.no}</b></div>${portrait()}<h2>${esc(g.name)}</h2>${g.age} tuổi • ${phase()} • ${styles[g.style]}<br>Chân thuận ‒ ${g.foot}<br>Chân yếu ${g.weak}★ • Kỹ thuật ${g.trick}★</div>
  ${l?`<p>${clubs[l.team]} • ${w.length} trận • ${w.filter(x=>x.start).length} đá chính<br>${w.reduce((a,b)=>a+b.hits,0)} ${['bàn','kiến tạo','pha cản phá','pha cứu thua'][g.pos]} • Phong độ ${w.length?formLevel().toFixed(1):'—'}</p>`:''}
  ${matchEngine.link()}${honourLink()}${pro()?cupSummary()+choice('Đội tuyển Việt Nam','Lịch và thống kê quốc tế','ntHub()'):''}
- <p class=tag>42 CHỈ SỐ • TIỀM NĂNG ẨN</p>
+ ${growth100.card()}<p class=tag>42 CHỈ SỐ • TIỀM NĂNG ẨN</p>
  ${groups.map((t,i)=>`<details><summary>${t} · ${mean(g.attr[i]).toFixed(1)}</summary>${facets[i].map((s,j)=>metric(s,Math.round(g.attr[i][j]))).join('')}</details>`).join('')}
  <p>Tập luyện hiệu quả nhất trước tuổi 22. Chỉ số thể chất bắt đầu giảm từ tuổi 31.</p>
  ${!g.retired?choice('Lối chơi • '+styles[g.style],'Đổi đặc tính thi đấu','styleMenu()'):''}${l?(g.cups?choice('Phòng danh hiệu',g.trophies+' danh hiệu','cupHistory()'):'')+choice('Lịch sử thi đấu','Xem từng mùa','historyView()'):''}`)
@@ -148,8 +148,6 @@ function contract(country,id,years,role){
 function bank(amount,label){return salary(amount,label)}
 function settle(a,rating){friendMatch(a,rating);
  grow(g.pos,rating>=8?.26:.08);grow(5,.12);grow(4,.07);sync()
- if(round()===12&&g.trick<5)g.trick++
- if(round()===24&&g.weak<5)g.weak++
  if(finished()&&rank()===1)g.trophies++
  if(!pro())return 0
  let d=g.deal,champ=finished()&&rank()===1

@@ -223,7 +223,7 @@ function closeCupGame({c,r,m}){
  const rating=matchEngine.finish(a,won,lost,cupNames[c]+' · '+cupLabel(c,r),homeClub(),cupName(cupOther(m)),m.pk&&(home?m.pk:[m.pk[1],m.pk[0]]))
  const label=cupNames[c]+' • '+cupLabel(c,r),line=cupLine(m)
  const outcome=title?'Vô địch '+cupNames[c]+'!':eliminated?'Dừng bước tại '+cupNames[c]:m.win?'Giành vé đi tiếp':c===0&&r===7?(d.order.indexOf(id)<8?'Vào thẳng vòng 1/8':'Giành vé play-off'):won?'Chiến thắng!':lost?'Thất bại':'Hòa trận'
- assess(a,rating)
+ assess(a,rating);growth100.learn(a,c?1:2)
  m.player={...(a.plan?{shape:a.plan.initial}:{}),hits:a.hits,rating,start:a.start}
  const reward=Math.round(g.deal.wage*(c?.12:.35))+a.hits*g.deal.bonus+(title?g.deal.cup*(c?1:3):0)
  const paid=bank(reward,label+(title?' • Vô địch':''))
