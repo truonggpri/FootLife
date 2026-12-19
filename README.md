@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.8.0
+# FootLife · Football Life V0.8.1
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,22 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 18 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 20 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Dư luận và báo chí V0.8.1
+
+Mở **Mạng XH**, chạm **Dư luận ›** trên dải chỉ số để xem người hâm mộ đang nghĩ gì về bạn.
+
+- **Sáu nhóm khán giả** có quy mô và thái độ riêng: CĐV CLB hiện tại, CĐV CLB cũ, CĐV đối thủ, CĐV tuyển Việt Nam, người xem trung lập và khán giả quốc tế. Thanh thái độ đi từ giữa sang phải khi họ có thiện cảm, sang trái khi họ ác cảm. Thái độ dịu dần theo thời gian.
+- **Mạch chuyện** kéo dài nhiều tuần: chuỗi phong độ cao, khủng hoảng phong độ, ngồi dự bị kéo dài, tin chuyển nhượng, ồn ào ngoài sân cỏ, chương mới sau khi chuyển CLB, người hùng hoặc nỗi thất vọng ở đội tuyển, mùa giải vô địch. Mỗi mạch nóng lên khi có sự kiện mới, lên đỉnh điểm rồi lắng xuống. Khủng hoảng và chuỗi phong độ tác động nhẹ lên áp lực và tự tin trong mục Ngoài sân cỏ.
+- **Sáu tòa soạn** viết theo giọng riêng. Báo lá cải giật tít, báo chuyên môn phân tích, báo quê nhà bênh vực. Khi bạn chơi ở châu Âu hoặc Ả Rập, đá Champions League hay khoác áo tuyển, báo nước ngoài viết bằng **tiếng Anh**. Lọc **Trong nước** hoặc **Quốc tế** trong mục Báo chí.
+- Mỗi bài báo có **bình luận** từ các nhóm khán giả, theo đúng tỷ lệ và thái độ của họ. Bình luận tiếng Việt mang giọng mạng xã hội Việt. Khán giả nước ngoài viết tiếng Anh, còn CĐV tuyển Việt Nam vẫn bình luận tiếng Việt dưới bài báo nước ngoài.
+- **Chuyển CLB** tạo nhóm CĐV CLB cũ. Sang đội cùng giải, họ sẽ quay lưng mạnh hơn nhiều.
+- **Phỏng vấn** thay đổi quan hệ với từng tòa soạn. Câu trả lời khiêm tốn giúp báo chuyên môn và báo quê nhà thân thiện hơn, phát ngôn gây chú ý được báo lá cải thích. Quan hệ quyết định câu chốt của mỗi bài.
+
+Chữ của báo chí và bình luận nằm riêng trong [js/04a-press-text.js](js/04a-press-text.js). Có thể thêm câu mà không cần sửa logic.
 
 ## Giao diện V0.8.0
 

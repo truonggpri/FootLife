@@ -260,6 +260,7 @@ function cupMedia({a,c,r,won,lost,title,rating,outcome,line,label,international=
   m.promise=null
  }
  m.last={line,swing:m.fans-start};afterQuestion(line,rating)
+ opinion.match({kind:international?'nt':'cup',rating,won,lost,hits:n,start:a.start,rival:opinion.rivalFrom(line,team),line,comp:competition,title,elite:!international&&c===0})
 }
 function cupArt(c){
  const gold=c>0

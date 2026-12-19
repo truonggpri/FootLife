@@ -1,0 +1,13 @@
+/* V0.8.1 • Dư luận và báo chí */
+.media .buzz{grid-template-columns:1.3fr 1fr 1fr 1fr}
+.buzz>button:last-child{border-left:1px solid #ffffff28}
+.seg81{padding:10px 0;border-bottom:1px solid var(--line)}
+.seg81 .row{gap:8px;align-items:baseline}.seg81 small{color:var(--dim)}
+.bar81{height:7px;border-radius:4px;background:#ffffff1c;overflow:hidden;margin-top:7px}
+.bar81 i{display:block;height:100%;border-radius:4px}
+.lang81{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.5px;padding:1px 5px;border-radius:5px;background:#91bdf833;color:#cfe2ff}
+.filter81{display:flex;gap:6px;margin:4px 0 8px}
+.filter81 button{border:1px solid #ffffff2a;background:none;border-radius:20px;padding:6px 12px;font-size:12px;color:#b9ccdf}
+.filter81 .current{background:var(--m);color:#062a31;border-color:transparent}
+.mid81{position:relative}.mid81 i{position:absolute;top:0;border-radius:0}
+.mid81::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:#ffffff70}

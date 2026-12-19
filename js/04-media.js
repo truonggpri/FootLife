@@ -125,10 +125,12 @@ function rumor(){
  let rival=pro()?teams[pro()===1?2:1][Math.min(19,Math.max(0,Math.round((88-ovr())*.63+(7-formLevel())*2-g.agent*2)+(pro()===1?-1:1)))]:teams[1][18]
  article('Tin đồn',rival+' đang theo dõi '+g.name+'?', 'Một nguồn tin bên lề cho rằng tuyển trạch viên của '+rival+' đã xem băng thi đấu của số '+g.no+'. Hai CLB chưa xác nhận. Hiện chưa có đề nghị chính thức.')
  question('rumor','Tin chuyển nhượng','Có tin '+rival+' đang liên hệ với bạn. Bạn có sẵn sàng rời '+homeClub()+'?')
+ opinion.rumor(rival)
 }
 function controversy(reason){
  if(M().questions.some(q=>q.type==='crisis'))return
  impact(0,-4,12,-3,-4)
+ opinion.scandal()
  article('Tranh cãi','Số '+g.no+' chịu sức ép từ khán đài',reason+' HLV yêu cầu một lời giải thích trước buổi tập tiếp theo.')
  question('crisis','Xử lý tranh cãi',reason+' Bạn muốn phản hồi thế nào?')
 }
@@ -160,6 +162,7 @@ function mediaMatch(a,rating,line){
  }
  m.last.swing=m.fans-openingFans
  afterQuestion(line,rating)
+ opinion.match({kind:'league',rating,won:victory,lost:loss,hits:a.hits,start:a.start,rival,line,comp:title(),title:finished()&&rank()===1,derby:!!pro()&&town(pro(),opponent(n-1))===here()})
  if(m.ad&&m.ad.end<=n)expireAd()
  m.unread[3]=m.ad?true:m.dealDate<=n&&m.heat<65&&!finished()
 }
@@ -172,6 +175,7 @@ function seasonMedia(old){
  article('Chính thức',g.name+(moved?' gia nhập ':' ở lại ')+team,(moved?'Rời '+old+', số '+g.no+' sẽ khoác áo '+team+'. ':'Ban huấn luyện tiếp tục đặt niềm tin vào số '+g.no+'. ')+(g.deal?'Vai trò dự kiến • '+roles[g.deal.role]+'.':'Mục tiêu tiếp theo là suất đá chính.'))
  social(team,'Mùa mới, mục tiêu mới. Cùng sát cánh với '+g.name+'!',1,'kit')
  question('intro','Mùa mới','Bạn muốn người hâm mộ '+team+' nhớ đến mình vì điều gì?')
+ opinion.season(old,moved)
 }
 const replies={
  intro:['Tôi muốn được nhớ vì những gì tôi làm cho cả đội.','Tôi muốn chơi thứ bóng đá khiến khán giả đứng dậy.','Tôi sẽ là ngôi sao số một ở đây.'],
@@ -305,6 +309,7 @@ function answer(index,i){
  if(i===2&&kind==='bench'&&formLevel()<7)controversy('Phát biểu của bạn khiến phòng thay đồ chia rẽ.')
  }
  offPitch.shift(i===0?-4:i===1?4:9,i===0?1:3)
+ opinion.answered(i)
  if(kind==='romance')romanceQuote(i);if(q.type==='post')mates().forEach(p=>bond(p,i===0?2:i>=3?-4:0,0));m.answers.unshift([q.tag,s]);m.answers.length=Math.min(m.answers.length,10)
  note('Đã trả lời phỏng vấn • '+q.tag)
  render()
@@ -411,12 +416,12 @@ function postCard(p,single=false){
  <div class=tools><button class="${p.liked?'liked':''}" id="heart${p.id}" onclick="likeIt(${p.id})" aria-label="Thích bài viết">${p.liked?'♥':'♡'} ${digits(p.likes+Number(p.liked))}</button>${single?'':'<button onclick="comments('+p.id+')">'+(p.comments.length+Number(!!p.replied))+' bình luận ›</button>'}</div></article>`
 }
 function newsCard(p){
- return `<button class=story onclick="readStory(${p.id})"><small>${p.seen?'':'● '}${esc(p.tag)} • ${p.date}</small><h3>${esc(p.headline)}</h3><div>${esc(p.body)}</div></button>`
+ return `<button class=story onclick="readStory(${p.id})"><small>${p.seen?'':'● '}${esc(p.tag)}${p.lang==='en'?' <i class=lang81>EN</i>':''} • ${p.date}</small><h3>${esc(p.headline)}</h3><div>${esc(p.body)}</div></button>`
 }
 function readStory(id){
  let p=M().news.find(n=>n.id===id);if(!p)return
  p.seen=true;save()
- modal('Bản tin 90′',`<div class=article><p class=tag>${esc(p.tag)} • ${p.date}</p><h1>${esc(p.headline)}</h1><p>${esc(p.body)}</p>${p.quote?'<blockquote>'+esc(p.quote)+'</blockquote>':''}<small>Ban thể thao • ${esc(p.club)}</small></div>`+back(1))
+ modal('Bản tin 90′',`<div class=article><p class=tag>${esc(p.tag)} • ${p.date}</p><h1>${esc(p.headline)}</h1><p>${esc(p.body)}</p>${p.quote?'<blockquote>'+esc(p.quote)+'</blockquote>':''}<small>${p.outlet!=null?esc(p.tag)+' • '+(p.lang==='en'?'Báo quốc tế':'Báo trong nước'):'Ban thể thao'} • ${esc(p.club)}</small></div>${opinionComments(p)}`+back(1))
 }
 function back(tab){return '<button class="tiny goBack" onclick="hub('+tab+')">← '+channels[tab]+'</button>'}
 function pressDesk(){
@@ -428,10 +433,10 @@ function hub(tab=0,msg=''){
  let m=M();m.unread[tab]=false;render()
  let contents
  if(tab===0)contents=(g.retired?'':`<button class=cta onclick="compose()" ${postLimit()?'disabled':''}>${postLimit()||'＋ Đăng bài mới'}</button>`)+m.feed.map(p=>postCard(p)).join('')
- if(tab===1)contents=m.news.map(newsCard).join('')
+ if(tab===1)contents='<div class=filter81>'+[['','Tất cả'],['vi','Trong nước'],['en','Quốc tế']].map(([k,s])=>'<button class="'+(newsLang81===k?'current':'')+'" onclick="newsLang81=\''+k+'\';hub(1)">'+s+'</button>').join('')+'</div>'+(m.news.filter(p=>!newsLang81||(p.lang||'vi')===newsLang81).map(newsCard).join('')||'<p>Chưa có bài viết nào.</p>')
  if(tab===2)contents=pressDesk()
  if(tab===3)contents=g.retired?'<p>Thu nhập quảng cáo • '+pounds(m.paid)+'</p>':ads()
- modal(mediaTitles[tab],`<div class=media><div class=buzz><button class=bare onclick="audience()"><b>${digits(m.fans)}</b>Người theo dõi ›</button><div><b>${m.rep}</b>Uy tín</div><div><b class=warm>${m.heat}</b>Tranh cãi</div></div>
+ modal(mediaTitles[tab],`<div class=media><div class=buzz><button class=bare onclick="audience()"><b>${digits(m.fans)}</b>Người theo dõi ›</button><div><b>${m.rep}</b>Uy tín</div><div><b class=warm>${m.heat}</b>Tranh cãi</div><button class=bare onclick="opinion.open()"><b class="${opinion.pulse()<0?'warm':''}">${change(opinion.pulse())}</b>Dư luận ›</button></div>
  <nav>${channels.map((s,i)=>`<button class="${tab===i?'current':''}" onclick="hub(${i})">${s}</button>`).join('')}</nav>
  ${msg?'<p class=mint>'+esc(msg)+'</p>':''}${contents}</div>`)
 }

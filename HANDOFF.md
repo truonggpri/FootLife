@@ -1,4 +1,13 @@
-# Bàn giao FootLife · V0.8.0
+# Bàn giao FootLife · V0.8.1
+
+**V0.8.1** thêm mô hình dư luận trong module `opinion` (`js/04b-opinion.js`). Chữ nằm riêng trong `press81` (`js/04a-press-text.js`).
+
+- `g.opinion` lưu 6 nhóm khán giả dạng `[quy mô, thái độ]` theo thứ tự cố định: CLB hiện tại, CLB cũ, đối thủ, tuyển Việt Nam, trung lập, quốc tế. Ngoài ra còn tối đa 6 mạch chuyện đang chạy, 8 mạch đã lắng, quan hệ với 6 tòa soạn và bài gần nhất của mỗi ngôn ngữ (`last`). Giữ nguyên thứ tự `press81.outlets` vì quan hệ được lưu theo chỉ số.
+- Sự kiện chỉ thay đổi dư luận ở bước chốt: `mediaMatch` và `cupMedia` gọi `opinion.match`, `seasonMedia` gọi `opinion.season`, `controversy` gọi `opinion.scandal`, `rumor` gọi `opinion.rumor`, `answer` gọi `opinion.answered`. `opinion.sync()` trong `render()` chỉ làm nguội theo số ngày đã qua: thái độ giảm 3%/ngày (CLB cũ 5%/ngày), mạch chuyện giảm 4 điểm/ngày. `season` dùng `sync(false)` để còn đọc được ngôn ngữ và giải của CLB cũ.
+- Mỗi sự kiện có tối đa một bài tiếng Việt và một bài tiếng Anh. Có bài tiếng Anh khi CLB ở giải 1–8, khi đá Champions League, khi đá cho tuyển, hoặc khi rời một CLB nước ngoài. Trận hay hoặc tệ đơn lẻ không lên báo nếu 14 ngày trước đã có bài cùng loại. Bài và bình luận được tạo một lần rồi lưu vào `M().news`, cùng các trường `outlet`, `lang`, `comments`.
+- Bình luận chọn nhóm theo quy mô, khen hay chê theo thái độ và bối cảnh. Nhóm tuyển Việt Nam luôn viết tiếng Việt. Không lặp tên và câu trong cùng một bài.
+- Khóa lưu đổi sang `FL81-*`, tệp xuất có `version: 81`. Bản FL80 và cũ hơn tự tạo `g.opinion` khi tải. `opinion.validate` kiểm tra tệp JSON từ V0.8.1 trở đi.
+- Sáu bài `test_media81_*` kiểm tra ngôn ngữ báo và bình luận, V.League chỉ có báo tiếng Việt, mạch chuyện sau khi tải lại và khi nguội, CĐV cũ sau chuyển nhượng, quan hệ với tòa soạn, giao diện, nhập JSON hỏng và nhập bản V0.8.0.
 
 **Tách mã nguồn (sau V0.8.0).** `index.html` cũ được chia thành `css/`, `fonts/` và `js/` mà không đổi logic. Ghép lại bằng `tools/build.py` cho ra đúng từng byte tệp V0.8.0 cũ, trừ một thay đổi: `new ResizeObserver(resize)` chuyển từ `01-core.js` sang `18-boot.js`, ngay sau `art()`. Khi tách tệp, trình duyệt có thể dàn trang giữa hai script, nên observer gọi `resize` lúc `#scene` còn trống. Xem [Cấu trúc tệp](#cấu-trúc-tệp).
 
@@ -37,6 +46,8 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `02-career.js` | Dữ liệu giải và đội, `sign`, lưu và tải (`save`, `load`, `slots`), phát triển, hợp đồng, ngân hàng, thị trường, `nextYear`, `retire`, tập luyện |
 | `03-home.js` | `render`, `menu80`, `search80`, `launch`, khóa màn hình, hướng dẫn |
 | `04-media.js` | Mạng xã hội, báo chí, phỏng vấn, quảng cáo (`M()`) |
+| `04a-press-text.js` | `press81`: tòa soạn, mẫu bài báo, bình luận tiếng Việt và tiếng Anh |
+| `04b-opinion.js` | Module `opinion`: nhóm khán giả, mạch chuyện, quan hệ báo chí, màn hình Dư luận |
 | `05-career-file.js` | `exportCareer`, `importCareer`, `restoreCareer` |
 | `06-life.js` | Tài chính, mua sắm, tài sản, chứng khoán, giải trí (`life()`) |
 | `07-people.js` | Quan hệ, gia đình, tin nhắn, `decide`, `relocate` (`R()`) |
@@ -76,7 +87,7 @@ Quy tắc khi sửa:
 | Thời gian | `morning`, `matchDay`, `leagueDay`, `rest`, `fast` | Ngày tính từ `g.day`. Mốc mùa là `L().opening`. Một mùa dùng 364 ngày. |
 | Trận đấu | `fixture`, `kick`, `touchBall`, `matchEngine.quick`, `closeGame` | Trận đang chơi nằm trong `L().live`. Khi kết thúc, `closeGame` chọn trận tuyển, cúp hoặc giải VĐQG. |
 | Sự nghiệp | `profile`, `grow`, `market`, `getOffers`, `decide`, `nextYear`, `retire` | Chuyển CLB vào cuối mùa. Chuyển nơi ở có thể ảnh hưởng gia đình. Giải nghệ ở tuổi 40. |
-| Truyền thông | `initMedia`, `mediaMatch`, `cupMedia`, `matchFacts`, `reaction` | Câu trả lời sau trận dùng thành tích thật. Kiểm tra riêng trường hợp lập hat-trick và trường hợp cá nhân chơi hay khi đội thua. |
+| Truyền thông | `initMedia`, `mediaMatch`, `cupMedia`, `matchFacts`, `reaction`, `opinion.match`, `opinion.open` | Câu trả lời sau trận dùng thành tích thật. Kiểm tra riêng trường hợp lập hat-trick và trường hợp cá nhân chơi hay khi đội thua. |
 | Đời sống | `startLife`, `monthly`, `salary`, `setupPeople`, `tickPeople` | `g.life` lưu tài sản và sổ thu chi. `g.people` lưu quan hệ, tin nhắn, gia đình và nhật ký. |
 | Thế giới | `ensureWorld`, `playerInfo`, `seasonData`, `runWeek`, `archiveWorld` | `g.world` lưu hạt giống, danh sách theo dõi, lịch sử và thứ tự xét suất. `universe` là bộ nhớ tạm dựng lại khi đổi sự nghiệp hoặc mùa. |
 | HLV | `manager`, `instruction`, `selection`, `eleven`, `coachRoom`, `adjustPlan`, `assess`, `validateCoaching` | `g.coaching` lưu mốc áp dụng, đề xuất và 8 đánh giá gần nhất. `L().live.plan` giữ quyết định trong trận. |
@@ -117,7 +128,7 @@ Khi đổi phiên bản, kiểm tra đồng thời tiêu đề, hướng dẫn, 
 
 ## Xác minh trước khi phát hành
 
-[tests/test_game.py](tests/test_game.py) dùng Chromium trong ngữ cảnh riêng. 49 kiểm thử bao gồm thao tác trên giao diện điện thoại, tải lại giữa trận cúp, mô phỏng cấu trúc ô FL70 thiếu cúp, tải lại giữa loạt luân lưu, vòng xuất/nhập JSON và kết mùa ở 9 giải. Phần tuyển kiểm tra FL71, vắng mặt, tải giữa trận, lịch CLB, nhập JSON sai đối thủ, luân lưu và chuyển mùa sau World Cup. Các kiểm thử chuyển nhượng bao gồm lên chuyên nghiệp từ U17 qua 4 kỳ hè, ngân sách, đội hình, liên hệ, danh sách theo dõi, giải nghệ, yêu cầu hợp đồng, FL72 và JSON chứa ID trùng. Phần giải thưởng kiểm tra nâng cấp FL73, bảng tạm, điều kiện số trận, hòa điểm, cú đúp, chuyển CLB, giải nghệ, thời điểm chốt sau World Cup và từ chối tệp sai điểm. Phần y tế kiểm tra FL74, hồi phục, tái phát, tiền lương, thẻ và án phạt từng giải, thống kê khi vắng, nghỉ chung kết World Cup và JSON sai ngày. Phần HLV kiểm tra FL75, sơ đồ và thống kê, đổi chiến thuật khi tải lại, tổng tỷ số, đề xuất, án phạt và từ chối sơ đồ sai. Một số kịch bản cần ra sân đúng vòng dùng `no_incidents()` để loại yếu tố ngẫu nhiên. Kịch bản FL70 dùng dữ liệu tổng hợp, kịch bản luân lưu chủ động tạo tỷ số hòa. Chúng không dùng dữ liệu người chơi.
+[tests/test_game.py](tests/test_game.py) dùng Chromium trong ngữ cảnh riêng. 55 kiểm thử bao gồm thao tác trên giao diện điện thoại, tải lại giữa trận cúp, mô phỏng cấu trúc ô FL70 thiếu cúp, tải lại giữa loạt luân lưu, vòng xuất/nhập JSON và kết mùa ở 9 giải. Phần tuyển kiểm tra FL71, vắng mặt, tải giữa trận, lịch CLB, nhập JSON sai đối thủ, luân lưu và chuyển mùa sau World Cup. Các kiểm thử chuyển nhượng bao gồm lên chuyên nghiệp từ U17 qua 4 kỳ hè, ngân sách, đội hình, liên hệ, danh sách theo dõi, giải nghệ, yêu cầu hợp đồng, FL72 và JSON chứa ID trùng. Phần giải thưởng kiểm tra nâng cấp FL73, bảng tạm, điều kiện số trận, hòa điểm, cú đúp, chuyển CLB, giải nghệ, thời điểm chốt sau World Cup và từ chối tệp sai điểm. Phần y tế kiểm tra FL74, hồi phục, tái phát, tiền lương, thẻ và án phạt từng giải, thống kê khi vắng, nghỉ chung kết World Cup và JSON sai ngày. Phần HLV kiểm tra FL75, sơ đồ và thống kê, đổi chiến thuật khi tải lại, tổng tỷ số, đề xuất, án phạt và từ chối sơ đồ sai. Một số kịch bản cần ra sân đúng vòng dùng `no_incidents()` để loại yếu tố ngẫu nhiên. Kịch bản FL70 dùng dữ liệu tổng hợp, kịch bản luân lưu chủ động tạo tỷ số hòa. Chúng không dùng dữ liệu người chơi.
 
 Các bước kiểm tra tay nên bổ sung khi thay đổi luồng liên quan:
 
