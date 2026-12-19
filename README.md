@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.7.3
+# FootLife · Football Life V0.7.4
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -13,6 +13,16 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Mở [http://127.0.0.1:8000/](http://127.0.0.1:8000/) trong trình duyệt. Dùng Ctrl+C để dừng máy chủ. Toàn bộ HTML, CSS, JavaScript và đồ họa SVG nằm trong [index.html](index.html). Có thể chép riêng tệp này lên một máy chủ tĩnh. Game không cần bước build, backend hay tài khoản.
+
+## Giải thưởng và di sản V0.7.4
+
+Sau khi ký chuyên nghiệp, mở **Thế giới → Giải thưởng & di sản** hoặc vào **Hồ sơ**. Chọn một giải thưởng để xem top 10 và thứ hạng của mình. Nhấn từng dòng để xem cách tính điểm. Bảng tạm thời cập nhật theo kết quả đã đấu. Game chốt kết quả khi mùa giải khép lại, sau cả World Cup nếu bạn còn lịch thi đấu.
+
+- **Quả bóng vàng** xét những cầu thủ đã ra sân ít nhất một nửa số vòng VĐQG đã đấu. Điểm gồm điểm trận trung bình ở CLB nhân 6, tối đa 25 điểm so với cầu thủ cùng vị trí, tối đa 5 điểm cho tỷ lệ ra sân ở VĐQG và tối đa 6 điểm vô địch. Tiền đạo được ưu tiên bàn thắng, tiền vệ được ưu tiên kiến tạo, hậu vệ và thủ môn được xét số trận sạch lưới.
+- **Chiếc giày vàng** chỉ tính bàn ở giải VĐQG. Theo luật mô phỏng của FootLife, mỗi bàn ở Anh, Tây Ban Nha, Ý, Đức, Pháp được 2 điểm, Bồ Đào Nha và Hà Lan được 1,5 điểm, Ả Rập Xê Út và Việt Nam được 1 điểm. Ví dụ, 15 bàn ở Hà Lan được 22,5 điểm. Bàn ở cúp và đội tuyển không tính vào cuộc đua này.
+- **Di sản** ghi lại thành tích CLB, số lần khoác áo tuyển, danh hiệu, kỷ lục một mùa, CLB gắn bó nhất và các cột mốc. Chọn mùa để xem bảng xếp hạng khi đó. Khi giải nghệ, mở **Di sản sự nghiệp** trên màn hình chính.
+
+Giải cá nhân được lưu riêng với cúp tập thể. Khi nâng cấp bản lưu cũ, các bảng xếp hạng và thống kê CLB chi tiết bắt đầu từ mùa chuyên nghiệp đang chơi. Các mùa đã kết thúc trước đó vẫn có trong **Lịch sử thi đấu**.
 
 ## Chơi kỳ chuyển nhượng V0.7.3
 
@@ -54,7 +64,7 @@ Game tự lưu vào 5 ô trong `localStorage` của trình duyệt. Mỗi tổ h
 2. Ở địa chỉ mới, chọn **Bản lưu** → **Nhập bản lưu từ tệp** rồi chọn một ô trống.
 3. Kiểm tra tên cầu thủ, CLB và ngày trong game trước khi xóa bản sao. Lặp lại cho từng sự nghiệp muốn giữ.
 
-V0.7.3 đọc được ô lưu và JSON của V0.7.2. Lịch sử chuyển nhượng bắt đầu từ kỳ hè kế tiếp sau khi nâng cấp. Chỉ nhập tệp từ nguồn tin cậy. Repo chứa mã game và kiểm thử. Bản lưu của người chơi nằm trên thiết bị của họ.
+V0.7.4 đọc được ô lưu và JSON của V0.7.3 cùng các phiên bản trước được liệt kê trong HANDOFF.md. Lịch sử chuyển nhượng bắt đầu từ kỳ hè kế tiếp sau khi nâng cấp. Chỉ nhập tệp từ nguồn tin cậy. Repo chứa mã game và kiểm thử. Bản lưu của người chơi nằm trên thiết bị của họ.
 
 ## Kiểm thử cho người phát triển
 

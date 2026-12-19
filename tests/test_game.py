@@ -54,6 +54,10 @@ class GameTest(unittest.TestCase):
         self.assertEqual(state, self.js("[round(), L().live, g.wallet]"))
         self.js("""while (L().live.i < L().live.times.length) touchBall(0, true);
                    fixture()""")
+        # The first fixture can be a domestic knockout still level after extra time.
+        if self.js("!!L().live?.duel"):
+            self.page.locator('button[onclick="takeCupPenalty(0)"]').click()
+        self.assertIsNone(self.js("L().live"))
         self.assertEqual(self.js("round()"), state[0])
         self.assertEqual(self.js("g.cups.log.length"), 1)
 
@@ -68,14 +72,14 @@ class GameTest(unittest.TestCase):
             delete old.media.cupFacts;
             localStorage.setItem('FL70-2', JSON.stringify(old));
             localStorage.setItem('FL70-current', '2');
-            localStorage.removeItem('FL73-current');
+            localStorage.removeItem('FL74-current');
             return [old.league, old.wallet, old.people, old.life, old.trophies];
         }""")
         self.page.reload()
         self.assertEqual(self.js("active"), 2)
         self.assertEqual(before, self.js("[L(), g.wallet, g.people, g.life, g.trophies]"))
         self.assertTrue(self.js("g.cups.legacy && g.cups.log.length === 0"))
-        self.assertTrue(self.js("!!localStorage.getItem('FL70-2') && !!localStorage.getItem('FL73-2')"))
+        self.assertTrue(self.js("!!localStorage.getItem('FL70-2') && !!localStorage.getItem('FL74-2')"))
 
     def test_penalties_and_export_import(self):
         self.js("""() => {
@@ -99,7 +103,7 @@ class GameTest(unittest.TestCase):
         path = download.value.path()
         exported = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(exported["game"], "Football Life")
-        self.assertEqual(exported["version"], 73)
+        self.assertEqual(exported["version"], 74)
         self.page.locator("input[type=file]").set_input_files(path)
         self.page.locator('button[onclick="restoreCareer(1)"]').click()
         self.page.reload()
@@ -141,7 +145,7 @@ class GameTest(unittest.TestCase):
             delete old.world.transfers; delete old.nt
             localStorage.setItem('FL71-3',JSON.stringify(old))
             localStorage.setItem('FL71-current','3')
-            localStorage.removeItem('FL73-current')
+            localStorage.removeItem('FL74-current')
         }""")
         self.page.reload()
         self.assertEqual(self.js("[active,round(),ntSeason().games.length]"), [3,4,0])
@@ -181,7 +185,7 @@ class GameTest(unittest.TestCase):
             nextYear(0)
             validateNT(g)
         }""")
-        self.assertTrue(self.js("leagueDone() && !finished() && nextNT().stage===3"))
+        self.assertTrue(self.js("leagueDone() && !finished() && !g.honours && nextNT().stage===3"))
         self.js("""rest(matchDay()-g.day); kick(false);
                    Object.assign(L().live,{i:L().live.times.length,extra:true,us:1,them:1});
                    fixture()""")
@@ -191,6 +195,7 @@ class GameTest(unittest.TestCase):
         self.js("""fixture(); cupShoot=()=>[5,4]""")
         self.page.locator('button[onclick="takeCupPenalty(0)"]').click()
         self.assertEqual(self.js("nextNT().stage"), 4)
+        self.assertFalse(self.js("!!g.honours"))
         trophies = self.js("g.trophies")
         self.js("""for(let i=0;i<2;i++){
             rest(matchDay()-g.day); kick(false)
@@ -199,6 +204,7 @@ class GameTest(unittest.TestCase):
         } validateNT(g)""")
         self.page.reload()
         self.assertEqual(self.js("[finished(),ntSeason().champ,g.trophies]"), [True,0,trophies+1])
+        self.assertEqual(self.js("g.honours.length"),1)
         self.js("market(); nextYear(0); validateNT(g)")
         self.assertEqual(self.js("[g.nt.seasons[0].champ,ntSeason().world,round()]"), [0,False,0])
 
@@ -286,7 +292,7 @@ class GameTest(unittest.TestCase):
             old.people.all.forEach(p=>delete p.playerId)
             localStorage.setItem('FL72-4',JSON.stringify(old))
             localStorage.setItem('FL72-current','4')
-            localStorage.removeItem('FL73-current')
+            localStorage.removeItem('FL74-current')
             return [L(),g.wallet,findPlayer(20300)]
         }""")
         self.page.reload()
@@ -335,6 +341,98 @@ class GameTest(unittest.TestCase):
         self.assertTrue(self.js("""mates().length===24 && transferData().windows.every(w=>
             w.moves.length>0 && w.retired.length>0)"""))
 
+    def test_live_awards_and_migration_from_v73(self):
+        self.js("""() => {
+            sign(1,4); fast(12)
+            const old=JSON.parse(JSON.stringify(g))
+            delete old.honours
+            localStorage.setItem('FL73-2',JSON.stringify(old))
+            localStorage.setItem('FL73-current','2')
+            localStorage.removeItem('FL74-current')
+        }""")
+        self.page.reload()
+        self.assertEqual(self.js("[active,round(),!!g.honours]"),[2,12,False])
+        before=self.js("JSON.stringify(g)")
+        self.js("worldHome()")
+        self.page.locator('dialog button[onclick="awardsHub()"]').click()
+        self.assertIn("DẪN ĐẦU TẠM THỜI",self.page.locator("dialog").inner_text())
+        self.assertTrue(self.js("""[0,1,2].every(i=>{
+            awardsHub(i);return pop.scrollWidth<=pop.clientWidth
+        })"""))
+        self.assertEqual(before,self.js("JSON.stringify(g)"))
+        self.js("fast(total());validateHonours(g)")
+        self.assertEqual(self.js("g.honours.length"),1)
+        self.assertTrue(self.js("""() => {
+            const s=g.honours[0],me=findPlayer(0)
+            return s.me.leagueGoals===me.goals && s.me.shoe===2*me.goals &&
+                s.me.apps===round()+g.cups.log.length &&
+                s.me.goals===matches71().reduce((n,m)=>n+m.hits,0) &&
+                s.ball.every(p=>p.leagueApps>=p.played/2) &&
+                s.boot.every(p=>p.shoe===p.leagueGoals*bootWeights[cupCountry(p.team)])
+        }"""))
+
+    def test_double_award_history_and_import(self):
+        # Force dominant match performances, then use normal scoring and settlement.
+        self.js("""() => {
+            sign(1,0)
+            const original=quickPro
+            try {
+                quickPro=a=>Object.assign(a,{us:3,them:0,hits:3,grade:10,i:a.times.length})
+                fast(total())
+            } finally {quickPro=original}
+            validateHonours(g)
+        }""")
+        self.assertEqual(self.js("[winCount74('ball'),winCount74('boot')]"),[1,1])
+        self.assertEqual(self.js("g.trophies"),self.js("g.cups.log.filter(m=>m.title).length+2"))
+        state=self.js("[g.honours,M().fans,M().news.length,R().book.length,g.trophies]")
+        self.js("render();summary();render();awardsHub(2)")
+        self.page.reload()
+        self.assertEqual(state,self.js("[g.honours,M().fans,M().news.length,R().book.length,g.trophies]"))
+        self.js("market(); nextYear(2); fast(4); awardsHub(0,0)")
+        self.assertEqual(self.js("g.honours"),state[0])
+        self.assertNotEqual(self.js("cupId()"),100)
+        self.assertIn(self.js("teams[1][0]"),self.page.locator("dialog .gold74").inner_text())
+        self.js("slots()")
+        with self.page.expect_download() as download:
+            self.page.locator('button[onclick="exportCareer()"]').click()
+        path=download.value.path()
+        self.page.locator("input[type=file]").set_input_files(path)
+        self.page.locator('button[onclick="restoreCareer(1)"]').click(timeout=4000)
+        self.page.reload()
+        self.assertEqual(self.js("g.honours"),state[0])
+        data=json.loads(path.read_text(encoding="utf-8"))
+        data["data"]["honours"][0]["boot"][0]["shoe"]+=1
+        self.js("slots()")
+        self.page.locator("input[type=file]").set_input_files({
+            "name":"bad-award.json","mimeType":"application/json",
+            "buffer":json.dumps(data).encode()
+        })
+        self.page.get_by_text("Không thể nhập",exact=True).wait_for(timeout=3000)
+        self.assertEqual(self.js("g.honours"),state[0])
+
+    def test_award_ties_roles_and_retirement(self):
+        self.assertTrue(self.js("""() => {
+            const rows=Array.from({length:8},(_,id)=>({
+                id,pos:id%4,leagueApps:20,played:38,apps:20,points:140,
+                goals:0,assists:0,clean:0,leagueGoals:0,leagueAssists:0,shoe:0,bonus:0
+            }))
+            rows[0].leagueGoals=rows[0].goals=10;rows[0].shoe=20
+            rows[4].leagueGoals=rows[4].goals=20;rows[4].shoe=20;rows[4].leagueAssists=1
+            rows[7].clean=18;rows[7].points=180
+            rows[2].points=190;rows[2].leagueApps=18
+            const s=rankHonours(rows)
+            return s.ball[0].id===7 && !rows[2].ballRank && s.boot[0].id===4 &&
+                rows[7].rolePoints===25 && rows[1].rolePoints===rows[5].rolePoints
+        }"""))
+        self.js("""$('pos').selectedIndex=3;sign(9,0);g.age=39;fast(total());
+                   validateHonours(g);retire();validateHonours(g)""")
+        self.page.reload()
+        self.page.locator('#panel button[onclick="awardsHub(2)"]').click()
+        self.assertIn("ĐÃ GIẢI NGHỆ",self.page.locator("dialog").inner_text())
+        self.assertEqual(self.js("[g.honours.length,g.honours[0].me.goals,winCount74('boot')]"),[1,0,0])
+        self.assertEqual(self.js("g.honours[0].me.clean"),
+                         self.js("findPlayer(0).clean + cupStats(9).players.find(p=>!p.id).clean"))
+
     def test_leagues_cups_and_next_season(self):
         for country in range(1, 10):
             with self.subTest(country=country):
@@ -350,7 +448,7 @@ class GameTest(unittest.TestCase):
                             games.every(m => cupCountry(m.a) !== cupCountry(m.b));
                     });
                     fast(total());
-                    validateCups(g); validateNT(g);
+                    validateCups(g); validateNT(g); validateHonours(g);
                     const eligible = compIds.flatMap(c => leagueRows(seasonData(c))
                         .slice(0, quotas[c]).map(row => c*100 + row.id));
                     const all = g.cups.all;

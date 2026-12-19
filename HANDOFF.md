@@ -1,6 +1,6 @@
-# Bàn giao FootLife · V0.7.3
+# Bàn giao FootLife · V0.7.4
 
-**Mốc hiện tại** — V0.7.3 bổ sung chuyển nhượng toàn cầu, học viện và đàm phán thời hạn hợp đồng trong [index.html](index.html). [README](README.md) hướng dẫn chơi kỳ hè, khoác áo tuyển và thử nhanh các trận cúp.
+**Mốc hiện tại** — V0.7.4 bổ sung Quả bóng vàng, Chiếc giày vàng và di sản sự nghiệp trong [index.html](index.html). [README](README.md) hướng dẫn xem thứ hạng, điểm số và các mùa đã qua.
 
 ## Bắt đầu phiên làm việc mới
 
@@ -21,6 +21,7 @@
 | Truyền thông | `initMedia`, `mediaMatch`, `cupMedia`, `matchFacts`, `reaction` | Câu trả lời sau trận dùng thành tích thật. Kiểm tra riêng trường hợp lập hat-trick và trường hợp cá nhân chơi hay khi đội thua. |
 | Đời sống | `startLife`, `monthly`, `salary`, `setupPeople`, `tickPeople` | `g.life` lưu tài sản và sổ thu chi. `g.people` lưu quan hệ, tin nhắn, gia đình và nhật ký. |
 | Thế giới | `ensureWorld`, `playerInfo`, `seasonData`, `runWeek`, `archiveWorld` | `g.world` lưu hạt giống, danh sách theo dõi, lịch sử và thứ tự xét suất. `universe` là bộ nhớ tạm dựng lại khi đổi sự nghiệp hoặc mùa. |
+| Giải cá nhân | `seasonHonours`, `rankHonours`, `syncHonours`, `awardsHub`, `legacyPanel`, `validateHonours` | `g.honours` lưu top 10 mỗi giải và thành tích cá nhân khi kết mùa chuyên nghiệp. |
 | Chuyển nhượng | `ensureTransfers`, `planTransfers`, `closeWindow`, `marketHub`, `transferRequest`, `validateTransfers` | `W().transfers` lưu đội hình, số dư và các kỳ hè. Chỉ chốt khi sang mùa. |
 | Cúp | `cupNew`, `euroDraw`, `cupAdvance`, `syncCups`, `closeCupGame`, `cupArchive` | `g.cups.all[0]` là Champions League. Các chỉ số 1–9 ứng với cúp của từng giải quốc gia. `g.cups.log` lưu các trận của người chơi. |
 | Tuyển | `syncNT`, `ntPending`, `nextNT`, `closeNT`, `ntHub`, `validateNT` | `g.nt.seasons` lưu các mùa theo `opening`. Chỉ đếm lần ra sân khi trận có `rating`. |
@@ -44,11 +45,11 @@
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.7.3 |
+| Thành phần | V0.7.4 |
 |---|---|
-| Khóa trình duyệt | `FL73-0` đến `FL73-4`, ô đang chọn là `FL73-current`. Hình nền dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL73, sau đó FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":73,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL74-0` đến `FL74-4`, ô đang chọn là `FL74-current`. Hình nền dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL74, sau đó FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":74,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
@@ -56,7 +57,7 @@ Khi đổi phiên bản, kiểm tra đồng thời tiêu đề, hướng dẫn, 
 
 ## Xác minh trước khi phát hành
 
-[tests/test_game.py](tests/test_game.py) dùng Chromium trong ngữ cảnh riêng. 13 kiểm thử bao gồm thao tác trên giao diện điện thoại, tải lại giữa trận cúp, mô phỏng cấu trúc ô FL70 thiếu cúp, tải lại giữa loạt luân lưu, vòng xuất/nhập JSON và kết mùa ở 9 giải. Phần tuyển kiểm tra FL71, vắng mặt, tải giữa trận, lịch CLB, nhập JSON sai đối thủ, luân lưu và chuyển mùa sau World Cup. Các kiểm thử chuyển nhượng bao gồm lên chuyên nghiệp từ U17 qua 4 kỳ hè, ngân sách, đội hình, liên hệ, danh sách theo dõi, giải nghệ, yêu cầu hợp đồng, FL72 và JSON chứa ID trùng. Kịch bản FL70 dùng dữ liệu tổng hợp, kịch bản luân lưu chủ động tạo tỷ số hòa. Chúng không dùng dữ liệu người chơi.
+[tests/test_game.py](tests/test_game.py) dùng Chromium trong ngữ cảnh riêng. 16 kiểm thử bao gồm thao tác trên giao diện điện thoại, tải lại giữa trận cúp, mô phỏng cấu trúc ô FL70 thiếu cúp, tải lại giữa loạt luân lưu, vòng xuất/nhập JSON và kết mùa ở 9 giải. Phần tuyển kiểm tra FL71, vắng mặt, tải giữa trận, lịch CLB, nhập JSON sai đối thủ, luân lưu và chuyển mùa sau World Cup. Các kiểm thử chuyển nhượng bao gồm lên chuyên nghiệp từ U17 qua 4 kỳ hè, ngân sách, đội hình, liên hệ, danh sách theo dõi, giải nghệ, yêu cầu hợp đồng, FL72 và JSON chứa ID trùng. Phần giải thưởng kiểm tra nâng cấp FL73, bảng tạm, điều kiện số trận, hòa điểm, cú đúp, chuyển CLB, giải nghệ, thời điểm chốt sau World Cup và từ chối tệp sai điểm. Kịch bản FL70 dùng dữ liệu tổng hợp, kịch bản luân lưu chủ động tạo tỷ số hòa. Chúng không dùng dữ liệu người chơi.
 
 Các bước kiểm tra tay nên bổ sung khi thay đổi luồng liên quan:
 
@@ -65,6 +66,14 @@ Các bước kiểm tra tay nên bổ sung khi thay đổi luồng liên quan:
 - [ ] Mở **Cúp → Danh hiệu**, chuyển mùa và xác nhận mỗi chức vô địch chỉ được ghi một lần.
 - [ ] Kiểm tra JSON hỏng hoặc quá lớn, chọn ô đích đã có sự nghiệp và hủy thao tác. Giữ nguyên dữ liệu cũ.
 - [ ] Kiểm tra các hộp thoại trên màn hình hẹp và thử lại trên trình duyệt máy tính. Bộ tự động hiện tập trung vào Chromium.
+
+## Giải thưởng và di sản V0.7.4
+
+- `seasonHonours()` sao chép chỉ số từ `seasonData` của 9 giải, sau đó cộng `cupStats` của 10 cúp theo ID. Thống kê VĐQG nằm riêng trong `leagueApps`, `leagueGoals` và `leagueAssists`. Hai giải cá nhân chỉ xét CLB vì chưa có thống kê quốc tế cho toàn bộ AI. Hồ sơ di sản lấy số trận tuyển trực tiếp từ `g.nt.seasons`.
+- `rankHonours` xếp người đủ điều kiện Quả bóng vàng trong từng nhóm vị trí. Tiền đạo tính 2 × bàn + kiến tạo, tiền vệ tính 2 × kiến tạo + bàn, hai nhóm còn lại tính sạch lưới. Điểm vị trí bằng 25 × số người có thành tích thấp hơn chia cho số đối thủ cùng nhóm. Điểm vô địch khi đã ra sân là 2 cho VĐQG, 1 cho cúp quốc gia và 3 cho Champions League. `ballScore` làm tròn tổng đến hai chữ số thập phân. Hòa điểm xét điểm trận trung bình rồi số trận CLB cao hơn.
+- `bootWeights` lưu hệ số theo mã giải. Chiếc giày vàng chỉ xếp người đã ghi bàn ở VĐQG. Hòa điểm xét số kiến tạo cao hơn rồi số trận ít hơn tại VĐQG. Cả hai giải dùng ID tăng dần khi vẫn bằng nhau.
+- `render()` gọi `syncHonours()` sau khi đồng bộ thế giới, cúp, tuyển và trước khi lưu. `archive()` gọi lại trước chuyển mùa. Hàm chỉ chốt nếu `finished()` và chưa ghi năm hiện tại. Người thắng nhận tin báo, nhật ký, danh tiếng và người theo dõi. `g.trophies` chỉ tính danh hiệu tập thể.
+- `g.honours` lưu tên, CLB, điểm và thứ hạng tại thời điểm trao giải. Tra hồ sơ hiện tại bằng ID, giữ nguyên tên và CLB cũ trên bảng vàng. Không dựng lại bảng các mùa đã lưu trữ ở bản cũ. Khi sửa công thức điểm, cần tương thích dữ liệu đã chốt vì `validateHonours` kiểm tra lại điểm và thứ tự khi nhập.
 
 ## Chuyển nhượng và học viện V0.7.3
 
@@ -85,4 +94,4 @@ Các bước kiểm tra tay nên bổ sung khi thay đổi luồng liên quan:
 
 Có thể mở rộng vòng loại thành bảng đấu đầy đủ, thay đổi đối thủ theo từng kỳ và kiểm thử nhiều chu kỳ qua lộ trình U17.
 
-Các mốc sau đang ở mức ý tưởng gồm V0.7.4 về giải thưởng cá nhân và di sản, V0.7.5 về y tế và kỷ luật.
+Mốc tiếp theo được đề xuất là **V0.7.5 — Y tế và kỷ luật**. Nếu cho phép người chơi nghỉ trận, cập nhật đồng thời số lần ra sân, thống kê cá nhân và điều kiện xét giải.
