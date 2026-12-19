@@ -1,4 +1,17 @@
-# Bàn giao FootLife · V0.11.3
+# Bàn giao FootLife · V0.12.0
+
+**V0.12.0** viết lại phần vẽ sân trong `js/17-broadcast.js` (`director`). Bản lưu không đổi.
+
+- `capture` trả thêm `sh` (cú sút mới trong `s.sh` của đúng đội), `scorer` và `assist` (từ `s.goals`), `pen` và `counter` (đọc từ chữ sự kiện).
+- `director` không gọi `Math.random`, vì các test tất định thay `Math.random`.
+  - Đội hình lệch theo `s.mo`. `lineup(style, away, change)` dùng `s.change` sau phút 70.
+  - Tên hiện ở lớp `.names120`, tách khỏi `.player79`, nên mỗi `.player79` chỉ có một `<text>` là số áo.
+  - Bàn thắng chia mốc thời gian 0–0,42 (pha bóng), 0,42–0,8 (`PHÁT LẠI`), 0,8–1 (`VÀO!`, ăn mừng). Thời lượng 5200 ms ở phút thường, 4600 ms ở pha của bạn.
+- Camera: `fl-cam` trong localStorage (mặc định bật). Chỉ phóng to khi SVG hẹp hơn 560px, bằng cách đổi `viewBox`. Khi bật giảm chuyển động, camera nhảy thẳng đến vị trí.
+- `.pr92` dùng `minmax(0,1fr)` để báo cáo không tràn ngang.
+
+## V0.11.3
+
 
 **V0.11.3** thêm `loan113` (`js/11d-loan.js`, nạp sau `11c-winter.js`).
 
@@ -284,7 +297,7 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.11.3 |
+| Thành phần | V0.12.0 |
 |---|---|
 | Khóa trình duyệt | `FL113-0` đến `FL113-4`, ô đang chọn là `FL113-current`. Chủ đề dùng `fl-wall`. |
 | Đọc bản cũ | `saved(i)` ưu tiên FL113, sau đó FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |

@@ -931,6 +931,34 @@ class GameTest(unittest.TestCase):
         self.assertEqual(self.js("[round(),g.reports78.length]"),[1,1])
         self.assertIn(self.js("g.reports78[0].plays.length"),[6,7,8,9])
 
+    def test_broadcast120_names_replay_and_camera(self):
+        self.no_incidents()
+        self.live_clock()
+        self.js("""sign(1,4);rest(matchDay()-g.day);Math.random=seeded(378);kick(false,false,true)
+                   $('auto79').click()""")
+        self.assertEqual(self.page.locator('.names120 text').count(), 22)
+        self.assertEqual(self.page.locator('.player79').count(), 22)
+        # Màn hình hẹp: camera theo bóng phóng to quanh bóng.
+        self.js("frames79(20)")
+        self.assertLess(self.js("document.querySelector('.field79').getAttribute('viewBox').split(' ').map(Number)[2]"), 500)
+        seen = self.js("""() => { const out = {}
+            for (let k = 0; k < 4000 && L().live; k++) {
+                frames79(1)
+                const b = document.querySelector('.banner120')?.textContent
+                if (b && !out[b]) out[b] = [...document.querySelectorAll('.names120 text')].map(t => t.textContent).filter(Boolean)
+                if (out['VÀO!']) break
+            }
+            return out }""")
+        self.assertIn("PHÁT LẠI", seen)
+        self.assertIn("VÀO!", seen)
+        scorer = self.js("L().live.track.goals.at(-1)[2]").split(" ")[-1]
+        self.assertIn(scorer, seen["VÀO!"])
+        self.page.locator('#cam120').click()
+        self.assertEqual(self.js("localStorage.getItem('fl-cam')"), "0")
+        self.js("frames79(60)")
+        self.assertEqual(self.js("document.querySelector('.field79').getAttribute('viewBox')"), "0.0 0.0 720.0 456.0")
+        self.assertTrue(self.js("pop.scrollWidth<=pop.clientWidth"))
+
     def test_live79_deterministic_auto_and_quick(self):
         self.no_incidents()
         self.live_clock()

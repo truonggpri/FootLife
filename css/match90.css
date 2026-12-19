@@ -19,7 +19,8 @@
 
 /* V0.9.2 • Tường thuật, điểm cầu thủ, bản đồ cú sút */
 .blv92{display:block;opacity:.75;margin-top:6px}
-.pr92{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pr92{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.pr92>div,.pr92 .tag{min-width:0;overflow-wrap:anywhere}
 .pr92 .log{font-size:13px;gap:6px}
 .pr92 .log span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pr92 .me92{background:#50ecc21f;border-radius:8px}
