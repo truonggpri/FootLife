@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.10.1
+# FootLife · Football Life V0.10.2
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,19 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 27 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 28 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Giáo án, tuổi và tiềm năng V0.10.2
+
+- **Giáo án tuần**: ở Sân tập, chọn cường độ (Nhẹ, Vừa, Nặng) và trọng tâm (một trong 6 nhóm chỉ số hoặc Cân bằng). Mỗi tuần chốt một lần, giáo án áp dụng cho mọi buổi tập đến khi đổi.
+  - Nhẹ: tập chính ×0,8, +6 năng lượng và +1 tinh thần mỗi buổi.
+  - Vừa: như cũ.
+  - Nặng: tập chính ×1,25, −6 năng lượng và −2 tinh thần mỗi buổi.
+  - Trọng tâm nhận thêm một phần nhỏ của mỗi buổi tập.
+- **Đường cong tuổi**: thể chất giảm từ 30 tuổi (−1,5, rồi −3 từ 31, −4 từ 33). Kỹ thuật giữ đến 30, giảm nhẹ từ 31 và mạnh từ 35. Tâm lý còn tăng đến 33. Thẻ cầu thủ có biểu đồ giai đoạn sự nghiệp.
+- **Tiềm năng qua lời HLV**: thẻ cầu thủ hiện khoảng tiềm năng, số sao và nhận xét của ban huấn luyện. Mỗi buổi tập (+1) và mỗi trận (+2) giúp HLV hiểu bạn hơn. Đến 100% độ chắc chắn, khoảng thu về đúng tiềm năng thật.
 
 ## Đặc điểm riêng V0.10.1
 

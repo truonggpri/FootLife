@@ -29,3 +29,5 @@
 .xp100{margin:6px 0}.xp100 i{display:block;height:5px;border-radius:3px;background:linear-gradient(90deg,#4fe3c1,#9cffec);margin-top:3px;max-width:100%}
 /* V0.10.1 · đặc điểm riêng */
 .tr101 small,.tr101 span{opacity:.8}.tr101.on b,small.tr101{color:#ffd36b}small.tr101{display:block;margin:-4px 0 8px;opacity:1}
+/* V0.10.2 · tiềm năng và đường cong tuổi */
+.pot102 b:last-child{color:#ffd36b}.age102{width:100%;height:auto;display:block;margin:4px 0}

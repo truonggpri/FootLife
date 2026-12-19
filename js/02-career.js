@@ -36,11 +36,11 @@ function strength(id){return worldStrength(pro(),id)}
 
 
 let active=0,batch=false,wall=0
-const storeKey=i=>'FL101-'+i, legacy=i=>i?key+'Europe'+i:key
+const storeKey=i=>'FL102-'+i, legacy=i=>i?key+'Europe'+i:key
 function read(k){try{return localStorage.getItem(k)}catch{return null}}
-function saved(i){try{return JSON.parse(read(storeKey(i))||read('FL100-'+i)||read('FL92-'+i)||read('FL91-'+i)||read('FL90-'+i)||read('FL84-'+i)||read('FL83-'+i)||read('FL82-'+i)||read('FL81-'+i)||read('FL80-'+i)||read('FL79-'+i)||read('FL78-'+i)||read('FL77-'+i)||read('FL76-'+i)||read('FL75-'+i)||read('FL74-'+i)||read('FL73-'+i)||read('FL72-'+i)||read('FL71-'+i)||read('FL70-'+i)||read('FL60-'+i)||read('FL50-'+i)||read('FL40-'+i)||read('FL30-'+i)||read(legacy(i)))}catch{return null}}
+function saved(i){try{return JSON.parse(read(storeKey(i))||read('FL101-'+i)||read('FL100-'+i)||read('FL92-'+i)||read('FL91-'+i)||read('FL90-'+i)||read('FL84-'+i)||read('FL83-'+i)||read('FL82-'+i)||read('FL81-'+i)||read('FL80-'+i)||read('FL79-'+i)||read('FL78-'+i)||read('FL77-'+i)||read('FL76-'+i)||read('FL75-'+i)||read('FL74-'+i)||read('FL73-'+i)||read('FL72-'+i)||read('FL71-'+i)||read('FL70-'+i)||read('FL60-'+i)||read('FL50-'+i)||read('FL40-'+i)||read('FL30-'+i)||read(legacy(i)))}catch{return null}}
 function save(){
- try{localStorage.setItem(storeKey(active),JSON.stringify(g));localStorage.setItem('FL101-current',active);return true}catch{return false}
+ try{localStorage.setItem(storeKey(active),JSON.stringify(g));localStorage.setItem('FL102-current',active);return true}catch{return false}
 }
 function load(i){phonePg=0;active=i;g=saved(i);pop.close();configure();g?render():create()}
 function slots(){
@@ -82,14 +82,16 @@ function grow(i,v){
 }
 function train(j,k){
  k*=1+(hasUp(1)?.15:0)+(hasUp(3)?.25:0);if(!L())g.attr[j]=g.attr[j].map(x=>limit(x+k))
- else{grow(j,k*.18);grow(4,k*.06);grow(5,k*.04)}
+ else{k=dev102.boost(j,k);grow(j,k*.18);grow(4,k*.06);grow(5,k*.04)}
  sync()
 }
 const phase=()=>g.age<22?'Phát triển':g.age<31?'Đỉnh cao':'Kỳ cựu'
 function ageUp(years){
  g.age+=years
  for(let i=0;i<6;i++){
- if(g.age>=31)g.attr[i]=g.attr[i].map(x=>limit(x-(i===4?3.5:i===5?.25:g.age>=35?2.5:1)))
+ // V0.10.2: đường cong tuổi theo từng nhóm chỉ số.
+ const d=dev102.decline(i,g.age)
+ if(d!==null)g.attr[i]=g.attr[i].map(x=>limit(x+d))
  else grow(i,years*(i===5?2:1))
  }
  sync()
@@ -119,9 +121,9 @@ function profile(){
  modal('Thẻ cầu thủ',`<div class=card><div class=row><strong>${ovr()} OVR</strong><b>${codes[g.pos]} • #${g.no}</b></div>${portrait()}<h2>${esc(g.name)}</h2>${g.age} tuổi • ${phase()} • ${styles[g.style]}<br>Chân thuận ‒ ${g.foot}<br>Chân yếu ${g.weak}★ • Kỹ thuật ${g.trick}★</div>
  ${l?`<p>${clubs[l.team]} • ${w.length} trận • ${w.filter(x=>x.start).length} đá chính<br>${w.reduce((a,b)=>a+b.hits,0)} ${['bàn','kiến tạo','pha cản phá','pha cứu thua'][g.pos]} • Phong độ ${w.length?formLevel().toFixed(1):'—'}</p>`:''}
  ${matchEngine.link()}${honourLink()}${pro()?cupSummary()+choice('Đội tuyển Việt Nam','Lịch và thống kê quốc tế','ntHub()'):''}
- ${growth100.card()}<p class=tag>42 CHỈ SỐ • TIỀM NĂNG ẨN</p>
+ ${growth100.card()}${dev102.potential()}${dev102.curve()}<p class=tag>42 CHỈ SỐ</p>
  ${groups.map((t,i)=>`<details><summary>${t} · ${mean(g.attr[i]).toFixed(1)}</summary>${facets[i].map((s,j)=>metric(s,Math.round(g.attr[i][j]))).join('')}</details>`).join('')}
- <p>Tập luyện hiệu quả nhất trước tuổi 22. Chỉ số thể chất bắt đầu giảm từ tuổi 31.</p>
+ <p>Tập luyện hiệu quả nhất trước tuổi 22. Thể chất bắt đầu giảm từ tuổi 30, kỹ thuật từ 31, tâm lý còn tăng đến 33.</p>
  ${!g.retired?choice('Lối chơi • '+styles[g.style],'Đổi đặc tính thi đấu','styleMenu()'):''}${l?(g.cups?choice('Phòng danh hiệu',g.trophies+' danh hiệu','cupHistory()'):'')+choice('Lịch sử thi đấu','Xem từng mùa','historyView()'):''}`)
 }
 function styleMenu(){modal('Chọn lối chơi',styles.map((n,i)=>choice(n,['Giảm 3 điểm niềm tin cần để đá chính','Tăng 2% khả năng xử lý bóng','Giữ thêm 8 năng lượng sau trận'][i],'g.style='+i+';render();profile()')).join(''))}
@@ -296,7 +298,7 @@ function trainingMenu(){
  let j=L()&&i===2?secondary():g.pos
  let reason=g.done.includes(i)?'Đã tập hôm nay':g.h+h>22?'Quá 22 giờ':g.e+e<0?'Cần hồi sức':''
  return choice(t,reason||h+' giờ • '+e+' năng lượng • '+m+' tinh thần'+(c?' • +'+c+' HLV':'')+' • '+drillGain(j,k),'act('+i+')',!!reason)
- }).join('')+(L()?choice('Bài tập chuyên sâu','2 giờ • −20 năng lượng • Chọn một trong 42 chỉ số','focusMenu()',g.done.includes(7)||g.h>20||g.e<20):''))
+ }).join('')+(L()?choice('Bài tập chuyên sâu','2 giờ • −20 năng lượng • Chọn một trong 42 chỉ số','focusMenu()',g.done.includes(7)||g.h>20||g.e<20)+dev102.link():''))
 }
 function focusMenu(){
  modal('Bài tập chuyên sâu','<p>Chọn một chỉ số để tập riêng. Mức tăng phụ thuộc tuổi, phong độ và tiềm năng.</p>'+groups.map((n,i)=>`<details><summary>${n}</summary>${facets[i].map((s,j)=>choice(s,'Hiện tại '+g.attr[i][j].toFixed(1),'focusDrill('+i+','+j+')',g.attr[i][j]>=g.pot)).join('')}</details>`).join(''))
@@ -305,7 +307,7 @@ function focusDrill(i,j){
  if(hurting())return medicalHub()
  if(g.done.includes(7)||g.h>20||g.e<20)return
  let row=g.attr[i].slice();grow(i,2);row[j]=g.attr[i][j];g.attr[i]=row;sync()
- g.done.push(7);g.h+=2;g.e-=20;note(facets[i][j]+' • '+row[j].toFixed(1));if(pro())exertion(20);render()
+ g.done.push(7);g.h+=2;g.e-=20;dev102.learn(1);note(facets[i][j]+' • '+row[j].toFixed(1));if(pro())exertion(20);render()
 }
 
 const morePaths=['M6 3H16L20 7V21H4V3ZM15 3V8H20M8 12H16M8 16H13','M3 6H20V20H3ZM4 6L17 2V6M21 11H15V15H21Z','M3 20V17Q3 13 9 13T15 17V20ZM6 7A3 3 0 1 0 12 7A3 3 0 1 0 6 7M16 5Q22 8 16 11M18 14Q22 14 22 20','M4 5L12 12L4 19ZM13 5L21 12L13 19Z','M4 17H20L18 14V9A6 6 0 0 0 6 9V14ZM10 21H14','M4 4H20V20H4ZM4 17L9 12L13 15L17 10L20 13M10 8H11']
