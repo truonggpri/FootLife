@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.10.2
+# FootLife · Football Life V0.11.0
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,20 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 28 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 29 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Bàn đàm phán V0.11.0
+
+Ở kỳ chuyển nhượng, mở một đề nghị và chọn **Ngồi vào bàn đàm phán**.
+
+- **Năm điều khoản**: lương tuần (100–160% mức ban đầu), thời hạn (1–5 mùa), vai trò, phí lót tay (0–12 tuần lương, trả một lần khi ký) và điều khoản giải phóng.
+- **Giới hạn ẩn**: CLB trả được đến khoảng 110–150% lương tùy vị thế đàm phán (phong độ, OVR, người đại diện, hình ảnh). Cầu thủ từ 31 tuổi chỉ được ký tối đa 2 mùa.
+- **Đề nghị ngược và kiên nhẫn**: mỗi lần bị từ chối, CLB trả giá ngược và nhượng dần về phía giới hạn. Kiên nhẫn ban đầu là 3 vòng, +1 với mỗi cấp đại diện. Đòi quá cao (vượt hơn 20 điểm % hoặc sai từ 3 điều khoản) làm mất 2 kiên nhẫn.
+- **Hết kiên nhẫn**: CLB khác rút lời mời nếu bạn vẫn đòi quá cao. CLB hiện tại và các trường hợp còn lại chỉ chốt đề nghị cuối.
+- **Người đại diện**: Mai Linh ước tính giới hạn lương ±10%, Alex Costa ±4% kèm mức phí lót tay tối đa. Tự đại diện thì không biết gì.
+- Điều khoản giải phóng hiện trong hợp đồng. Tác dụng lên các CLB hỏi mua sẽ có ở V0.11.1.
 
 ## Giáo án, tuổi và tiềm năng V0.10.2
 
