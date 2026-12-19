@@ -80,23 +80,31 @@ const opinion=(()=>{
   if(lang==='vi')out.push(NEUTRAL);else out.push(GLOBAL)
   return out.filter(i=>o.seg[i][0]>0)
  }
- function comments(event,lang,v,count=4){
-  const o=state(),ctx=context[event],pool=speakers(lang),used=new Set(),said=new Set(),out=[]
+ // Ngôn ngữ mỗi nhóm dùng khi tự viết, ví dụ dưới bài đăng của bạn.
+ function segLang(i){
+  const o=state()
+  return i===HOME||i===RIVAL?clubLang():i===FORMER?o.formerLang||'vi':i===GLOBAL?'en':'vi'
+ }
+ // lang 'all': mọi nhóm cùng bình luận, mỗi nhóm bằng ngôn ngữ của mình (dùng cho bài đăng mạng xã hội).
+ // opts.bank thay kho câu (V0.8.2 dùng feed82text.comments), opts.ctx thay bối cảnh, opts.bias cộng vào xác suất khen.
+ function comments(event,lang,v,count=4,opts={}){
+  const o=state(),ctx=opts.ctx||context[event],used=new Set(),said=new Set(),out=[],banks=opts.bank||T.comments
+  const pool=lang==='all'?[HOME,FORMER,RIVAL,NATION,NEUTRAL,GLOBAL].filter(i=>o.seg[i][0]>0&&(i!==FORMER||o.former)):speakers(lang)
   const total=pool.reduce((n,i)=>n+o.seg[i][0],0)
   for(let k=0;k<count&&total;k++){
    let x=Math.random()*total,seg=pool[0]
    for(const i of pool){x-=o.seg[i][0];if(x<0){seg=i;break}}
-   let p=.5+o.seg[seg][1]/200+(ctx==='good'?.25:ctx==='bad'?-.25:0)
-   if(seg===RIVAL&&ctx==='good')p-=.2
+   let p=.5+o.seg[seg][1]/200+(ctx==='good'?.25:ctx==='bad'?-.25:0)+(opts.bias||0)
+   if(seg===RIVAL&&(ctx==='good'||ctx==='challenge'))p-=.2
    if(seg===FORMER&&ctx==='move')p-=.15
    const pos=Math.random()<Math.min(.95,Math.max(.05,p))
-   const speak=seg===NATION?'vi':lang,bank=T.comments[speak]
+   const speak=lang==='all'?segLang(seg):seg===NATION?'vi':lang,bank=banks[speak]
    // CĐV tuyển có câu riêng khi bạn tỏa sáng ở tuyển hoặc ở nước ngoài, và khi bạn gây thất vọng ở tuyển.
-   const pride=seg===NATION&&pos&&(event==='nationHero'||abroad()&&ctx==='good'),shame=seg===NATION&&!pos&&event==='nationFlop'
+   const pride=bank.nation&&seg===NATION&&pos&&(event==='nationHero'||abroad()&&ctx==='good'),shame=bank.nation&&seg===NATION&&!pos&&event==='nationFlop'
    const all=pride?bank.nation.pos:shame?bank.nation.neg:bank[pos?'pos':'neg'][ctx],lines=all.filter(s=>!said.has(s))
    const names=T.names[speak].filter(n=>!used.has(n)),name=pick(names.length?names:T.names[speak]),line=pick(lines.length?lines:all)
    used.add(name);said.add(line)
-   out.push({name,msg:fill(line,v),neg:!pos,seg})
+   out.push({name,msg:fill(line,v),neg:!pos,seg,lang:speak})
   }
   return out
  }
@@ -120,6 +128,7 @@ const opinion=(()=>{
    Object.assign(M().news[0],{outlet:i,lang,comments:comments(event,lang,v)})
    ;state().last[lang]=[event,i,g.day]
   }
+  feed82.event(event,v)
  }
  function count(test){let n=0;for(const r of state().form.slice().reverse()){if(!test(r))break;n++}return n}
 
@@ -244,5 +253,5 @@ const opinion=(()=>{
    ||!Array.isArray(o.press)||o.press.length!==T.outlets.length||!o.press.every(r=>int(r,0,100))
    ||!o.last||typeof o.last!=='object'||Array.isArray(o.last)||!Object.entries(o.last).every(([l,x])=>lang(l)&&Array.isArray(x)&&x.length===3&&T.articles[x[0]]&&int(x[1],0,T.outlets.length-1)&&T.outlets[x[1]][1]===l&&day(x[2])))throw Error()
  }
- return {sync,match,season,scandal,rumor,answered,pulse,open,validate,rivalFrom,state}
+ return {sync,match,season,scandal,rumor,answered,pulse,open,validate,rivalFrom,state,comments,segLang,vars,fill,mood,abroad,clubLang,storyHeat:type=>state()?.stories.find(s=>s.type===type)?.heat||0}
 })()

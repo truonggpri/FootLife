@@ -1,4 +1,15 @@
-# Bàn giao FootLife · V0.8.1
+# Bàn giao FootLife · V0.8.2
+
+**V0.8.2** làm lại mạng xã hội trong module `feed82` (`js/04d-social.js`). Chữ nằm trong `feed82text` (`js/04c-social-text.js`).
+
+- `g.social82` lưu tối đa 6 hashtag xu hướng, số bài lan truyền (`viral`) và lượt xem cao nhất (`best`). Mỗi xu hướng có `tag`, `lang`, `pos`, `event`, `heat`, `count` và 3 bài mẫu, tạo một lần lúc sự kiện được chốt. `sync()` trừ 8 điểm `heat` mỗi ngày.
+- `opinion.publish` gọi `feed82.event` sau khi đăng báo. Hàm này tạo hashtag tiếng Việt, thêm hashtag tiếng Anh khi CLB ở giải 1–8, và có 60% khả năng trang chế ảnh đăng meme.
+- `publish()` trong `04-media.js` gọi `feed82.afterPost` ngay sau `social()`. Hàm này rút số lượt lan truyền, tính lượt xem và chia sẻ, thay bình luận cũ bằng bình luận theo nhóm khán giả (`opinion.comments(…,'all',…,{bank,ctx,bias})`), thêm tối đa 2 tài khoản nổi bật, rồi chỉnh thái độ các nhóm theo chủ đề bài.
+- `opinion.comments` nhận `lang` `'all'`: mỗi nhóm viết bằng `opinion.segLang(seg)`. Mỗi bình luận lưu `seg` và `lang`. Bình luận của tài khoản nổi bật có `verified`, `kind` và `acct` hoặc `mate`.
+- `sendReply(id,i,k)` có thêm `k=2` (đá xoáy), chỉ dùng được với bình luận chê có `seg`. `feed82.replied` xử lý thái độ, độ thân với đồng đội, áp lực và khả năng lan truyền. Câu trả lời dùng ngôn ngữ của người bình luận.
+- Bài cũ không có `views`, `shares`, `tags` vẫn hiển thị như trước.
+- Khóa lưu `FL82-*`, tệp xuất có `version: 82`. `feed82.validate` kiểm tra tệp JSON từ V0.8.2 trở đi.
+- Sáu bài `test_social82_*` kiểm tra lượt xem, lan truyền, ngôn ngữ bình luận theo nhóm, hashtag từ sự kiện và cách nguội dần, V.League chỉ có hashtag tiếng Việt, ẩn hashtag tiêu cực khi đăng bài, trả lời và đá xoáy, nhập JSON hỏng và nhập bản V0.8.1.
 
 **V0.8.1** thêm mô hình dư luận trong module `opinion` (`js/04b-opinion.js`). Chữ nằm riêng trong `press81` (`js/04a-press-text.js`).
 
@@ -48,6 +59,8 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `04-media.js` | Mạng xã hội, báo chí, phỏng vấn, quảng cáo (`M()`) |
 | `04a-press-text.js` | `press81`: tòa soạn, mẫu bài báo, bình luận tiếng Việt và tiếng Anh |
 | `04b-opinion.js` | Module `opinion`: nhóm khán giả, mạch chuyện, quan hệ báo chí, màn hình Dư luận |
+| `04c-social-text.js` | `feed82text`: tài khoản nổi bật, hashtag, meme, bình luận theo chủ đề bài, câu trả lời |
+| `04d-social.js` | Module `feed82`: lượt xem, lan truyền, xu hướng, tài khoản nổi bật, trả lời bình luận |
 | `05-career-file.js` | `exportCareer`, `importCareer`, `restoreCareer` |
 | `06-life.js` | Tài chính, mua sắm, tài sản, chứng khoán, giải trí (`life()`) |
 | `07-people.js` | Quan hệ, gia đình, tin nhắn, `decide`, `relocate` (`R()`) |
@@ -128,7 +141,7 @@ Khi đổi phiên bản, kiểm tra đồng thời tiêu đề, hướng dẫn, 
 
 ## Xác minh trước khi phát hành
 
-[tests/test_game.py](tests/test_game.py) dùng Chromium trong ngữ cảnh riêng. 55 kiểm thử bao gồm thao tác trên giao diện điện thoại, tải lại giữa trận cúp, mô phỏng cấu trúc ô FL70 thiếu cúp, tải lại giữa loạt luân lưu, vòng xuất/nhập JSON và kết mùa ở 9 giải. Phần tuyển kiểm tra FL71, vắng mặt, tải giữa trận, lịch CLB, nhập JSON sai đối thủ, luân lưu và chuyển mùa sau World Cup. Các kiểm thử chuyển nhượng bao gồm lên chuyên nghiệp từ U17 qua 4 kỳ hè, ngân sách, đội hình, liên hệ, danh sách theo dõi, giải nghệ, yêu cầu hợp đồng, FL72 và JSON chứa ID trùng. Phần giải thưởng kiểm tra nâng cấp FL73, bảng tạm, điều kiện số trận, hòa điểm, cú đúp, chuyển CLB, giải nghệ, thời điểm chốt sau World Cup và từ chối tệp sai điểm. Phần y tế kiểm tra FL74, hồi phục, tái phát, tiền lương, thẻ và án phạt từng giải, thống kê khi vắng, nghỉ chung kết World Cup và JSON sai ngày. Phần HLV kiểm tra FL75, sơ đồ và thống kê, đổi chiến thuật khi tải lại, tổng tỷ số, đề xuất, án phạt và từ chối sơ đồ sai. Một số kịch bản cần ra sân đúng vòng dùng `no_incidents()` để loại yếu tố ngẫu nhiên. Kịch bản FL70 dùng dữ liệu tổng hợp, kịch bản luân lưu chủ động tạo tỷ số hòa. Chúng không dùng dữ liệu người chơi.
+[tests/test_game.py](tests/test_game.py) dùng Chromium trong ngữ cảnh riêng. 61 kiểm thử bao gồm thao tác trên giao diện điện thoại, tải lại giữa trận cúp, mô phỏng cấu trúc ô FL70 thiếu cúp, tải lại giữa loạt luân lưu, vòng xuất/nhập JSON và kết mùa ở 9 giải. Phần tuyển kiểm tra FL71, vắng mặt, tải giữa trận, lịch CLB, nhập JSON sai đối thủ, luân lưu và chuyển mùa sau World Cup. Các kiểm thử chuyển nhượng bao gồm lên chuyên nghiệp từ U17 qua 4 kỳ hè, ngân sách, đội hình, liên hệ, danh sách theo dõi, giải nghệ, yêu cầu hợp đồng, FL72 và JSON chứa ID trùng. Phần giải thưởng kiểm tra nâng cấp FL73, bảng tạm, điều kiện số trận, hòa điểm, cú đúp, chuyển CLB, giải nghệ, thời điểm chốt sau World Cup và từ chối tệp sai điểm. Phần y tế kiểm tra FL74, hồi phục, tái phát, tiền lương, thẻ và án phạt từng giải, thống kê khi vắng, nghỉ chung kết World Cup và JSON sai ngày. Phần HLV kiểm tra FL75, sơ đồ và thống kê, đổi chiến thuật khi tải lại, tổng tỷ số, đề xuất, án phạt và từ chối sơ đồ sai. Một số kịch bản cần ra sân đúng vòng dùng `no_incidents()` để loại yếu tố ngẫu nhiên. Kịch bản FL70 dùng dữ liệu tổng hợp, kịch bản luân lưu chủ động tạo tỷ số hòa. Chúng không dùng dữ liệu người chơi.
 
 Các bước kiểm tra tay nên bổ sung khi thay đổi luồng liên quan:
 

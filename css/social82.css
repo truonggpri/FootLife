@@ -1,0 +1,10 @@
+/* V0.8.2 • Mạng xã hội */
+.trends82{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.trends82 button{flex:none;width:auto;max-width:72%;display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid #ffffff2a;background:#10243c;border-radius:14px;padding:8px 12px;color:var(--m);font-weight:700;font-size:13px}
+.trends82 button.warm{color:#ffae82}
+.trends82 small{color:#aec5d6;font-weight:400;font-size:11px}
+.tick82{font-style:normal;display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#4f8dff;color:#fff;font-size:10px;margin-left:3px;vertical-align:1px}
+.hot82{font-style:normal;font-size:11px;font-weight:700;color:#ffae82;margin-left:5px}
+.post.viral82{border-color:#ffae8266;box-shadow:0 0 0 1px #ffae8233}
+.tags82{color:#91bdf8!important;font-size:13px!important;margin:-4px 0 10px!important}
+.stat82{font-size:12px;color:#aec5d6;padding:10px 4px;white-space:nowrap}

@@ -60,7 +60,9 @@ function maturePosts(){
  for(let p of m.feed){
   if(!p.mine||p.updated===g.day||!p.day||g.day<=p.day||g.day-p.day>3)continue
   p.updated=g.day
-  p.likes+=Math.max(1,Math.floor(m.fans*(.004+m.rep*.00005)/(g.day-p.day)))
+  const grow=Math.max(1,Math.floor(m.fans*(.004+m.rep*.00005)/(g.day-p.day))*(p.viral?3:1))
+  p.likes+=grow
+  if(Number.isInteger(p.views)){p.views+=grow*12;p.shares=(p.shares||0)+Math.ceil(grow/30)}
   if(g.day-p.day===1)p.comments.push({name:fanNames[(p.id+9)%10],msg:p.tone<0?'Cả sáng nay mọi người chỉ bàn chuyện này thôi!':'Hôm nay mới đọc được. Gửi lời chúc từ '+g.city+'!',neg:p.tone<0})
   m.unread[0]=true
  }
@@ -364,6 +366,7 @@ function compose(ad=false){
  modal(ad?'Bài đăng tài trợ':'Tạo bài viết',`<form onsubmit="event.preventDefault();publish(${ad})">
  <label><p>${esc(g.name)} • ${homeClub()}</p><textarea maxlength="220" required id=captionText rows=4 placeholder="Hôm nay trên sân có gì đáng nhớ?">${text}</textarea></label>
  ${ad?'<b class=mint>#QuảngCáo • '+networks[M().ad.brand][0]+'</b>':'<label>Chủ đề<select id=topic><option>Tập luyện • Tăng niềm tin HLV</option><option>Tri ân CĐV • Tăng uy tín</option><option>Thách đấu • Dễ gây tranh cãi</option></select></label>'}
+ ${!ad&&feed82.tagOptions()?'<label>Gắn hashtag đang thịnh hành<select id=tag82><option value="">Không gắn hashtag</option>'+feed82.tagOptions()+'</select></label>':''}
  <label>Ảnh minh họa<select id=pic><option value="kit">Áo đấu của tôi</option><option value="stands">Sân vận động</option><option value="">Chỉ văn bản</option></select></label>
  <small>Mỗi ngày một bài. Nội dung chỉ hiển thị trong game.</small><button class=cta>Đăng bài →</button></form>`+back(ad?3:0))
 }
@@ -371,13 +374,14 @@ function publish(ad){
  let t=$('captionText').value.trim()
  if(!t){$('captionText').focus();return}
  if(postLimit()||ad&&!M().ad)return
- let m=M(),topic=ad?3:$('topic').selectedIndex,angry=topic===2
+ let m=M(),topic=ad?3:$('topic').selectedIndex,angry=topic===2,start=m.fans,tag=$('tag82')?.value
  let gain=impact(Math.round((pro()?90:12)*(1+m.rep/100)*[1,1.4,3,.7][topic]),[1,2,-3,-1][topic],[-2,-5,20,3][topic],[2,0,-4,0][topic],1)
  social(g.name,(ad?'#QuảngCáo • '+networks[m.ad.brand][0]+'\n':'')+t,angry?-1:1,$('pic').value,true,['Chờ xem thành quả trên sân nhé!','Cảm ơn vì luôn nhớ đến khán giả.','Hẹn trên sân xem ai hơn ai!','Có mẫu nào dành cho cổ động viên không?'][topic])
+ const viral=feed82.afterPost(m.feed[0],topic,tag?+tag:-1)
  offPitch.shift(angry?10:ad?4:-3,angry?3:1)
  m.lastPost=g.day;m.posts++
  if(angry)controversy('Bài thách đấu của bạn khiến cổ động viên đối phương phản ứng.')
- let message=ad?finishAd():'Bài mới • '+change(gain)+' người theo dõi'
+ let message=ad?finishAd():'Bài mới • '+change(m.fans-start)+' người theo dõi'+(viral?' • 🔥 Bài đang lan truyền':'')
  note(message);render();hub(0,message)
 }
 function likeIt(id,one=false){
@@ -387,17 +391,20 @@ function likeIt(id,one=false){
 }
 function comments(id){
  let p=M().feed.find(x=>x.id===id);if(!p)return
- modal('Bình luận',postCard(p,true)+p.comments.map((c,i)=>`<div class=log><small class="${c.neg?'warm':'mint'}">${c.name} • ${c.neg?'Chỉ trích':'Ủng hộ'}</small><div>${esc(c.msg)}</div>${c.reply?'<p class=response>Bạn • '+esc(c.reply)+'</p>':g.retired||p.replied||L()?.live?'':'<button class="tiny response" onclick="replyTo('+id+','+i+')">Phản hồi</button>'}</div>`).join('')+back(0))
+ modal('Bình luận',postCard(p,true)+p.comments.map((c,i)=>`<div class=log><small class="${c.neg?'warm':'mint'}">${esc(c.name)}${c.verified?' <i class=tick82>✓</i>':''} • ${Number.isInteger(c.seg)?press81.segments[c.seg][0]:c.verified?feed82.kindName(c.kind):c.neg?'Chỉ trích':'Ủng hộ'}</small><div>${esc(c.msg)}</div>${c.reply?'<p class=response>Bạn • '+esc(c.reply)+'</p>':g.retired||p.replied||L()?.live?'':'<button class="tiny response" onclick="replyTo('+id+','+i+')">Phản hồi</button>'}</div>`).join('')+back(0))
 }
 function replyTo(id,i){
  let c=M().feed.find(x=>x.id===id).comments[i]
- modal('Trả lời '+c.name,'<p class=box>'+esc(c.msg)+'</p>'+choice('Cảm ơn bạn, mình sẽ cố gắng!','+1 uy tín • −2 tranh cãi','sendReply('+id+','+i+',0)')+choice('Hãy đợi trận tới rồi nói!','+5 tranh cãi • +2 tinh thần','sendReply('+id+','+i+',1)')+'<p>Mỗi bài cho phép phản hồi một lần.</p>'+back(0))
+ const clap=c.neg&&Number.isInteger(c.seg)
+ modal('Trả lời '+esc(c.name),'<p class=box>'+esc(c.msg)+'</p>'+choice(esc(feed82.replyText(c,0)),'+1 uy tín • −2 tranh cãi'+(Number.isInteger(c.seg)?' • Nhóm này thêm thiện cảm':''),'sendReply('+id+','+i+',0)')+choice(esc(feed82.replyText(c,1)),'+5 tranh cãi • +2 tinh thần','sendReply('+id+','+i+',1)')+(clap?choice(esc(feed82.replyText(c,2)),'Đá xoáy • +10 tranh cãi • Có thể lan truyền • Nhóm này ác cảm hơn','sendReply('+id+','+i+',2)'):'')+'<p>Mỗi bài cho phép phản hồi một lần.'+(c.lang==='en'?' Bạn trả lời bằng tiếng Anh vì người bình luận là khán giả nước ngoài.':'')+'</p>'+back(0))
 }
 function sendReply(id,i,k){
  let p=M().feed.find(x=>x.id===id)
- if(!p||p.replied||g.retired||L()?.live)return
- p.comments[i].reply=k?'Hãy đợi trận tới rồi nói!':'Cảm ơn bạn, mình sẽ cố gắng!'
- p.replied=true;impact(k?12:4,k?0:1,k?5:-2,0,k?2:0)
+ const c=p?.comments[i]
+ if(!c||p.replied||g.retired||L()?.live||k===2&&!(c.neg&&Number.isInteger(c.seg)))return
+ c.reply=feed82.replyText(c,k)
+ p.replied=true;impact(k===2?20:k?12:4,k===2?0:k?0:1,k===2?10:k?5:-2,0,k?2:0)
+ feed82.replied(p,c,k)
  render();comments(id)
 }
 function graphic(p){if(Number.isInteger(p.asset)&&goods[p.asset]&&Number.isInteger(p.paint))return artItem(p.asset,p.paint);
@@ -411,9 +418,9 @@ function graphic(p){if(Number.isInteger(p.asset)&&goods[p.asset]&&Number.isInteg
  </svg>${p.art==='result'?'<b>'+esc(p.text.split('. ')[0])+'</b>':''}</div>`
 }
 function postCard(p,single=false){
- return `<article class=post><div class=byline><b>${esc(p.author.slice(0,1))}</b><div><b>${esc(p.author)}</b><br><small>${p.date} • ${esc(p.club)}</small></div></div>
- <p>${esc(p.text)}</p>${graphic(p)}
- <div class=tools><button class="${p.liked?'liked':''}" id="heart${p.id}" onclick="likeIt(${p.id})" aria-label="Thích bài viết">${p.liked?'♥':'♡'} ${digits(p.likes+Number(p.liked))}</button>${single?'':'<button onclick="comments('+p.id+')">'+(p.comments.length+Number(!!p.replied))+' bình luận ›</button>'}</div></article>`
+ return `<article class="post${p.viral?' viral82':''}"><div class=byline><b>${esc(p.author.slice(0,1))}</b><div><b>${esc(p.author)}</b>${feed82.badges(p)}<br><small>${p.date} • ${esc(p.club)}</small></div></div>
+ <p>${esc(p.text)}</p>${p.tags?.length?'<p class=tags82>'+p.tags.map(esc).join(' ')+'</p>':''}${graphic(p)}
+ <div class=tools><button class="${p.liked?'liked':''}" id="heart${p.id}" onclick="likeIt(${p.id})" aria-label="Thích bài viết">${p.liked?'♥':'♡'} ${digits(p.likes+Number(p.liked))}</button>${feed82.stats(p)}${single?'':'<button onclick="comments('+p.id+')">'+(p.comments.length+Number(!!p.replied))+' bình luận ›</button>'}</div></article>`
 }
 function newsCard(p){
  return `<button class=story onclick="readStory(${p.id})"><small>${p.seen?'':'● '}${esc(p.tag)}${p.lang==='en'?' <i class=lang81>EN</i>':''} • ${p.date}</small><h3>${esc(p.headline)}</h3><div>${esc(p.body)}</div></button>`
@@ -432,7 +439,7 @@ function pressDesk(){
 function hub(tab=0,msg=''){
  let m=M();m.unread[tab]=false;render()
  let contents
- if(tab===0)contents=(g.retired?'':`<button class=cta onclick="compose()" ${postLimit()?'disabled':''}>${postLimit()||'＋ Đăng bài mới'}</button>`)+m.feed.map(p=>postCard(p)).join('')
+ if(tab===0)contents=(g.retired?'':`<button class=cta onclick="compose()" ${postLimit()?'disabled':''}>${postLimit()||'＋ Đăng bài mới'}</button>`)+feed82.strip()+m.feed.map(p=>postCard(p)).join('')
  if(tab===1)contents='<div class=filter81>'+[['','Tất cả'],['vi','Trong nước'],['en','Quốc tế']].map(([k,s])=>'<button class="'+(newsLang81===k?'current':'')+'" onclick="newsLang81=\''+k+'\';hub(1)">'+s+'</button>').join('')+'</div>'+(m.news.filter(p=>!newsLang81||(p.lang||'vi')===newsLang81).map(newsCard).join('')||'<p>Chưa có bài viết nào.</p>')
  if(tab===2)contents=pressDesk()
  if(tab===3)contents=g.retired?'<p>Thu nhập quảng cáo • '+pounds(m.paid)+'</p>':ads()
