@@ -64,18 +64,18 @@ class GameTest(unittest.TestCase):
             if (nextCup()) { kick(true); rest(matchDay() - g.day) }
             kick(false); touchBall(0);
             const old = JSON.parse(JSON.stringify(g));
-            delete old.nt; delete old.cups;
+            delete old.world.transfers; delete old.nt; delete old.cups;
             delete old.media.cupFacts;
             localStorage.setItem('FL70-2', JSON.stringify(old));
             localStorage.setItem('FL70-current', '2');
-            localStorage.removeItem('FL72-current');
+            localStorage.removeItem('FL73-current');
             return [old.league, old.wallet, old.people, old.life, old.trophies];
         }""")
         self.page.reload()
         self.assertEqual(self.js("active"), 2)
         self.assertEqual(before, self.js("[L(), g.wallet, g.people, g.life, g.trophies]"))
         self.assertTrue(self.js("g.cups.legacy && g.cups.log.length === 0"))
-        self.assertTrue(self.js("!!localStorage.getItem('FL70-2') && !!localStorage.getItem('FL72-2')"))
+        self.assertTrue(self.js("!!localStorage.getItem('FL70-2') && !!localStorage.getItem('FL73-2')"))
 
     def test_penalties_and_export_import(self):
         self.js("""() => {
@@ -99,7 +99,7 @@ class GameTest(unittest.TestCase):
         path = download.value.path()
         exported = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(exported["game"], "Football Life")
-        self.assertEqual(exported["version"], 72)
+        self.assertEqual(exported["version"], 73)
         self.page.locator("input[type=file]").set_input_files(path)
         self.page.locator('button[onclick="restoreCareer(1)"]').click()
         self.page.reload()
@@ -138,10 +138,10 @@ class GameTest(unittest.TestCase):
         self.js("""() => {
             sign(1,4); fast(4)
             const old = JSON.parse(JSON.stringify(g))
-            delete old.nt
+            delete old.world.transfers; delete old.nt
             localStorage.setItem('FL71-3',JSON.stringify(old))
             localStorage.setItem('FL71-current','3')
-            localStorage.removeItem('FL72-current')
+            localStorage.removeItem('FL73-current')
         }""")
         self.page.reload()
         self.assertEqual(self.js("[active,round(),ntSeason().games.length]"), [3,4,0])
@@ -201,6 +201,139 @@ class GameTest(unittest.TestCase):
         self.assertEqual(self.js("[finished(),ntSeason().champ,g.trophies]"), [True,0,trophies+1])
         self.js("market(); nextYear(0); validateNT(g)")
         self.assertEqual(self.js("[g.nt.seasons[0].champ,ntSeason().world,round()]"), [0,False,0])
+
+    def test_global_market_follow_budget_and_academy(self):
+        self.js("sign(1,4); worldHome()")
+        self.page.locator('dialog button[onclick="marketHub()"]').click()
+        self.assertTrue(self.js("pop.scrollWidth <= pop.clientWidth"))
+        report = self.js("""() => {
+            const forecast = universe.forecast
+            const [id,other,from,to] = forecast.find(m=>cupCountry(m[2])!==cupCountry(m[3]))
+            const {name,pos,age} = findPlayer(id)
+            const projected = planTransfers(1)
+            const [old,youth] = projected.retired[0]
+            const promoted = projected.rosters[slotClub(youth)].find(p=>p.id===youth)
+            W().favs.push(id,old)
+            const contacts = new Map(mates().map(p=>[p.playerId,p.id]))
+            fast(total()); market(); nextYear(0)
+            validateTransfers(g)
+            const w=transferData().windows[0],player=findPlayer(id),replacement=findPlayer(other)
+            const players=compIds.flatMap(c=>seasonData(c).players).filter(p=>p.id)
+            const rookie=findPlayer(youth)
+            return {
+                forecast: JSON.stringify(forecast)===JSON.stringify(w.moves),
+                budget: allClubs.every(t=>projected.funds[t]>=0 &&
+                    transferData().funds[t]===Math.floor(projected.funds[t]*.25)),
+                balanced: Object.values(projected.funds).reduce((a,b)=>a+b,0)===
+                    allClubs.reduce((n,t)=>n+annualFunds(t),0),
+                moved: player.name===name && player.age===age+1 && player.pos===pos &&
+                    player.c*100+player.t===to && replacement.c*100+replacement.t===from,
+                unique: players.length===3936 && new Set(players.map(p=>p.id)).size===3936,
+                shape: players.every(p=>shapeFor(p.t)[p.k]===p.pos),
+                retired: !findPlayer(old)&&!W().favs.includes(old),
+                youth: rookie.age===16 && rookie.name===promoted.name &&
+                    identity(youth,2).o>rookie.o && rookie.o<=rookie.pot,
+                contacts: mates().length===24 && mates().every(p=>
+                    p.playerId===playerInfo(pro(),L().team,p.slot).id &&
+                    (!contacts.has(p.playerId)||contacts.get(p.playerId)===p.id))
+            }
+        }""")
+        self.assertEqual([k for k,v in report.items() if not v], [])
+        before = self.js("[transferData(),findPlayer(W().favs[0])]")
+        self.page.reload()
+        self.assertEqual(before,self.js("[transferData(),findPlayer(W().favs[0])]"))
+        self.js("dossier(W().favs[0])")
+        self.assertIn("Lịch sử chuyển nhượng", self.page.locator("dialog").text_content())
+        self.assertTrue(self.js("""[0,1,2,3].every(i=>{
+            marketHub(i);return pop.scrollWidth<=pop.clientWidth
+        })"""))
+
+    def test_request_and_negotiate(self):
+        self.js("sign(9,0);market()")
+        self.page.locator('dialog button[onclick="transferRequest()"]').click()
+        self.page.locator('dialog button[onclick="transferRequest(2)"]').click()
+        self.page.reload()
+        self.assertEqual(self.js("L().request"),2)
+        info = self.js("""() => {
+            transferRequest(3); fast(total()); market()
+            const i=L().offers.findIndex(d=>d.requested), d=L().offers[i]
+            const years=d.years
+            const original=Math.random
+            try {
+                Math.random=()=>0
+                const wage=L().offers[1].wage
+                negotiate(1,0)
+                if(L().offers[1].wage!==Math.round(wage*1.15))throw Error('wage')
+                negotiate(i,2); negotiate(i,2)
+            } finally {Math.random=original}
+            return [i,years+1,d.id,d.fee]
+        }""")
+        self.page.reload()
+        self.js("market()")
+        self.page.locator(f'dialog button[onclick="discuss({info[0]})"]').click()
+        self.page.locator(f'dialog button[onclick="decide({info[0]})"]').click()
+        self.assertEqual(self.js("[pro(),g.deal.years,L().team,L().request]"),
+                         [2,info[1],info[2],None])
+        self.assertEqual(self.js("transferData().windows[0].moves[0]"),
+                         [0,None,900,200+info[2],info[3],"transfer"])
+        self.js("validateTransfers(g)")
+
+    def test_v72_migration_and_transfer_file(self):
+        before = self.js("""() => {
+            sign(2,3); fast(5); W().favs=[20300]
+            const old=JSON.parse(JSON.stringify(g))
+            delete old.world.transfers
+            old.people.all.forEach(p=>delete p.playerId)
+            localStorage.setItem('FL72-4',JSON.stringify(old))
+            localStorage.setItem('FL72-current','4')
+            localStorage.removeItem('FL73-current')
+            return [L(),g.wallet,findPlayer(20300)]
+        }""")
+        self.page.reload()
+        self.assertEqual(self.js("active"),4)
+        self.assertEqual(self.js("[L(),g.wallet,findPlayer(W().favs[0])]"),before)
+        self.js("fast(total());market();nextYear(0);slots()")
+        with self.page.expect_download() as download:
+            self.page.locator('button[onclick="exportCareer()"]').click()
+        path=download.value.path()
+        raw=json.loads(path.read_text(encoding="utf-8"))
+        self.page.locator("input[type=file]").set_input_files(path)
+        self.page.locator('button[onclick="restoreCareer(1)"]').click(timeout=4000)
+        self.page.reload()
+        data=raw["data"]["world"]["transfers"]
+        self.assertEqual(self.js("transferData()"),data)
+        data["slots"]["10000"]=data["slots"].get("10001",10001)
+        self.js("slots()")
+        self.page.locator("input[type=file]").set_input_files({
+            "name":"bad-roster.json","mimeType":"application/json",
+            "buffer":json.dumps(raw).encode()
+        })
+        self.page.get_by_text("Không thể nhập",exact=True).wait_for(timeout=3000)
+        self.assertTrue(self.js("active===1 && !!findPlayer(0)"))
+
+    def test_loan_return_and_free_transfer(self):
+        kinds = self.js("""() => {
+            sign(9,0); fast(total()); market()
+            nextYear(L().offers.findIndex(d=>d.parent))
+            transferRequest(1)
+            if(!g.deal.parent||L().request)throw Error('loan')
+            fast(total());market();nextYear(0)
+            if(cupId()!==900||g.deal.parent)throw Error('return')
+            fast(total());market();nextYear(1)
+            validateTransfers(g)
+            return transferData().windows.map(w=>w.moves[0].slice(4))
+        }""")
+        self.assertEqual(kinds,[[0,"loan"],[0,"return"],[0,"free"]])
+
+    def test_academy_to_professional_windows(self):
+        self.js("""$('age').selectedIndex=2; $('f').requestSubmit();
+                   g.day=7; g.stage=3; g.goals=2; join(); fast(total());
+                   market(); nextYear(0); validateTransfers(g)""")
+        self.assertEqual(self.js("[g.age,yearNo(),transferData().windows.length]"), [18,4,4])
+        self.page.reload()
+        self.assertEqual(self.js("transferData().windows.map(w=>w.year)"), [1,2,3,4])
+        self.assertTrue(self.js("""mates().length===24 && transferData().windows.every(w=>
+            w.moves.length>0 && w.retired.length>0)"""))
 
     def test_leagues_cups_and_next_season(self):
         for country in range(1, 10):

@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.7.2
+# FootLife · Football Life V0.7.3
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -13,6 +13,15 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Mở [http://127.0.0.1:8000/](http://127.0.0.1:8000/) trong trình duyệt. Dùng Ctrl+C để dừng máy chủ. Toàn bộ HTML, CSS, JavaScript và đồ họa SVG nằm trong [index.html](index.html). Có thể chép riêng tệp này lên một máy chủ tĩnh. Game không cần bước build, backend hay tài khoản.
+
+## Chơi kỳ chuyển nhượng V0.7.3
+
+1. Mở **Thế giới → Chuyển nhượng** để xem tin đồn trước kỳ hè. Trong hồ sơ CLB, chọn **Ngân sách** để xem vị trí cần bổ sung và lọc giao dịch của đội đó.
+2. Muốn đổi đội, vào **Hợp đồng → Yêu cầu chuyển nhượng** và chọn một giải. Đại diện sẽ tìm thêm một đề nghị tại giải đó. Bạn được gửi một yêu cầu mỗi mùa và vẫn có thể ở lại. Cầu thủ đang được cho mượn phải trở về đội chủ quản trước.
+3. Khi kết mùa, mở từng đề nghị để so sánh. Với hợp đồng có thể đàm phán, chọn một trong các phương án tăng lương 15%, nâng vai trò nếu còn bậc cao hơn hoặc thay đổi thời hạn một mùa. Nếu CLB từ chối, đề nghị ban đầu vẫn còn hiệu lực. Xác nhận ký để sang mùa.
+4. Xem **Lịch sử** để tra giao dịch và **Kỷ lục** để xếp hạng theo phí. Phí giữa các CLB không vào ví cầu thủ. Xem **Học viện** để tìm cầu thủ U21 theo tiềm năng hoặc xem ai vừa thay các cầu thủ giải nghệ. Nhấn tên cầu thủ để theo dõi qua các mùa.
+
+Trong mô phỏng này, mỗi năm có một kỳ hè. Các CLB AI trao đổi hai cầu thủ cùng vị trí kèm phí chênh lệch để giữ đủ 24 người mỗi đội. Ngân sách phụ thuộc giải đấu, sức mạnh nền của CLB và 25% số dư kỳ trước. Cầu thủ trẻ lên đội một ở tuổi 16. Cầu thủ lớn tuổi giảm chỉ số trước khi giải nghệ ở tuổi 35–37, riêng thủ môn ở tuổi 37–39.
 
 ## Khoác áo tuyển Việt Nam
 
@@ -45,7 +54,7 @@ Game tự lưu vào 5 ô trong `localStorage` của trình duyệt. Mỗi tổ h
 2. Ở địa chỉ mới, chọn **Bản lưu** → **Nhập bản lưu từ tệp** rồi chọn một ô trống.
 3. Kiểm tra tên cầu thủ, CLB và ngày trong game trước khi xóa bản sao. Lặp lại cho từng sự nghiệp muốn giữ.
 
-Chỉ nhập tệp từ nguồn tin cậy. Repo chứa mã game và kiểm thử. Bản lưu của người chơi nằm trên thiết bị của họ.
+V0.7.3 đọc được ô lưu và JSON của V0.7.2. Lịch sử chuyển nhượng bắt đầu từ kỳ hè kế tiếp sau khi nâng cấp. Chỉ nhập tệp từ nguồn tin cậy. Repo chứa mã game và kiểm thử. Bản lưu của người chơi nằm trên thiết bị của họ.
 
 ## Kiểm thử cho người phát triển
 

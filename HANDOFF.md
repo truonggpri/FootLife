@@ -1,6 +1,6 @@
-# Bàn giao FootLife · V0.7.2
+# Bàn giao FootLife · V0.7.3
 
-**Mốc hiện tại** — Đội tuyển Việt Nam và World Cup rút gọn đã chơi được trong [index.html](index.html). [README](README.md) hướng dẫn cách được triệu tập và tự đá vòng chung kết.
+**Mốc hiện tại** — V0.7.3 bổ sung chuyển nhượng toàn cầu, học viện và đàm phán thời hạn hợp đồng trong [index.html](index.html). [README](README.md) hướng dẫn chơi kỳ hè, khoác áo tuyển và thử nhanh các trận cúp.
 
 ## Bắt đầu phiên làm việc mới
 
@@ -21,6 +21,7 @@
 | Truyền thông | `initMedia`, `mediaMatch`, `cupMedia`, `matchFacts`, `reaction` | Câu trả lời sau trận dùng thành tích thật. Kiểm tra riêng trường hợp lập hat-trick và trường hợp cá nhân chơi hay khi đội thua. |
 | Đời sống | `startLife`, `monthly`, `salary`, `setupPeople`, `tickPeople` | `g.life` lưu tài sản và sổ thu chi. `g.people` lưu quan hệ, tin nhắn, gia đình và nhật ký. |
 | Thế giới | `ensureWorld`, `playerInfo`, `seasonData`, `runWeek`, `archiveWorld` | `g.world` lưu hạt giống, danh sách theo dõi, lịch sử và thứ tự xét suất. `universe` là bộ nhớ tạm dựng lại khi đổi sự nghiệp hoặc mùa. |
+| Chuyển nhượng | `ensureTransfers`, `planTransfers`, `closeWindow`, `marketHub`, `transferRequest`, `validateTransfers` | `W().transfers` lưu đội hình, số dư và các kỳ hè. Chỉ chốt khi sang mùa. |
 | Cúp | `cupNew`, `euroDraw`, `cupAdvance`, `syncCups`, `closeCupGame`, `cupArchive` | `g.cups.all[0]` là Champions League. Các chỉ số 1–9 ứng với cúp của từng giải quốc gia. `g.cups.log` lưu các trận của người chơi. |
 | Tuyển | `syncNT`, `ntPending`, `nextNT`, `closeNT`, `ntHub`, `validateNT` | `g.nt.seasons` lưu các mùa theo `opening`. Chỉ đếm lần ra sân khi trận có `rating`. |
 | Lưu và chuyển dữ liệu | `saved`, `save`, `load`, `exportCareer`, `importCareer`, `restoreCareer`, `validateCups` | Có hai đường tải dữ liệu, từ trình duyệt hoặc từ JSON. Cần kiểm tra cả hai khi nâng phiên bản. |
@@ -34,7 +35,7 @@
 ## Quy tắc cần giữ khi sửa lịch và thống kê
 
 - `pro()` trả về mã giải. Giá trị 0 dành cho U17. Mã 1–9 theo thứ tự Anh, Tây Ban Nha, Ý, Đức, Pháp, Bồ Đào Nha, Hà Lan, Ả Rập Xê Út và Việt Nam. CLB được đánh số từ 0 trong từng giải. Giữ nguyên thứ tự các mảng danh mục để bản lưu cũ vẫn trỏ tới đúng đội.
-- Khóa CLB trong cúp bằng `mã giải × 100 + chỉ số CLB`. ID cầu thủ mô phỏng bằng `mã giải × 10000 + chỉ số CLB × 100 + vị trí trong danh sách`. Người chơi có ID 0. Hãy kiểm tra các ràng buộc này trước khi thêm đội tuyển hoặc chuyển cầu thủ mô phỏng giữa CLB.
+- Khóa CLB trong cúp bằng `mã giải × 100 + chỉ số CLB`. Mã ô đội hình bằng `khóa CLB × 100 + vị trí trong danh sách`. ID cầu thủ gốc là mã ô ban đầu. ID tân binh là `yearNo() khi ra mắt × 100000 + mã ô tại học viện`. Người chơi có ID 0. Tra đội hiện tại bằng `findPlayer(id)`.
 - `round()` chỉ đếm `L().rounds`. Giải chuyên nghiệp có 26, 34 hoặc 38 vòng. `fast(n)` đếm vòng quốc gia và tự xử lý cúp và trận tuyển xen giữa. `cupSkip()` dừng trước trận cúp để người chơi tự quyết định. `matches71()` ghép lịch sử CLB và cúp theo ngày để tính phong độ.
 - Trong `L().live`, `us` luôn là đội người chơi. Trong dữ liệu cúp, `x` thuộc đội `a`, `y` thuộc đội `b`. Lượt về có `first` theo thứ tự đội của lượt về. Luân lưu ở `pk` không cộng vào bàn cá nhân. `duel` giữ tình huống sút hoặc bắt đầu tiên để tải lại giữa chừng.
 - Hợp đồng trả lương sau từng vòng quốc gia và thanh toán phần còn lại của 52 tuần khi kết mùa. Trận cúp có thưởng riêng. Khi thêm giải mới, kiểm tra tránh trả lương tuần lần nữa.
@@ -43,11 +44,11 @@
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.7.2 |
+| Thành phần | V0.7.3 |
 |---|---|
-| Khóa trình duyệt | `FL72-0` đến `FL72-4`, ô đang chọn là `FL72-current`. Hình nền dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL72, sau đó FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":72,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL73-0` đến `FL73-4`, ô đang chọn là `FL73-current`. Hình nền dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL73, sau đó FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":73,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
@@ -55,7 +56,7 @@ Khi đổi phiên bản, kiểm tra đồng thời tiêu đề, hướng dẫn, 
 
 ## Xác minh trước khi phát hành
 
-[tests/test_game.py](tests/test_game.py) dùng Chromium trong ngữ cảnh riêng. Tám kiểm thử bao gồm thao tác trên giao diện điện thoại, tải lại giữa trận cúp, mô phỏng cấu trúc ô FL70 thiếu cúp, tải lại giữa loạt luân lưu, vòng xuất/nhập JSON và kết mùa ở 9 giải. Phần tuyển kiểm tra FL71, vắng mặt, tải giữa trận, lịch CLB, nhập JSON sai đối thủ, luân lưu và chuyển mùa sau World Cup. Kịch bản FL70 dùng dữ liệu tổng hợp, kịch bản luân lưu chủ động tạo tỷ số hòa. Chúng không dùng dữ liệu người chơi.
+[tests/test_game.py](tests/test_game.py) dùng Chromium trong ngữ cảnh riêng. 13 kiểm thử bao gồm thao tác trên giao diện điện thoại, tải lại giữa trận cúp, mô phỏng cấu trúc ô FL70 thiếu cúp, tải lại giữa loạt luân lưu, vòng xuất/nhập JSON và kết mùa ở 9 giải. Phần tuyển kiểm tra FL71, vắng mặt, tải giữa trận, lịch CLB, nhập JSON sai đối thủ, luân lưu và chuyển mùa sau World Cup. Các kiểm thử chuyển nhượng bao gồm lên chuyên nghiệp từ U17 qua 4 kỳ hè, ngân sách, đội hình, liên hệ, danh sách theo dõi, giải nghệ, yêu cầu hợp đồng, FL72 và JSON chứa ID trùng. Kịch bản FL70 dùng dữ liệu tổng hợp, kịch bản luân lưu chủ động tạo tỷ số hòa. Chúng không dùng dữ liệu người chơi.
 
 Các bước kiểm tra tay nên bổ sung khi thay đổi luồng liên quan:
 
@@ -64,6 +65,14 @@ Các bước kiểm tra tay nên bổ sung khi thay đổi luồng liên quan:
 - [ ] Mở **Cúp → Danh hiệu**, chuyển mùa và xác nhận mỗi chức vô địch chỉ được ghi một lần.
 - [ ] Kiểm tra JSON hỏng hoặc quá lớn, chọn ô đích đã có sự nghiệp và hủy thao tác. Giữ nguyên dữ liệu cũ.
 - [ ] Kiểm tra các hộp thoại trên màn hình hẹp và thử lại trên trình duyệt máy tính. Bộ tự động hiện tập trung vào Chromium.
+
+## Chuyển nhượng và học viện V0.7.3
+
+- `start` ghi mùa đầu tiên mở bản 73 để giữ nguyên thế hệ cầu thủ của bản cũ. `slots` chỉ lưu ô khác ID gốc. `playerInfo` đọc ô đang đăng ký rồi dựng hồ sơ từ ID cố định. `universe.byId` là bộ nhớ tạm theo mùa. `playerId` trong danh bạ giữ liên hệ khi đồng đội đổi số áo hoặc vị trí trong đội hình.
+- `planTransfers` dùng bộ sinh số theo hạt giống và năm. Xem tin đồn không đổi dữ liệu. Khi người chơi chọn hợp đồng, tính phí của người chơi trước. CLB có thể mua một lần và bán tối đa ba lần mỗi kỳ trong phần mô phỏng AI. Giữ lại 25% số dư cho kỳ sau. Xếp lại đội hình chính theo OVR từng vị trí.
+- `nextYear` gọi `archive` trước khi chốt từng năm bằng `closeWindow`, kể cả các năm tua từ U17 tới tuổi 18. Mỗi phần tử trong `windows` lưu năm, danh sách `moves` gồm [ID đến, ID đổi lại, CLB bán, CLB mua, phí] và `retired` gồm [ID giải nghệ, ID học viên]. Giao dịch người chơi dùng [0, null, CLB đi, CLB đến, phí, loại]. Trường loại gồm `transfer`, `free`, `loan` và `return`.
+- Cầu thủ học viện tăng 3 OVR/năm tới tiềm năng ở tuổi 23. Mức suy giảm là 2 OVR/năm sau tuổi 31, thủ môn sau tuổi 34. Mỗi suất giải nghệ được thay bằng một học viên cùng vị trí. `validateTransfers` kiểm tra theo thứ tự từng năm, quyền sở hữu, ID, vị trí và ngân sách khi nhập JSON.
+- `L().request` lưu giải do người chơi yêu cầu. `addRequestedOffer` thêm đề nghị riêng. `negotiate` ghi kết quả vào từng đề nghị để tránh thương lượng lại sau khi tải trang.
 
 ## Lịch tuyển và các giới hạn của V0.7.2
 
@@ -76,4 +85,4 @@ Các bước kiểm tra tay nên bổ sung khi thay đổi luồng liên quan:
 
 Có thể mở rộng vòng loại thành bảng đấu đầy đủ, thay đổi đối thủ theo từng kỳ và kiểm thử nhiều chu kỳ qua lộ trình U17.
 
-Các mốc sau đang ở mức ý tưởng gồm V0.7.3 về chuyển nhượng toàn cầu và cầu thủ trẻ, V0.7.4 về giải thưởng cá nhân và di sản, V0.7.5 về y tế và kỷ luật.
+Các mốc sau đang ở mức ý tưởng gồm V0.7.4 về giải thưởng cá nhân và di sản, V0.7.5 về y tế và kỷ luật.
