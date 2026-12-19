@@ -1,4 +1,4 @@
-<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Football Life • V0.7.8</title>
+<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Football Life • V0.7.9</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#071427;color:#f6faff;font:16px Arial,sans-serif;--m:#51efc5;--line:#32475f}header,main,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:78px;padding:0 5%;position:relative;z-index:1;background:linear-gradient(#071427aa,transparent)}strong{font:bold italic 23px Arial;letter-spacing:-1px}em,.mint{color:var(--m)}small{color:#b4c4d7;font-size:13px;line-height:1.5}button,input,select{color:inherit;background:#162940;border:1px solid var(--line);border-radius:12px;font:inherit;padding:13px;width:100%;min-width:0}button{cursor:pointer;font-weight:bold;transition:.16s}button:hover{border-color:var(--m);filter:brightness(1.12)}button:active{transform:scale(.98)}button:disabled{opacity:.48;cursor:default}button.icon{width:auto;padding:10px 13px;background:#0a192ec9}svg{vertical-align:middle}main{max-width:1240px;margin:auto;min-height:calc(100svh - 78px);padding:12px 4% 5vh;gap:6%}#scene{position:absolute;width:100%;height:100%;top:0;left:0;overflow:hidden;z-index:-1;background:linear-gradient(#102342,#31598c 34%,#ff977d 66%,#142a43 67%,#042236)}body{position:relative;isolation:isolate}#scene>svg{height:100%;width:100%}#hero{flex:1;align-self:stretch;display:flex;align-items:end;justify-content:center;text-align:center;min-width:0;padding-bottom:3vh}#panel,dialog{width:465px;max-width:100%;background:#09182bf5;border:1px solid #38516b;border-radius:24px;padding:30px;box-shadow:0 20px 70px #020c2066;color:white}dialog::backdrop{background:#030c1bc9;backdrop-filter:blur(5px)}dialog{max-width:94vw;max-height:90svh}h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-1px;margin:8px 0 20px}h2{font-size:22px}p{line-height:1.55;color:#c2d1e4;margin:12px 0}label{display:block;font-size:14px;font-weight:bold;flex:1;min-width:0;color:#cedaea}input,select{margin-top:8px;font-weight:normal;font-size:16px;color:white;outline-color:var(--m)}form,.stack{display:grid;gap:17px}.tag{font-size:12px;letter-spacing:2px;font-weight:800;color:var(--m)}.cta{background:var(--m);color:#042333;padding:17px;border:0;font-size:17px;margin-top:6px}.sw{width:32px;height:32px;border-radius:50%;border:3px solid #0a192d;padding:0}.on{outline:2px solid white}#caption{font-size:clamp(25px,3vw,46px);font-weight:1000;text-transform:uppercase;font-style:italic;letter-spacing:-1px;overflow-wrap:anywhere;margin:8px 0;text-shadow:0 2px 10px #001428}#hero>div{max-width:100%}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 8px}.app{padding:0;background:none;border:none;font-size:13px;font-weight:500}.tile{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;margin:0 auto 7px;background:linear-gradient(145deg,#ffffff30,transparent),var(--c);box-shadow:inset 0 2px #ffffff35}.box{background:#142942;border:1px solid #2b415b;border-radius:16px;padding:16px}.choice{text-align:left;display:block;margin-top:10px}.choice small{display:block;margin-top:5px;font-weight:400}progress{width:100%;height:8px;accent-color:var(--m)}.metric{flex:1;font-size:14px}.log{padding:10px 0;border-bottom:1px solid var(--line);line-height:1.45}#save{font-size:12px;color:#b7cadf;text-align:center} 
 @media(max-width:800px){header{height:58px}strong{font-size:18px}header small{display:none}main{display:block;padding:0 12px 24px;min-height:0}#scene{height:425px}#hero{height:256px;padding:0 0 12px}#panel{margin:auto;padding:20px;border-radius:20px}h1{font-size:26px;margin-bottom:13px}form,.stack{gap:14px}dialog{padding:20px}.icon span{display:none}input,select{padding:11px 8px}.tag{font-size:11px}#caption{margin:3px 0}header .row{gap:6px}}
@@ -199,8 +199,32 @@ textarea{width:100%;background:#142942;color:white;font:16px/1.5 Arial;border:1p
 .score78 strong{font-size:26px;white-space:nowrap}
 .bar78{background:#ff946d;border-radius:8px;overflow:hidden;margin:4px 0 10px}
 .bar78>div{height:5px;background:#55ebc6}
+.field79{display:block;width:100%;border-radius:12px;margin:10px 0;box-shadow:0 0 0 1px #62f9b449}
+.mine79 circle{stroke:#ffe263;stroke-width:6;fill:#143973}
+dialog:has(#live79){width:600px;padding:18px}
+#live79{margin-top:10px}
+.top79,.key79{font-size:13px;color:#b9cfe6}
+.top79 b{color:#52ffd0;background:#11383f;padding:6px 12px;border-radius:20px}
+.top79 b:before{content:"●";margin-right:6px}
+.score79{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;font-size:15px;margin:10px 0;overflow-wrap:anywhere}
+.score79 b:first-child{border-bottom:3px solid #4392ff}
+.score79 b:last-child{border-bottom:3px solid #ff666b}
+.score79 b{padding:7px 0}
+.score79 strong{font-size:27px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#role79{color:#ffe263;font-weight:bold}
+#voice79{display:flex;align-items:center;min-height:66px;padding:10px 12px;border:1px solid #31526a;border-left:3px solid #57efc1;border-radius:10px;background:#122940;margin:11px 0;line-height:1.35;font-size:15px}
+#voice79.goal79{background:#234631;border-color:#ffde67;color:#fff1a0;font-weight:bold}
+.tools79{display:grid;grid-template-columns:2.4fr repeat(3,1fr) 1.9fr;gap:5px}
+.tools79 button{font-size:13px;padding:10px 1px;min-height:40px}
+.tools79 [aria-pressed=true]{background:#50ecc2;color:#062437}
+.mode79{display:flex;align-items:center;gap:9px;font-size:14px;padding:12px 0}
+.mode79 input{width:19px;height:19px;accent-color:#50ecc2;margin:0}
+#decide79 .choice{margin:0 0 7px;padding:10px 12px}
+#live79 details{margin-top:6px}
+#stats79{margin-top:12px}
+@media(max-width:420px){dialog:has(#live79){padding:13px}.score79{font-size:13px}.tools79 button{font-size:12px}}
 </style>
-<div id="scene"></div><header><div class=row><svg width="36" height="40" viewBox="0 0 36 40"><path fill="#51efc5" d="M1 4L18 0 35 4V19Q34 31 18 40Q2 31 1 19Z"/><path fill="#092138" d="M7 9H30L27 14H15L14 17H25L22 22H13L11 28L6 23Z"/></svg><strong>FOOTBALL <em>LIFE</em></strong><small>V0.7.8</small></div><div class=row><button class="icon world" onclick="slots()">Bản lưu</button><button class=icon id=sound aria-label="Âm thanh" onclick="audioOn=!audioOn;soundIcon()"></button><button class=icon onclick="help()">ⓘ <span> Hướng dẫn</span></button></div></header>
+<div id="scene"></div><header><div class=row><svg width="36" height="40" viewBox="0 0 36 40"><path fill="#51efc5" d="M1 4L18 0 35 4V19Q34 31 18 40Q2 31 1 19Z"/><path fill="#092138" d="M7 9H30L27 14H15L14 17H25L22 22H13L11 28L6 23Z"/></svg><strong>FOOTBALL <em>LIFE</em></strong><small>V0.7.9</small></div><div class=row><button class="icon world" onclick="slots()">Bản lưu</button><button class=icon id=sound aria-label="Âm thanh" onclick="audioOn=!audioOn;soundIcon()"></button><button class=icon onclick="help()">ⓘ <span> Hướng dẫn</span></button></div></header>
 <main><section id=hero></section><section id=panel></section></main><dialog id=pop></dialog>
 <script>
 const $=id=>document.getElementById(id),panel=$('panel'),hero=$('hero'),pop=$('pop'),colors=['#1469ef','#e93853','#13ad89','#963cf5','#ff9729','#e4efff'],positions=['Tiền đạo','Tiền vệ','Hậu vệ','Thủ môn'],codes=['ST','CM','CB','GK'],cities=['Hà Nội','TP. Hồ Chí Minh','Đà Nẵng','Hải Phòng','Cần Thơ','Gia Lai'],key='footballLife01'
@@ -344,7 +368,8 @@ function fixture(){
  if(finished())return summary()
  if(pro()&&absence())return unavailableFixture()
  let a=L().live
- if(!a)return modal((nextNT()?ntStage(nextNT()):nextCup()?'Đấu cúp':'Vòng '+(round()+1))+' • 15:00'+(pro()?' • '+venue(round()):''),(nextCup()?cupIntro(nextCup()):board('VS'))+offPitch.link()+(pro()&&!nextNT()?coachLink():'')+'<p>'+ (first()?'Bạn đá chính • 6 pha xử lý.':'Bạn vào sân phút 60 • 3 pha xử lý.')+'</p><p>Chọn cách xử lý theo tỷ số. Phần trăm là cơ hội thực hiện thành công. Đồng đội vẫn phải dứt điểm sau đường chuyền của bạn.</p>'+choice('Thi đấu','Tự chọn cách xử lý','kick(false)')+choice('Mô phỏng nhanh','Tự động xử lý theo diễn biến trận đấu','kick(true)')+(beforeOpen()?choice('Phỏng vấn trước trận','Phát biểu trước giờ bóng lăn','interview('+(questions().length-1)+')'):''))
+ if(!a)return modal((nextNT()?ntStage(nextNT()):nextCup()?'Đấu cúp':'Vòng '+(round()+1))+' • 15:00'+(pro()?' • '+venue(round()):''),(nextCup()?cupIntro(nextCup()):board('VS'))+offPitch.link()+(pro()&&!nextNT()?coachLink():'')+'<p>'+ (first()?'Bạn đá chính • 6 pha xử lý.':'Bạn vào sân phút 60 • 3 pha xử lý.')+'</p><p>Chọn cách xử lý theo tỷ số. Phần trăm là cơ hội thực hiện thành công. Đồng đội vẫn phải dứt điểm sau đường chuyền của bạn.</p>'+choice('Trực tiếp 2D','Xem cả trận · Bình luận và tự chọn pha bóng','kick(false,false,true)')+choice('Thi đấu','Đến ngay các pha của bạn','kick(false)')+choice('Mô phỏng nhanh','Tự động xử lý theo diễn biến trận đấu','kick(true)')+(beforeOpen()?choice('Phỏng vấn trước trận','Phát biểu trước giờ bóng lăn','interview('+(questions().length-1)+')'):''))
+ if(a.live79&&!a.duel)return broadcast.open(a)
  if(a.i===a.times.length)return closeGame()
  if(a.track)return matchEngine.controls(a)
  if(a.plan&&!a.plan.checked&&a.times[a.i]>=60){adjustPlan(a,a.times[a.i]);save()}
@@ -358,7 +383,7 @@ function pitch(i,px,py){
 function odds(){let n=Math.round(offPitch.bonus()+planBias()+(pro()?(medical().style-1)*3:0)+chemistry()+boots()+0.35*ovr()+0.16*skill()+0.08*g.skills[secondary()]+(g.style===1?2:0)+0.17*g.e+0.17*g.m+12-(pro()?Math.max(-4,rivalStrength()-71)+(venue(round())==="Sân khách"?3:0):round()*2));return [Math.min(94,n),Math.min(89,n-19+g.weak+g.trick)]}
 // Old live matches without track keep the V0.7.7 resolution path.
 const matchAdvantage=()=>L().live?.plan?.gap??(nextNT()?ntPower[0]-rivalStrength():strength(L().team)-rivalStrength()+(venue(round())==='Sân nhà'?3:-3))
-function kick(auto,early=false){
+function kick(auto,early=false,watch=false){
  if(L().live||finished()||!gameDay())return
  const reason=absence()
  early=early&&canRisk()
@@ -368,6 +393,7 @@ function kick(auto,early=false){
  const plan=instruction()
  const a=L().live={...(plan?{plan}:{}),early,start,times:matchEngine.schedule(start),us:0,them:0,i:0,hits:0,trust:0,events:[]}
  matchEngine.start(a,auto)
+ if(watch)a.live79={speed:1,auto:false}
  if(auto){matchEngine.quick(a);return closeGame()}
  render();fixture()
 }
@@ -445,11 +471,11 @@ function strength(id){return worldStrength(pro(),id)}
 
 
 let active=0,batch=false,wall=0
-const storeKey=i=>'FL78-'+i, legacy=i=>i?key+'Europe'+i:key
+const storeKey=i=>'FL79-'+i, legacy=i=>i?key+'Europe'+i:key
 function read(k){try{return localStorage.getItem(k)}catch{return null}}
-function saved(i){try{return JSON.parse(read(storeKey(i))||read('FL77-'+i)||read('FL76-'+i)||read('FL75-'+i)||read('FL74-'+i)||read('FL73-'+i)||read('FL72-'+i)||read('FL71-'+i)||read('FL70-'+i)||read('FL60-'+i)||read('FL50-'+i)||read('FL40-'+i)||read('FL30-'+i)||read(legacy(i)))}catch{return null}}
+function saved(i){try{return JSON.parse(read(storeKey(i))||read('FL78-'+i)||read('FL77-'+i)||read('FL76-'+i)||read('FL75-'+i)||read('FL74-'+i)||read('FL73-'+i)||read('FL72-'+i)||read('FL71-'+i)||read('FL70-'+i)||read('FL60-'+i)||read('FL50-'+i)||read('FL40-'+i)||read('FL30-'+i)||read(legacy(i)))}catch{return null}}
 function save(){
- try{localStorage.setItem(storeKey(active),JSON.stringify(g));localStorage.setItem('FL78-current',active);return true}catch{return false}
+ try{localStorage.setItem(storeKey(active),JSON.stringify(g));localStorage.setItem('FL79-current',active);return true}catch{return false}
 }
 function load(i){phonePg=0;active=i;g=saved(i);pop.close();configure();g?render():create()}
 function slots(){
@@ -761,7 +787,7 @@ function lockPhone(){
 function wallpaper(){modal('Hình nền điện thoại',['Đêm sân cỏ','Hoàng hôn','Bắc cực quang'].map((x,i)=>`<button class="choice w${i}" onclick="wall=${i};try{localStorage.setItem('fl-wall',wall)}catch{}render()">${x} ${wall===i?'✓':''}</button>`).join(''))}
 function notifications(){modal('Thông báo',choice('Truyền thông',digits(M().fans)+' người theo dõi • '+questions().length+' câu hỏi','hub(2)')+(M().ad?choice('Hợp đồng quảng cáo','Hạn trước vòng '+M().ad.end,'hub(3)'):'')+(!g.read&&!(L()?gameDay():g.day===7)?choice('Tin nhắn mới','Nhấn để xem','messages()'):'')+(L()&&finished()?choice('Mùa giải đã kết thúc','Xem bước tiếp theo','summary()'):'')+g.log.slice(0,6).map(x=>'<div class=log>'+esc(x)+'</div>').join(''))}
 function help(){
- modal('Cách chơi V0.7.8','<p>Mở Hồ sơ → Phân tích trận đấu để xem 5 trận gần nhất. Mở Ngoài sân cỏ để xử lý chuyện trong tuần và theo dõi tâm lý. Vào Đội hình → HLV & chiến thuật để xem sơ đồ, đề xuất lối chơi và nhận mục tiêu. Khi ký chuyên nghiệp, mở Y tế để kiểm tra chấn thương và án treo giò. Tua nhanh sẽ nghỉ các trận bị cấm hoặc chưa bình phục. Nhấn đồng hồ để đổi hình nền.</p><p>Vào Thế giới → Giải thưởng & di sản để xem hai cuộc đua cá nhân, cách tính điểm và hành trình sự nghiệp. Kết quả được chốt khi hoàn tất mùa chuyên nghiệp.</p><p>Vào Thế giới → Chuyển nhượng để xem tin đồn và cầu thủ trẻ. Trong Hợp đồng, chọn giải muốn đến trước khi ký. Mỗi đề nghị cho phép thương lượng một điều khoản.</p><p>Mở Tuyển để theo dõi lịch triệu tập và World Cup. Đạt phong độ 6,70 trở lên sau vòng 5, 12 và 19 để khoác áo Việt Nam.</p><p>Tạo cầu thủ ở U17 hoặc ra mắt tại một trong 9 giải quốc gia. Mỗi ô lưu giữ một sự nghiệp trên trình duyệt này. Bấm Bản lưu để đổi cầu thủ.</p><p>Trong tuần thử việc, tập cùng đội để tăng niềm tin HLV. Ngày 7 cần 65 điểm để đá chính. Mở Lịch để xem công thức.</p><p>Sau khi gia nhập CLB, mở Đội hình để xem điều kiện ra sân. Tập luyện tăng dần chỉ số. Sau vòng 12 và 24, kỹ thuật và chân yếu lần lượt tăng một sao, tối đa 5 sao.</p><p>Mô phỏng cho phép chơi nhanh đến cuối mùa. Sau mùa U17 bạn có thể ký chuyên nghiệp ở tuổi 18. Mở Cúp để xem Champions League và cúp quốc gia. Lịch & BXH hiển thị các trận giữa tuần. Nhấn Tới trận để tới trận kế tiếp ở mọi đấu trường. Mở Thế giới để xem bảng điểm, lịch đấu, danh sách cầu thủ và những mùa đã qua. Các giải có 26, 34 hoặc 38 vòng. Cuối mùa, vào Hợp đồng để chọn CLB và thương lượng.</p><p>Ở trang Đời sống, hàng cuối mở gia đình, hẹn hò từ 18 tuổi, bạn bè và nhật ký. Giữ liên lạc để duy trì tin tưởng và hạnh phúc. Khi có con, chi phí học tập trừ theo tháng. Hàng trên mở nhà đất, xe, mua sắm và đầu tư. Thuế và chi phí là giả lập. Khi chuyển thành phố bạn trở về ký túc xá, vẫn giữ nhà đã mua. Mở Bản lưu để tải hoặc nhập tệp JSON. Bốn ứng dụng đầu trang Đời sống dành cho truyền thông. Bấm số người theo dõi để xem lượng CĐV và anti-fan. Bạn có thể đăng bài một lần mỗi ngày, trả lời phỏng vấn và nhận quảng cáo. Mức tranh cãi từ 65 sẽ chặn hợp đồng quảng cáo mới. Tất cả bài đăng và bình luận chỉ tồn tại trong game.</p><p>Đồng hồ khóa màn hình điện thoại. Hình nền và âm thanh có thể tùy chỉnh. Lịch, đội hình, tiền tệ và hợp đồng đều được mô phỏng.</p>')
+ modal('Cách chơi V0.7.9','<p>Chọn Trực tiếp 2D khi ra sân để xem cả trận, thay đổi tốc độ hoặc tự xử lý pha bóng. Mở Hồ sơ → Phân tích trận đấu để xem 5 trận gần nhất. Mở Ngoài sân cỏ để xử lý chuyện trong tuần và theo dõi tâm lý. Vào Đội hình → HLV & chiến thuật để xem sơ đồ, đề xuất lối chơi và nhận mục tiêu. Khi ký chuyên nghiệp, mở Y tế để kiểm tra chấn thương và án treo giò. Tua nhanh sẽ nghỉ các trận bị cấm hoặc chưa bình phục. Nhấn đồng hồ để đổi hình nền.</p><p>Vào Thế giới → Giải thưởng & di sản để xem hai cuộc đua cá nhân, cách tính điểm và hành trình sự nghiệp. Kết quả được chốt khi hoàn tất mùa chuyên nghiệp.</p><p>Vào Thế giới → Chuyển nhượng để xem tin đồn và cầu thủ trẻ. Trong Hợp đồng, chọn giải muốn đến trước khi ký. Mỗi đề nghị cho phép thương lượng một điều khoản.</p><p>Mở Tuyển để theo dõi lịch triệu tập và World Cup. Đạt phong độ 6,70 trở lên sau vòng 5, 12 và 19 để khoác áo Việt Nam.</p><p>Tạo cầu thủ ở U17 hoặc ra mắt tại một trong 9 giải quốc gia. Mỗi ô lưu giữ một sự nghiệp trên trình duyệt này. Bấm Bản lưu để đổi cầu thủ.</p><p>Trong tuần thử việc, tập cùng đội để tăng niềm tin HLV. Ngày 7 cần 65 điểm để đá chính. Mở Lịch để xem công thức.</p><p>Sau khi gia nhập CLB, mở Đội hình để xem điều kiện ra sân. Tập luyện tăng dần chỉ số. Sau vòng 12 và 24, kỹ thuật và chân yếu lần lượt tăng một sao, tối đa 5 sao.</p><p>Mô phỏng cho phép chơi nhanh đến cuối mùa. Sau mùa U17 bạn có thể ký chuyên nghiệp ở tuổi 18. Mở Cúp để xem Champions League và cúp quốc gia. Lịch & BXH hiển thị các trận giữa tuần. Nhấn Tới trận để tới trận kế tiếp ở mọi đấu trường. Mở Thế giới để xem bảng điểm, lịch đấu, danh sách cầu thủ và những mùa đã qua. Các giải có 26, 34 hoặc 38 vòng. Cuối mùa, vào Hợp đồng để chọn CLB và thương lượng.</p><p>Ở trang Đời sống, hàng cuối mở gia đình, hẹn hò từ 18 tuổi, bạn bè và nhật ký. Giữ liên lạc để duy trì tin tưởng và hạnh phúc. Khi có con, chi phí học tập trừ theo tháng. Hàng trên mở nhà đất, xe, mua sắm và đầu tư. Thuế và chi phí là giả lập. Khi chuyển thành phố bạn trở về ký túc xá, vẫn giữ nhà đã mua. Mở Bản lưu để tải hoặc nhập tệp JSON. Bốn ứng dụng đầu trang Đời sống dành cho truyền thông. Bấm số người theo dõi để xem lượng CĐV và anti-fan. Bạn có thể đăng bài một lần mỗi ngày, trả lời phỏng vấn và nhận quảng cáo. Mức tranh cãi từ 65 sẽ chặn hợp đồng quảng cáo mới. Tất cả bài đăng và bình luận chỉ tồn tại trong game.</p><p>Đồng hồ khóa màn hình điện thoại. Hình nền và âm thanh có thể tùy chỉnh. Lịch, đội hình, tiền tệ và hợp đồng đều được mô phỏng.</p>')
 }
 // Media records live inside the active career, including all decisions and deadlines.
 const M=()=>g.media, homeClub=()=>L()?clubs[L().team]:'Học viện '+g.city
@@ -1203,7 +1229,7 @@ function hub(tab=0,msg=''){
 
 let pendingFile
 function exportCareer(){
- const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify({game:'Football Life',version:78,data:g})],{type:'application/json'}))
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify({game:'Football Life',version:79,data:g})],{type:'application/json'}))
  a.href=url;a.download='Football-Life-'+(active+1)+'-day-'+g.day+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
 }
 async function importCareer(f){
@@ -1215,7 +1241,7 @@ async function importCareer(f){
  if(typeof v==='string'&&!['text','name','author','headline','body','quote','msg'].includes(k))return v.replaceAll('<','‹').replaceAll('>','›')
  return v})
  let p=raw.data
- if(raw.game!=='Football Life'||![5,6,7,71,72,73,74,75,76,77,78].includes(raw.version)||!p||typeof p.name!=='string'||!cities.includes(p.city)||!positions[p.pos]||!Number.isInteger(p.pos)||!/^\d{1,2}$/.test(p.no)||!Number.isInteger(p.day)||p.day<1||p.day>30000||!Number.isInteger(p.age)||!Array.isArray(p.log)||!Array.isArray(p.attr)||p.attr.length!==6||!p.attr.every(a=>a.length===7&&a.every(Number.isFinite))||!p.life||!p.media||!Array.isArray(p.media.feed)||!Array.isArray(p.media.news)||!Number.isFinite(p.wallet)||!Array.isArray(p.life.assets)||!Number.isInteger(p.life.month)||Math.abs(p.life.month-monthNo(p.day))>1)throw Error()
+ if(raw.game!=='Football Life'||![5,6,7,71,72,73,74,75,76,77,78,79].includes(raw.version)||!p||typeof p.name!=='string'||!cities.includes(p.city)||!positions[p.pos]||!Number.isInteger(p.pos)||!/^\d{1,2}$/.test(p.no)||!Number.isInteger(p.day)||p.day<1||p.day>30000||!Number.isInteger(p.age)||!Array.isArray(p.log)||!Array.isArray(p.attr)||p.attr.length!==6||!p.attr.every(a=>a.length===7&&a.every(Number.isFinite))||!p.life||!p.media||!Array.isArray(p.media.feed)||!Array.isArray(p.media.news)||!Number.isFinite(p.wallet)||!Array.isArray(p.life.assets)||!Number.isInteger(p.life.month)||Math.abs(p.life.month-monthNo(p.day))>1)throw Error()
  if(!Number.isInteger(p.h)||p.h<0||p.h>23||!Number.isInteger(p.agent)||!agents[p.agent]||!Number.isInteger(p.color)||!colors[p.color]||!Number.isFinite(p.cash)||![p.e,p.m,p.c,p.life.saving,p.life.debt,p.life.earned,p.life.spent,p.life.tax].every(Number.isFinite))throw Error()
  if(![p.life.ledger,p.life.reports,p.life.wear,p.life.prices,p.life.stocks,p.life.real,p.life.used,p.pay,p.media.answers,p.media.questions,p.done,p.skills].every(Array.isArray))throw Error()
  if(p.media.feed.some(v=>!/^#[a-fA-F0-9]{6}$/.test(v.colour)||!Array.isArray(v.comments)))throw Error()
@@ -1229,13 +1255,13 @@ async function importCareer(f){
  validateCups(p);validateNT(p);validateTransfers(p);validateHonours(p);validateMedical(p);validateCoaching(p);offPitch.validate(p,raw.version);matchEngine.validate(p)
  pendingFile=p
  modal('Nhập sự nghiệp','<p>'+esc(p.name)+' • '+p.age+' tuổi • Ngày '+p.day+'</p><p>Chọn ô đích. Ô đã có cầu thủ sẽ cần xác nhận thay thế.</p>'+[0,1,2,3,4].map(i=>choice('Ô '+(i+1),esc(saved(i)?.name||'Trống'),'restoreCareer('+i+')')).join(''))
- }catch{modal('Không thể nhập','<p>Hãy chọn tệp JSON xuất từ Football Life V0.5 đến V0.7.8. Bản lưu hiện tại vẫn được giữ.</p>')}
+ }catch{modal('Không thể nhập','<p>Hãy chọn tệp JSON xuất từ Football Life V0.5 đến V0.7.9. Bản lưu hiện tại vẫn được giữ.</p>')}
 }
 function restoreCareer(i,yes=false){
  if(saved(i)&&!yes)return modal('Thay thế ô '+(i+1)+'?',choice('Xác nhận nhập','Ghi đè sự nghiệp của '+esc(saved(i).name),'restoreCareer('+i+',true)'))
  let previous=active,old=g,prior=read(storeKey(i))
  try{active=i;g=pendingFile;render();if(!save())throw Error();pendingFile=null}
- catch{active=previous;g=old;try{if(prior)localStorage.setItem(storeKey(i),prior);else localStorage.removeItem(storeKey(i));localStorage.setItem('FL78-current',previous)}catch{};g?render():create();modal('Không thể nhập','<p>Tệp không hợp lệ hoặc bộ nhớ đã đầy.</p>')}
+ catch{active=previous;g=old;try{if(prior)localStorage.setItem(storeKey(i),prior);else localStorage.removeItem(storeKey(i));localStorage.setItem('FL79-current',previous)}catch{};g?render():create();modal('Không thể nhập','<p>Tệp không hợp lệ hoặc bộ nhớ đã đầy.</p>')}
 }
 const life=()=>g.life,monthNo=d=>{let dt=new Date(Date.UTC(2027,6,11+d));return dt.getUTCFullYear()*12+dt.getUTCMonth()},monthLabel=m=>(m%12+1)+'/'+Math.floor(m/12)
 const goods=[
@@ -2265,6 +2291,11 @@ function closeCupGame({c,r,m}){
   const [x,y]=cupAggregate(m)
   if(x===y&&!a.extra){
    a.extra=true
+   if(a.live79){
+    delete m.x;delete m.y
+    a.events.push('90′ • Hai đội bước vào hiệp phụ.')
+    save();return broadcast.open(a)
+   }
    if(a.track)matchEngine.advance(a,120)
    else{
     const diff=(strength(L().team)-cupPower(cupOther(m)))*.006
@@ -2623,6 +2654,10 @@ function closeNT(m){
  if(m.stage>=3&&a.us===a.them){
   if(!a.extra){
    a.extra=true
+   if(a.live79){
+    a.events.push('90′ • Hai đội bước vào hiệp phụ.')
+    save();return broadcast.open(a)
+   }
    if(a.track)matchEngine.advance(a,120)
    else{
     if(roll(28))a.us++
@@ -3811,10 +3846,11 @@ const matchEngine=(()=>{
   if(minute>=46)g.h=16
   return msg
  }
+ const autoChoice=a=>roll(a.us<a.them?48:22)?1:0
  function quick(a){
   while(a.i<a.times.length){
    advance(a,a.times[a.i])
-   play(a,roll(a.us<a.them?48:22)?1:0)
+   play(a,autoChoice(a))
   }
   advance(a,90)
  }
@@ -3825,6 +3861,10 @@ const matchEngine=(()=>{
    ['xG',(u.xg/100).toFixed(2),(v.xg/100).toFixed(2)],['Phạt góc',u.corners,v.corners]]
   return rows.map(([label,l,r,p])=>`<div class=row><b>${l}</b><small>${label}</small><b>${r}</b></div><div class=bar78><div style="width:${p??(+l + +r?100*l/(+l + +r):50)}%"></div></div>`).join('')
  }
+ function buttons(o,mode){
+  return (o.annoyed?'<small class=warm>Đối thủ khiêu khích • Giảm 5 điểm kỹ năng ở pha này.</small>':'')+
+   [o.easy,o.hard,o.safe].map((label,k)=>choice(label,o.rates[k]+'% thành công · '+['HLV +1','HLV +3 · Phạt nặng hơn khi hỏng','HLV +0'][k],mode==='live'?'':'touchBall('+k+')')).join('')
+ }
  function controls(a){
   advance(a,a.times[a.i]);save()
   const s=a.track,o=options(a),m=a.times[a.i]
@@ -3834,22 +3874,22 @@ const matchEngine=(()=>{
    board(a.us+' – '+a.them)+
    `<div class=row><small>${s.derby?'DERBY · ':''}${a.plan?systems[a.plan.us]:positions[g.pos]}</small><b class=mint>${grade(a).toFixed(1)} / 10</b></div>`+
    msgs.map(t=>'<div class=log>'+esc(t)+'</div>').join('')+
-   pitch(a.i,o.x,o.y)+
-   (o.annoyed?'<small class=warm>Đối thủ khiêu khích • Giảm 5 điểm kỹ năng ở pha này.</small>':'')+
-   '<h3>'+o.prompt+'</h3>'+
-   [o.easy,o.hard,o.safe].map((label,k)=>choice(label,o.rates[k]+'% thành công · '+['HLV +1','HLV +3 · Phạt nặng hơn khi hỏng','HLV +0'][k],'touchBall('+k+')')).join('')+
+   broadcast.field()+'<h3>'+o.prompt+'</h3>'+buttons(o)+
    '<details><summary>Thống kê trực tiếp</summary>'+metrics(s)+'</details>')
+  broadcast.clip(a,{setup:true,action:o,side:g.pos>=2?1:0})
  }
  function choose(a,k,auto){
   if(a.i>=a.times.length||![0,1,2].includes(k))return
   advance(a,a.times[a.i])
-  const before=grade(a),msg=play(a,k)
-  if(auto)return
+  if(auto)return play(a,k)
+  const before=grade(a)
+  const scene=broadcast.capture(a,()=>play(a,k))
   const p=a.track.plays.at(-1)
   render()
-  modal(clock(p.minute)+' • '+p.label,board(a.us+' – '+a.them)+
-   `<div class=hero78><small>ĐIỂM CÁ NHÂN</small><h2>${before.toFixed(1)} → ${grade(a).toFixed(1)}</h2>${msg}</div>
+  modal(clock(p.minute)+' • '+p.label,board(a.us+' – '+a.them)+broadcast.field()+
+   `<div class=hero78><small>ĐIỂM CÁ NHÂN</small><h2>${before.toFixed(1)} → ${grade(a).toFixed(1)}</h2>${esc(p.msg)}</div>
    <button class=cta onclick="fixture()">${a.i===a.times.length?'Kết thúc trận':'Pha tiếp theo'} →</button>`)
+  broadcast.clip(a,{...scene,action:p,side:scene.shot?scene.side:+!p.ok})
  }
  // Other candidates are estimated by role, not season totals.
  function star(a,rating,us,them){
@@ -3921,6 +3961,11 @@ const matchEngine=(()=>{
    for(const z of s.plays)if(!num(z.x,100)||!num(z.y,100)||!num(z.minute,90)||!Object.hasOwn(kinds,z.type)||!str(z.label)||!str(z.msg)||typeof z.ok!=='boolean'||!Number.isFinite(z.delta)||Math.abs(z.delta)>2)throw Error()
   }
   const a=p.league?.live,s=a?.track
+  if(a?.live79!=null){
+   if(!s||!Array.isArray(a.times)||typeof a.start!=='boolean'||!num(a.i,a.times.length)||
+      (a.extra&&a.i!==a.times.length)||![1,2,4].includes(a.live79.speed)||typeof a.live79.auto!=='boolean'||
+      s.minute<(a.times[a.i-1]??0)||s.minute>(a.times[a.i]??120))throw Error()
+  }
   if(s){
    check(s)
    const times=schedule(a.start)
@@ -3940,9 +3985,276 @@ const matchEngine=(()=>{
   if(a.track)shot(a,team,25,true)
   else a[team?'them':'us']++
  }
- return {start,schedule,advance,goal,controls,choose,quick,finish,link,report,validate}
+ return {start,schedule,advance,goal,controls,choose,quick,finish,link,report,validate,autoChoice,options,buttons,metrics,grade}
 })()
 
-art();soundIcon();wall=Number(read('fl-wall'))||0;load(Number(read('FL78-current')??read('FL77-current')??read('FL76-current')??read('FL75-current')??read('FL74-current')??read('FL73-current')??read('FL72-current')??read('FL71-current')??read('FL70-current')??read('FL60-current')??read('FL50-current')??read('FL40-current')??read('FL30-current')??read(key+'active'))||0)
+// V0.7.9 • The view consumes committed results. Animation never rolls a match outcome.
+const broadcast=(()=>{
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ const clamp01=n=>Math.max(0,Math.min(1,n))
+ const mix=(a,b,t)=>a.map((n,i)=>n+(b[i]-n)*t)
+ const ease=t=>t*t*(3-2*t)
+ const owns=(node,a)=>node.isConnected&&pop.open&&L()?.live===a
+ const center=[360,228]
+ function field(){
+  return `<svg class="field79" viewBox="0 0 720 456" role="img" aria-label="Sân 2D, đội bạn tấn công sang phải">
+   <defs>
+    <radialGradient id="turf79" r=".75"><stop stop-color="#259c69"/><stop offset="1" stop-color="#086245"/></radialGradient>
+    <pattern id="stripe79" width="112" height="408" patternUnits="userSpaceOnUse" x="24"><rect width="56" height="408" fill="#003f35" opacity=".15"/></pattern>
+    <pattern id="net79" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5V0H5" stroke="white" fill="none"/></pattern>
+    <g id="end79" fill="none" stroke="#e3fff0" stroke-width="2">
+     <path d="M24 100H130V356H24M24 170H58V286H24M130 183A57 57 0 0 1 130 273M24 38Q38 38 38 24M24 418Q38 418 38 432"/>
+     <circle cx="94" cy="228" r="3" fill="white"/>
+     <path d="M24 201H7V255H24Z" fill="url(#net79)"/>
+    </g>
+   </defs>
+   <rect width="720" height="456" fill="url(#turf79)"/><rect width="720" height="456" fill="url(#stripe79)"/>
+   <g stroke="#e3fff0" stroke-width="2" fill="none"><rect x="24" y="24" width="672" height="408"/><path d="M360 24V432"/><circle cx="360" cy="228" r="58"/><circle cx="360" cy="228" r="3" fill="white"/></g>
+   <use href="#end79"/><use href="#end79" transform="translate(720 0) scale(-1 1)"/>
+   <g class="sides79"></g>
+   <ellipse class="shade79" rx="9" ry="5" fill="#041927" opacity=".45"/>
+   <g class="ball79"><circle r="9" fill="white" stroke="#142332" stroke-width="2"/><path d="M0 -5L5 -1L3 4H-3L-5 -1Z" fill="#142332"/></g>
+  </svg>`
+ }
+ // One row per tactical line. The goalkeeper remains near the goal.
+ function lineup(style,away){
+  const rows=tactics[style].split('-').map(Number)
+  const points=[[38,228]]
+  rows.forEach((n,i)=>{
+   for(let j=0;j<n;j++)points.push([161+316*i/(rows.length-1),45+366*(j+.5)/n])
+  })
+  return away?points.map(([x,y])=>[720-x,456-y]):points
+ }
+ function director(svg,a){
+  const group=svg.querySelector('.sides79'),ball=svg.querySelector('.ball79'),shadow=svg.querySelector('.shade79')
+  const numbers=[1,2,4,5,3,6,8,10,7,9,11,12].filter(n=>n!==+g.no)
+  const players=Array.from({length:22},(_,i)=>{
+   const fill=i===0?'#8752d7':i===11?'#ffad23':i<11?'#115fe6':'#e0414f'
+   return `<g class="player79"><ellipse cy="9" rx="14" ry="9" fill="#05223266"/><circle r="14" stroke="white" stroke-width="2" fill="${fill}"/><text text-anchor="middle" y="6" font-weight="bold" font-size="17" fill="white"></text></g>`
+  })
+  group.innerHTML=players.join('')
+  const nodes=[...group.children]
+  let previous,origin=center
+  return scene=>{
+   const m=a.track.minute,style=a.plan?.us??0,away=a.plan?.them??3
+   const slot=formation(style).slice(0,11).lastIndexOf(g.pos)
+   const me=(a.start||m>=60)&&!a.off?slot:-1
+   const side=scene.side??0,sign=side?-1:1
+   const wing=Math.sin(m*1.63)
+   const points=[...lineup(style,false),...lineup(away,true)].map(([x,y],i)=>{
+    const keeper=i%11===0
+    const push=(scene.shot?94:52)+29*Math.cos(m*.83)
+    return [x+sign*push*(keeper ? .06 : 1)+Math.sin(i*7+m)*9,y+wing*(keeper?14:31)+Math.sin(i*3+m)*14]
+   })
+   const p=scene.action
+   if(p&&me>=0)points[me]=[24+p.x*6.72,24+p.y*4.08]
+   const target=side?0:11
+   const lane=wing>0?1:-1
+   let runner=side*11+8+m%3
+   if(runner===me&&p&&p.type!=='finish')runner=8+(m+1)%3
+   const passer=side*11+5+(m+1)%3
+   if(scene.shot&&runner!==me)points[runner]=[360+sign*192,228+wing*87]
+   if(scene.shot&&target!==me)points[target]=[360+sign*302,228+lane*(scene.goal?6:22)]
+   // Separate nearby markers without moving the selected player.
+   for(let pass=0;pass<4;pass++)for(let i=0;i<22;i++)for(let j=0;j<i;j++){
+    const q=points[i],r=points[j],dx=q[0]-r[0],dy=q[1]-r[1],d=Math.hypot(dx,dy)||1
+    if(d>=37)continue
+    const shift=(37-d)/d/(i===me||j===me?1:2)
+    if(i!==me){q[0]+=dx*shift;q[1]+=dy*shift}
+    if(j!==me){r[0]-=dx*shift;r[1]-=dy*shift}
+   }
+   let index=0
+   nodes.forEach((node,i)=>{
+    const xy=points[i]
+    xy[0]=Math.max(37,Math.min(683,xy[0]));xy[1]=Math.max(39,Math.min(417,xy[1]))
+    node.style.display=a.sentOff&&i===slot?'none':''
+    node.classList.toggle('mine79',i===me)
+    node.querySelector('text').textContent=i===me?g.no:i>=11?i-10:numbers[index++]??g.no
+   })
+   const from=previous||points.map(([x,y],i)=>[x+(i%11===0?0:i<11?-20:20),y])
+   const atBall=i=>[points[i][0]+sign*14,points[i][1]+9]
+   const hero=me>=0?atBall(me):center
+   let route=[origin,atBall(passer),atBall(runner)]
+   if(scene.setup)route=[origin,atBall(passer),hero]
+   else if(p)route=[hero,atBall(passer),atBall(runner)]
+   if(scene.shot){
+    const goal=[360+sign*344,228+lane*16]
+    const end=scene.goal?goal:scene.corner?[360+sign*331,228+lane*198]:
+      scene.onTarget?atBall(target):[360+sign*332,228+lane*63]
+    const direct=p?.type==='finish'||p?.type==='save'
+    const start=p?.type==='finish'?hero:atBall(runner)
+    route=direct?[start,mix(start,end,.47),end]:[p?hero:origin,atBall(runner),end]
+    if(p?.type==='save'&&p.ok)route=[start,hero,scene.corner?end:hero]
+   }else if(p&&!scene.setup)route=[hero,mix(hero,atBall(passer),.46),atBall(passer)]
+   const high=scene.shot||p?.type==='pass'
+   return t=>{
+    const u=ease(clamp01(t*1.55))
+    nodes.forEach((node,i)=>{
+     const [x,y]=mix(from[i],points[i],u)
+     node.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+')')
+    })
+    const k=t<.5?0:1,v=t*2-k
+    const [x,y]=mix(route[k],route[k+1],1-(1-v)**1.2)
+    const h=Math.sin(Math.PI*(scene.shot?t:v))*(high?16:3)
+    shadow.setAttribute('transform','translate('+x+' '+(y+5)+')')
+    ball.setAttribute('transform','translate('+x+' '+(y-h)+') rotate('+(t*660)+') scale('+(1+h/70)+')')
+    if(t===1){previous=points;origin=route[2]}
+   }
+  }
+ }
+ // Compare the counters on either side of one engine step, including corners and saves.
+ function capture(a,step){
+  const s=a.track,before=s.teams.map(t=>({...t})),scores=[a.us,a.them],n=a.events.length
+  step()
+  const shot=s.teams.findIndex((t,i)=>t.shots>before[i].shots)
+  const side=shot>=0?shot:+(s.teams[1].pos>before[1].pos)
+  const team=s.teams[side],old=before[side]
+  return {side,shot:shot>=0,goal:scores[side]!==[a.us,a.them][side],onTarget:team.target>old.target,corner:team.corners>old.corners,events:a.events.slice(n)}
+ }
+ function clip(a,scene){
+  const svg=pop.querySelector('.field79')
+  const draw=director(svg,a)(scene),start=performance.now()
+  function frame(now){
+   if(!owns(svg,a))return
+   const t=reduced.matches?1:clamp01((now-start)/1150)
+   draw(t)
+   if(t<1)requestAnimationFrame(frame)
+  }
+  frame(start)
+ }
+ function comment(a,scene,names){
+  const m=a.track.minute,name=names[scene.side]
+  if(scene.action)return scene.action.label+' • '+scene.action.msg
+  if(scene.events?.length)return scene.events.map(t=>t.replace(/^\d+′ • /,'')
+    .replace(/^Đồng đội /,names[0]+' ').replace(/^Đối thủ /,names[1]+' ')).join(' ')
+  if(scene.shot)return name+(scene.corner?' được hưởng phạt góc sau cú sút.':scene.onTarget?' dứt điểm trúng đích, thủ môn cản phá!':' sút chệch khung thành.')
+  if(!m)return 'Trận đấu bắt đầu. Đội bạn tấn công sang phải →'
+  if(m===45)return 'Kết thúc hiệp một • '+a.us+' – '+a.them
+  if(m===46)return 'Hai đội bước vào hiệp hai.'
+  if(m===90||m===120)return 'Hết '+m+' phút • '+a.us+' – '+a.them
+  if(m===105)return 'Hai đội đổi sân trong hiệp phụ.'
+  if(m===91)return 'Hiệp phụ bắt đầu.'
+  const phrases=[' luân chuyển bóng ở giữa sân.',' triển khai bóng sang cánh.',' tìm khoảng trống sau hàng thủ.',' giữ nhịp bằng đường chuyền ngắn.',' đẩy cao đội hình.',' phối hợp ở trung lộ.']
+  return name+phrases[(m+scene.side*3)%phrases.length]
+ }
+ function open(a){
+  const mode=a.live79,s=a.track,names=[nextNT()?'Việt Nam':homeClub(),nextRival()]
+  const stage=nextNT()?ntStage(nextNT()):nextCup()?cupLabel(nextCup().c,nextCup().r):title()+' · Vòng '+(round()+1)
+  modal('Trực tiếp 2D',`<section id="live79">
+   <div class="row top79"><span>${esc(stage)}</span><b id="minute79"></b></div>
+   <div class="score79"><b>${esc(names[0])}</b><strong id="score79"></strong><b>${esc(names[1])}</b></div>
+   ${field()}
+   <div class="row key79"><span id="role79"></span><span id="rating79"></span></div>
+   <div id="voice79" aria-live="polite"></div>
+   <div class="tools79">
+    <button id="pause79">Tạm dừng</button>
+    ${[1,2,4].map(n=>`<button data-speed="${n}">${n}×</button>`).join('')}
+    <button id="skip79">Tua hết</button>
+   </div>
+   <label class="mode79"><input id="auto79" type="checkbox"> Tự động xử lý các pha của tôi</label>
+   <div id="decide79"></div>
+   <details><summary>Thống kê trực tiếp</summary><div id="stats79"></div></details>
+   <details><summary>Diễn biến chính</summary><div id="events79"></div></details>
+  </section>`)
+  const root=$('live79'),make=director(root.querySelector('svg'),a)
+  const pause=$('pause79'),auto=$('auto79'),box=$('decide79')
+  const due=()=>a.times[a.i]===s.minute
+  let paused=false,waiting=false,draw,elapsed=0,span=0,stamp=0,frame=0,ended=false
+  function scheduleFrame(){
+   if(!frame&&!paused&&!ended&&owns(root,a))frame=requestAnimationFrame(tick)
+  }
+  function show(scene,duration){
+   draw=make(scene);elapsed=0;span=duration
+   draw(reduced.matches?1:0)
+   $('minute79').textContent=s.minute+'′'+(a.extra?' · Hiệp phụ':'')
+   $('score79').textContent=a.us+' – '+a.them
+   $('role79').textContent=a.off?'Đã rời sân':!a.start&&s.minute<60?'Dự bị':'#'+g.no+' · '+codes[g.pos]+' →'
+   $('rating79').textContent=(a.plan?tactics[a.plan.us]+' · ':'')+matchEngine.grade(a).toFixed(1)+'/10'
+   $('voice79').textContent=scene.text??comment(a,scene,names)
+   $('voice79').classList.toggle('goal79',!!scene.goal)
+   $('stats79').innerHTML=matchEngine.metrics(s)
+   $('events79').innerHTML=a.events.slice().reverse().map(t=>'<div class=log>'+esc(t)+'</div>').join('')||'<small>Chưa có sự kiện.</small>'
+  }
+  function store(){
+   if(!save())$('voice79').textContent='Không thể lưu. Hãy kiểm tra bộ nhớ trình duyệt.'
+  }
+  function setSpeed(n){
+   mode.speed=n
+   for(const b of root.querySelectorAll('[data-speed]'))b.setAttribute('aria-pressed',String(+b.dataset.speed===n))
+  }
+  function finish(skip){
+   if(ended||!owns(root,a))return
+   ended=true;cancelAnimationFrame(frame)
+   if(skip){
+    delete a.live79
+    s.auto=true
+    if(a.extra){matchEngine.advance(a,120);a.events.push('120′ • Kết thúc hiệp phụ.')}
+    else matchEngine.quick(a)
+   }else{
+    s.auto=mode.auto
+    if(a.extra)a.events.push('120′ • Kết thúc hiệp phụ.')
+   }
+   closeGame()
+  }
+  function act(k){
+   if(ended||!owns(root,a)||!due())return
+   waiting=false;pause.disabled=false;box.replaceChildren()
+   const scene=capture(a,()=>touchBall(k,true))
+   scene.action=s.plays.at(-1)
+   if(!scene.shot&&!scene.action.ok)scene.side=1
+   show(scene,2400)
+   store();scheduleFrame()
+  }
+  function decision(){
+   if(mode.auto)return act(matchEngine.autoChoice(a))
+   waiting=true;pause.disabled=true
+   const o=matchEngine.options(a)
+   show({setup:true,side:g.pos>=2?1:0,action:o,text:'Đến lượt bạn • '+o.prompt},900)
+   box.innerHTML=matchEngine.buttons(o,'live')
+   box.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>act(i))
+  }
+  function next(){
+   if(due())return decision()
+   if(s.minute>=(a.extra?120:90))return finish(false)
+   const scene=capture(a,()=>matchEngine.advance(a,s.minute+1))
+   show(scene,scene.goal?2900:scene.shot||scene.events.length?1850:1050)
+   store()
+  }
+  function tick(now){
+   frame=0
+   if(ended||!owns(root,a))return
+   const delta=stamp?Math.min(100,now-stamp):0
+   stamp=now
+   if(!paused&&!document.hidden){
+    if(elapsed<span){
+     elapsed=Math.min(span,elapsed+delta*mode.speed)
+     if(!reduced.matches)draw(elapsed/span)
+    }
+    if(elapsed>=span&&!waiting)next()
+   }
+   if(!waiting||elapsed<span)scheduleFrame()
+  }
+  pause.onclick=()=>{
+   paused=!paused
+   pause.textContent=paused?'Tiếp tục':'Tạm dừng'
+   pause.setAttribute('aria-pressed',String(paused))
+   stamp=0;scheduleFrame()
+  }
+  $('skip79').onclick=()=>finish(true)
+  auto.checked=mode.auto
+  auto.onchange=()=>{
+   mode.auto=auto.checked;store()
+   if(mode.auto&&waiting)act(matchEngine.autoChoice(a))
+  }
+  for(const b of root.querySelectorAll('[data-speed]'))b.onclick=()=>{setSpeed(+b.dataset.speed);store()}
+  setSpeed(mode.speed)
+  if(due())decision()
+  else show({side:0,text:a.extra&&s.minute===90?'Tỷ số vẫn cân bằng. Bắt đầu hiệp phụ.':s.minute?'Tiếp tục trận đấu • '+s.minute+'′':undefined},800)
+  scheduleFrame()
+ }
+ return {open,field,clip,capture}
+})()
+
+art();soundIcon();wall=Number(read('fl-wall'))||0;load(Number(read('FL79-current')??read('FL78-current')??read('FL77-current')??read('FL76-current')??read('FL75-current')??read('FL74-current')??read('FL73-current')??read('FL72-current')??read('FL71-current')??read('FL70-current')??read('FL60-current')??read('FL50-current')??read('FL40-current')??read('FL30-current')??read(key+'active'))||0)
 
 </script></html>
