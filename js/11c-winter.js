@@ -56,7 +56,7 @@ const winter112=(()=>{
  function weeks(){
   const w=L()?.wi
   if(!w)return []
-  return w.rounds.flatMap((m,i)=>m.missed?[]:[{day:L().opening+(i+1)*7,rating:m.rating,start:m.start,hits:m.hits}])
+  return w.rounds.flatMap((m,i)=>m.missed?[]:[{day:L().opening+(i+1)*7,rating:m.rating,start:m.start,hits:m.hits,...(m.ast!=null?{ast:m.ast}:{})}])
  }
  // Bản ghi của người chơi cho đội t ở vòng r của giải c (dùng trong runWeek).
  function record(c,t,r){

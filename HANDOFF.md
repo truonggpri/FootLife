@@ -1,4 +1,16 @@
-# Bàn giao FootLife · V0.13.1
+# Bàn giao FootLife · V0.13.2
+
+**V0.13.2** chỉnh cơ hội và kiến tạo của tiền đạo trong `js/16-match-engine.js`.
+
+- `options()` trả `square` (tiền đạo, pha `finish`, không phải phạt đền) và `mate = mateChance(quality)`. Khi `square`, nút an toàn (k = 2) là "Chuyền cho đồng đội" với tỉ lệ `cap(skill - 4, 30, 90)`.
+- `play()`: nhánh `pass` sút thay bằng đồng đội với xG `mate`. Bàn của đội trong pha của bạn mà người kiến tạo là bạn thì cộng `a.ast`. `autoChoice` đôi khi chọn chuyền khi `mate` cao hơn tỉ lệ tự sút.
+- `closeGame` lưu `ast` vào vòng đấu, `closeCupGame` lưu vào `m.player` và `g.cups.log`. `matches71` và `winter112.weeks` mang theo `ast`.
+- `lineupStats` (`08-world.js`): với tiền đạo, các bàn thứ `hits` đến `hits + ast - 1` có bạn là người kiến tạo. Bản ghi cũ không có `ast` nên giữ nguyên kết quả cũ.
+- Pha nối tiếp mới: `role(s) === 1`, `s.mo >= 25`, 35%, chung `s.cx` (tối đa 3).
+- `matchEngine.validate` kiểm tra `ast` (0–9) ở trận đang đá, các vòng và nhật ký cúp.
+- Khóa lưu `FL132-*`, tệp xuất version 132. Bài `test_chances132_striker_square_pass_assists`.
+
+## V0.13.1
 
 **V0.13.1** thêm `js/10a-nt-squad.js` (`nt131`), nạp ngay sau `10-national-team.js`.
 
@@ -326,11 +338,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.13.1 |
+| Thành phần | V0.13.2 |
 |---|---|
-| Khóa trình duyệt | `FL131-0` đến `FL131-4`, ô đang chọn là `FL131-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL131, sau đó FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":131,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL132-0` đến `FL132-4`, ô đang chọn là `FL132-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL132, sau đó FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":132,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 

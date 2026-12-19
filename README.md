@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.13.1
+# FootLife · Football Life V0.13.2
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -34,6 +34,14 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `js/` | 33 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Cơ hội và kiến tạo của tiền đạo V0.13.2
+
+- Mỗi cơ hội dứt điểm của tiền đạo (trừ phạt đền) có thêm nút **Chuyền cho đồng đội**. Tỉ lệ chuyền thành công theo kỹ năng của bạn. Đồng đội có 14–34% ghi bàn: thấp hơn bạn ở pha đối mặt, nhưng tốt hơn khi bạn sút xa, sút phạt hoặc ở góc hẹp.
+- Bàn đồng đội ghi sau đường chuyền, pha rê bóng hay tranh chấp của bạn được tính **kiến tạo thật**: lưu vào trận (`ast`), cộng vào thống kê mùa, bảng kiến tạo và giải thưởng. Trước đây kiến tạo của tiền đạo luôn là 0.
+- Cơ hội dễ hơn một chút: tiền đạo bị trừ 10% chất lượng thay vì 15%. Sút xa 8→14, sút phạt 10→15, đánh đầu cột xa 24→27. Chỉ số dứt điểm ảnh hưởng mạnh hơn (0,6 thay vì 0,45 mỗi điểm).
+- Khi chọn **Dâng cao** và đội đang ép (thế trận từ +25), bóng có 35% quay lại chân bạn ngay sau pha vừa rồi (dùng chung giới hạn 3 pha nối tiếp).
+- Kiến tạo thành bàn cho tiền đạo được +0,7 điểm trận (trước +0,45).
 
 ## Vị trí trong đội tuyển V0.13.1
 
