@@ -27,6 +27,18 @@ const press81={
     warm:['Vietnam\u2019s {p} shines for {club}','Another big night for one of Southeast Asia\u2019s brightest talents. {featEn}, {r}/10, and a lot of new admirers.']
    }
   },
+  trait:{
+   vi:{
+    tabloid:['“{trait}” chính thức gọi tên số {no}','{n} {what} là đủ để dân mạng đặt biệt danh mới cho {p}: “{trait}”. Fan {club} khẳng định đây mới chỉ là bắt đầu.'],
+    analyst:['{p} và dấu ấn “{trait}”','Cột mốc {n} {what} cho thấy một kỹ năng đã thành thương hiệu. Đối thủ của {club} sẽ phải tính riêng phương án cho số {no}.'],
+    warm:['Người con {city} có biệt danh mới','Sau {n} {what}, {p} được gọi là “{trait}”. Ở quê nhà {city}, người hâm mộ tự hào kể lại từng khoảnh khắc.']
+   },
+   en:{
+    tabloid:['{p}: THE NEW {traitEn}','Number {no} has earned a nickname, and the {club} faithful cannot stop chanting it. “{traitEn}” has arrived.'],
+    analyst:['Why {p} is now “{traitEn}”','A milestone reached and a trademark skill confirmed. Opponents of {club} will have to plan specifically for number {no}.'],
+    warm:['Vietnam\u2019s {p} earns a nickname','“{traitEn}” has a nice ring to it. One of Southeast Asia\u2019s brightest talents keeps finding new ways to impress at {club}.']
+   }
+  },
   poor:{
    vi:{
     tabloid:['BÁO ĐỘNG: {p} tàng hình trước {rival}','Chỉ {r}/10 trong trận {line}. Dân mạng đã kịp chế ảnh số {no} “đi dạo” trên sân.'],

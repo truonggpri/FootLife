@@ -27,6 +27,7 @@ const commentary92=(()=>{
   mineConcede:{vi:['{me} không thể cản phá, {o} có bàn. {s}'],en:['{me} is beaten, {o} score. {s}']},
   mineOk:{vi:['{me} xử lý rất hay: {l}.','Pha {l} đẹp mắt của {me}.'],en:['Lovely play from {me}.','{me} makes it look easy.']},
   mineFail:{vi:['{me} xử lý chưa tới: {l}.','Pha {l} không thành của {me}.'],en:['{me} will not be happy with that.','Poor from {me} there.']},
+  trait:{vi:['Đúng chất “{n}”, {me} lại tỏa sáng!','Không hổ danh {n}, {me} xử lý quá đẳng cấp.'],en:['That is why they call {me} “{n}”!','{me} living up to the {n} tag once again.']},
   yellow:{vi:['Thẻ vàng cho {me}.'],en:['Yellow card for {me}.']},
   red:{vi:['Thẻ đỏ! {me} phải rời sân.'],en:['Red card! {me} is sent off.']},
   coachOff:{vi:['HLV quyết định rút {me} ra nghỉ.'],en:['The manager has seen enough, {me} is replaced.']},
