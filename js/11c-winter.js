@@ -1,0 +1,93 @@
+// V0.11.2 • Kỳ chuyển nhượng mùa đông.
+// Mở trong 3 vòng tính từ giữa mùa. Thỏa thuận ra đi của V0.11.1 (g.ap.s 1 hoặc 5) có thể hoàn tất ngay.
+// L().wi = {c, t: CLB nửa đầu mùa, n: số vòng đã đá ở giải cũ, day, rounds: các vòng của nửa đầu (giữ nguyên bản ghi),
+//           cups: các cúp đã ra sân cho CLB cũ (bị cup-tied với CLB mới), fee}
+// Thế giới giả lập giữ một suất "đóng băng" (id -1) ở CLB cũ để thống kê nửa đầu mùa không mất.
+// Ở giải mới, các vòng trước khi bạn tới được ghi là vắng mặt ('Chưa gia nhập').
+// transferData().winter = [[năm, từ, đến, phí]] (năm theo cách ghi của kỳ hè kế tiếp).
+const winter112=(()=>{
+ const half=()=>Math.ceil(total()/2)
+ const open=()=>!!pro()&&!g.retired&&!!L()&&!L().wi&&!L().live&&!finished()&&round()>=half()&&round()<half()+3
+ const ready=()=>open()&&g.ap?.y===yearNo()&&(g.ap.s===1||g.ap.s===5)
+ const tied=c=>!!L()?.wi?.cups.includes(c)
+ const reason='Chưa gia nhập'
+ function move(){
+  if(!ready())return false
+  const l=L(),a=g.ap,old={c:pro(),t:l.team},from=cupId(),to=a.c*100+a.id,previous=homeClub(),oldCity=here()
+  const n=round(),k=Math.min(lengthOf(a.c)-1,n)
+  // Kết quả giải mới đến thời điểm chuyển, lấy từ thế giới giả lập trước khi đổi giải.
+  let games
+  if(a.c===old.c)games=l.rounds.map(w=>w.games)
+  else{
+   const d=universe.data[a.c]??=makeLeague(a.c)
+   while(d.rounds.length<k)runWeek(d)
+   games=d.rounds.slice(0,k).map(rs=>rs.map(m=>[m.a,m.b,m.x,m.y]))
+  }
+  const cups=[...new Set((g.cups?.season===l.opening?g.cups.log:[]).map(x=>x.c))].filter(c=>c===0||c===old.c)
+  l.wi={c:old.c,t:old.t,n,day:g.day,rounds:l.rounds,cups,fee:a.fee}
+  l.rounds=games.slice(0,k).map(x=>({games:x,missed:reason,start:false,rating:null,hits:0,events:[reason]}))
+  l.country=a.c;l.team=a.id
+  g.deal={country:a.c,id:a.id,role:a.role,years:a.years,wage:a.wage,bonus:a.bonus,cup:a.cup}
+  g.c=[85,70,40][a.role];a.s=6
+  delete l.offers;delete l.request;delete l.extension
+  const data=transferData()
+  ;(data.winter??=[]).push([yearNo()+1,from,to,a.fee])
+  data.funds[from]=(data.funds[from]||0)+a.fee
+  configure();universe=null;ensureWorld();advanceWorld();syncCups()
+  if(oldCity!==here())life().home=-1
+  // Truyền thông: bài chính thức, mạng xã hội, dư luận đổi CLB.
+  impact(2200,2,-4)
+  article('Chính thức',g.name+' gia nhập '+homeClub()+' giữa mùa','Rời '+previous+' ở kỳ chuyển nhượng mùa đông với giá '+pounds(a.fee)+'. Số '+g.no+' ra mắt ngay ở vòng '+(k+1)+'.')
+  social(homeClub(),'Chào mừng '+g.name+' đến với đội bóng! Hẹn gặp ở vòng '+(k+1)+'.',1,'kit')
+  opinion.season(previous,true)
+  lifeEvent('Gia nhập '+homeClub()+' giữa mùa')
+  note('Kỳ chuyển nhượng mùa đông • '+homeClub());save();render();profile()
+  return true
+ }
+ // Các trận giải VĐQG ở nửa đầu mùa (cho phong độ và thống kê mùa).
+ function weeks(){
+  const w=L()?.wi
+  if(!w)return []
+  return w.rounds.flatMap((m,i)=>m.missed?[]:[{day:L().opening+(i+1)*7,rating:m.rating,start:m.start,hits:m.hits}])
+ }
+ // Bản ghi của người chơi cho đội t ở vòng r của giải c (dùng trong runWeek).
+ function record(c,t,r){
+  const l=L()
+  if(!l)return null
+  const w=l.wi
+  if(w&&c===w.c&&t===w.t&&r<w.n)return w.rounds[r]
+  if(c===pro()&&t===l.team)return l.rounds[r]??null
+  return null
+ }
+ function games(c,r){
+  const l=L()
+  if(!l)return null
+  if(c===pro())return l.rounds[r]?.games??null
+  if(l.wi&&c===l.wi.c&&r<l.wi.n)return l.wi.rounds[r].games
+  return null
+ }
+ // Suất đóng băng ở CLB cũ.
+ function frozen(c,t){
+  const w=L()?.wi
+  if(!w||w.c!==c||w.t!==t)return null
+  return {id:-1,c,t,k:24,name:g.name,nation:9,pos:g.pos,age:g.age,o:ovr(),salary:0,worth:value(),apps:0,goals:0,assists:0,clean:0,points:0}
+ }
+ function rows(){
+  return (transferData()?.winter??[]).map(([y,from,to,fee])=>transferRow([0,null,from,to,fee,'winter'],y))
+ }
+ function button(){
+  if(!ready())return ''
+  return choice('Hoàn tất chuyển nhượng ngay','Kỳ chuyển nhượng mùa đông · Ra mắt '+teams[g.ap.c][g.ap.id]+' từ vòng '+(Math.min(lengthOf(g.ap.c)-1,round())+1),'winter112.move()')+
+   '<small>Hoặc chờ đến kỳ hè. Kỳ đông đóng sau vòng '+(half()+2)+'.</small>'
+ }
+ function validate(p){
+  const w=p.league?.wi,int=(v,lo,hi)=>Number.isInteger(v)&&v>=lo&&v<=hi
+  if(w!==undefined){
+   if(!w||!compIds.includes(w.c)||!int(w.t,0,teams[w.c].length-1)||!int(w.n,0,lengthOf(w.c))||!int(w.day,0,p.day)||!Array.isArray(w.rounds)||w.rounds.length!==w.n||!w.rounds.every(x=>x&&Array.isArray(x.games))||!Array.isArray(w.cups)||!w.cups.every(c=>int(c,0,9))||!int(w.fee,0,1e11))throw Error()
+   if(w.c===p.league.country&&w.t===p.league.team)throw Error()
+  }
+  const list=p.world?.transfers?.winter
+  if(list!==undefined&&(!Array.isArray(list)||!list.every(x=>Array.isArray(x)&&x.length===4&&int(x[0],0,100)&&!!teams[cupCountry(x[1])]?.[x[1]%100]&&!!teams[cupCountry(x[2])]?.[x[2]%100]&&x[1]!==x[2]&&int(x[3],0,1e11))))throw Error()
+ }
+ return {open,ready,tied,move,weeks,record,games,frozen,rows,button,validate,half}
+})()

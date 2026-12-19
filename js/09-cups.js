@@ -150,6 +150,7 @@ function cupUpcoming(c){
 function nextCup(){
  if(!pro()||g.cups?.season!==L().opening||leagueDone())return
  for(const c of [0,pro()]){
+  if(winter112.tied(c))continue
   const x=cupUpcoming(c)
   if(x&&x.day<=leagueDay()&&x.day>=g.day)return x
  }
@@ -419,7 +420,7 @@ function playerCups(p){
 function matches71(){
  const l=L()
  if(!l)return []
- const weeks=l.rounds.flatMap((m,i)=>m.missed?[]:[{day:l.opening+(i+1)*7,rating:m.rating,start:m.start,hits:m.hits}])
+ const weeks=winter112.weeks().concat(l.rounds.flatMap((m,i)=>m.missed?[]:[{day:l.opening+(i+1)*7,rating:m.rating,start:m.start,hits:m.hits}]))
  if(g.cups?.season!==l.opening)return weeks
  return weeks.concat(g.cups.log).sort((a,b)=>a.day-b.day)
 }

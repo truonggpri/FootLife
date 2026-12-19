@@ -44,6 +44,14 @@ function seasonHonours(){
    if(row.team===d.champ)row.bonus+=c?1:3
   }
  }
+ // V0.11.2: gộp thống kê nửa đầu mùa (suất đóng băng id -1) vào người chơi.
+ const half=players.get(-1)
+ if(half){
+  const me=players.get(0)
+  if(me){for(const key of ['apps','goals','assists','clean','points','leagueApps','leagueGoals','leagueAssists','shoe','bonus'])me[key]+=half[key];me.played=Math.max(me.played,half.played)}
+  else players.set(0,{...half,id:0})
+  players.delete(-1)
+ }
  return {year:yearNo(),age:g.age,ovr:ovr(),place:rank(),...rankHonours([...players.values()])}
 }
 function syncHonours(){

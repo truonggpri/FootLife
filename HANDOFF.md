@@ -1,4 +1,18 @@
-# Bàn giao FootLife · V0.11.1
+# Bàn giao FootLife · V0.11.2
+
+**V0.11.2** thêm `winter112` (`js/11c-winter.js`, nạp sau `11b-stars.js`). Đây là bản sửa lõi mùa giải, các điểm dưới đây cần giữ khi sửa.
+
+- `L().wi = {c, t, n, day, rounds, cups, fee}` giữ nửa đầu mùa. `rounds` là mảng vòng cũ nguyên vẹn (có `rating`, `hits`...). Kỳ hè xóa `wi`.
+- `move()`: lấy kết quả giải mới từ `universe` trước khi đổi `pro()`, chạy `runWeek` đến `k = min(lengthOf−1, n)` vòng. Sau đó tạo `L().rounds` gồm `k` vòng `missed:'Chưa gia nhập'`, đổi `country`/`team`/`g.deal`, đặt `g.ap.s = 6`, rồi `configure(); universe=null; ensureWorld(); advanceWorld(); syncCups()`.
+- Thế giới giả lập: `makeLeague` thêm suất đóng băng `id:-1` ở CLB cũ. `runWeek` lấy kết quả cố định từ `winter112.games(c, r)` (giải hiện tại hoặc nửa đầu giải cũ). Bản ghi cầu thủ lấy từ `winter112.record(c, đội, r)` riêng cho từng đội. `lineupStats` dùng `p.id>0` cho cầu thủ AI và `p.id<=0` cho điểm của người chơi.
+- `seasonHonours` gộp `id -1` vào `id 0`. `star111.rows` bỏ `id -1` (xếp hạng chỉ tính CLB hiện tại). `dossier(-1)` mở hồ sơ của bạn.
+- `matches71` nối `winter112.weeks()` trước các vòng hiện tại. `nextCup` bỏ qua cúp có trong `wi.cups` (cup-tied: Champions League hoặc cúp quốc gia của nước cũ đã ra sân).
+- `transferData().winter = [[năm hè kế tiếp, từ, đến, phí]]`, không nằm trong `windows`. `moveHistory(0)` hiện thêm các dòng này (`dealKinds.winter`).
+- `winter112.validate` kiểm tra `wi` và `winter`. Khóa lưu `FL112-*`, tệp xuất version 112.
+- Hai bài `test_winter112_*`.
+
+## V0.11.1
+
 
 **V0.11.1** thêm `star111` (`js/11b-stars.js`, nạp sau `11a-negotiation.js`).
 
@@ -190,6 +204,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `11-transfers.js` | Chuyển nhượng toàn cầu và học viện |
 | `11a-negotiation.js` | Bàn đàm phán hợp đồng `deal110` (đề nghị ngược, kiên nhẫn, phí lót tay, điều khoản giải phóng) |
 | `11b-stars.js` | Xếp hạng cầu thủ thế giới và lời mời giữa mùa `star111` |
+| `11c-winter.js` | Kỳ chuyển nhượng mùa đông `winter112` (chuyển giữa mùa, suất đóng băng, cup-tied) |
 | `12-honours.js` | Quả bóng vàng, Chiếc giày vàng, di sản |
 | `13-medical.js` | Chấn thương, thẻ phạt, vắng mặt |
 | `14-coaching.js` | HLV, sơ đồ và chiến thuật |
@@ -255,11 +270,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.11.1 |
+| Thành phần | V0.11.2 |
 |---|---|
-| Khóa trình duyệt | `FL111-0` đến `FL111-4`, ô đang chọn là `FL111-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL111, sau đó FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":111,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL112-0` đến `FL112-4`, ô đang chọn là `FL112-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL112, sau đó FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":112,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
