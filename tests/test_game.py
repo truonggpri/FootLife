@@ -80,14 +80,14 @@ class GameTest(unittest.TestCase):
             delete old.media.cupFacts;
             localStorage.setItem('FL70-2', JSON.stringify(old));
             localStorage.setItem('FL70-current', '2');
-            localStorage.removeItem('FL79-current');
+            localStorage.removeItem('FL80-current');
             return [old.league, old.wallet, old.people, old.life, old.trophies];
         }""")
         self.page.reload()
         self.assertEqual(self.js("active"), 2)
         self.assertEqual(before, self.js("[L(), g.wallet, g.people, g.life, g.trophies]"))
         self.assertTrue(self.js("g.cups.legacy && g.cups.log.length === 0"))
-        self.assertTrue(self.js("!!localStorage.getItem('FL70-2') && !!localStorage.getItem('FL79-2')"))
+        self.assertTrue(self.js("!!localStorage.getItem('FL70-2') && !!localStorage.getItem('FL80-2')"))
 
     def test_penalties_and_export_import(self):
         self.no_incidents()
@@ -118,7 +118,7 @@ class GameTest(unittest.TestCase):
         path = download.value.path()
         exported = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(exported["game"], "Football Life")
-        self.assertEqual(exported["version"], 79)
+        self.assertEqual(exported["version"], 80)
         self.page.locator("input[type=file]").set_input_files(path)
         self.page.locator('button[onclick="restoreCareer(1)"]').click()
         self.page.reload()
@@ -162,7 +162,7 @@ class GameTest(unittest.TestCase):
             delete old.world.transfers; delete old.nt
             localStorage.setItem('FL71-3',JSON.stringify(old))
             localStorage.setItem('FL71-current','3')
-            localStorage.removeItem('FL79-current')
+            localStorage.removeItem('FL80-current')
         }""")
         self.page.reload()
         self.assertEqual(self.js("[active,round(),ntSeason().games.length]"), [3,4,0])
@@ -310,7 +310,7 @@ class GameTest(unittest.TestCase):
             old.people.all.forEach(p=>delete p.playerId)
             localStorage.setItem('FL72-4',JSON.stringify(old))
             localStorage.setItem('FL72-current','4')
-            localStorage.removeItem('FL79-current')
+            localStorage.removeItem('FL80-current')
             return [L(),g.wallet,findPlayer(20300)]
         }""")
         self.page.reload()
@@ -366,7 +366,7 @@ class GameTest(unittest.TestCase):
             delete old.honours
             localStorage.setItem('FL73-2',JSON.stringify(old))
             localStorage.setItem('FL73-current','2')
-            localStorage.removeItem('FL79-current')
+            localStorage.removeItem('FL80-current')
         }""")
         self.page.reload()
         self.assertEqual(self.js("[active,round(),!!g.honours]"),[2,12,False])
@@ -463,7 +463,7 @@ class GameTest(unittest.TestCase):
             delete old.medical
             localStorage.setItem('FL74-2',JSON.stringify(old))
             localStorage.setItem('FL74-current','2')
-            localStorage.removeItem('FL79-current')
+            localStorage.removeItem('FL80-current')
         }""")
         self.page.reload()
         self.assertEqual(self.js("[active,medical().missed.length]"),[2,0])
@@ -664,7 +664,7 @@ class GameTest(unittest.TestCase):
                    delete g.coaching; delete L().live.plan
                    localStorage.setItem('FL75-3',JSON.stringify(g))
                    localStorage.setItem('FL75-current','3')
-                   localStorage.removeItem('FL79-current')""")
+                   localStorage.removeItem('FL80-current')""")
         live = self.js("L().live")
         self.page.reload()
         self.assertEqual(self.js("[active,L().live,g.coaching.since]"),[3,live,1])
@@ -714,14 +714,14 @@ class GameTest(unittest.TestCase):
                    delete g.offPitch
                    localStorage.setItem('FL76-2',JSON.stringify(g))
                    localStorage.setItem('FL76-current','2')
-                   localStorage.removeItem('FL79-current')""")
+                   localStorage.removeItem('FL80-current')""")
         live = self.js("L().live")
         self.page.reload()
         self.assertEqual(self.js("[active,L().live,g.offPitch.pressure]"),[2,live,25])
         self.assertTrue(self.js("""() => {
             const old=JSON.parse(localStorage.getItem('FL76-2'))
             offPitch.validate(old,76)
-            if(old.offPitch || !localStorage.getItem('FL79-2'))return false
+            if(old.offPitch || !localStorage.getItem('FL80-2'))return false
             const bad=structuredClone(g)
             bad.offPitch.event=99
             try{offPitch.validate(bad,77)}catch{return true}
@@ -839,7 +839,7 @@ class GameTest(unittest.TestCase):
             Object.assign(a,{times:[18,53,87],i:1,hits:1,us:1,them:0,events:['18′ • Ghi bàn!']})
             localStorage.setItem('FL77-3',JSON.stringify(g))
             localStorage.setItem('FL77-current','3')
-            localStorage.removeItem('FL79-current')
+            localStorage.removeItem('FL80-current')
             return a
         }""")
         self.page.reload()
@@ -981,13 +981,102 @@ class GameTest(unittest.TestCase):
         self.js("""delete L().live.live79;fixture();touchBall(0)
                    localStorage.setItem('FL78-3',JSON.stringify(g))
                    localStorage.setItem('FL78-current','3')
-                   localStorage.removeItem('FL79-current')""")
+                   localStorage.removeItem('FL80-current')""")
         old=self.js("L().live")
         self.page.reload()
         self.assertEqual(self.js("[active,L().live]"),[3,old])
-        self.assertTrue(self.js("!!localStorage.getItem('FL78-3')&&!!localStorage.getItem('FL79-3')"))
+        self.assertTrue(self.js("!!localStorage.getItem('FL78-3')&&!!localStorage.getItem('FL80-3')"))
         self.js("fixture()")
         self.assertEqual(self.page.locator('dialog button[onclick^="touchBall"]').count(),3)
+
+    def test_ui80_create_and_preview(self):
+        self.page.fill("#name", "Trần Việt Dũng")
+        self.page.fill("#no", "23")
+        self.page.locator(".role80").last.click()
+        self.page.locator("#f .sw").nth(2).click()
+        self.assertEqual(self.page.locator("#caption").text_content(), "Trần Việt Dũng")
+        self.assertEqual(self.page.locator("#num").text_content(), "23")
+        self.assertEqual(self.page.locator("#back").text_content(), "DŨNG")
+        self.assertEqual(self.page.locator(".role80[aria-pressed=true]").inner_text(), "Thủ môn")
+        self.assertEqual(self.page.locator("#kit").get_attribute("fill"), self.js("colors[2]"))
+        self.page.locator("#f .cta").click()
+        self.assertEqual(self.js("[g.pos, g.color, +g.no]"), [3, 2, 23])
+        self.assertEqual(self.page.locator(".trial80 .today").inner_text(), "1")
+        self.page.keyboard.press("Escape")
+        self.page.locator("#find80").click()
+        self.page.fill("#query80", "doi hinh")
+        self.assertTrue(self.page.locator("#links80 button").is_disabled())
+
+    def test_ui80_navigation_and_search(self):
+        self.js("sign(1,4)")
+        self.page.locator(".pg7 button").nth(1).click()
+        self.assertEqual(self.page.locator(".app:visible").count(), 12)
+        self.assertTrue(self.page.locator('button[onclick="launch(23)"]').is_visible())
+        self.page.keyboard.press("Control+k")
+        self.assertEqual(self.js("document.activeElement.id"), "query80")
+        self.page.fill("#query80", "DOI HINH")
+        self.page.keyboard.press("Enter")
+        self.assertEqual(self.page.locator("#title80").inner_text(), self.js("clubs[L().team]"))
+        self.page.keyboard.press("Escape")
+        self.page.locator("#find80").click()
+        self.page.fill("#query80", "y te")
+        self.page.locator("#links80 button").click()
+        self.assertIn("Y tế", self.page.locator("#title80").inner_text())
+        self.page.keyboard.press("Escape")
+        self.assertEqual(self.page.locator(".pg7 [aria-pressed=true]").inner_text(), "Đời sống")
+
+    def test_ui80_lock_and_theme(self):
+        self.js("sign(1,4)")
+        self.page.locator(".date80 button").first.click()
+        self.assertFalse(self.page.locator(".ovr80").is_visible())
+        self.page.locator('.locked button[onclick="wallpaper()"]').click()
+        self.page.locator("dialog .w2").click()
+        self.page.reload()
+        self.assertTrue(self.page.locator("#panel.w2 .match80").is_visible())
+        self.assertTrue(self.page.locator(".ovr80").is_visible())
+
+    def test_ui80_responsive_dashboard_and_menus(self):
+        self.page.fill("#name", "Nguyễn Trần Hoàng Phương")
+        self.js("document.fonts.ready")
+        widths = (320, 390, 768, 801, 1024, 1366)
+        for playing in (False, True):
+            if playing:
+                self.js("sign(1,4);g.wallet=1900000009;render()")
+            for width in widths:
+                with self.subTest(width=width, playing=playing):
+                    self.page.set_viewport_size({"width": width, "height": 844})
+                    self.assertLessEqual(self.js("document.body.scrollWidth"), width)
+                    self.assertTrue(self.js("""[...document.querySelectorAll(
+                        '#panel,#poster80,.match80,.pages7,.pg7,.roles80,.fields80'
+                    )].every(el=>el.scrollWidth<=el.clientWidth)"""))
+                    self.assertEqual(self.js("""panel.getBoundingClientRect().top >=
+                        document.getElementById('hero').getBoundingClientRect().bottom"""), width <= 800)
+        self.page.set_viewport_size({"width": 320, "height": 660})
+        for i in range(24):
+            with self.subTest(menu=i):
+                self.js("i => launch(i)", i)
+                self.assertTrue(self.js("pop.open && pop.scrollWidth <= pop.clientWidth"))
+                self.js("pop.close()")
+
+    def test_ui80_resume_and_import_v79(self):
+        self.no_incidents()
+        self.live_clock()
+        self.js("""sign(1,4);rest(matchDay()-g.day);kick(false,false,true);frames79(20)
+                   localStorage.setItem('FL79-2',JSON.stringify(g))
+                   localStorage.setItem('FL79-current','2')
+                   localStorage.removeItem('FL80-current')""")
+        old = self.js("({game:'Football Life',version:79,data:g})")
+        self.page.reload()
+        self.assertEqual(self.js("[active,L().live]"), [2, old["data"]["league"]["live"]])
+        self.assertTrue(self.js("!!localStorage.getItem('FL79-2') && !!localStorage.getItem('FL80-2')"))
+        self.page.locator("header .world").click()
+        self.page.locator("input[type=file]").set_input_files({
+            "name": "old.json", "mimeType": "application/json", "buffer": json.dumps(old).encode()
+        })
+        self.page.locator('button[onclick="restoreCareer(1)"]').click(timeout=4000)
+        self.assertEqual(self.js("[active,L().live]"), [1, old["data"]["league"]["live"]])
+        self.page.locator(".dock .cta").click()
+        self.assertTrue(self.page.locator("#live79").is_visible())
 
     def test_leagues_cups_and_next_season(self):
         for country in range(1, 10):
