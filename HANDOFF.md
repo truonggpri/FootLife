@@ -1,6 +1,8 @@
 # Bàn giao FootLife · V0.19.5
 
-> **Việc tiếp theo:** V0.19.6 · Cuộc chiến chuyển nhượng trên mạng xã hội. Thiết kế đã thống nhất, chưa có code: [docs/V0.19.6-transfer-war-plan.md](docs/V0.19.6-transfer-war-plan.md).
+> **Việc tiếp theo** (thiết kế đã thống nhất, chưa có code), làm theo thứ tự:
+> 1. V0.19.6 · Bảng xếp hạng danh tiếng CLB (ngân sách, sức hút với cầu thủ): [docs/V0.19.6-club-prestige-plan.md](docs/V0.19.6-club-prestige-plan.md)
+> 2. V0.19.7 · Cuộc chiến chuyển nhượng trên mạng xã hội (dùng danh tiếng CLB): [docs/V0.19.7-transfer-war-plan.md](docs/V0.19.7-transfer-war-plan.md)
 
 **V0.19.5** thêm `js/11g-worth.js` (`worth195`), nạp sau `11f-fit.js`. Dữ liệu mới `g.worth195 = {n, gl, as, rt}` (thành tích mùa trước, chốt trong `nextYear` sau `archive()`).
 
