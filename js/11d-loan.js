@@ -77,14 +77,14 @@ const loan113=(()=>{
  }
  // Lời đề nghị mượn nửa mùa ở kỳ đông khi ít được đá chính.
  function need(){
-  if(on()||!winter112.open()||!g.deal||g.deal.years<2||g.age>30||star111.leaving()||L().request)return false
+  if(on()||!winter112.open()||!g.deal||g.deal.yt||g.deal.years<2||g.age>30||star111.leaving()||L().request)return false
   const s=stats()
   return s.rounds>0&&s.starts<s.rounds*.4
  }
  function list(){
   const l=L()
   if(l.lo?.day!==l.opening){
-   l.lo={day:l.opening,offers:picks(yearNo()*977+cupId()+31,[cupId()]).slice(0,2).map((x,k)=>({c:x.c,id:x.id,role:role(x.c,x.id),ln:terms(k,true)}))}
+   l.lo={day:l.opening,offers:picks(yearNo()*977+cupId()+31,[cupId()]).filter(x=>youth141.abroadNow(x.c)).slice(0,2).map((x,k)=>({c:x.c,id:x.id,role:role(x.c,x.id),ln:terms(k,true)}))}
    save()
   }
   return l.lo.offers

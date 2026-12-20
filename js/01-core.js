@@ -145,7 +145,7 @@ function join(){
  g.league={team:s>=45?id:alternate(),start:s>=65,history:[],rounds:[],live:null,opening:7}
  g.day=8;morning();seasonMedia('Học viện '+g.city);lifeEvent('Gia nhập U17 '+clubs[L().team]);note('Gia nhập U17 '+clubs[L().team]);render();inbox()
 }
-function morning(){monthly();if(ntSeason()&&(ntWindows.includes(round())||round()>=ntAff))syncNT();if(R())tickPeople();maturePosts();if(g.offPitch)offPitch.sync();Object.assign(g,{done:[],h:7,e:clamp(g.e+55+(hasUp(2)?8:0)),m:clamp(g.m+5+(hasUp(0)?2:0)),read:false,reply:''})}
+function morning(){monthly();youth141.tick();if(ntSeason()&&(ntWindows.includes(round())||round()>=ntAff))syncNT();if(R())tickPeople();maturePosts();if(g.offPitch)offPitch.sync();Object.assign(g,{done:[],h:7,e:clamp(g.e+55+(hasUp(2)?8:0)),m:clamp(g.m+5+(hasUp(0)?2:0)),read:false,reply:''})}
 const round=()=>L().rounds.length,leagueDone=()=>round()===total(),finished=()=>leagueDone()&&!ntPending(),matchDay=()=>nextCup()?.day??ntPending()?.day??leagueDay(),gameDay=()=>finished()||g.day===matchDay(),date=d=>new Date(Date.UTC(2027,6,11+d)).toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',timeZone:'UTC'}),first=()=>L().live?.start??(limitedReturn()||absence()?false:nextNT()?nt131.starter():round()===0&&!L().history.length?L().start:g.e>=60&&(g.c>=threshold()||loan113.must()))
 function pairs(r){
  if(pro())return schedule(pro(),r)

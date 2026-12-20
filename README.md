@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.14.0
+# FootLife · Football Life V0.14.1
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,20 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 34 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 35 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Ký chuyên nghiệp từ 16 tuổi và học viện nước ngoài V0.14.1
+
+- **Ký sớm ở V.League**: cuối mùa U17, nếu OVR từ 55, đề nghị của CLB V.League thành "Ký chuyên nghiệp sớm". Bạn lên đội một ngay ở tuổi 16 (hoặc 17 nếu đã 16), không phải chờ tới 18.
+- **Luật dưới 18 tuổi** (Điều 19 FIFA): cầu thủ chưa đủ 18 tuổi ở mùa tới chỉ chuyển CLB trong nước của CLB hiện tại. Lời mời giữa mùa và cho mượn ra nước ngoài cũng bị chặn.
+- **Học viện nước ngoài**: cuối mùa U17, nếu OVR từ 64 và chưa quá 16 tuổi, tối đa 2 CLB ở 7 giải châu Âu mời bạn vào học viện. Đây là ngoại lệ của luật: CLB lo việc làm cho gia đình để cả nhà chuyển sang sinh sống.
+  - Ở học viện bạn nhận trợ cấp (khoảng 6% lương đội một), vẫn tập luyện và phát triển bình thường, nhưng vắng các trận đội một ("Thi đấu cho đội trẻ"). Bạn vẫn được gọi lên tuyển.
+  - Cứ 4 vòng, HLV xét đôn lên đội một nếu OVR đạt khoảng (sức mạnh CLB − 9). Đủ 18 tuổi thì CLB tự ký hợp đồng đội một.
+  - Khi được đôn lên, bạn nhận vai trò Xoay tua (hoặc Đá chính nếu OVR gần bằng sức mạnh CLB) và tối thiểu 70% lương đội một.
+- Sửa lỗi: bản lưu có trận vắng vì "Tập trung AFF Cup" hoặc điều khoản cho mượn giờ nhập lại được.
+- Bản lưu FL141 / version 141.
 
 ## Lương ngôi sao V0.14.0
 
