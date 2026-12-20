@@ -23,7 +23,8 @@ function playerInfo(c,t,k,year=yearNo()){
  p.salary=aiSalary(p.o,c)
  return p
 }
-const aiSalary=(o,c)=>Math.max(100,Math.round(10*(o-35)**2/19*payScale[c])*100)
+// V0.14.0: cầu thủ AI từ 88 OVR cũng nhận phụ phí ngôi sao.
+const aiSalary=(o,c)=>Math.max(100,Math.round(10*(o-35)**2/19*payScale[c]*(o>=88?1+(o-87)*.25:1))*100)
 const fundsFor=team=>annualFunds(team)+(transferData().funds[team]||0)
 function retirementAge(p){
  const rng=seeded(W().seed+Math.imul(p.id,2654435761))

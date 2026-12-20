@@ -2734,6 +2734,24 @@ class GameTest(unittest.TestCase):
         self.page.locator("input[type=file]").set_input_files({"name": "bad-rel.json", "mimeType": "application/json", "buffer": raw.encode()})
         self.page.get_by_text("Không thể nhập", exact=True).wait_for(timeout=3000)
 
+    def test_wage140_star_premium_and_saudi_legend(self):
+        self.no_incidents()
+        self.js("create(); $('name').value = 'Sieu Sao'; sign(1, 0); g.attr = g.attr.map(r => r.map(() => 99)); sync(); fast(total())")
+        self.assertEqual(self.js("star111.me().tier"), 0)
+        self.assertEqual(self.js("[1, 6, 8, 9].map(starPay)"), [2.4, 1.6, 6.5, 3])
+        # Saudi trả siêu sao hơn 100 triệu bảng mỗi năm.
+        saudi = self.js("contract(8, 0, 3, 0).wage")
+        self.assertGreater(saudi * 52, 100e6)
+        self.assertGreater(saudi, self.js("contract(1, 0, 3, 0).wage") * 2)
+        # Không còn trong top 50: phụ phí giảm, trừ khi là huyền thoại ở Saudi.
+        self.js("star111.me = () => ({rank: 300, local: 20, score: 80, tier: 3}); g.honours = []")
+        self.assertEqual(self.js("[starPay(1), starPay(8)]"), [1, 1])
+        self.js("g.honours = [{year: 0, ball: [{id: 0}], boot: []}]")
+        self.assertEqual(self.js("[legend140(), starPay(8), starPay(1)]"), [True, 6.5, 1])
+        self.assertEqual(self.js("yearly(2000000)"), "£104,0 triệu/năm")
+        self.assertEqual(self.js("aiSalary(95, 1) > aiSalary(87, 1) * 2"), True)
+        self.assertEqual(self.js("aiSalary(80, 1)"), self.js("Math.max(100, Math.round(10 * 45 ** 2 / 19) * 100)"))
+
     def test_loan113_summer_terms_buy_option(self):
         self.no_incidents()
         offers = self.js("""() => { create(); $('name').value = 'Loan Test'; sign(1, 0); fast(total());
