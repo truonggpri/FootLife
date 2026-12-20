@@ -12,7 +12,7 @@ const setp187=(()=>{
  // Tình huống dùng chung cho mọi vị trí: [lời dẫn, dễ, khó, kiểu, x, y, chất lượng].
  const cards=[
   ['Trọng tài chỉ tay vào chấm 11 m. Bạn là người được giao đá phạt đền!','Sút chìm sát cột','Bấm bóng vào giữa','finish',88,50,76],
-  ['Đội nhà được đá phạt trực tiếp ở cự ly 23 mét, bạn đặt bóng.','Sút căng qua hàng rào','Đá xoáy vào góc cao','finish',77,47,18],
+  ['Đội nhà được đá phạt trực tiếp ở cự ly 23 mét, bạn đặt bóng.','Sút căng qua hàng rào','Đá xoáy vào góc cao','finish',77,47,10],
   ['Đội nhà hưởng phạt góc, bạn là người đặt bóng.','Treo bóng cột gần','Tạt xoáy ra cột xa','pass',96,7,30]
  ]
  const FIRST=19,chance=[18,35,50]

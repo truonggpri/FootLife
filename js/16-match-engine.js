@@ -11,23 +11,23 @@ const matchEngine=(()=>{
  // Prompt, two approaches, action, pitch coordinates, chance quality (%).
  const cards=[
   [
-   ['Bạn thoát xuống đối mặt thủ môn.','Đặt lòng góc xa','Bấm bóng qua đầu','finish',84,52,41],
-   ['Bóng bổng đến cột xa.','Đánh đầu đập đất','Bay người đánh đầu','finish',91,34,27],
+   ['Bạn thoát xuống đối mặt thủ môn.','Đặt lòng góc xa','Bấm bóng qua đầu','finish',84,52,38],
+   ['Bóng bổng đến cột xa.','Đánh đầu đập đất','Bay người đánh đầu','finish',91,34,18],
    ['Hậu vệ dâng cao, để lộ khe giữa hai người.','Chạy cắt mặt','Giả vờ lùi rồi bứt tốc','duel',74,70,32],
-   ['Thủ môn đứng lệch khi đội nhà được đá phạt.','Sút qua hàng rào','Cứa lòng vào góc chết','finish',73,39,15],
+   ['Thủ môn đứng lệch khi đội nhà được đá phạt.','Sút qua hàng rào','Cứa lòng vào góc chết','finish',73,39,12],
    ['Bạn nhận bóng sát đường biên.','Ngoặt vào trong','Xâu kim hậu vệ','dribble',78,14,21],
-   ['Bạn có khoảng trống từ 25 mét.','Sút xa căng sệt','Vô lê ngay nhịp đầu','finish',69,60,14],
+   ['Bạn có khoảng trống từ 25 mét.','Sút xa căng sệt','Vô lê ngay nhịp đầu','finish',69,60,11],
    ['Đồng đội băng lên ở cánh phải.','Nhả bóng một chạm','Đánh gót xuyên tuyến','pass',66,76,16],
    ['Trọng tài chỉ tay vào chấm 11 m!','Sút chìm sát cột','Bấm bóng vào giữa','finish',88,50,76],
    // V0.18.5: thêm 8 tình huống (mã 8–15). Mã 7 luôn là phạt đền.
-   ['Thủ môn đối phương đẩy bóng ra, bóng bật ngay trước mặt bạn.','Đá bồi chìm','Sút mu ngay lập tức','finish',90,46,46],
-   ['Hậu vệ đối phương chuyền về hụt chân.','Cướp bóng dứt điểm sớm','Lừa thủ môn rồi đệm bóng','finish',82,44,40],
-   ['Quả tạt sệt chạy qua vòng cấm.','Đệm lòng cận thành','Đánh gót bất ngờ','finish',89,56,34],
-   ['Bạn được đá phạt trực tiếp ở cự ly 22 mét.','Sút căng qua hàng rào','Đá xoáy vào góc cao','finish',77,47,16],
-   ['Bạn nhận bóng quay lưng ở rìa vòng cấm.','Xoay người sút sệt','Ngả người móc bóng','finish',80,52,19],
+   ['Thủ môn đối phương đẩy bóng ra, bóng bật ngay trước mặt bạn.','Đá bồi chìm','Sút mu ngay lập tức','finish',90,46,50],
+   ['Hậu vệ đối phương chuyền về hụt chân.','Cướp bóng dứt điểm sớm','Lừa thủ môn rồi đệm bóng','finish',82,44,42],
+   ['Quả tạt sệt chạy qua vòng cấm.','Đệm lòng cận thành','Đánh gót bất ngờ','finish',89,56,52],
+   ['Bạn được đá phạt trực tiếp ở cự ly 22 mét.','Sút căng qua hàng rào','Đá xoáy vào góc cao','finish',77,47,9],
+   ['Bạn nhận bóng quay lưng ở rìa vòng cấm.','Xoay người sút sệt','Ngả người móc bóng','finish',80,52,16],
    ['Bạn đua tốc độ với trung vệ sau đường chọc khe.','Đẩy bóng vượt lên','Tì vai giành vị trí','duel',78,48,30],
    ['Phản công ba đánh hai, bạn cầm bóng giữa sân.','Chuyền ra cánh theo đà','Chọc khe giữa hai trung vệ','pass',62,50,30],
-   ['Bóng bật ra từ quả phạt góc, rơi trước khung thành.','Đánh đầu cận thành','Móc bóng bằng chân','finish',92,42,31]
+   ['Bóng bật ra từ quả phạt góc, rơi trước khung thành.','Đánh đầu cận thành','Móc bóng bằng chân','finish',92,42,30]
   ],[
    ['Tiền đạo vừa phá bẫy việt vị.','Chọc khe sệt','Rót bóng sau lưng hàng thủ','pass',65,41,38],
    ['Đối thủ áp sát ở vòng tròn giữa sân.','Đổi hướng','Xoay người qua hai cầu thủ','dribble',51,54,20],
@@ -46,9 +46,9 @@ const matchEngine=(()=>{
    ['Đội nhà đá phạt góc ngắn.','Chuyền ngắn bật lại','Tạt chéo bất ngờ','pass',94,92,20],
    ['Bạn bị hai tiền vệ đối phương kẹp giữa sân.','Che bóng xoay người','Lách qua khe hẹp','dribble',55,40,22],
    // V0.18.6: tiền vệ tự dứt điểm, bàn thắng tính riêng vào a.gl.
-   ['Bóng bật ra rìa vòng cấm, bạn đứng đón ở cự ly 20 mét.','Sút căng sệt','Vô lê ngay nhịp đầu','finish',72,55,30],
-   ['Tiền đạo đặt bóng chéo về, bạn băng vào từ tuyến hai.','Đặt lòng góc xa','Sút mu chân cận thành','finish',83,58,40],
-   ['Bạn băng vào cột gần đón quả tạt từ cánh trái.','Đánh đầu cắt mặt','Vô lê nghiêng người','finish',86,40,34]
+   ['Bóng bật ra rìa vòng cấm, bạn đứng đón ở cự ly 20 mét.','Sút căng sệt','Vô lê ngay nhịp đầu','finish',72,55,11],
+   ['Tiền đạo đặt bóng chéo về, bạn băng vào từ tuyến hai.','Đặt lòng góc xa','Sút mu chân cận thành','finish',83,58,30],
+   ['Bạn băng vào cột gần đón quả tạt từ cánh trái.','Đánh đầu cắt mặt','Vô lê nghiêng người','finish',86,40,18]
   ],[
    ['Tiền đạo bứt tốc sát biên.','Ép ra biên','Xoạc bóng đúng nhịp','duel',27,83,25],
    ['Quả tạt rơi ở cột xa.','Đánh đầu phá bóng','Bật cao khống chế','duel',10,32,36],
@@ -67,8 +67,8 @@ const matchEngine=(()=>{
    ['Đối thủ đá phạt bên cánh.','Kèm người ở cột xa','Dâng lên bẫy việt vị','duel',14,38,28],
    ['Bạn bị áp sát ngay trước vòng cấm đội nhà.','Chuyền trả thủ môn','Lừa người rồi phát động','dribble',18,45,24],
    // V0.18.6: hậu vệ dâng lên không chiến ở pha cố định.
-   ['Đội nhà hưởng phạt góc, bạn dâng lên vòng cấm đối phương.','Đánh đầu chéo góc','Bật cao đánh đầu dội đất','finish',91,44,30],
-   ['Quả đá phạt treo vào cột xa, bạn thoát khỏi người kèm.','Đánh đầu ngược về góc gần','Ngả người vô lê','finish',89,36,26]
+   ['Đội nhà hưởng phạt góc, bạn dâng lên vòng cấm đối phương.','Đánh đầu chéo góc','Bật cao đánh đầu dội đất','finish',91,44,14],
+   ['Quả đá phạt treo vào cột xa, bạn thoát khỏi người kèm.','Đánh đầu ngược về góc gần','Ngả người vô lê','finish',89,36,12]
   ],[
    ['Đối thủ sút xa, bóng nảy trước mặt bạn.','Đẩy bóng ra biên','Bắt dính','save',5,55,16],
    ['Bóng từ quả phạt góc đang xoáy vào cầu môn.','Đấm bóng','Bật cao ôm gọn','duel',9,37,28],
@@ -87,7 +87,7 @@ const matchEngine=(()=>{
    ['Bóng hỗn loạn trong vòng cấm sau quả phạt góc.','Ôm bóng nằm xuống','Phản xạ đẩy bóng','save',3,48,35],
    ['Đối thủ sút xa từ 30 mét.','Bắt gọn trước ngực','Đẩy bóng qua xà','save',6,50,12],
    // V0.18.6: chỉ xuất hiện khi đội nhà bị dẫn từ phút 88, không nằm trong bộ bài thường.
-   ['Phút bù giờ, đội nhà hưởng phạt góc. HLV ra hiệu cho bạn dâng lên!','Đánh đầu chéo góc','Bay người vô lê','finish',92,46,46]
+   ['Phút bù giờ, đội nhà hưởng phạt góc. HLV ra hiệu cho bạn dâng lên!','Đánh đầu chéo góc','Bay người vô lê','finish',92,46,15]
   ]
  ]
  const cap=(n,min,max)=>Math.max(min,Math.min(max,n))
@@ -184,6 +184,14 @@ const matchEngine=(()=>{
   if(g.pos===2)pool.push(16,17)
   // V0.16.2: trận có thể tới 10 pha, hết thẻ thì xáo lại bộ thẻ.
   const full=[...pool],deck=a.times.map(()=>{if(!pool.length)pool.push(...full);return pool.splice(Math.floor(Math.random()*pool.length),1)[0]})
+  // V0.18.9: giới hạn số tình huống tự dứt điểm mỗi trận (trừ phạt đền): tiền đạo khoảng 20% số pha,
+  // tiền vệ tối đa 2, hậu vệ tối đa 1. Phần còn lại thay bằng pha khác chưa có trong bộ bài.
+  if(g.pos<3){
+   const own=cards[g.pos],shots=id=>own[id][3]==='finish'&&id!==7,other=own.map((_,i)=>i).filter(i=>!shots(i)&&i!==7)
+   let left=g.pos===0?Math.max(1,Math.round(deck.length*FINSHARE+.5)):g.pos===1?2:1
+   deck.forEach((id,j)=>{if(!shots(id))return;if(left>0){left--;return}
+    const free=other.filter(i=>!deck.includes(i)),from=free.length?free:other;deck[j]=from[Math.floor(Math.random()*from.length)]})
+  }
   // V0.18.7: vai trò đá phạt cố định thêm mã 19–21 vào bộ bài trận CLB.
   setp187.inject(deck)
   a.track={auto,derby,deck,base:[...a.times],minute:0,teams:[side(),side()],plays:[],change:0,taunt:roll(derby?75:22)?1:-1}
@@ -353,7 +361,9 @@ const matchEngine=(()=>{
   if(g.pos===3&&!(s.used>>16&1)&&a.times[a.i]>=88&&a.us<a.them&&seeded(s.seed+Math.imul(a.i+1,49157))()<.25)return 16
   if(!s.cx.includes(a.i))return s.deck[a.i-s.cx.filter(i=>i<a.i).length]
   const rng=seeded(s.seed+Math.imul(a.i+1,104729)),pool=cards[g.pos]
-  const keep=i=>i!==7&&!(g.pos===3&&i===16)&&['finish','pass'].includes(pool[i][3])
+  // V0.18.9: pha nối tiếp của tiền đạo, tiền vệ 70% là chuyền hoặc rê bóng (hậu vệ luôn vậy), để số cú dứt điểm mỗi trận hợp lý.
+  const want=g.pos===2||g.pos<2&&rng()<.7?['pass','dribble']:['finish','pass']
+  const keep=i=>i!==7&&!(g.pos===3&&i===16)&&want.includes(pool[i][3])
   let ids=pool.map((_,i)=>i).filter(i=>keep(i)&&!(s.used>>i&1))
   if(!ids.length)ids=pool.map((_,i)=>i).filter(keep)
   return ids[Math.floor(rng()*ids.length)]
@@ -363,15 +373,19 @@ const matchEngine=(()=>{
   const pk=id===7&&(g.pos===0||g.pos===3)||id===19
   const tags=nine?situation(a):[],rng=nine?seeded(s.seed+Math.imul(a.i+1,15485863)):null
   const prompt=nine?tags.slice(0,2).map(t=>lead9[t][Math.floor(rng()*lead9[t].length)]).concat(text).join(' '):text
-  const quality=pk?baseQuality:Math.round(baseQuality*[.9,1,1,.72][g.pos])+(tags.includes('chain')?10:0)
+  // V0.18.9: chất lượng của tình huống dứt điểm là xG (%) của tiền đạo tầm trung; pha nối tiếp ×1,15.
+  const shotCard=kind==='finish'&&!pk
+  const quality=pk?baseQuality:shotCard?Math.round(baseQuality*(tags.includes('chain')?1.15:1)):Math.round(baseQuality*[.9,1,1,.72][g.pos])+(tags.includes('chain')?10:0)
   const [base,risk]=odds(),tired=fatigue(a)
   const annoyed=a.i===s.taunt
   const skill=cap(base-tired-(annoyed?5:0),32,96)
   const rates=[skill,cap(skill+risk-base-3,18,90),Math.min(97,skill+7)]
   if(kind==='finish'||kind==='save'){
    // V0.16.2: số pha giờ theo đẳng cấp, nên tỉ lệ dứt điểm cơ bản thấp hơn và kỹ năng quyết định nhiều hơn (trừ phạt đền).
-   const n=kind==='finish'&&!pk?Math.round(quality*FIN[0])+Math.round((skill-FIN[1])*(g.pos===0?FIN[2]:FIN[2]*.7)):(kind==='save'?100-quality:quality)+Math.round((skill-76)*(kind==='finish'&&g.pos===0?.6:.45))
-   rates[0]=cap(n,5,94);rates[1]=cap(n+(pk?-6:6),5,95)
+   // V0.18.9: dứt điểm = xG × hệ số kỹ năng. Cơ hội xG thấp (sút xa, đá phạt) ít nhạy với kỹ năng; tiền vệ ×0,8, hậu vệ ×0,6, thủ môn ×0,7.
+   const n=shotCard?Math.round(quality*(1+(cap(1+(skill-FIN[0])*FIN[1],.5,1.35)-1)*Math.min(1,quality/FIN[2]))*FIN[3][g.pos]):
+    Math.min(pk&&g.pos!==3?88:99,(kind==='save'?100-quality:quality)+Math.round((skill-76)*(kind==='finish'&&g.pos===0?.6:.45)))
+   rates[0]=cap(n,shotCard?3:5,94);rates[1]=cap(n+(pk?-6:shotCard?Math.max(1,Math.round(n*.12)):6),shotCard?3:5,95)
   }
   // V0.13.2: tiền đạo có thể nhường cơ hội dứt điểm cho đồng đội đứng tốt hơn.
   const square=nine&&g.pos===0&&kind==='finish'&&!pk
@@ -380,7 +394,9 @@ const matchEngine=(()=>{
   else if(square)rates[2]=cap(skill-4,30,90)
   // V0.18.8: chỉ số con của từng lựa chọn cộng hoặc trừ tỉ lệ.
   const fl=[easy,hard,safe].map((label,k)=>facet188.pick(label,kind,text,pk,k))
-  fl.forEach((list,k)=>{rates[k]=cap(rates[k]+facet188.bonus(list),5,97)})
+  // Dứt điểm: chỉ số con nhân tỉ lệ (giữ sút xa quanh 11%); pha khác cộng thẳng.
+  fl.forEach((list,k)=>{const b=facet188.bonus(list);rates[k]=shotCard&&k<2?cap(Math.round(rates[k]*(1+b/50)),3,95):cap(rates[k]+b,5,pk&&g.pos!==3?90:97)})
+  const r0=rates.slice()
   if(nine){
    // Bối cảnh trận đấu: đang thua thì liều đáng giá hơn, đang dẫn thì chắc chắn đáng giá hơn.
    const bend=(k,d)=>{rates[k]=cap(rates[k]+d,5,97)}
@@ -396,12 +412,14 @@ const matchEngine=(()=>{
   // Kỹ năng đặc biệt từ cấp 2: chân không thuận khi dứt điểm, động tác kỹ thuật khi rê hoặc chuyền.
   let special=''
   if(nine&&!pk&&!a.off){
-   if(kind==='finish'&&g.weak>=2){special='Dứt điểm bằng chân không thuận';rates[3]=cap(rates[1]-(5-g.weak)*5+4,5,95)}
+   if(kind==='finish'&&g.weak>=2){special='Dứt điểm bằng chân không thuận';rates[3]=shotCard?cap(Math.round(rates[1]*(.68+g.weak*.07)),3,95):cap(rates[1]-(5-g.weak)*5+4,5,95)}
    else if((kind==='dribble'||kind==='pass')&&g.trick>=2){special='Động tác kỹ thuật '+['đảo chân','xỏ háng','đánh gót','Rabona','Elastico'][Math.min(4,g.trick-1)];rates[3]=cap(rates[1]-(5-g.trick)*5+6,5,95)}
   }
   const o={prompt,easy,hard,kind,x,y,quality,pk,safe,rates,facets:fl,annoyed,special,tags,id,stamina:stamina(a),trait:-1,square,mate:square?mateChance(quality):0}
   // V0.10.1: đặc điểm riêng cộng tỉ lệ thành công.
   if(nine&&!a.off)o.trait=growth100.bend(o,a.times[a.i])
+  // V0.18.9: bối cảnh và đặc điểm cộng ít hơn cho cú sút xG thấp (sút xa vẫn quanh 11%).
+  if(shotCard)for(let k=0;k<2;k++)o.rates[k]=cap(Math.round(r0[k]+(o.rates[k]-r0[k])*Math.min(1,r0[k]/35)),3,95)
   return o
  }
  // Cơ hội của đồng đội sau đường chuyền: thấp ở pha đối mặt, nhưng tốt hơn khi bạn ở góc hẹp hoặc xa khung thành.
@@ -448,7 +466,7 @@ const matchEngine=(()=>{
   }else if(ok){
    msg='Giữ bóng thành công.'
    if(!simple&&g.pos<2){
-    const xg=Math.round(quality*(g.pos===1 ? .55 : .8))+(k===1?9:0),goal=roll(xg)
+    const xg=Math.round(quality*(g.pos===1 ? .55 : TEAMXG))+(k===1?9:0),goal=roll(xg)
     shot(a,0,xg,goal)
     hit=goal&&g.pos===1&&type==='pass'
     msg=goal?(hit?'Kiến tạo thành bàn!':'Đồng đội ghi bàn!'):'Đồng đội dứt điểm không thành công.'
@@ -847,7 +865,8 @@ const matchEngine=(()=>{
  // Tiền đạo, tiền vệ: out trình đối thủ, đội mạnh hơn, phong độ cao thì có nhiều bóng hơn.
  // Hậu vệ, thủ môn: đối thủ càng mạnh càng nhiều việc. Đá chính 3–10 pha, dự bị 2–5 pha (chưa tính pha nối tiếp).
  // Ưu ái cầu thủ của bạn một chút: thêm pha gốc (BASE) và tỉ lệ dứt điểm nhỉnh hơn.
- const FIN=[.46,74,.65],BASE=[6.5,3.5]
+ // V0.18.9: [kỹ năng mốc, độ dốc hệ số, xG nhạy hoàn toàn, hệ số theo vị trí].
+ const FIN=[82,.026,40,[1,.8,.6,.7]],FINSHARE=.2,TEAMXG=.45,BASE=[6.5,3.5]
  const finite=x=>Number.isFinite(x)?x:0
  function chanceEdge(){
   const opp=finite(rivalStrength()),gap=finite(matchAdvantage()),me=opp?ovr()-opp:0,form=finite(formLevel())-6.5
