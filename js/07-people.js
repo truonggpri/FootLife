@@ -117,12 +117,12 @@ function face(p){
 }
 function contact(p,chat=false){
  let last=p.chat.at(-1)
- return `<button class=contact onclick="${chat?'chatWith':'visit'}(${p.id})">${face(p)}<span>${p.unread?'● ':''}${esc(p.name)}<small>${esc(chat&&last?last[1]:titleOf(p)+' • '+p.age+' tuổi')}</small></span><b>${chat?(inbox83.pending(p.id)?'↩':'›'):p.bond+' ♥'}</b></button>`
+ return `<button class=contact onclick="${chat?'chatWith':'visit'}(${p.id})">${face(p)}<span>${p.unread?'● ':''}${esc(p.name)}<small>${esc(chat&&last?last[1]:titleOf(p)+' • '+p.age+' tuổi')}</small></span><b>${chat?(inbox83.pending(p.id)||npc206.pending(p.id)?'↩':'›'):p.bond+' ♥'}</b></button>`
 }
 function messages(){
  let r=R()
- const wait=inbox83.waiting()
- modal('Tin nhắn',(wait?'<p class=tag>'+wait+' NGƯỜI ĐANG CHỜ BẠN TRẢ LỜI</p>':'')+choice('Hộp thư đội bóng',g.read?'Đã đọc':'Lịch học viện và lời mời hôm nay','teamMail()')+r.all.filter(p=>p.chat.length).sort((a,b)=>Number(b.unread)-Number(a.unread)||b.sent-a.sent).map(p=>contact(p,true)).join(''))
+ const wait=inbox83.waiting()+npc206.waiting()
+ modal('Tin nhắn',(wait?'<p class=tag>'+wait+' NGƯỜI ĐANG CHỜ BẠN TRẢ LỜI</p>':'')+choice('Hộp thư đội bóng',g.read?'Đã đọc':pro()?'Tin từ CLB hôm nay':'Lịch học viện và lời mời hôm nay','teamMail()')+r.all.filter(p=>p.chat.length).sort((a,b)=>Number(b.unread)-Number(a.unread)||b.sent-a.sent).map(p=>contact(p,true)).join(''))
 }
 function directory(tab=0){
  let r=R(),items=r.all.filter(p=>tab===0?p.role!=='team'&&p.role!=='Nhóm'&&p.role!=='Sao'&&p.role!=='Đại diện'&&(p.role!=='date'||p===partner()):tab===1?p.role==='date':p.role==='team')
@@ -137,7 +137,7 @@ function diary(){
 function chatWith(id){
  let p=person(id);p.unread=false;render()
  modal(esc(p.name),'<div class=thread>'+p.chat.slice(-12).map(([dt,s,mine])=>`<div class="${mine?'minechat':'theirs'}">${p.role==='Nhóm'&&!mine&&s.includes(': ')?'<b>'+esc(s.slice(0,s.indexOf(': ')))+'</b><br>'+esc(s.slice(s.indexOf(': ')+2)):esc(s)}<small>${dt} • ${mine?'Đã xem':'Đã đọc'}</small></div>`).join('')+'</div>'+
- (p.block?'<p>Đã chặn liên lạc • Còn '+(p.block-g.day)+' ngày</p>':g.retired||busy()?'':(p.role==='Sao'?buzz152.quick(p):inbox83.quick(p))+(p.role==='Nhóm'||p.role==='Sao'?'':[['Hỏi thăm','Quan tâm'],['Hẹn gặp','Mời đi chơi'],['Xin lỗi','Làm lành'],['Đừng làm phiền nữa','Có thể bị chặn']].map(([s,t],i)=>choice(s,t,'textFriend('+id+','+i+')',p.textDay===g.day)).join('')))+
+ (p.block?'<p>Đã chặn liên lạc • Còn '+(p.block-g.day)+' ngày</p>':g.retired||busy()?'':(p.role==='Sao'?buzz152.quick(p):npc206.quick(p)||inbox83.quick(p))+(p.role==='Nhóm'||p.role==='Sao'?'':[['Hỏi thăm','Quan tâm'],['Hẹn gặp','Mời đi chơi'],['Xin lỗi','Làm lành'],['Đừng làm phiền nữa','Có thể bị chặn']].map(([s,t],i)=>choice(s,t,'textFriend('+id+','+i+')',p.textDay===g.day)).join('')))+
  (p.role==='Nhóm'||p.role==='Sao'?'':choice('Mở hồ sơ','Gọi điện, gặp mặt, tặng quà','visit('+id+')'))+choice('← Tin nhắn','Xem hội thoại khác','messages()'))
  let thread=pop.querySelector('.thread');thread.scrollTop=thread.scrollHeight
 }

@@ -1,10 +1,36 @@
-# Bàn giao FootLife · V0.20.5
+# Bàn giao FootLife · V0.20.6
 
 > Kế hoạch [tài chính CLB](docs/V0.19.9-club-finance-plan.md) đã triển khai ở V0.20.4. Còn để ngỏ: khoản giữ chỗ H cho hợp đồng ký trước, nợ, trả góp và chủ sở hữu thay đổi.
 
+## V0.20.6
+
+`js/07c-npc-text.js` (`npc206text`, chỉ có dữ liệu) và `js/07d-npc.js` (`npc206`) nạp sau `07b-messages.js`. Đây là Đợt 2 của nâng cấp đời sống hằng ngày. `inbox83` vẫn lo tin phản ứng sau sự kiện. `npc206` lo mạch hội thoại đời thường.
+
+- **Điểm nối.**
+  - `morning()` gọi `npc206.tick()` sau `storm202.tick()`.
+  - `chatWith` hiển thị `npc206.quick(p) || inbox83.quick(p)`.
+  - Danh bạ hiện dấu ↩ khi `inbox83.pending` hoặc `npc206.pending`. Số người chờ là tổng `waiting()` của hai module.
+  - `restoreCareer` gọi `npc206.validate(p)`.
+  - `inbox83` xuất thêm `pron`, `agentContact`, `groupContact`, `nick`. `daily205` xuất thêm `since()`.
+- **Trạng thái.** `g.npc206 = {th, cd, mem, day}`, tạo khi cần.
+  - `th`: tối đa 4 mạch `{pid, k, st, v, day, lang, x}`. Mỗi người chỉ một mạch. `st` là lượt, `v` là biến thể, `x` là người được nhắc hoặc CLB mua (thị trường), −1 nếu không có.
+  - `cd[k]`: ngày mở gần nhất. Với `tet`, `xmas`, `exam` và `bday<id>` lưu năm.
+  - `mem`: điều NPC nhớ (`tet`, `bday`: lựa chọn cuối; `welcome`, `homesick`: CLB đã chào; `v<k>`: biến thể lần trước để không lặp).
+  - `day`: chặn `tick()` chạy hai lần một ngày.
+- **Mở mạch.** `candidates()` trả `[k, người nhắn, x, trọng số]`. Trọng số 0 là theo lịch, mở ngay. Còn lại 40% mỗi sáng chọn theo trọng số.
+  - Tết: `tetIn()` từ 1 đến 10, ngày Tết 2028–2050 trong `npc206text.tet`.
+  - Sinh nhật bố mẹ: `bdayOf(p) = (id·137 + 59) % 365 + 1`, nhắc khi ngày mai trùng. Người nhắc là anh chị em, nếu không có thì bố/mẹ còn lại.
+  - Sinh nhật đồng đội: chờ 10 ngày. Giáng sinh: 18–23/12 khi ở nước ngoài. Lời chào: 1–4 ngày sau `daily205.since()`, một lần mỗi CLB. Thi đại học: em gái 17–18 tuổi, tháng 6.
+  - Theo hoàn cảnh (thời gian chờ, trọng số): nhớ nhà (15–90 ngày ở nước ngoài, 3), chuyện quê (25, 2), đám cưới đồng đội cũ thân ≥ 45 (150, 1), thị trường (30 ngày, từ vòng 6, 3), chuyện phiếm nhóm (10, 2), người yêu (6, 2).
+  - `buyer()`: CLB có `finance204.avail` ≥ 60% giá trị, danh tiếng ≥ đội mình − 12. Ưu tiên đội mà `teamNeeds` 2 mục đầu có vị trí của bạn (biến thể 0), nếu không thì đội danh tiếng cao nhất (biến thể 1).
+- **Hết hạn.** Sau 3 ngày mạch bị xóa. Tết chưa trả lời ghi `mem.tet = 'no'`, sinh nhật ghi `mem.bday = 'forgot'`. Lần sau lượt đầu dùng chữ `again`.
+- **Trả lời.** Lựa chọn `[vi, en, đáp vi, đáp en, hiệu ứng, lượt tiếp?]`. Hiệu ứng `b t j` (bond), `tb` (người được nhắc), `g` (cả nhóm), `m`, `p` (`offPitch.shift`), `coach`, `a` (niềm tin đại diện), `rep`/`fans` (`impact`), `cost` (£, nhân `living[pro()] / 1600`, qua `ledger`), `mem`. Nhóm chat trả lời kèm tên một đồng đội.
+- **Ngôn ngữ.** Bố mẹ, anh chị em, người yêu nhắn tiếng Việt. Đồng đội dùng `lang83` hoặc `opinion.clubLang()`. Chữ `en` chỉ dùng khi lượt có bản tiếng Anh.
+- Kiểm thử riêng bằng `python3 -m pytest -q -n 0 -k npc206`.
+
 ## V0.20.5
 
-`js/06a-daily-text.js` (`daily205text`, chỉ có dữ liệu) và `js/06b-daily.js` (`daily205`) nạp sau `06-life.js`. Đây là Đợt 1 của nâng cấp đời sống hằng ngày. Đợt 2 (tin nhắn NPC đời thường theo lịch) chưa làm.
+`js/06a-daily-text.js` (`daily205text`, chỉ có dữ liệu) và `js/06b-daily.js` (`daily205`) nạp sau `06-life.js`. Đây là Đợt 1 của nâng cấp đời sống hằng ngày. Đợt 2 (tin nhắn NPC đời thường) có ở V0.20.6.
 
 - **Điểm nối.**
   - `actions(1)` gọi `daily205.open()` khi `pro()`. U17 vẫn dùng `baseList` và `seasonList`, gồm `act(i)` và `g.cash`.
@@ -732,6 +758,8 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `07-people.js` | Quan hệ, gia đình, tin nhắn, `decide`, `relocate` (`R()`) |
 | `07a-messages-text.js` | `inbox83text`: người nhắn theo sự kiện, câu nhắn tiếng Việt và tiếng Anh, câu trả lời nhanh |
 | `07b-messages.js` | Module `inbox83`: tin nhắn theo sự kiện, nhóm chat đội, người đại diện, trả lời nhanh |
+| `07c-npc-text.js` | Chữ cho `npc206`: 12 mạch hội thoại đời thường, ngày Tết 2028–2050 (V0.20.6) |
+| `07d-npc.js` | Module `npc206`: tin nhắn NPC theo lịch và hoàn cảnh, nhiều lượt, NPC nhớ câu trả lời (V0.20.6) |
 | `08-world.js` | `registerLeague`, `ensureWorld`, mô phỏng giải, tra cứu cầu thủ (`W()`) |
 | `08a-stats.js` | Bảng thống kê mùa: giải và toàn cầu (V0.16.1) |
 | `08b-prestige.js` | Danh tiếng CLB, bảng xếp hạng và tin tức (V0.19.6) |
@@ -827,9 +855,9 @@ Quy tắc khi sửa:
 
 | Thành phần | V0.20.3 |
 |---|---|
-| Khóa trình duyệt | `FL205-0` đến `FL205-4`, ô đang chọn là `FL205-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL205, sau đó FL204, FL203, FL202, FL201, FL200, FL198, FL197, FL196, FL195, FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":205,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 200, 201, 202, 203, 204, 205, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL206-0` đến `FL206-4`, ô đang chọn là `FL206-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL206, sau đó FL205, FL204, FL203, FL202, FL201, FL200, FL198, FL197, FL196, FL195, FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":206,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 200, 201, 202, 203, 204, 205, 206, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
