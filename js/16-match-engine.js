@@ -18,7 +18,16 @@ const matchEngine=(()=>{
    ['Bạn nhận bóng sát đường biên.','Ngoặt vào trong','Xâu kim hậu vệ','dribble',78,14,21],
    ['Bạn có khoảng trống từ 25 mét.','Sút xa căng sệt','Vô lê ngay nhịp đầu','finish',69,60,14],
    ['Đồng đội băng lên ở cánh phải.','Nhả bóng một chạm','Đánh gót xuyên tuyến','pass',66,76,16],
-   ['Trọng tài chỉ tay vào chấm 11 m!','Sút chìm sát cột','Bấm bóng vào giữa','finish',88,50,76]
+   ['Trọng tài chỉ tay vào chấm 11 m!','Sút chìm sát cột','Bấm bóng vào giữa','finish',88,50,76],
+   // V0.18.5: thêm 8 tình huống (mã 8–15). Mã 7 luôn là phạt đền.
+   ['Thủ môn đối phương đẩy bóng ra, bóng bật ngay trước mặt bạn.','Đá bồi chìm','Sút mu ngay lập tức','finish',90,46,46],
+   ['Hậu vệ đối phương chuyền về hụt chân.','Cướp bóng dứt điểm sớm','Lừa thủ môn rồi đệm bóng','finish',82,44,40],
+   ['Quả tạt sệt chạy qua vòng cấm.','Đệm lòng cận thành','Đánh gót bất ngờ','finish',89,56,34],
+   ['Bạn được đá phạt trực tiếp ở cự ly 22 mét.','Sút căng qua hàng rào','Đá xoáy vào góc cao','finish',77,47,16],
+   ['Bạn nhận bóng quay lưng ở rìa vòng cấm.','Xoay người sút sệt','Ngả người móc bóng','finish',80,52,19],
+   ['Bạn đua tốc độ với trung vệ sau đường chọc khe.','Đẩy bóng vượt lên','Tì vai giành vị trí','duel',78,48,30],
+   ['Phản công ba đánh hai, bạn cầm bóng giữa sân.','Chuyền ra cánh theo đà','Chọc khe giữa hai trung vệ','pass',62,50,30],
+   ['Bóng bật ra từ quả phạt góc, rơi trước khung thành.','Đánh đầu cận thành','Móc bóng bằng chân','finish',92,42,31]
   ],[
    ['Tiền đạo vừa phá bẫy việt vị.','Chọc khe sệt','Rót bóng sau lưng hàng thủ','pass',65,41,38],
    ['Đối thủ áp sát ở vòng tròn giữa sân.','Đổi hướng','Xoay người qua hai cầu thủ','dribble',51,54,20],
@@ -27,7 +36,15 @@ const matchEngine=(()=>{
    ['Đội nhà hưởng phạt góc.','Treo bóng cột gần','Tạt xoáy ra cột xa','pass',96,7,15],
    ['Hai cầu thủ cùng lao vào bóng bật ra.','Tì vai giành bóng','Cướp bóng rồi bứt tốc','duel',59,63,23],
    ['Tường phòng ngự vừa tách ra.','Bật tường nhanh','Giật gót loại trung vệ','pass',79,45,34],
-   ['Đội nhà được đá phạt bên trái.','Treo bóng vào giữa','Căng ngang qua hàng rào','pass',71,19,17]
+   ['Đội nhà được đá phạt bên trái.','Treo bóng vào giữa','Căng ngang qua hàng rào','pass',71,19,17],
+   ['Tiền vệ đối phương chuyền hỏng ngay vòng tròn trung tâm.','Áp sát đoạt bóng','Xoạc bóng từ phía sau','duel',50,40,26],
+   ['Đối thủ pressing tầm cao ngay trước vòng cấm đội nhà.','Thoát pressing một chạm','Đảo chân qua người','dribble',30,50,24],
+   ['Tiền đạo xoay lưng chờ bóng ở rìa vòng cấm.','Chuyền vào chân','Chọc khe một chạm','pass',72,50,31],
+   ['Bạn có khoảng trống ở rìa vòng cấm, tiền đạo đang băng vào.','Chuyền sệt vào khe','Lốp bóng qua hàng thủ','pass',75,48,29],
+   ['Hậu vệ biên đội nhà chạy chồng biên.','Chuyền theo đà','Tạt chéo từ trung lộ','pass',70,78,24],
+   ['Bóng bổng rơi xuống trước vòng cấm đối phương.','Đỡ bóng rồi chuyền ra cánh','Đệm bóng một chạm cho tiền đạo','pass',72,50,25],
+   ['Đội nhà đá phạt góc ngắn.','Chuyền ngắn bật lại','Tạt chéo bất ngờ','pass',94,92,20],
+   ['Bạn bị hai tiền vệ đối phương kẹp giữa sân.','Che bóng xoay người','Lách qua khe hẹp','dribble',55,40,22]
   ],[
    ['Tiền đạo bứt tốc sát biên.','Ép ra biên','Xoạc bóng đúng nhịp','duel',27,83,25],
    ['Quả tạt rơi ở cột xa.','Đánh đầu phá bóng','Bật cao khống chế','duel',10,32,36],
@@ -36,7 +53,15 @@ const matchEngine=(()=>{
    ['Đối thủ ngoặt bóng vào trung lộ.','Che góc sút','Tắc bóng từ bên cạnh','duel',17,59,29],
    ['Thủ môn đã rời khung thành.','Lùi về chắn bóng','Đổ người phá ngay trên vạch','duel',5,46,65],
    ['Bạn bị ép sát đường biên.','Đổi chân thoát pressing','Xâu kim tiền đạo','dribble',38,12,22],
-   ['Đối phương đá phạt nhanh.','Theo người ở cột gần','Băng ra cắt bóng','duel',12,70,32]
+   ['Đối phương đá phạt nhanh.','Theo người ở cột gần','Băng ra cắt bóng','duel',12,70,32],
+   ['Tiền đạo đối phương nhận bóng quay lưng trước vòng cấm.','Đeo bám sát','Cắt bóng trước mặt','duel',24,50,30],
+   ['Quả tạt sớm từ cánh phải bay vào vòng cấm.','Đánh đầu phá ra biên','Đánh đầu chuyền cho đồng đội','duel',12,42,30],
+   ['Tiền vệ đối phương tung cú sút xa.','Đứng chắn đường bóng','Lao người chặn bóng','duel',22,50,30],
+   ['Bạn cầm bóng, tiền đạo đội nhà đang chạy chỗ.','Chuyền ngắn cho tiền vệ','Phất dài vượt tuyến','pass',30,50,22],
+   ['Đối thủ rê bóng tốc độ vào vòng cấm.','Lùi chậm giữ khoảng cách','Tắc bóng quyết đoán','duel',16,55,33],
+   ['Đường chuyền dài vượt qua đầu bạn.','Quay người đua tốc độ','Đánh đầu ngược về thủ môn','duel',20,50,34],
+   ['Đối thủ đá phạt bên cánh.','Kèm người ở cột xa','Dâng lên bẫy việt vị','duel',14,38,28],
+   ['Bạn bị áp sát ngay trước vòng cấm đội nhà.','Chuyền trả thủ môn','Lừa người rồi phát động','dribble',18,45,24]
   ],[
    ['Đối thủ sút xa, bóng nảy trước mặt bạn.','Đẩy bóng ra biên','Bắt dính','save',5,55,16],
    ['Bóng từ quả phạt góc đang xoáy vào cầu môn.','Đấm bóng','Bật cao ôm gọn','duel',9,37,28],
@@ -45,7 +70,15 @@ const matchEngine=(()=>{
    ['Cú sút phạt vòng qua hàng rào.','Bay người đẩy bóng','Bắt dính sát cột','save',4,61,25],
    ['Cú đánh đầu cận thành!','Cản bằng tay','Phản xạ bằng chân','save',4,42,39],
    ['Tiền đạo đuổi theo đường chuyền về.','Chuyền ngắn ra biên','Phất lên tuyến trên','pass',10,70,22],
-   ['Đối thủ được hưởng phạt đền.','Chờ nhịp sút','Đoán hướng và bay sớm','save',3,50,76]
+   ['Đối thủ được hưởng phạt đền.','Chờ nhịp sút','Đoán hướng và bay sớm','save',3,50,76],
+   ['Tiền đạo đối phương đi bóng một mình vào vòng cấm.','Đứng chờ khép góc','Lao ra chân tiền đạo','save',12,50,42],
+   ['Quả tạt bổng rơi vào vùng 5 m 50.','Đấm bóng ra xa','Băng ra bắt bước một','duel',6,50,30],
+   ['Cú sút chìm sát cột gần.','Đổ người cản bóng','Bắt gọn sát chân cột','save',4,40,26],
+   ['Đồng đội chuyền về hơi mạnh.','Khống chế an toàn','Phát bóng một chạm','pass',6,50,15],
+   ['Đối thủ lốp bóng từ giữa sân.','Lùi về đẩy bóng qua xà','Bật nhảy bắt dính','save',3,50,30],
+   ['Đối thủ đá phạt trực tiếp sát vòng cấm.','Đứng sau hàng rào','Nhích sớm về góc xa','save',4,45,31],
+   ['Bóng hỗn loạn trong vòng cấm sau quả phạt góc.','Ôm bóng nằm xuống','Phản xạ đẩy bóng','save',3,48,35],
+   ['Đối thủ sút xa từ 30 mét.','Bắt gọn trước ngực','Đẩy bóng qua xà','save',6,50,12]
   ]
  ]
  const cap=(n,min,max)=>Math.max(min,Math.min(max,n))
@@ -134,7 +167,8 @@ const matchEngine=(()=>{
  }
  function start(a,auto){
   const derby=!!a.plan&&town(cupCountry(a.plan.other),a.plan.other%100)===here()
-  const pool=[0,1,2,3,4,5,6]
+  // V0.18.5: 15 tình huống thường (0–6, 8–15), mã 7 là phạt đền.
+  const pool=[0,1,2,3,4,5,6,8,9,10,11,12,13,14,15]
   if(g.pos===1||g.pos===2||roll(12))pool.push(7)
   // V0.16.2: trận có thể tới 10 pha, hết thẻ thì xáo lại bộ thẻ.
   const full=[...pool],deck=a.times.map(()=>{if(!pool.length)pool.push(...full);return pool.splice(Math.floor(Math.random()*pool.length),1)[0]})
@@ -732,7 +766,7 @@ const matchEngine=(()=>{
   function check9(s,live){
    if(!list(s.goals,30)||!s.goals.every(x=>list(x,4)&&x.length===4&&num(x[0],120)&&(x[1]===0||x[1]===1)&&str(x[2])&&str(x[3]))
     ||!list(s.mh,24)||!s.mh.every(x=>int(x,-60,60))||!int(s.ob,-80,80)||!num(s.obn,200))throw Error()
-   if(live&&(!Number.isSafeInteger(s.seed)||s.seed<1||!int(s.mo,-60,60)||!num(s.yc,1)||!num(s.ex,60)||!num(s.used,255)||!list(s.cx,3)||!s.cx.every((x,j)=>int(x,1,9)&&(!j||x>s.cx[j-1]))||![-1,0,1].includes(s.home)
+   if(live&&(!Number.isSafeInteger(s.seed)||s.seed<1||!int(s.mo,-60,60)||!num(s.yc,1)||!num(s.ex,60)||!num(s.used,65535)||!list(s.cx,3)||!s.cx.every((x,j)=>int(x,1,9)&&(!j||x>s.cx[j-1]))||![-1,0,1].includes(s.home)
     ||!num(s.st0,100)||!num(s.dr,100)||!list(s.tn,2)||s.tn.length!==2||!s.tn.every(str)
     ||!list(s.sq,2)||s.sq.length!==2||s.sq[0].length!==10||s.sq[1].length!==11||!s.sq.every(t=>t.every(x=>list(x,2)&&str(x[0])&&num(x[1],3)))))throw Error()
   }
@@ -764,7 +798,7 @@ const matchEngine=(()=>{
    if(s.base!==undefined&&!validBase(s.base,a.start))throw Error()
    const times=s.base??schedule(a.start)
    if(!list(a.events,150)||!a.events.every(str)||![a.us,a.them].every((n,j)=>num(n,s.teams[j].target))||
-      !num(s.minute,a.extra?120:90)||!list(s.deck,10)||s.deck.length!==times.length||!s.deck.every(n=>num(n,7))||s.plays.length!==a.i||![-1,0,1].includes(s.change)||![-1,1].includes(s.taunt)||typeof s.auto!=='boolean')throw Error()
+      !num(s.minute,a.extra?120:90)||!list(s.deck,10)||s.deck.length!==times.length||!s.deck.every(n=>num(n,cards[0].length-1))||s.plays.length!==a.i||![-1,0,1].includes(s.change)||![-1,1].includes(s.taunt)||typeof s.auto!=='boolean')throw Error()
    // Trận V0.9.0 có thể chèn thêm pha nối tiếp vào lịch, các trận cũ phải đúng lịch gốc.
    if(s.v===9){
     check9(s,true);check91(s);check92(s,false)

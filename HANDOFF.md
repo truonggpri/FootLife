@@ -1,4 +1,15 @@
-# Bàn giao FootLife · V0.18.4
+# Bàn giao FootLife · V0.18.5
+
+**V0.18.5** thêm 8 tình huống cho mỗi vị trí trong `cards` (`js/16-match-engine.js`), mã 8–15. Mã 7 vẫn là phạt đền (`id === 7`), nên tình huống mới nằm sau nó.
+
+- `start()`: `pool = [0..6, 8..15]`, thêm 7 như trước (tiền vệ, hậu vệ luôn có; tiền đạo, thủ môn 12%). Hết bài thì xáo lại như V0.16.2. `card9` (pha nối tiếp) tự dùng cả mã mới vì lọc theo `finish`/`pass`.
+- Tiền vệ, hậu vệ, thủ môn không có tình huống kiểu `finish`: với các vị trí này `hit` của pha dứt điểm sẽ bị đếm thành kiến tạo hoặc cản phá. Tiền đạo có `duel` và `pass` mới, đi qua nhánh đồng đội dứt điểm như thẻ 2 và 6.
+- `validate`: `deck` nhận mã tới `cards[0].length - 1` (15), `s.used` tới 65535. Trận đang đá dở trong bản lưu cũ (mã ≤ 7) vẫn hợp lệ.
+- `goal171` thêm nhãn mới vào `shots`, `passes`, `defence`, dùng lại các kiểu pha có sẵn (place, volley, curl, through, cross, tackle, save…). Nhãn rê bóng và tranh chấp không phân loại, giống tình huống cũ.
+- Khóa lưu `FL185-*`, tệp xuất version 185. Bài `test_chances185_more_situation_types`.
+
+## V0.18.4
+
 
 **V0.18.4** thêm `js/04m-comments.js` (`talk184`), nạp sau `04l-charity.js`. Không có CSS mới.
 
@@ -531,11 +542,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.18.4 |
+| Thành phần | V0.18.5 |
 |---|---|
-| Khóa trình duyệt | `FL184-0` đến `FL184-4`, ô đang chọn là `FL184-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL184, sau đó FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":184,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL185-0` đến `FL185-4`, ô đang chọn là `FL185-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL185, sau đó FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":185,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
