@@ -156,8 +156,11 @@ function showOff(i){
  post.comments[0]={name:'Hà Vy',neg:!!bad,msg:bad?'Thua trận mà vẫn khoe đồ sao?':good?'Trận vừa rồi chơi quá hay. Xứng đáng!':'Gu của bạn đẹp đấy!'}
  impact(good?380:100,bad?-4:good?4:1,bad?12:good?-3:1)
  article('Đời sống',t,g.name+' vừa chia sẻ ảnh '+name+'. '+(recent?f.stampLine:''))
+ // V0.20.0: bình luận bàn đúng món đồ và thời điểm đăng.
+ voice200.showOff(i,[post,m.news[0]],bad?'bad':good?'good':'',post.comments[0])
  if(bad)controversy('Bài khoe '+name+' ngay sau trận thua gây tranh cãi.')
- offPitch.shift(angry?10:ad?4:-3,angry?3:1)
+ // V0.20.0: trước đây dòng này dùng biến của hàm đăng bài nên báo lỗi, bỏ qua giới hạn một bài mỗi ngày.
+ offPitch.shift(bad?10:good?-3:-1,bad?-2:1)
  m.lastPost=g.day;m.posts++;note(t);render();hub(0)
 }
 const tickers=['SKY • Công nghệ','GOAL • Thể thao','BAY • Du lịch']

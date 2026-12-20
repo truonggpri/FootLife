@@ -33,6 +33,8 @@ const opinion=(()=>{
    o.stories.filter(s=>s.heat<=0).forEach(close)
    o.day=g.day
   }
+  // V0.20.0: tòa soạn mới được nối vào cuối danh sách, quan hệ ban đầu 50.
+  while(o.press.length<T.outlets.length)o.press.push(50)
   if(context){o.lang=clubLang();o.league=pro()}
  }
  function close(s){
@@ -88,7 +90,7 @@ const opinion=(()=>{
  // lang 'all': mọi nhóm cùng bình luận, mỗi nhóm bằng ngôn ngữ của mình (dùng cho bài đăng mạng xã hội).
  // opts.bank thay kho câu (V0.8.2 dùng feed82text.comments), opts.ctx thay bối cảnh, opts.bias cộng vào xác suất khen.
  function comments(event,lang,v,count=4,opts={}){
-  const o=state(),ctx=opts.ctx||context[event],used=new Set(),said=new Set(),out=[],banks=opts.bank||T.comments
+  const o=state(),ctx=opts.ctx||context[event],used=new Set(),said=new Set(),out=[],banks=opts.bank||T.comments,recent=voice200.recent()
   const pool=lang==='all'?[HOME,FORMER,RIVAL,NATION,NEUTRAL,GLOBAL].filter(i=>o.seg[i][0]>0&&(i!==FORMER||o.former)):speakers(lang)
   const total=pool.reduce((n,i)=>n+o.seg[i][0],0)
   for(let k=0;k<count&&total;k++){
@@ -101,7 +103,7 @@ const opinion=(()=>{
    const speak=lang==='all'?segLang(seg):seg===NATION?'vi':lang,bank=banks[speak]
    // CĐV tuyển có câu riêng khi bạn tỏa sáng ở tuyển hoặc ở nước ngoài, và khi bạn gây thất vọng ở tuyển.
    const pride=bank.nation&&seg===NATION&&pos&&(event==='nationHero'||abroad()&&ctx==='good'),shame=bank.nation&&seg===NATION&&!pos&&event==='nationFlop'
-   const all=pride?bank.nation.pos:shame?bank.nation.neg:bank[pos?'pos':'neg'][ctx],lines=all.filter(s=>!said.has(s))
+   const all=pride?bank.nation.pos:shame?bank.nation.neg:bank[pos?'pos':'neg'][ctx],unsaid=all.filter(s=>!said.has(s)),unseen=unsaid.filter(s=>!recent.has(fill(s,v))),lines=unseen.length?unseen:unsaid
    const names=T.names[speak].filter(n=>!used.has(n)),name=pick(names.length?names:T.names[speak]),line=pick(lines.length?lines:all)
    used.add(name);said.add(line)
    out.push({name,msg:fill(line,v),neg:!pos,seg,lang:speak})
@@ -122,15 +124,18 @@ const opinion=(()=>{
   for(const lang of langs){
    let i=outletFor(event,lang)
    if(lang==='en'&&!abroad()&&T.outlets[i][2]==='tabloid')i=T.outlets.findIndex(([,l,s])=>l==='en'&&s==='warm')
-   const [name,,voice]=T.outlets[i],[head,body]=T.articles[event][lang][voice],rel=state().press[i]
+   // V0.20.0: tòa soạn chuyên mục có thể nhận bài, tiêu đề và nội dung chọn từ nhiều mẫu.
+   i=voice200.outlet(event,lang,i)
+   const [name]=T.outlets[i],[head,body]=voice200.article(event,lang,i,v),rel=state().press[i]
    const tail=rel<35?T.tails[lang][0]:rel>=70?T.tails[lang][1]:null
    // V0.9.2: bài sau trận nhắc một khoảnh khắc có thật của trận vừa đá.
    const moment=v.moment?.[lang]?' '+v.moment[lang]:''
-   article(fill(name,v),fill(head,v),fill(body,v)+moment+(tail?' '+fill(pick(tail),v):''))
+   article(fill(name,v),head,body+moment+(tail?' '+fill(pick(tail),v):''))
    Object.assign(M().news[0],{outlet:i,lang,comments:comments(event,lang,v)})
    ;state().last[lang]=[event,i,g.day]
   }
   feed82.event(event,v)
+  voice200.post(event,v)
   inbox83.event(event,v)
   fx84.event(event)
  }
@@ -256,7 +261,7 @@ const opinion=(()=>{
    ||!Array.isArray(o.form)||o.form.length>5||!o.form.every(r=>typeof r==='number'&&r>=0&&r<=10)||!int(o.bench,0,10000)
    ||!Array.isArray(o.stories)||o.stories.length>6||!o.stories.every(s=>s&&types.includes(s.type)&&int(s.id,1,o.id)&&int(s.heat,1,100)&&int(s.peak,s.heat,100)&&day(s.day)&&int(s.last,s.day,p.day)&&typeof s.peaked==='boolean'&&data(s.data))
    ||!Array.isArray(o.past)||o.past.length>8||!o.past.every(s=>s&&types.includes(s.type)&&day(s.day)&&int(s.end,s.day,p.day)&&int(s.peak,0,100))
-   ||!Array.isArray(o.press)||o.press.length!==T.outlets.length||!o.press.every(r=>int(r,0,100))
+   ||!Array.isArray(o.press)||o.press.length<6||o.press.length>T.outlets.length||!o.press.every(r=>int(r,0,100))
    ||!o.last||typeof o.last!=='object'||Array.isArray(o.last)||!Object.entries(o.last).every(([l,x])=>lang(l)&&Array.isArray(x)&&x.length===3&&T.articles[x[0]]&&int(x[1],0,T.outlets.length-1)&&T.outlets[x[1]][1]===l&&day(x[2])))throw Error()
  }
  return {sync,match,season,scandal,rumor,answered,pulse,open,validate,rivalFrom,state,comments,segLang,vars,fill,mood,abroad,clubLang,publish,storyHeat:type=>state()?.stories.find(s=>s.type===type)?.heat||0}
