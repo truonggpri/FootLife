@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.20.0
+# FootLife · Football Life V0.20.1
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,19 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 60 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 62 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Tin nóng, tin đồn và khẩu chiến V0.20.1
+
+Tin tức giờ lan theo từng đợt, tin đồn có thể đúng hoặc sai, và người hâm mộ cãi nhau ngay dưới bài kết quả.
+
+- **Sóng tin**: sau một sự kiện lớn (trận rất hay, rất tệ, danh hiệu, lùm xùm), báo lá cải đưa tin nhanh có dấu ⚡ ngay lập tức. Sáng hôm sau có bài phân tích của báo chuyên môn và bài của trang CĐV. Hai ngày sau thì tới meme. Mỗi nhóm tin (tốt, xấu, lùm xùm) mở tối đa một sóng trong 7 ngày.
+- **Tin đồn leo thang**: tin đồn chuyển nhượng đi qua ba giai đoạn, cách nhau hai ngày: “Có thể…”, “ĐANG ĐÀM PHÁN”, rồi được xác nhận (✅) hoặc bị báo chuyên môn bác bỏ là tin vịt. Tòa soạn đưa tin đúng được tin hơn, tòa soạn đưa tin sai mất uy tín. Khi đọc tin đồn, bạn chọn tin hoặc không tin: không tin một tin vịt được khen tỉnh táo, tin nhầm thì bị cười. Bạn cũng có thể chặn tin đồn của một tòa soạn. Độ tin cậy của từng tờ hiện ở mục **Dư luận**.
+- **Khẩu chiến dưới bài**: bài kết quả có thể kèm một chuỗi tranh luận giữa CĐV nhà, CĐV đối thủ và người trung lập. Trận derby và trận rất hay hoặc rất tệ luôn có. Bạn được vào tranh luận một lần: bênh CĐV nhà, cà khịa đối thủ (lên báo lá cải hôm sau) hoặc kêu gọi bình tĩnh.
+- **Phỏng vấn sau trận** có thêm lựa chọn **đá xoáy đối thủ**. Sáng hôm sau, báo trích câu trả lời của bạn: câu khiêm tốn lên báo quê nhà và được khen, câu tự tin lên báo chuyên môn, câu đá xoáy lên báo hậu trường và CĐV đối thủ đáp trả trên mạng. Đá xoáy sau trận thua thì phản tác dụng.
+- Khóa lưu `FL201-*` đọc được các bản cũ.
 
 ## Báo chí và mạng xã hội đa dạng hơn V0.20.0
 

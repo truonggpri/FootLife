@@ -120,6 +120,8 @@ const opinion=(()=>{
  // Viết tối đa một bài tiếng Việt và một bài tiếng Anh cho mỗi sự kiện.
  function publish(event,v,intl=false){
   if(g.retired||!T.articles[event])return
+  // V0.20.1: sự kiện lớn mở một sóng tin (tin nhanh lá cải ngay, phân tích và CĐV hôm sau, meme sau hai ngày).
+  heat201.wave(event,v)
   const langs=['vi'];if(abroad()||intl||state().formerLang==='en'&&event==='move')langs.push('en')
   for(const lang of langs){
    let i=outletFor(event,lang)
@@ -241,7 +243,7 @@ const opinion=(()=>{
   const stage=s=>s.heat>=70?'Đỉnh điểm':g.day-s.last<=3?'Đang nóng lên':s.heat<35?'Đang lắng xuống':'Còn được bàn tán'
   const live=o.stories.slice().sort((a,b)=>b.heat-a.heat).map(s=>'<div class=seg81><div class=row><b>'+T.stories[s.type]+'</b><small class="'+(s.heat>=70?'warm':'')+'">'+stage(s)+'</small></div>'+(s.data.rival?'<small>'+esc(s.data.rival)+'</small>':'')+bar(s.heat,0,100,['slump','bench','scandal','nationFlop'].includes(s.type))+'</div>').join('')
   const past=o.past.slice(0,4).map(s=>'<div class="log row"><span>'+T.stories[s.type]+'</span><small>'+Math.max(1,s.end-s.day)+' ngày • đỉnh '+s.peak+'</small></div>').join('')
-  const press=T.outlets.map(([name,l],i)=>'<div class="log row"><span>'+esc(fill(name,v))+' <small class=lang81>'+l.toUpperCase()+'</small></span><small>'+relName(o.press[i])+' • '+o.press[i]+'</small></div>').join('')
+  const press=T.outlets.map(([name,l],i)=>'<div class="log row"><span>'+esc(fill(name,v))+' <small class=lang81>'+l.toUpperCase()+'</small></span><small>'+relName(o.press[i])+' • '+o.press[i]+esc(heat201.credTag(i))+'</small></div>').join('')
   modal('Dư luận',`<div class=brand><small>Thiện cảm chung</small><h1>${change(pulse())}</h1><small>${moodName(pulse())}</small></div>
   <p class=tag>CÁC NHÓM KHÁN GIẢ</p>${segs}
   <p class=tag>MẠCH CHUYỆN ĐANG ĐƯỢC BÀN TÁN</p>${live||'<p>Chưa có câu chuyện nào nổi bật. Phong độ, tin đồn và tranh cãi sẽ tạo ra mạch chuyện mới.</p>'}
