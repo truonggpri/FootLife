@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.18.3
+# FootLife · Football Life V0.18.4
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,17 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 46 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 47 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Bình luận mạng xã hội V0.18.4
+
+- Bình luận dưới mỗi bài giờ bám theo nội dung bài: kết quả trận (theo tỉ số, điểm và số pha của bạn), thread trận, kết quả cúp (phân biệt bị loại với thua ở vòng bảng), đội tuyển, tài khoản CLB thế giới (thắng đậm, địa chấn, đầu bảng, vô địch, chào tân binh), cầu thủ thế giới, cột mốc người theo dõi, quỹ từ thiện, cứu trợ, nhãn hàng, kình địch, chào mừng gia nhập, meme, bình chọn bàn thắng, clip và ăn mừng.
+- Kho câu lớn hơn nhiều, có cả lời khen lẫn lời chê. Tỉ lệ khen/chê vẫn theo dư luận và tranh cãi như trước.
+- Hạn chế lặp lại: không chọn câu đã xuất hiện trong khoảng 40 bài gần nhất, không trùng câu trong cùng bài. Không còn câu khen kiểu "0 kiến tạo" khi bạn không có pha nào.
+- Người bình luận lấy từ kho 30 tên tiếng Việt và 30 tên quốc tế, đúng ngôn ngữ của bài.
+- Bài cũ trong bản lưu giữ nguyên, chỉ bài mới được viết theo cách này. Bản lưu FL184 / version 184.
 
 ## Quỹ từ thiện V0.18.3
 

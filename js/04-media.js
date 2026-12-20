@@ -63,7 +63,7 @@ function maturePosts(){
   const grow=Math.max(1,Math.floor(m.fans*(.004+m.rep*.00005)/(g.day-p.day))*(p.viral?3:1))
   p.likes+=grow
   if(Number.isInteger(p.views)){p.views+=grow*12;p.shares=(p.shares||0)+Math.ceil(grow/30)}
-  if(g.day-p.day===1)p.comments.push({name:fanNames[(p.id+9)%10],msg:p.tone<0?'Cả sáng nay mọi người chỉ bàn chuyện này thôi!':'Hôm nay mới đọc được. Gửi lời chúc từ '+g.city+'!',neg:p.tone<0})
+  if(g.day-p.day===1)p.comments.push(talk184.late(p))
   m.unread[0]=true
  }
 }
