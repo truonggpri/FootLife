@@ -167,7 +167,7 @@ function board(mid){if(nextNT())return ntBoard(mid);if(nextCup())return cupBoard
 function standings(){
  let rows=table()
  modal(title()+' • Mùa '+(1+L().history.length),(pro()?'<div class=wMenu>'+mini('Lịch của tôi','cupCalendar()')+mini('Đấu cúp','cupHub()')+'</div>'+(quotas[pro()]?'<p><small>Top '+quotas[pro()]+' dự Champions League mùa sau.</small></p>':''):'')+`<table><tr><th>#<th>CLB<th>T<th>H<th>B<th>HS<th>Đ</tr>${rows.map((t,i)=>`<tr class="${t.id===L().team?'mine':''}"><td>${i+1}<td>${t.name}<td>${t.w}<td>${t.d}<td>${t.l}<td>${t.gd}<td>${t.pts}</tr>`).join('')}</table><small>Xếp theo điểm, hiệu số, bàn thắng rồi tên CLB.</small>`+
- (pro()?choice('Chi tiết giải đấu','Ghi bàn, kiến tạo, giữ sạch lưới và đội hình','leagueView('+pro()+',1)'):'')+Array.from({length:total()},(_,r)=>`<p class=tag>VÒNG ${r+1} • ${date(L().opening+7*(r+1))}</p>`+(L().rounds[r]?.games||pairs(r)).map(([a,b,x,y])=>`<div class="log row ${[a,b].includes(L().team)?'mint':''}"><span style="flex:1">${clubs[a]}</span><b>${x==null?'vs':x+' – '+y}</b><span style="flex:1;text-align:right">${clubs[b]}</span></div>`).join('')).join(''))
+ (pro()?choice('Chi tiết giải đấu','Ghi bàn, kiến tạo, giữ sạch lưới và đội hình','leagueView('+pro()+',1)')+choice('Thống kê mùa','Xếp hạng cầu thủ của giải và toàn cầu','stats161.open()'):'')+Array.from({length:total()},(_,r)=>`<p class=tag>VÒNG ${r+1} • ${date(L().opening+7*(r+1))}</p>`+(L().rounds[r]?.games||pairs(r)).map(([a,b,x,y])=>`<div class="log row ${[a,b].includes(L().team)?'mint':''}"><span style="flex:1">${clubs[a]}</span><b>${x==null?'vs':x+' – '+y}</b><span style="flex:1;text-align:right">${clubs[b]}</span></div>`).join('')).join(''))
 }
 
 function advance(skip=false){

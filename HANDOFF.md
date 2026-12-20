@@ -1,4 +1,12 @@
-# Bàn giao FootLife · V0.16.0
+# Bàn giao FootLife · V0.16.1
+
+**V0.16.1** thêm `js/08a-stats.js` (`stats161`), nạp sau `08-world.js`. CSS ở cuối `css/interface80.css`. Bản lưu không đổi.
+
+- `ranking(scope, key)`: `scope` 0 là gộp 9 giải, còn lại là mã giải. `key` là `goals`, `assists`, `ga`, `clean` (lọc `pos === 3`), `avg` (`points / apps`, cần `apps ≥ max(3, ceil(40% số vòng))`) hoặc `apps`. Bỏ cầu thủ `id === -1` (bản sao đóng băng của kỳ đông) và giá trị 0. Hòa thì xét OVR rồi `id`.
+- `open(scope, key)` vẽ bằng `wModal` và `playerRow` (dòng `id === 0` có class `mine`). Ngoài top 30 thì thêm dòng của bạn với hạng thật. `rankOf(scope, key)` trả về hạng (0 nếu không có).
+- `link()` là nút trên màn hình chính (chỉ khi `pro()`); `standings()` và `search80()` cũng có lối vào. Bài `test_stats161_season_leaderboards`.
+
+## V0.16.0
 
 **V0.16.0** thêm `js/12a-rivalry.js` (`rival160`), nạp sau `12-honours.js`. CSS ở cuối `css/interface80.css`.
 
@@ -349,6 +357,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `07a-messages-text.js` | `inbox83text`: người nhắn theo sự kiện, câu nhắn tiếng Việt và tiếng Anh, câu trả lời nhanh |
 | `07b-messages.js` | Module `inbox83`: tin nhắn theo sự kiện, nhóm chat đội, người đại diện, trả lời nhanh |
 | `08-world.js` | `registerLeague`, `ensureWorld`, mô phỏng giải, tra cứu cầu thủ (`W()`) |
+| `08a-stats.js` | Bảng thống kê mùa: giải và toàn cầu (V0.16.1) |
 | `09-cups.js` | Cúp quốc gia và Champions League |
 | `10-national-team.js` | Đội tuyển Việt Nam và World Cup |
 | `10a-nt-squad.js` | HLV tuyển, cạnh tranh vị trí, băng đội trưởng, cột mốc (V0.13.1) |
