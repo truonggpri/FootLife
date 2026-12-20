@@ -786,7 +786,8 @@ const matchEngine=(()=>{
  // V0.16.2 • Số pha theo OVR của bạn so với đối thủ, phong độ và tương quan hai đội.
  // Tiền đạo, tiền vệ: out trình đối thủ, đội mạnh hơn, phong độ cao thì có nhiều bóng hơn.
  // Hậu vệ, thủ môn: đối thủ càng mạnh càng nhiều việc. Đá chính 3–10 pha, dự bị 2–5 pha (chưa tính pha nối tiếp).
- const FIN=[.44,74,.65]
+ // Ưu ái cầu thủ của bạn một chút: thêm pha gốc (BASE) và tỉ lệ dứt điểm nhỉnh hơn.
+ const FIN=[.46,74,.65],BASE=[6.5,3.5]
  const finite=x=>Number.isFinite(x)?x:0
  function chanceEdge(){
   const opp=finite(rivalStrength()),gap=finite(matchAdvantage()),me=opp?ovr()-opp:0,form=finite(formLevel())-6.5
@@ -794,12 +795,12 @@ const matchEngine=(()=>{
   return {d,me,gap}
  }
  function chanceRange(start){
-  const {d}=chanceEdge(),lo=start?3:2,hi=start?10:5,mid=start?6+d:3+d*.4
+  const {d}=chanceEdge(),lo=start?3:2,hi=start?10:5,mid=start?BASE[0]+d:BASE[1]+d*.4
   return [cap(Math.round(mid-.5),lo,hi),cap(Math.round(mid+.5),lo,hi)]
  }
  function chanceTimes(start){
   const {d}=chanceEdge(),lo=start?3:2,hi=start?10:5
-  const n=cap(Math.round((start?6+d:3+d*.4)+Math.random()-.5),lo,hi)
+  const n=cap(Math.round((start?BASE[0]+d:BASE[1]+d*.4)+Math.random()-.5),lo,hi)
   // Chia khoảng thời gian thành n đoạn bằng nhau, mỗi đoạn một pha ở phút ngẫu nhiên.
   const from=start?2:60,to=89,span=(to-from+1)/n,out=[]
   for(let i=0;i<n;i++){const a=from+Math.floor(i*span),b=Math.max(a,from+Math.floor((i+1)*span)-1);out.push(a+Math.floor(Math.random()*(b-a+1)))}

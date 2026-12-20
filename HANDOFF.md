@@ -3,10 +3,10 @@
 **V0.16.2** đổi số pha trong `js/16-match-engine.js`.
 
 - `chanceEdge()` tính `d` từ `me = ovr() - rivalStrength()`, `gap = matchAdvantage()` và `form = formLevel() - 6.5`. Tiền đạo/tiền vệ: `me/7 + gap/10 + form*.8`. Hậu vệ: `-gap/9 + me/14 + form*.6`. Thủ môn: `-gap/7 + form*.5`.
-- `chanceTimes(start)`: đá chính `6 + d`, dự bị `3 + d*.4`, cộng nhiễu ±0.5, giới hạn 3–10 / 2–5. Phút rải đều thành n đoạn từ phút 2 (dự bị từ phút 60) đến 89. `kick()` dùng hàm này thay cho `schedule()`.
+- `chanceTimes(start)`: đá chính `BASE[0] + d`, dự bị `BASE[1] + d*.4` với `BASE = [6.5, 3.5]` (ưu ái cầu thủ của bạn một chút), cộng nhiễu ±0.5, giới hạn 3–10 / 2–5. Phút rải đều thành n đoạn từ phút 2 (dự bị từ phút 60) đến 89. `kick()` dùng hàm này thay cho `schedule()`.
 - `start()` lưu `track.base` (lịch gốc) và xáo lại bộ thẻ khi trận có nhiều pha hơn số thẻ. `validate` dùng `track.base` nếu có (tăng dần, 1–89, số pha trong giới hạn), không có thì dùng `schedule()` như cũ. `deck` tối đa 10, `plays` tối đa 13.
 - `chanceRange(start)` và `chanceNote(start)` cho dòng dự kiến ở màn hình trước trận (`fixture()` trong `01-core.js`).
-- Dứt điểm (không phải phạt đền): `quality*FIN[0] + (skill-FIN[1])*FIN[2]` (tiền vệ dùng 70% độ dốc), `FIN = [.44, 74, .65]`.
+- Dứt điểm (không phải phạt đền): `quality*FIN[0] + (skill-FIN[1])*FIN[2]` (tiền vệ dùng 70% độ dốc), `FIN = [.46, 74, .65]`.
 - Các bài cũ dựa vào lịch 6 pha gọi `self.fixed_chances()` để giữ lịch cố định. Khóa lưu `FL162-*`, tệp xuất version 162. Bài `test_chances162_count_follows_ovr_form_and_teams`.
 
 ## V0.16.1

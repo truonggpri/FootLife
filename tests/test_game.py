@@ -1956,6 +1956,7 @@ class GameTest(unittest.TestCase):
         self.assertLess(self.js("g.c"), c)
 
     def test_match90_live_validation(self):
+        self.fixed_chances()
         self.no_incidents()
         self.js("create(); $('name').value='Test Player'; sign(1,4); rest(matchDay()-g.day); kick(false); touchBall(0); slots()")
         raw = self.js("({game:'Football Life',version:162,data:g})")
@@ -1975,7 +1976,7 @@ class GameTest(unittest.TestCase):
         # Trận đang đá dở từ bản cũ (không có v) vẫn đi theo đường V0.7.8.
         legacy = json.loads(json.dumps(raw))
         t = legacy["data"]["league"]["live"]["track"]
-        for k in ("v", "seed", "mo", "mh", "goals", "ob", "obn", "yc", "ex", "used", "cx", "home", "st0", "dr", "tn", "sq"):
+        for k in ("v", "seed", "mo", "mh", "goals", "ob", "obn", "yc", "ex", "used", "cx", "home", "st0", "dr", "tn", "sq", "base"):
             del t[k]
         legacy["version"] = 84
         legacy["data"]["league"]["live"]["times"] = [x for j, x in enumerate(legacy["data"]["league"]["live"]["times"]) if j not in raw["data"]["league"]["live"]["track"]["cx"]]

@@ -42,7 +42,7 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
   - **Hậu vệ, thủ môn**: đối thủ càng mạnh càng nhiều pha cản phá, cứu thua.
   - Đá chính **3–10 pha**, dự bị **2–5 pha** (vào khoảng phút 60). Pha nối tiếp vẫn cộng thêm tối đa 3. Phút của các pha được rải ngẫu nhiên.
 - Màn hình trước trận ghi số pha dự kiến và lý do, ví dụ "dự kiến 8–9 pha xử lý • Bạn vượt trội đối thủ, phong độ cao".
-- **Cân bằng lại dứt điểm** (trừ phạt đền): tỉ lệ cơ bản thấp hơn, kỹ năng quyết định nhiều hơn, để nhiều pha không thành lạm phát bàn. Mô phỏng một mùa Premier League ở Tottenham, đá chính đủ 38 trận: OVR 60 khoảng 6–8 bàn, OVR 75 khoảng 20–25, OVR 90 khoảng 50, OVR 99 khoảng 65–85 bàn. Mùa 50+ bàn là có thể khi bạn ở đẳng cấp hàng đầu.
+- **Cân bằng lại dứt điểm** (trừ phạt đền): tỉ lệ cơ bản thấp hơn, kỹ năng quyết định nhiều hơn, để nhiều pha không thành lạm phát bàn. Cầu thủ của bạn được ưu ái một chút (pha gốc cao hơn và dứt điểm nhỉnh hơn cầu thủ trung bình). Mô phỏng một mùa Premier League ở Tottenham, đá chính đủ 38 trận (trung bình vài lần chạy, dao động khá lớn): OVR 60 khoảng 8–19 bàn, OVR 75 khoảng 28–42, OVR 90 khoảng 53–74, OVR 99 khoảng 70 bàn. Mùa 50+ bàn là có thể khi bạn ở đẳng cấp hàng đầu.
 - Bản lưu FL162 / version 162. Trận đá dở từ bản cũ vẫn tiếp tục theo lịch cũ.
 
 ## Bảng thống kê mùa V0.16.1
