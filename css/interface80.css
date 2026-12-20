@@ -241,3 +241,13 @@ progress::-moz-progress-bar{background:var(--fill)}
  .career198 .team198 th,.career198 td{font-size:12px}
  .fees198,.fees198 b{font-size:11px}
 }
+
+/* V0.20.4 • Tài chính CLB */
+#pop .fin204r{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:3px 0}
+#pop .fin204r span{min-width:0}
+#pop .fin204r b{white-space:nowrap;font-variant-numeric:tabular-nums}
+#pop .fin204r.sub span{padding-left:12px;opacity:.78}
+#pop .fin204r.lim b{color:#ffd37a}
+#pop .fin204t{width:100%;font-size:13px}
+#pop .fin204t td,#pop .fin204t th{text-align:right;white-space:nowrap;padding:2px 4px}
+#pop .fin204t td:first-child,#pop .fin204t th:first-child{text-align:left}

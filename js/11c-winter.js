@@ -41,7 +41,7 @@ const winter112=(()=>{
   delete l.offers;delete l.request;delete l.extension;delete l.lo
   const data=transferData()
   ;(data.winter??=[]).push([yearNo()+1,from,to,t.fee,...(t.kind?[t.kind]:[])])
-  data.funds[from]=(data.funds[from]||0)+t.fee
+  finance204.book(from,to,t.fee) // V0.20.4: ghi cả hai phía.
   configure();universe=null;ensureWorld();advanceWorld();syncCups()
   if(oldCity!==here())life().home=-1
   // Truyền thông: bài chính thức, mạng xã hội, dư luận đổi CLB.

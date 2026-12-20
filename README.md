@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.20.3
+# FootLife · Football Life V0.20.4
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,25 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 66 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 68 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Tài chính CLB và ngân sách chuyển nhượng V0.20.4
+
+Cả 164 CLB ở 9 giải giờ có sổ sách riêng. Ngân sách chuyển nhượng không còn suy từ danh tiếng mà tính từ doanh thu thật của từng đội. Mở **Thế giới → CLB → Ngân sách** để xem.
+
+- **Doanh thu theo 5 nguồn**: bản quyền truyền hình (phần cố định của giải cộng phần theo hạng), ngày thi đấu (fan địa phương hoặc sức chứa sân, lấy số nhỏ hơn), tài trợ (theo thương hiệu), hàng lưu niệm (theo lượng fan toàn cầu) và tiền thưởng (hạng giải, hành trình Champions League, cúp quốc nội). MU đứng thứ 15 vẫn có doanh thu lớn nhờ tài trợ và lượng fan, nhưng mất ngay tiền thưởng. Saudi Pro League mạnh nhờ hợp đồng thương mại, V.League dùng thang tiền riêng.
+- **Có thể chi thêm** là số nhỏ nhất trong ba giới hạn:
+  - *Tiền còn lại*: vốn đầu kỳ (30% doanh thu, có đội khác tỷ lệ, cộng hỗ trợ chủ sở hữu và tiền dư) + 80% phí bán − phí mua.
+  - *Dư địa năm*: 45% doanh thu + phí bán − phí mua.
+  - *Dư địa ba chu kỳ*: 110% doanh thu − chi ròng hai kỳ trước + phí bán − phí mua.
+  Bán người mở thêm dư địa. Tiền chủ sở hữu không nâng trần doanh thu. Màn hình ghi rõ giới hạn nào đang chi phối.
+- **Mỗi thương vụ ghi cả hai phía**, ở cả kỳ đông và kỳ hè: bên mua trả, bên bán thu đúng một khoản. Kỳ đông trừ vào ngân sách kỳ hè ngay sau đó, không cấp lại từ đầu.
+- **AI mua tối đa ba lượt** mỗi kỳ hè nếu còn tiền và còn vị trí yếu, mỗi lượt một người. Tối đa 300 thương vụ mỗi kỳ.
+- **Thương hiệu đổi chậm**: lịch sử (danh hiệu châu Âu, VĐQG, cúp), fan toàn cầu (±2 mỗi năm) và fan địa phương (±5%) cập nhật sau mỗi mùa. Một mùa tệ chỉ làm mất tiền thưởng, nhiều mùa tệ liên tiếp mới làm thương hiệu đi xuống.
+- Cuối mùa có tin **Tài chính CLB** về ngân sách mới của đội bạn. Ví dụ ngân sách đầu tiên: City £221 triệu, MU £238 triệu, Real Madrid £226 triệu, Barcelona £84 triệu.
+- Các con số là tham số cân bằng ước lượng, không phải báo cáo tài chính thật. Khóa lưu `FL204-*` đọc được các bản cũ. Bản cũ được khởi tạo một lần: số dư cũ thành tiền dư chuyển sang (tối đa 10% doanh thu), giao dịch kỳ đông của chu kỳ hiện tại được ghi lại hai phía.
 
 ## Fan phản ứng khi chấn thương V0.20.3
 
