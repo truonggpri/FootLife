@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.18.2
+# FootLife · Football Life V0.18.3
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,30 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 45 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 46 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Quỹ từ thiện V0.18.3
+
+- Mở **Ngoài sân cỏ → Quỹ** (hoặc tìm "Quỹ từ thiện") để thành lập quỹ mang tên bạn. Cần là cầu thủ chuyên nghiệp, vốn ban đầu £25.000 lấy từ tài khoản.
+- Góp tiền vào quỹ (£10.000, £100.000, £1 triệu), rồi dùng quỹ cho 4 loại dự án, mỗi loại một dự án cùng lúc:
+
+  | Dự án | Nhỏ / Lớn | Tác động chính |
+  |---|---|---|
+  | 🏫 Trường học quê nhà | £20K / £160K | Khán giả Việt Nam, uy tín |
+  | ⚽ Sân bóng cộng đồng | £15K / £120K | CĐV nhà, người theo dõi |
+  | 🏥 Bệnh viện nhi | £40K / £320K | Uy tín, giảm tranh cãi nhiều nhất, khán giả trung lập và quốc tế |
+  | 🌊 Cứu trợ thiên tai | £10K / £80K | Chỉ khi có lời kêu gọi; khán giả Việt Nam |
+
+- Dự án nhỏ xong sau 14 ngày, lớn sau 45 ngày (tác động ×2,5). Khi hoàn thành có bài báo, bài đăng của quỹ, thêm người theo dõi, uy tín và giảm tranh cãi.
+- **Đánh bóng tên tuổi**: nếu tranh cãi từ 60 lúc dự án hoàn thành, báo chí nghi ngờ động cơ. Uy tín chỉ cộng một nửa và tranh cãi không giảm.
+- **Cam kết theo pha đóng góp**: chọn £1K, £5K hoặc £20K cho mỗi bàn, kiến tạo, cản phá hoặc cứu thua. Tiền tự chuyển vào quỹ sau mỗi trận. Không đủ tiền thì thất hứa: mất uy tín, tăng tranh cãi, cam kết bị hủy.
+- **Gala gây quỹ** mỗi mùa một lần: CĐV và các nhãn hàng đại sứ cùng quyên góp (tăng theo người theo dõi và phí đại sứ).
+- **Lời kêu gọi cứu trợ**: mỗi mùa có một đợt lũ lụt, mở trong 21 ngày. Đã có quỹ, từ 100K người theo dõi mà không ủng hộ thì khán giả Việt Nam phật lòng và báo chí lên tiếng.
+- Trang cá nhân có huy hiệu 🤝 Quỹ từ thiện kèm số dự án hoàn thành.
+- **Sửa lỗi thống kê**: bàn và kiến tạo ở trận cúp trước đây chỉ hiện trong hồ sơ. Giờ **Thống kê mùa** mặc định tính mọi giải đấu (VĐQG + cúp), có nút **Chỉ giải VĐQG** để xem riêng giải. Bảng so sánh ở **Kình địch** cũng tính cả cúp. Tab Ghi bàn và Kiến tạo trong trang giải đấu vẫn chỉ tính giải VĐQG, có ghi chú và lối sang Thống kê mùa.
+- Bản lưu FL183 / version 183.
 
 ## Nhãn hàng đại sứ V0.18.2
 
