@@ -1,4 +1,17 @@
-# Bàn giao FootLife · V0.14.0
+# Bàn giao FootLife · V0.14.1
+
+**V0.14.1** thêm `js/11e-youth.js` (`youth141`), nạp sau `11d-loan.js`.
+
+- `offers(out)` chạy trong `getOffers` khi còn ở U17 (`!pro() && !g.deal`).
+  - Đổi đề nghị V.League thành `Ký chuyên nghiệp sớm` khi OVR từ 55.
+  - Thêm tối đa 2 đề nghị `Học viện` (giải 1–7, mỗi giải một CLB, sức mạnh hơn bạn 4–16) khi OVR từ 64 và tuổi ≤ 16. Đề nghị học viện mang `yt` và `fixed` (không đàm phán).
+- `nextYear`: số năm bỏ qua là `youth141.target(d) - g.age`, với target 16 cho ký sớm và học viện, 18 cho đề nghị còn lại. `g.deal.yt = {day, r}`. HLV khởi đầu 40.
+- `allowed(d)` lọc cuối `getOffers`. Chưa 18 ở mùa tới thì chỉ giữ đề nghị trong nước (`pro() || 9`) và các loại Ở lại, Gia hạn, Trở về, Học viện. Cầu thủ học viện không có đề nghị cho mượn. `abroadNow(c)` chặn `star111.buyer` và lời mượn kỳ đông.
+- `blocked()` được thêm vào `absence()`: vắng mặt với lý do "Thi đấu cho đội trẻ". `tick()` chạy đầu `morning()`, mỗi 4 vòng xét `ovr() >= worldStrength - 9` rồi gọi `promote()`. `signed()` cuối `nextYear` đôn lên khi đủ 18.
+- `validateMedical` nhận thêm lý do vắng "Tập trung AFF Cup", "Điều khoản CLB chủ quản" và "Thi đấu cho đội trẻ". Trước đây tệp nhập có các lý do này bị từ chối.
+- Khóa lưu `FL141-*`, tệp xuất version 141. Hai bài `test_youth141_*`.
+
+## V0.14.0
 
 **V0.14.0** thêm phụ phí ngôi sao vào `contract()` (`js/02-career.js`).
 
@@ -295,6 +308,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `11a-negotiation.js` | Bàn đàm phán hợp đồng `deal110` (đề nghị ngược, kiên nhẫn, phí lót tay, điều khoản giải phóng) |
 | `11b-stars.js` | Xếp hạng cầu thủ thế giới và lời mời giữa mùa `star111` |
 | `11c-winter.js` | Kỳ chuyển nhượng mùa đông `winter112` (chuyển giữa mùa, suất đóng băng, cup-tied) |
+| `11e-youth.js` | Ký chuyên nghiệp từ 16 tuổi, học viện nước ngoài, luật dưới 18 tuổi (V0.14.1) |
 | `11d-loan.js` | Cho mượn `loan113` (điều khoản, cam kết đá chính, gọi về, mua đứt) |
 | `12-honours.js` | Quả bóng vàng, Chiếc giày vàng, di sản |
 | `13-medical.js` | Chấn thương, thẻ phạt, vắng mặt |
@@ -361,11 +375,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.13.3 |
+| Thành phần | V0.14.1 |
 |---|---|
-| Khóa trình duyệt | `FL133-0` đến `FL133-4`, ô đang chọn là `FL133-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL133, sau đó FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":133,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL141-0` đến `FL141-4`, ô đang chọn là `FL141-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL141, sau đó FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":141,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 

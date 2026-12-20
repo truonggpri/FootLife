@@ -36,7 +36,7 @@ const star111=(()=>{
  function buyer(t){
   const here=worldStrength(pro(),L().team),pool=[]
   for(const c of compIds)for(let id=0;id<teams[c].length;id++){
-   if(c===pro()&&id===L().team)continue
+   if(c===pro()&&id===L().team||!youth141.abroadNow(c))continue
    const s=worldStrength(c,id)
    if(s>=here-2)pool.push([s,c,id])
   }
@@ -58,7 +58,7 @@ const star111=(()=>{
    if(opinion.state())opinion.publish('rank',opinion.vars({tier:tiers[m.tier].toLowerCase(),tierEn:tiersEn[m.tier],n:String(m.rank)}))
   }
   st.t=m.tier
-  if(L().wi||g.ap?.y===yearNo()||round()<Math.ceil(total()/2)||m.tier>2||formLevel()<7||g.deal.years<2||g.deal.parent||g.age>=35||L().request||finished())return
+  if(L().wi||g.ap?.y===yearNo()||round()<Math.ceil(total()/2)||m.tier>2||formLevel()<7||g.deal.years<2||g.deal.parent||g.deal.yt||g.age>=35||L().request||finished())return
   const b=buyer(m.tier);if(!b)return
   const [,c,id]=b,base=contract(c,id,4,m.tier===0||ovr()>=worldStrength(c,id)?0:1)
   const wage=Math.round(Math.max(base.wage,g.deal.wage)*1.3/100)*100

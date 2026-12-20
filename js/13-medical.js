@@ -30,7 +30,7 @@ function ensureMedical(){
 function absence(day=matchDay()){
  if(!pro()||finished()||L().live||g.retired)return ''
  const ban=banned(contest())
- return hurting(day)?(ban?'Chấn thương và treo giò':'Chấn thương'):ban?'Treo giò':loan113.blocked()||ntBusy()
+ return hurting(day)?(ban?'Chấn thương và treo giò':'Chấn thương'):ban?'Treo giò':loan113.blocked()||ntBusy()||youth141.blocked()
 }
 function canRisk(){
  const p=injury()
@@ -236,6 +236,6 @@ function validateMedical(p){
   for(const d of [x.early,x.lastSession])if(d!=null&&(!valid(d,p.day)||d<x.day||d>x.until))throw Error()
  })
  for(const x of h.cards)if(!key(x.key)||!valid(x.type,2)||!valid(x.ban,2)||!valid(x.fine,1e10))throw Error()
- for(const x of h.missed)if(!key(x.key)||typeof x.rival!=='string'||!['Treo giò','Chấn thương','Chấn thương và treo giò'].includes(x.reason))throw Error()
+ for(const x of h.missed)if(!key(x.key)||typeof x.rival!=='string'||!['Treo giò','Chấn thương','Chấn thương và treo giò','Tập trung AFF Cup','Điều khoản CLB chủ quản','Thi đấu cho đội trẻ'].includes(x.reason))throw Error()
 }
 
