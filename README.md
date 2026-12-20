@@ -44,6 +44,7 @@ Báo chí và mạng xã hội giờ có nhiều giọng hơn, ít lặp lại h
 - **Chín tài khoản mạng xã hội mới**: trang thống kê, nguồn tin chuyển nhượng, hội anti-fan, trang quê nhà và người có ảnh hưởng. Sau một sự kiện lên báo, một trong số đó có thể đăng bài. Mỗi ngày tối đa một bài như vậy. Các tài khoản này cũng có thể bình luận dưới bài đăng của bạn. Anti-fan thường xuất hiện khi bạn thách đấu.
 - **Kho câu lớn hơn** cho bình luận, meme và tên người bình luận. Bình luận tránh lặp lại câu vừa xuất hiện ở các bài gần đây.
 - **Chuyện ngoài sân cỏ** có bình luận đúng chủ đề cho từng lựa chọn, cả trên mạng xã hội lẫn dưới bài báo. Ví dụ, khi bạn công bố ảnh gốc của bức ảnh bị cắt ghép, người ủng hộ khen minh bạch còn người chỉ trích nghi ngờ ngày chụp. Thử thách 7 điểm trước ống kính cũng có bình luận riêng cho lúc giữ lời và lúc lỡ hẹn.
+- **Bài khoe đồ** có bình luận theo loại (nhà, xe, đồ thời trang và phụ kiện, cơ sở kinh doanh) và theo thời điểm: khoe ngay sau trận thua sẽ bị chê, khoe sau trận hay thì được khen xứng đáng. Bài công khai tình cảm và bài phát biểu ở lễ trao giải cũng có bình luận riêng. Sửa lỗi khoe đồ không tính vào giới hạn một bài mỗi ngày.
 - Khóa lưu `FL199-*` đọc được các bản cũ. Quan hệ với tòa soạn mới bắt đầu ở mức 50.
 
 ## Lịch sử sự nghiệp V0.19.8

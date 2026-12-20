@@ -412,6 +412,34 @@ const voice199text={
   pledgeMiss:[['Không sao, ai cũng có ngày không như ý','Dám hứa đã là đáng khen rồi','Trận sau gỡ lại nha số {no}','Vẫn tin {p}, cố lên'],
    ['Hứa cho cố rồi giờ sao 🙃','Gáy trước ống kính xong tàng hình','Lần sau bớt hứa, đá nhiều hơn','Mất uy tín rồi đó bạn ơi','Đúng là áp lực làm hỏng cầu thủ']]
  },
+ // Bình luận dưới bài khoe đồ (06-life.js showOff): theo loại đồ và bối cảnh. Mỗi mục [ủng hộ, chỉ trích]. {item} tên món đồ.
+ showOff:{
+  home:[['Nhà đẹp như resort luôn 😍','View này sáng nào dậy cũng có động lực tập','Có nhà riêng rồi, giờ chỉ còn thiếu danh hiệu','Ngôi nhà xứng đáng với công sức tập luyện','Khi nào mở tiệc tân gia cho fan ghé với 🏠','{item} đẹp quá, đúng gu luôn'],
+   ['Nhà to vậy chắc ít khi ra sân tập thêm','Mua nhà xong nhớ đá cho xứng với lương nha','Khoe nhà thì dễ, khoe cúp mới khó','Fan mua vé để xem đá chứ đâu xem nhà']],
+  car:[['Xe chất quá, chở tui một vòng với 🚗','Màu xe này hợp với số {no} ghê','{item} này chạy ra sân tập chắc oai lắm','Làm lụng vất vả thì tự thưởng là đúng','Xe đẹp, chủ xe còn đẹp hơn 😎','Đi xe này tới sân là đối thủ run rồi'],
+   ['Xe nhanh mà trên sân chạy chậm thì sao 🙃','Lo mua xe chưa lo tăng tốc độ','Đi chậm thôi, đừng để lên báo vì phạt nguội','Tiền mua xe đủ mua cả đội U17 rồi','Khoe xe nhiều hơn khoe bàn thắng']],
+  style:[['Gu thời trang đỉnh thật sự 🔥','Đeo lên là thấy phong độ ngôi sao','Idol mặc gì cũng đẹp','Chỉ cho mình chỗ mua với','{item} nhìn sang ghê','Ngoài sân cũng có phong cách như trên sân'],
+   ['Đồ đẹp mà đá chưa đẹp','Phụ kiện không ghi bàn được đâu','Bớt sắm đồ, thêm buổi tập','Lại khoe đồ hiệu, quen rồi']],
+  biz:[['Biết đầu tư từ sớm, thông minh ghê','Mở {item} thì fan ghé ủng hộ liền','Sau này giải nghệ cũng có chỗ dựa','Cầu thủ mà có đầu óc kinh doanh, phục thật'],
+   ['Kinh doanh nhiều coi chừng xao nhãng','Lo đá bóng trước đã, kinh doanh để sau','Lại thêm một cầu thủ chạy theo làm ăn']],
+  // Bối cảnh: vừa thua trận hoặc vừa chơi hay.
+  bad:[['Thua một trận đâu có cấm vui','Chuyện đời tư, kệ người ta','Tiền của người ta mà, khoe chút có sao'],
+   ['Vừa thua xong mà còn tâm trạng khoe {item} hả?','Đội thua mà người khoe đồ, thái độ gì vậy','Fan buồn cả đêm, còn ai đó đi khoe đồ','Thời điểm đăng bài tệ thật sự','Đăng bài này lúc này là ăn gạch chắc rồi','Xóa bài đi, trận vừa rồi đá như vậy mà']],
+  good:[['Đá hay vậy thì tự thưởng là xứng đáng 🎁','Phần thưởng đúng lúc luôn','Màn trình diễn vừa rồi đáng giá cả {item}','Thắng đẹp xong khoe đồ đẹp, hợp lý','Trận sau đá hay vậy nữa là mua thêm chiếc nữa'],
+   ['Một trận hay thì chưa đủ đâu','Đừng để thành công làm mất tập trung']]
+ },
+ // Bài công khai tình cảm (07-people.js). {who} người yêu.
+ couple:[['Đẹp đôi quá trời 😍','Chúc hai bạn hạnh phúc mãi nha ❤️','Thì ra đây là động lực ghi bàn của {p}','{who} may mắn thật sự','Couple của năm luôn','Tim rớt cái bịch, quá dễ thương'],
+  ['Yêu đương rồi coi chừng phong độ đi xuống','Lo đá bóng đã rồi hẵng công khai','Fan nữ khóc một dòng sông 😭','Công khai đúng lúc sắp gia hạn hợp đồng, hơi lạ','Mong là không thành drama sau này']],
+ // Phát biểu ở lễ trao giải (12b-gala.js): khiêm tốn, xúc động, đầy tự tin.
+ gala:[
+  [['Khiêm tốn vậy mới là ngôi sao thật','Cảm ơn đồng đội trước tiên, quá chuẩn','Danh hiệu xứng đáng với con người này','Càng giỏi càng khiêm tốn, phục ghê','Đây là lý do fan thương {p}'],
+   ['Khiêm tốn quá cũng nhạt','Phát biểu như văn mẫu']],
+  [['Xem mà rơi nước mắt theo 🥹','Nhắc tới gia đình làm cả khán phòng xúc động','Hành trình từ {city} tới đây, quá đẹp','Khóc trên sân khấu không có gì xấu cả','Bài phát biểu hay nhất đêm gala'],
+   ['Khóc hơi nhiều rồi đó','Diễn cảm xúc cho máy quay thôi']],
+  [['Tự tin vậy mới là nhà vô địch 🔥','Phát biểu cực ngầu, đúng chất số {no}','Đã giỏi còn dám nói, thích ghê','Năm sau lại lên đây nhận giải tiếp'],
+   ['Phát biểu kiểu này đối thủ in ra dán phòng thay đồ đó','Hơi kiêu rồi, khiêm tốn chút đi','Nói to vậy mùa sau phải làm được nha','Ngủ quên trên chiến thắng là toang','Thiếu tôn trọng các ứng viên khác']]
+ ],
  // Câu bổ sung vào các kho có sẵn. Cấu trúc giống hệt kho gốc, được nối vào khi nạp.
  extra:{
   memes:{

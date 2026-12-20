@@ -3133,6 +3133,9 @@ class GameTest(unittest.TestCase):
         self.assertEqual(self.js(f"g.gala170.picks['{k}']"), 2)
         self.assertGreater(self.js("M().fans"), before[0])
         self.assertTrue(self.js("M().news.some(a => a.headline.includes('phát biểu khi nhận'))"))
+        # V0.19.9: bình luận dưới bài phát biểu bàn về đúng kiểu phát biểu (đầy tự tin).
+        speech = self.js("[M().feed[0].comments.map(c => c.msg), voice199text.gala[2].flat().map(t => t.replaceAll('{p}', g.name).replaceAll('{no}', g.no).replaceAll('{city}', g.city))]")
+        self.assertTrue(speech[0] and all(m in speech[1] for m in speech[0]), speech)
         self.assertTrue(self.js("M().feed[0].mine && M().feed[0].tags[0].startsWith('#')"))
         # Chọn lại không đổi kết quả.
         self.js(f"gala170.pick('{k}', 0)")
@@ -4515,6 +4518,36 @@ class GameTest(unittest.TestCase):
             self.assertEqual(post["comments"][0]["msg"], first)
             bank = self.js("k => voice199text.offPitch[k].flat().map(s => s.replaceAll('{p}', g.name).replaceAll('{no}', g.no))", key)
             self.assertTrue(all(c["msg"] in bank for c in post["comments"][1:]), post["comments"])
+
+    def test_voice199_show_off_couple_comments_and_post_limit(self):
+        self.js("create(); $('name').value='Test Player'; sign(1,6); render()")
+        fill = "t => t.replaceAll('{p}', g.name).replaceAll('{no}', g.no).replaceAll('{city}', g.city).replaceAll('{club}', homeClub())"
+        for item, kind in ((7, "car"), (2, "home"), (13, "style"), (21, "biz")):
+            self.js("i => { life().assets.push({i, paint: 1, price: 1, city: 'x', up: [], rent: false, manager: false, result: 0}); M().lastPost = -1 }", item)
+            # Trước V0.19.9, showOff báo lỗi ở cuối hàm nên không ghi nhận lượt đăng trong ngày.
+            self.js("i => showOff(i)", item)
+            self.assertEqual(self.js("M().lastPost"), self.js("g.day"))
+            self.assertEqual(self.js("postLimit()"), "Hôm nay bạn đã đăng bài")
+            bank = self.js(f"([i, k]) => voice199text.showOff[k].flat().map(t => ({fill})(t).replaceAll('{{item}}', goods[i][0]))", [item, kind])
+            post, news = self.js("[M().feed[0], M().news[0]]")
+            self.assertEqual(post["comments"][0]["name"], "Hà Vy")
+            for c in post["comments"][1:] + news["comments"]:
+                self.assertIn(c["msg"], bank, (kind, c))
+            self.assertTrue(post.get("t184"))
+            self.js("g.day += 1")
+        # Khoe đồ ngay sau trận thua: đa số bình luận chê thời điểm đăng.
+        self.js("""() => { matchFacts = () => ({day: g.day, loss: true, star: false, stampLine: ''}); M().lastPost = -1
+            Math.random = (() => { let x = 11; return () => (x = x * 16807 % 2147483647) / 2147483647 })(); showOff(7) }""")
+        bad = self.js("voice199text.showOff.bad[1].map(t => t.replaceAll('{item}', 'Raven SUV'))")
+        # Bài khoe sau trận thua còn kéo theo tin tranh cãi, nên tìm đúng bài theo nội dung.
+        comments = self.js("M().feed.find(p => p.text.endsWith('Raven SUV') && p.day === g.day).comments.slice(1).concat(M().news.find(n => n.tag === 'Đời sống').comments)")
+        self.assertGreaterEqual(sum(c["msg"] in bad for c in comments), 2, comments)
+        # Công khai tình cảm.
+        self.js("social(g.name, 'Chúng mình đang hạnh phúc bên nhau • Lan', 1, 'stands', true, 'Chúc hai bạn luôn hạnh phúc!'); voice199.couple([M().feed[0]], 'Lan', M().feed[0].comments[0])")
+        couple = self.js(f"voice199text.couple.flat().map(t => ({fill})(t).replaceAll('{{who}}', 'Lan'))")
+        post = self.js("M().feed[0]")
+        self.assertEqual(post["comments"][0]["msg"], "Chúc hai bạn luôn hạnh phúc!")
+        self.assertTrue(all(c["msg"] in couple for c in post["comments"][1:]), post["comments"])
 
 if __name__ == "__main__":
     unittest.main()

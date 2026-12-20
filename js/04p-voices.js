@@ -134,9 +134,11 @@ const voice199=(()=>{
  }
  // Bình luận đúng chủ đề cho chuyện ngoài sân cỏ. targets: bài mạng xã hội và bài báo vừa đăng.
  // Bài mạng xã hội được đánh dấu t184 để talk184 không thay bằng câu chung. lead giữ nguyên bình luận đầu của bài đầu tiên.
- function offPitch(key,targets,negShare,who='',lead=null){
-  const bank=T.offPitch[key];if(!bank)return
-  const v={p:g.name,no:g.no,club:homeClub(),city:g.city,who},seen=recent(),names=talk184.names.vi,shared=new Set()
+ function offPitch(key,targets,negShare,who='',lead=null){talk(T.offPitch[key],targets,negShare,{who},lead)}
+ // Viết 4 bình luận từ kho [ủng hộ, chỉ trích] cho từng bài trong targets.
+ function talk(bank,targets,negShare,extra={},lead=null){
+  if(!bank)return
+  const v={p:g.name,no:g.no,club:homeClub(),city:g.city,...extra},seen=recent(),names=talk184.names.vi,shared=new Set()
   const share=Math.min(.8,Math.max(.1,negShare-opinion.pulse()/400))
   targets.forEach((t,k)=>{
    if(!t)return
@@ -153,5 +155,14 @@ const voice199=(()=>{
   })
   if(targets[0])targets[0].t184=1
  }
- return {ctx,recent,outlet,article,post,notable,offPitch,kindName:k=>T.kinds[k],beat,money}
+ // Bài khoe đồ: kho theo loại đồ, cộng thêm kho bối cảnh khi vừa thua hoặc vừa chơi hay. Bối cảnh: 'bad', 'good' hoặc ''.
+ function showOff(i,targets,mood,lead){
+  const kind=i<5?'home':i<10?'car':i<20?'style':'biz',base=T.showOff[kind],extra=T.showOff[mood]
+  // Vừa thua: chủ yếu bàn chuyện thời điểm đăng bài. Vừa chơi hay: khen phần thưởng xứng đáng.
+  const bank=mood==='bad'?[[...extra[0],...base[0].slice(0,2)],[...extra[1],...base[1]]]:mood==='good'?[[...extra[0],...base[0]],[...extra[1],...base[1]]]:base
+  talk(bank,targets,mood==='bad'?.65:mood==='good'?.12:.25,{item:goods[i][0]},lead)
+ }
+ function couple(targets,who,lead){talk(T.couple,targets,.25,{who},lead)}
+ function gala(i,targets){talk(T.gala[i],targets,i===2?.45:.15)}
+ return {ctx,recent,outlet,article,post,notable,offPitch,showOff,couple,gala,kindName:k=>T.kinds[k],beat,money}
 })()

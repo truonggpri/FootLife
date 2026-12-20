@@ -240,7 +240,7 @@ function personal(id,key){
  else if(key==='live'){
  if(p.trust<55+p.traits[1]/6){say(p,'Em chưa sẵn sàng đổi chỗ ở và công việc.');return chatWith(id)}
  p.living=true;p.city=here();children().filter(a=>a.mother===id).forEach(a=>a.city=here());t='Dọn về sống chung tại '+here()
- }else if(key==='public'){p.public=true;social(g.name,'Chúng mình đang hạnh phúc bên nhau • '+p.name,1,'stands',true,'Chúc hai bạn luôn hạnh phúc!');impact(450,3,2);t='Công khai tình cảm'}
+ }else if(key==='public'){p.public=true;social(g.name,'Chúng mình đang hạnh phúc bên nhau • '+p.name,1,'stands',true,'Chúc hai bạn luôn hạnh phúc!');voice199.couple([M().feed[0]],p.name,M().feed[0].comments[0]);impact(450,3,2);t='Công khai tình cảm'}
  else if(key==='propose'){
  if(p.trust<65||p.bond<75||p.dates<2){p.retry=g.day+3;say(p,'Em chưa sẵn sàng. Em muốn chúng mình có ít nhất hai buổi hẹn và hiểu nhau hơn.');return chatWith(id)}
  ledger('Nhẫn đính hôn',-1500);r.stage=2;t='Đính hôn'
