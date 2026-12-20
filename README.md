@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.18.9
+# FootLife · Football Life V0.19.0
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -34,6 +34,25 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `js/` | 47 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Bản sắc tấn công của từng đội V0.19.0
+
+- Mỗi CLB có một lối chơi riêng, cố định theo thế giới game:
+  - 🔁 **Ban bật, chọc khe**
+  - 🎯 **Tạt cánh, đánh đầu**
+  - ⚡ **Phản công tốc độ**
+  - 🪂 **Bóng dài, sức mạnh**
+  - 💥 **Sút xa, áp đặt**
+  
+  Đội tuyển theo quốc gia; Việt Nam đá phản công tốc độ.
+- Trận đấu đá theo lối chơi:
+  - Pha tấn công của bạn (dứt điểm, chuyền, rê, tranh chấp của tiền đạo) hợp lối chơi đội nhà xuất hiện nhiều hơn. Ví dụ đội tạt cánh có nhiều pha tạt bóng và đánh đầu hơn.
+  - Pha phòng ngự hợp lối chơi đối thủ cũng nhiều hơn. Ví dụ gặp đội tạt cánh thì trung vệ không chiến liên tục, gặp đội ban bật thì phải đọc đường chọc khe.
+  - Mỗi trận vẫn đa dạng (tình huống hợp lối chơi có trọng số 1,8 so với 1), số bàn cả mùa giữ như V0.18.9.
+- **Trước trận** hiện lối chơi hai đội. **Phòng HLV** có khối "Bản sắc tấn công".
+- **Độ hợp của bạn** (Rất hợp / Hợp / Bình thường / Chưa hợp) tính theo các chỉ số tiêu biểu của lối chơi đội nhà, ví dụ tạt cánh dùng Đánh đầu, Bật nhảy, Tạt bóng, Chọn vị trí. Đây là thông tin để chọn bài tập và chọn CLB.
+- Bình luận viên giới thiệu lối chơi hai đội ở đầu trận.
+- Không thêm dữ liệu lưu. Bản lưu FL190 / version 190, đọc được bản FL189.
 
 ## Tỉ lệ ghi bàn theo độ ngon của cơ hội V0.18.9
 
