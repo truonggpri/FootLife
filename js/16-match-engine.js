@@ -183,14 +183,26 @@ const matchEngine=(()=>{
   if(g.pos===1)pool.push(16,17,18)
   if(g.pos===2)pool.push(16,17)
   // V0.16.2: trận có thể tới 10 pha, hết thẻ thì xáo lại bộ thẻ.
-  const full=[...pool],deck=a.times.map(()=>{if(!pool.length)pool.push(...full);return pool.splice(Math.floor(Math.random()*pool.length),1)[0]})
+  // V0.19.0: bốc có trọng số theo bản sắc tấn công đội nhà (pha tấn công) và đối thủ (pha phòng ngự).
+  const [own,opp]=style190.pair(),wt=id=>style190.weight(cards[g.pos][id],own,opp)
+  const full=[...pool],deck=a.times.map(()=>{
+   if(!pool.length)pool.push(...full)
+   let r=Math.random()*pool.reduce((n,id)=>n+wt(id),0),j=0
+   for(;j<pool.length-1;j++){r-=wt(pool[j]);if(r<0)break}
+   return pool.splice(j,1)[0]})
   // V0.18.9: giới hạn số tình huống tự dứt điểm mỗi trận (trừ phạt đền): tiền đạo khoảng 20% số pha,
   // tiền vệ tối đa 2, hậu vệ tối đa 1. Phần còn lại thay bằng pha khác chưa có trong bộ bài.
   if(g.pos<3){
    const own=cards[g.pos],shots=id=>own[id][3]==='finish'&&id!==7,other=own.map((_,i)=>i).filter(i=>!shots(i)&&i!==7)
    let left=g.pos===0?Math.max(1,Math.round(deck.length*FINSHARE+.5)):g.pos===1?2:1
-   deck.forEach((id,j)=>{if(!shots(id))return;if(left>0){left--;return}
-    const free=other.filter(i=>!deck.includes(i)),from=free.length?free:other;deck[j]=from[Math.floor(Math.random()*from.length)]})
+   // V0.19.0: giữ trước các cú dứt điểm hợp bản sắc đội nhà; thẻ thay thế cũng bốc theo trọng số.
+   const slots=deck.map((id,j)=>j).filter(j=>shots(deck[j])).sort((x,y)=>wt(deck[y])-wt(deck[x])||Math.random()-.5)
+   for(const j of slots.slice(left)){
+    const free=other.filter(i=>!deck.includes(i)),from=free.length?free:other
+    let r=Math.random()*from.reduce((n,id)=>n+wt(id),0),k=0
+    for(;k<from.length-1;k++){r-=wt(from[k]);if(r<0)break}
+    deck[j]=from[k]
+   }
   }
   // V0.18.7: vai trò đá phạt cố định thêm mã 19–21 vào bộ bài trận CLB.
   setp187.inject(deck)
@@ -204,6 +216,7 @@ const matchEngine=(()=>{
    // V0.9.2: BLV nước sở tại nói tiếng Anh khi bạn chơi ở giải nước ngoài.
    cl:pro()>=1&&pro()<=8&&!nextNT()?'en':'vi',blv:seed%3,cm:[],sh:[]})
   say(a,'kickoff')
+  const intro=style190.kickoff(own,opp,s.tn,s.cl);if(intro)s.cm.push([0,intro])
   if(derby)a.events.push('Derby • Hai đội cùng thành phố, nhịp trận đấu tăng.')
   if(!a.start)a.events.push('Bạn bắt đầu trận đấu trên ghế dự bị.')
  }
@@ -900,7 +913,7 @@ const matchEngine=(()=>{
   if(a.track){shot(a,team,25,true);if(v9(a))a.track.goals.push([a.track.minute,team,scorer(a,team)[0],''])}
   else a[team?'them':'us']++
  }
- return {start,schedule,chanceTimes,chanceRange,chanceEdge,chanceNote,advance,goal,controls,choose,quick,finish,link,report,validate,autoChoice,options,buttons,metrics,grade,pulse,stamina,
+ return {cards,start,schedule,chanceTimes,chanceRange,chanceEdge,chanceNote,advance,goal,controls,choose,quick,finish,link,report,validate,autoChoice,options,buttons,metrics,grade,pulse,stamina,
   order,leave,canLeave,talk,talkDue,talkButtons,orders,voice,setRole,askLeave,leaveNow,speak,moment}
 })()
 

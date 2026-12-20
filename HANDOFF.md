@@ -1,4 +1,15 @@
-# Bàn giao FootLife · V0.18.9
+# Bàn giao FootLife · V0.19.0
+
+**V0.19.0** thêm `js/14b-identity.js` (`style190`), nạp sau `14a-setpiece.js`. Không có dữ liệu lưu mới, chỉ một lớp CSS `st190` (dùng `.box` có sẵn).
+
+- `style190.club(id)` = `(floor((W().seed + id × 37) / 13) + id × 3) mod 5`, cố định theo seed thế giới. `nation(n)`: Việt Nam (0) là 2, nước khác `(n × 7 + 3) mod 5`. `pair()` trả về `[đội nhà, đối thủ]` của trận sắp đá hoặc đang đá (đối thủ lấy từ `L().live.plan.other`, `nextCup()`, `opponent(round())` hoặc `nextNT().b`). Học viện trả về `[-1, -1]`.
+- `tags(card)` gắn bản sắc cho tình huống theo từ khóa trong lời dẫn và hai nhãn. `weight(card, own, opp)`: pha tấn công (`finish`/`pass`/`dribble`, và `duel` của tiền đạo) có trọng số 1,8 nếu hợp đội nhà; pha phòng ngự 1,8 nếu hợp đối thủ; còn lại 1.
+- `matchEngine.start()`: bộ bài bốc có trọng số (không lặp tới khi hết, như trước). Giới hạn dứt điểm của V0.18.9 giữ trước thẻ trọng số cao, thẻ thay thế cũng bốc theo trọng số. Bình luận đầu trận `style190.kickoff()` thêm vào `s.cm`.
+- `fit()`: trung bình 4 chỉ số tiêu biểu (`keys`) trừ trung bình toàn bộ `g.attr`. Từ 8: Rất hợp, từ 3: Hợp, từ −3: Bình thường, dưới: Chưa hợp. Thủ môn trả về `null`.
+- Hiển thị: `style190.preview()` trong modal trước trận (`fixture()`), `style190.card()` trong `coachRoom()`. `matchEngine.cards` được xuất để kiểm thử.
+- Khóa lưu `FL190-*`, tệp xuất version 190. Bài `test_style190_team_identity`.
+
+## V0.18.9
 
 **V0.18.9** đổi công thức dứt điểm trong `js/16-match-engine.js`. Không có tệp mới, không có dữ liệu lưu mới.
 
@@ -524,6 +535,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `13-medical.js` | Chấn thương, thẻ phạt, vắng mặt |
 | `14-coaching.js` | HLV, sơ đồ và chiến thuật |
 | `14a-setpiece.js` | Vai trò đá phạt đền, đá phạt trực tiếp, phạt góc (V0.18.7) |
+| `14b-identity.js` | Bản sắc tấn công của từng đội, độ hợp lối chơi (V0.19.0) |
 | `15-off-pitch.js` | Module `offPitch` |
 | `15a-consequences.js` | Module `fx84`: hình ảnh công chúng và tác động lên chuyển nhượng, lương, tài trợ, HLV, người đại diện, gia đình |
 | `16a-commentary.js` | Chữ bình luận `commentary92` (BLV tiếng Việt và tiếng Anh) |
@@ -587,11 +599,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.18.9 |
+| Thành phần | V0.19.0 |
 |---|---|
-| Khóa trình duyệt | `FL189-0` đến `FL189-4`, ô đang chọn là `FL189-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL189, sau đó FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":189,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL190-0` đến `FL190-4`, ô đang chọn là `FL190-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL190, sau đó FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":190,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
