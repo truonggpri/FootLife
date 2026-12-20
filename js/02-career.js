@@ -36,11 +36,11 @@ function strength(id){return worldStrength(pro(),id)}
 
 
 let active=0,batch=false,wall=0
-const storeKey=i=>'FL191-'+i, legacy=i=>i?key+'Europe'+i:key
+const storeKey=i=>'FL192-'+i, legacy=i=>i?key+'Europe'+i:key
 function read(k){try{return localStorage.getItem(k)}catch{return null}}
-function saved(i){try{return JSON.parse(read(storeKey(i))||read('FL190-'+i)||read('FL189-'+i)||read('FL188-'+i)||read('FL187-'+i)||read('FL186-'+i)||read('FL185-'+i)||read('FL184-'+i)||read('FL183-'+i)||read('FL182-'+i)||read('FL181-'+i)||read('FL180-'+i)||read('FL171-'+i)||read('FL170-'+i)||read('FL162-'+i)||read('FL160-'+i)||read('FL152-'+i)||read('FL151-'+i)||read('FL150-'+i)||read('FL141-'+i)||read('FL133-'+i)||read('FL132-'+i)||read('FL131-'+i)||read('FL130-'+i)||read('FL113-'+i)||read('FL112-'+i)||read('FL111-'+i)||read('FL110-'+i)||read('FL102-'+i)||read('FL101-'+i)||read('FL100-'+i)||read('FL92-'+i)||read('FL91-'+i)||read('FL90-'+i)||read('FL84-'+i)||read('FL83-'+i)||read('FL82-'+i)||read('FL81-'+i)||read('FL80-'+i)||read('FL79-'+i)||read('FL78-'+i)||read('FL77-'+i)||read('FL76-'+i)||read('FL75-'+i)||read('FL74-'+i)||read('FL73-'+i)||read('FL72-'+i)||read('FL71-'+i)||read('FL70-'+i)||read('FL60-'+i)||read('FL50-'+i)||read('FL40-'+i)||read('FL30-'+i)||read(legacy(i)))}catch{return null}}
+function saved(i){try{return JSON.parse(read(storeKey(i))||read('FL191-'+i)||read('FL190-'+i)||read('FL189-'+i)||read('FL188-'+i)||read('FL187-'+i)||read('FL186-'+i)||read('FL185-'+i)||read('FL184-'+i)||read('FL183-'+i)||read('FL182-'+i)||read('FL181-'+i)||read('FL180-'+i)||read('FL171-'+i)||read('FL170-'+i)||read('FL162-'+i)||read('FL160-'+i)||read('FL152-'+i)||read('FL151-'+i)||read('FL150-'+i)||read('FL141-'+i)||read('FL133-'+i)||read('FL132-'+i)||read('FL131-'+i)||read('FL130-'+i)||read('FL113-'+i)||read('FL112-'+i)||read('FL111-'+i)||read('FL110-'+i)||read('FL102-'+i)||read('FL101-'+i)||read('FL100-'+i)||read('FL92-'+i)||read('FL91-'+i)||read('FL90-'+i)||read('FL84-'+i)||read('FL83-'+i)||read('FL82-'+i)||read('FL81-'+i)||read('FL80-'+i)||read('FL79-'+i)||read('FL78-'+i)||read('FL77-'+i)||read('FL76-'+i)||read('FL75-'+i)||read('FL74-'+i)||read('FL73-'+i)||read('FL72-'+i)||read('FL71-'+i)||read('FL70-'+i)||read('FL60-'+i)||read('FL50-'+i)||read('FL40-'+i)||read('FL30-'+i)||read(legacy(i)))}catch{return null}}
 function save(){
- try{localStorage.setItem(storeKey(active),JSON.stringify(g));localStorage.setItem('FL191-current',active);return true}catch{return false}
+ try{localStorage.setItem(storeKey(active),JSON.stringify(g));localStorage.setItem('FL192-current',active);return true}catch{return false}
 }
 function load(i){phonePg=0;active=i;g=saved(i);pop.close();configure();g?render():create()}
 function slots(){
@@ -206,6 +206,8 @@ function getOffers(){
  addRequestedOffer(out)
  // V0.14.1: dưới 18 tuổi chỉ chuyển trong nước, trừ học viện nước ngoài.
  out=out.filter(youth141.allowed)
+ // V0.19.2: lời mời mới chỉnh theo độ hợp lối chơi của CLB.
+ fit192.adjust(out)
  if(l.offers)out=out.map(a=>l.offers.find(b=>b.kind===a.kind&&a.country===b.country&&a.id===b.id)||a)
  l.offers=out;save();return out
 }
@@ -214,14 +216,14 @@ function windowMarket(){
  modal('Kỳ chuyển nhượng',`<p>OVR ${ovr()} • ${pounds(value())} • ${formLevel().toFixed(1)}/10</p>`+
  (g.deal?.parent?'<p>Hết hạn mượn. Trở về CLB chủ quản, hoặc chọn phương án CLB mượn đưa ra nếu có.</p>':'')+
  requestAction()+
- offers.map((d,i)=>choice(d.kind+' • '+clubName(d),deal110.withdrawn(d)?'Đã rút lời mời':leagues[d.country]+' • '+detail(d)+qualify71(d.country,d.id),'discuss('+i+')',deal110.withdrawn(d))).join('')+
+ offers.map((d,i)=>choice(d.kind+' • '+clubName(d),deal110.withdrawn(d)?'Đã rút lời mời':leagues[d.country]+' • '+detail(d)+qualify71(d.country,d.id)+fit192.tag(d),'discuss('+i+')',deal110.withdrawn(d))).join('')+
  (!pro()&&g.age<17?choice('Ở lại U17','Phát triển thêm 1 mùa','nextYear(-1)'):'')+
  choice('Đại diện • '+agents[g.agent][0],'Đổi đại diện chỉ tác động đến đàm phán và các đợt tìm CLB tiếp theo.','agentMenu()'))
 }
 function chanceDeal(){return Math.min(95,Math.max(5,Math.round(30+agents[g.agent][2]+(formLevel()-6)*10+ovr()/6+fx84.deal())))}
 function discuss(i){
  let d=L().offers[i]
- modal(clubName(d),`<p>${d.kind} • ${leagues[d.country]}</p>${youth141.note(d)}<div class=box>${detail(d)}<p>Thưởng đóng góp ${pounds(d.bonus)}<br>Thưởng vô địch ${pounds(d.cup)}${deal110.extra(d)}</p>Thực nhận lương tuần ${pounds(d.wage*(1-agents[g.agent][1]/100)*(1-taxes[d.country]))}</div><p>${d.fee?'Phí giữa hai CLB '+pounds(d.fee)+'. ':''}${!pro()?'Tua đến tuổi 18 để ra mắt chuyên nghiệp. ':''}${d.neg||''}</p>${loan113.extra(d)}`+
+ modal(clubName(d),`<p>${d.kind} • ${leagues[d.country]}</p>${youth141.note(d)}${fit192.box(d)}<div class=box>${detail(d)}<p>Thưởng đóng góp ${pounds(d.bonus)}<br>Thưởng vô địch ${pounds(d.cup)}${deal110.extra(d)}</p>Thực nhận lương tuần ${pounds(d.wage*(1-agents[g.agent][1]/100)*(1-taxes[d.country]))}</div><p>${d.fee?'Phí giữa hai CLB '+pounds(d.fee)+'. ':''}${!pro()?'Tua đến tuổi 18 để ra mắt chuyên nghiệp. ':''}${d.neg||''}</p>${loan113.extra(d)}`+
  (deal110.open0(d)?choice('Ngồi vào bàn đàm phán',(d.t?.s===2?'CLB đã chốt đề nghị cuối':d.t?'Tiếp tục · Vòng '+(d.t.n+1):'Đề xuất lương, thời hạn, vai trò, phí lót tay, điều khoản giải phóng'),'deal110.open('+i+')'):'')+
  (deal110.withdrawn(d)?'':'<button class=cta onclick="decide('+i+')">Xác nhận và sang mùa →</button>')+choice('Quay lại','So sánh đề nghị','windowMarket()'))
 }
@@ -252,7 +254,7 @@ function nextYear(i){
  monthly(l.opening+364*years+1);ageUp(years);g.deal=d?{country:d.country,id:d.id,role:d.role,years:d.years,wage:d.wage,bonus:d.bonus,cup:d.cup,...(d.parent?{parent:d.parent}:{}),...(d.ln?{ln:d.ln}:{}),...(d.rc?{rc:d.rc}:{}),...(d.yt?{yt:{day:0,r:0}}:{})}:null
  let same=d&&pro()===d.country&&l.team===d.id
  l.opening+=364*years;g.day=l.opening+1
- if(d){l.team=d.id;l.country=d.country;g.c=same?g.c:d.yt?40:[85,70,40][d.role]}
+ if(d){l.team=d.id;l.country=d.country;g.c=same?g.c:d.yt?40:clamp([85,70,40][d.role]+fit192.trust(d))}
  if(g.deal?.yt&&!g.deal.yt.day)g.deal.yt.day=g.day
  youth141.signed()
  deal110.paid(d)
