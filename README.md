@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.17.0
+# FootLife · Football Life V0.17.1
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,23 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 41 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 42 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Mạng xã hội bàn tán từng pha V0.17.1
+
+- Sau mỗi trận (giải, cúp, đội tuyển), game đọc từng pha của bạn để biết đó là kiểu gì:
+  - **Bàn thắng**: sút xa, vô lê, cứa lòng, đá phạt, lốp bóng, bay người đánh đầu, đánh đầu, đặt lòng, phạt đền, Panenka, chân không thuận, solo qua người (rê bóng thành công rồi tự dứt điểm).
+  - **Kiến tạo**: chọc khe, vẩy má ngoài, phất bóng dài, đánh gót, tạt, một chạm, nhường đồng đội, động tác kỹ thuật.
+  - **Phòng ngự**: xoạc bóng, phá bóng trên vạch, không chiến, cắt bóng, bắt bóng, cứu thua, cản phạt đền.
+- Mỗi pha có **điểm đẹp 0–100**: kiểu pha, lựa chọn liều hay động tác đặc biệt, pha solo, bàn quyết định cuối trận và trận lớn đều cộng điểm.
+- Pha đẹp nhất trận lên **clip highlight** có lượt xem, chia sẻ và hashtag theo kiểu pha (#SiêuPhẩmSútXa, #Screamer...). Bình luận gồm tài khoản số liệu (khoảng cách, tốc độ bóng, xG), lời khen theo kiểu pha, so sánh với ngôi sao trong game, CĐV đối thủ phải công nhận, và chút anti-fan khi bạn đang bị tranh cãi. Điểm càng cao bình luận càng cuồng nhiệt; từ 85 điểm là "bàn thắng của năm".
+- Pha từ 80 điểm lên báo. Pha đẹp hút thêm CĐV, khán giả trung lập và quốc tế.
+- Sau mỗi vòng giải có **bình chọn Bàn thắng đẹp nhất vòng** giữa bạn và hai cầu thủ AI cùng giải. Bàn đẹp nhất mùa được đề cử giải **Bàn thắng đẹp nhất mùa** ở Lễ trao giải.
+- Xem top 5 pha đẹp nhất mùa và số lần thắng bình chọn ở **Thế giới → Giải thưởng & di sản → Pha bóng đẹp nhất mùa**.
+- Giải nước ngoài viết tiếng Anh; V.League, U17 và đội tuyển viết tiếng Việt.
+- Bản lưu FL171 / version 171.
 
 ## Lễ trao giải V0.17.0
 

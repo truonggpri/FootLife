@@ -165,3 +165,9 @@ progress::-moz-progress-bar{background:var(--fill)}
 .xi170 div{display:flex;justify-content:space-around;gap:4px}
 .xi170 span{display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:700;min-width:0;max-width:24%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .xi170 span small{font-weight:400;color:#cfe9dc;font-size:10px}.xi170 span.me170{outline:none;color:#56f9ca}
+/* V0.17.1 • Clip highlight */
+.clip171{display:flex;align-items:center;gap:12px;margin:8px 0 4px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#111827,#3b1d6e 60%,#7c3aed);color:#fff;position:relative;overflow:hidden}
+.clip171>span{font-size:34px;line-height:1;filter:drop-shadow(0 2px 6px #0008)}
+.clip171 b{display:block;font-size:15px;letter-spacing:.04em}
+.clip171 small{color:#fcd34d;font-size:12px}
+.clip171::after{content:'HIGHLIGHT';position:absolute;right:12px;top:10px;font-size:10px;letter-spacing:.18em;color:#ffffff99}

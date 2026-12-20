@@ -7,8 +7,8 @@
 //              xi: [[id, tên, đội, vị trí]], lxi: [...], past: [{y, awards, xi, lxi, me: [khóa đã thắng]}]}
 const gala170=(()=>{
  const keepPast=25
- const names={ball:'Quả bóng vàng',boot:'Chiếc giày vàng',young:'Cầu thủ trẻ xuất sắc',gk:'Thủ môn xuất sắc',poty:'Cầu thủ xuất sắc nhất giải',xi:'Đội hình tiêu biểu thế giới',lxi:'Đội hình tiêu biểu giải'}
- const order=['young','gk','poty','boot','lxi','xi','ball']
+ const names={ball:'Quả bóng vàng',boot:'Chiếc giày vàng',young:'Cầu thủ trẻ xuất sắc',gk:'Thủ môn xuất sắc',poty:'Cầu thủ xuất sắc nhất giải',goal:'Bàn thắng đẹp nhất mùa',xi:'Đội hình tiêu biểu thế giới',lxi:'Đội hình tiêu biểu giải'}
+ const order=['young','gk','goal','poty','boot','lxi','xi','ball']
  const state=()=>g.gala170
  const row=p=>[p.id,p.name,p.team??p.c*100+p.t,p.pos,+(p.v??0)]
  // Cầu thủ đủ điều kiện: ra sân ít nhất nửa số vòng giải của mình.
@@ -29,6 +29,7 @@ const gala170=(()=>{
    award('young',all.filter(p=>p.age<=21)),
    award('gk',all.filter(p=>p.pos===3)),
    award('poty',league),
+   goal171.award(all,s.year),
    s.boot[0]?{k:'boot',w:top(s.boot,'boot')[0],n:top(s.boot,'boot')}:null,
    s.ball[0]?{k:'ball',w:top(s.ball,'ball')[0],n:top(s.ball,'ball')}:null
   ].filter(Boolean)
@@ -79,7 +80,7 @@ const gala170=(()=>{
   s.picks[k]=i
   const op=opinion.state(),press=d=>{if(op)op.press=op.press.map((x,j)=>Math.max(0,Math.min(100,x+(typeof d==='function'?d(j):d))))}
   if(won){
-   const big=k==='ball'?2:k==='xi'||k==='poty'?1.2:1
+   const big=k==='goal'?.8:k==='ball'?2:k==='xi'||k==='poty'?1.2:1
    impact(Math.round((pro()?6000:600)*big),Math.round(3*big))
    lifeEvent('Nhận giải '+names[k]+' • '+awardYear(s.y))
    if(op){
@@ -143,7 +144,7 @@ const gala170=(()=>{
   const s=p.gala170;if(s===undefined)return
   const int=(n,lo,hi)=>Number.isInteger(n)&&n>=lo&&n<=hi
   const r=x=>Array.isArray(x)&&x.length>=4&&Number.isInteger(x[0])&&typeof x[1]==='string'&&x[1].length<=60&&Number.isInteger(x[2])&&int(x[3],0,3)
-  const aw=list=>Array.isArray(list)&&list.length<=5&&list.every(a=>a&&Object.hasOwn(names,a.k)&&r(a.w)&&Array.isArray(a.n)&&a.n.length<=3&&a.n.every(r))
+  const aw=list=>Array.isArray(list)&&list.length<=6&&list.every(a=>a&&Object.hasOwn(names,a.k)&&r(a.w)&&Array.isArray(a.n)&&a.n.length<=3&&a.n.every(r))
   const xi=list=>Array.isArray(list)&&list.length<=11&&list.every(r)
   if(!s||typeof s!=='object'||!int(s.y,-1,1000)||typeof s.open!=='boolean'||!s.picks||typeof s.picks!=='object'||!Object.entries(s.picks).every(([k,v])=>Object.hasOwn(names,k)&&int(v,0,2))
    ||!aw(s.awards)||!xi(s.xi)||!xi(s.lxi)||!Array.isArray(s.past)||s.past.length>keepPast||!s.past.every(x=>x&&int(x.y,0,1000)&&aw(x.awards)&&xi(x.xi)&&xi(x.lxi)&&Array.isArray(x.me)&&x.me.every(k=>Object.hasOwn(names,k))))throw Error()
