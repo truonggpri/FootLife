@@ -42,6 +42,7 @@ const feed82=(()=>{
   if(T.memes[lang][type]&&Math.random()<.6)meme(type,lang,vv)
  }
  function meme(type,lang,v){
+  if(M().feed.some(p=>p.meme152&&p.day===g.day))return
   const acct=lang==='en'?3:2,good=T.tags[type][2]
   social(T.accounts[acct][0],opinion.fill(pick(T.memes[lang][type]),v),good?1:-1)
   const p=M().feed[0],viral=Math.random()<.25,mult=viral?4+Math.random()*6:1

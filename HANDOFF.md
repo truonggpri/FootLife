@@ -1,4 +1,16 @@
-# Bàn giao FootLife · V0.15.1
+# Bàn giao FootLife · V0.15.2
+
+**V0.15.2** thêm `js/04g-buzz.js` (`buzz152`), nạp sau `04f-press.js`. CSS ở cuối `css/interface80.css`.
+
+- Trạng thái: `g.buzz152 = {day, tags, th, dm, ap, n}`. `tags` là hashtag thế giới `{tag, lang, k, c, heat, day, count}`. `th` là `roundKey()` của thread gần nhất. `dm` là ngày nhắn gần nhất. `ap` là năm đã nhắn mời từ CLB hỏi mua. `n` đếm số bài thế giới.
+- `wire150.text()` gắn thêm `v` (p, t, o, s) vào ứng viên. `wire150.sync()` gọi `buzz152.world(picked)` rồi xóa `v` trước khi lưu tin, nên `g.wire` không đổi cấu trúc.
+- `world(items)` tạo hashtag cho mọi tin và đăng 1 bài cho tin nóng nhất (`world152: 'star' | 'club'`). Ngôn ngữ theo giải: `c === 9` là tiếng Việt, còn lại tiếng Anh.
+- `mediaMatch` gọi `buzz152.match(...)` sau `press151.report`: thread (`thread152`), meme (`meme152` là hat/big/nil) và `dmAfter`. `feed82.meme()` bỏ qua nếu hôm đó đã có `meme152`.
+- Tin nhắn dùng `npc(name, 'Sao', ...)` với `lang83` và `club152`; `ask152` đánh dấu chờ trả lời. `chatWith` hiện `buzz152.quick(p)` thay cho các nút bạn bè; `directory(0)` không liệt kê vai `Sao`.
+- `graphic(p)` vẽ `buzz152.memeArt(p)` khi có `meme152`. `social()` giữ `buzz152.feedCap` (40) bài.
+- `validate(p)` kiểm tra `g.buzz152`. Khóa lưu `FL152-*`, tệp xuất version 152. Bài `test_buzz152_world_accounts_threads_memes_dms`.
+
+## V0.15.1
 
 **V0.15.1** thêm `js/04f-press.js` (`press151`), nạp sau `04e-wire.js`. CSS ở cuối `css/interface80.css`.
 
@@ -318,6 +330,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `04c-social-text.js` | `feed82text`: tài khoản nổi bật, hashtag, meme, bình luận theo chủ đề bài, câu trả lời |
 | `04e-wire.js` | Bản tin nóng toàn cầu (V0.15.0) |
 | `04f-press.js` | Nhận định, chấm điểm đa tờ báo, chuyên mục, phân trang tin (V0.15.1) |
+| `04g-buzz.js` | Tài khoản thế giới, hashtag thế giới, thread trận, meme, tin nhắn từ cầu thủ khác (V0.15.2) |
 | `04d-social.js` | Module `feed82`: lượt xem, lan truyền, xu hướng, tài khoản nổi bật, trả lời bình luận |
 | `05-career-file.js` | `exportCareer`, `importCareer`, `restoreCareer` |
 | `06-life.js` | Tài chính, mua sắm, tài sản, chứng khoán, giải trí (`life()`) |
@@ -400,11 +413,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.15.1 |
+| Thành phần | V0.15.2 |
 |---|---|
-| Khóa trình duyệt | `FL151-0` đến `FL151-4`, ô đang chọn là `FL151-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL151, sau đó FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":151,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL152-0` đến `FL152-4`, ô đang chọn là `FL152-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL152, sau đó FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":152,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
