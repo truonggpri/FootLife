@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.19.2
+# FootLife · Football Life V0.19.3
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -34,6 +34,21 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `js/` | 47 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## HLV mới đổi bản sắc V0.19.3
+
+Các CLB giờ có thể thay HLV, và HLV mới mang theo lối chơi mới.
+
+- **Sau mùa giải:** mỗi CLB ở mọi giải xét thay HLV theo thứ hạng. Nhóm 3 đội đầu bảng: 4%. Giữa bảng: 10%. Nhóm 3 đội cuối bảng: 35%.
+- **Giữa mùa (CLB của bạn):** sau 1/3 và 2/3 mùa, nếu đội ở nhóm 3 đội cuối hoặc kém kỳ vọng từ 6 bậc trở lên, CLB có 55% khả năng sa thải HLV.
+- **HLV mới:** có tên mới, sơ đồ sở trường mới và bản sắc tấn công mới. 20% giữ lối chơi cũ, 80% chuyển sang lối khác.
+- **Ảnh hưởng tới bạn:**
+  - Niềm tin của HLV đổi theo công thức (mức hợp với lối chơi mới − mức hợp cũ) × 4 − 2.
+  - Phòng HLV hiện khung "HLV mới".
+  - Báo chí đưa tin về việc thay HLV, kèm bản tin tổng hợp các CLB cùng giải đổi HLV.
+- **Kỳ chuyển nhượng:** lời mời tính độ hợp theo lối chơi của HLV mùa sau.
+- **Kết quả không bị viết lại:** HLV mới chỉ có hiệu lực từ thời điểm bổ nhiệm, nên tải lại game không đổi kết quả các trận đã đá.
+- **Bản lưu:** khóa lưu mới `FL193-*`, vẫn đọc được bản lưu cũ.
 
 ## Độ hợp lối chơi trong chuyển nhượng V0.19.2
 

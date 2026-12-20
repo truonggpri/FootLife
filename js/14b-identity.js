@@ -21,7 +21,7 @@ const style190=(()=>{
  const keys=[[[1,0],[1,3],[0,0],[1,4]],[[0,4],[4,5],[1,2],[0,1]],[[4,1],[4,0],[1,4],[0,0]],[[4,2],[0,4],[2,3],[1,1]],[[0,2],[0,6],[1,5],[5,1]]]
  const WEIGHT=1.8
  const pick=n=>((n%5)+5)%5
- const club=id=>id==null||id<0||!W()?-1:pick(Math.floor((W().seed+id*37)/13)+id*3)
+ const club=(id,t)=>id==null||id<0||!W()?-1:coach193.style(id,t)??pick(Math.floor((W().seed+id*37)/13)+id*3)
  const nation=n=>n===0?2:pick(n*7+3)
  // Bản sắc đội nhà và đối thủ của trận sắp đá hoặc đang đá: [nhà, đối thủ], -1 khi không rõ.
  function pair(){
