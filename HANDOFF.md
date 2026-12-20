@@ -1,5 +1,7 @@
 # Bàn giao FootLife · V0.19.8
 
+> **Đề xuất tiếp theo** · [V0.19.9 · Tài chính CLB và ngân sách chuyển nhượng](docs/V0.19.9-club-finance-plan.md). Chưa triển khai, các thông số còn cần thử nghiệm.
+
 ## V0.19.8
 
 `js/12c-career-history.js` cung cấp `career198`, nạp sau `12b-gala.js`. Mở `historyView(tab)` từ Hồ sơ, Di sản hoặc sau khi giải nghệ. CSS ở cuối `css/interface80.css`.
