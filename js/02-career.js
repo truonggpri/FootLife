@@ -36,11 +36,11 @@ function strength(id){return worldStrength(pro(),id)}
 
 
 let active=0,batch=false,wall=0
-const storeKey=i=>'FL188-'+i, legacy=i=>i?key+'Europe'+i:key
+const storeKey=i=>'FL189-'+i, legacy=i=>i?key+'Europe'+i:key
 function read(k){try{return localStorage.getItem(k)}catch{return null}}
-function saved(i){try{return JSON.parse(read(storeKey(i))||read('FL187-'+i)||read('FL186-'+i)||read('FL185-'+i)||read('FL184-'+i)||read('FL183-'+i)||read('FL182-'+i)||read('FL181-'+i)||read('FL180-'+i)||read('FL171-'+i)||read('FL170-'+i)||read('FL162-'+i)||read('FL160-'+i)||read('FL152-'+i)||read('FL151-'+i)||read('FL150-'+i)||read('FL141-'+i)||read('FL133-'+i)||read('FL132-'+i)||read('FL131-'+i)||read('FL130-'+i)||read('FL113-'+i)||read('FL112-'+i)||read('FL111-'+i)||read('FL110-'+i)||read('FL102-'+i)||read('FL101-'+i)||read('FL100-'+i)||read('FL92-'+i)||read('FL91-'+i)||read('FL90-'+i)||read('FL84-'+i)||read('FL83-'+i)||read('FL82-'+i)||read('FL81-'+i)||read('FL80-'+i)||read('FL79-'+i)||read('FL78-'+i)||read('FL77-'+i)||read('FL76-'+i)||read('FL75-'+i)||read('FL74-'+i)||read('FL73-'+i)||read('FL72-'+i)||read('FL71-'+i)||read('FL70-'+i)||read('FL60-'+i)||read('FL50-'+i)||read('FL40-'+i)||read('FL30-'+i)||read(legacy(i)))}catch{return null}}
+function saved(i){try{return JSON.parse(read(storeKey(i))||read('FL188-'+i)||read('FL187-'+i)||read('FL186-'+i)||read('FL185-'+i)||read('FL184-'+i)||read('FL183-'+i)||read('FL182-'+i)||read('FL181-'+i)||read('FL180-'+i)||read('FL171-'+i)||read('FL170-'+i)||read('FL162-'+i)||read('FL160-'+i)||read('FL152-'+i)||read('FL151-'+i)||read('FL150-'+i)||read('FL141-'+i)||read('FL133-'+i)||read('FL132-'+i)||read('FL131-'+i)||read('FL130-'+i)||read('FL113-'+i)||read('FL112-'+i)||read('FL111-'+i)||read('FL110-'+i)||read('FL102-'+i)||read('FL101-'+i)||read('FL100-'+i)||read('FL92-'+i)||read('FL91-'+i)||read('FL90-'+i)||read('FL84-'+i)||read('FL83-'+i)||read('FL82-'+i)||read('FL81-'+i)||read('FL80-'+i)||read('FL79-'+i)||read('FL78-'+i)||read('FL77-'+i)||read('FL76-'+i)||read('FL75-'+i)||read('FL74-'+i)||read('FL73-'+i)||read('FL72-'+i)||read('FL71-'+i)||read('FL70-'+i)||read('FL60-'+i)||read('FL50-'+i)||read('FL40-'+i)||read('FL30-'+i)||read(legacy(i)))}catch{return null}}
 function save(){
- try{localStorage.setItem(storeKey(active),JSON.stringify(g));localStorage.setItem('FL188-current',active);return true}catch{return false}
+ try{localStorage.setItem(storeKey(active),JSON.stringify(g));localStorage.setItem('FL189-current',active);return true}catch{return false}
 }
 function load(i){phonePg=0;active=i;g=saved(i);pop.close();configure();g?render():create()}
 function slots(){

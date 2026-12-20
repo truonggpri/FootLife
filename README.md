@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.18.8
+# FootLife · Football Life V0.18.9
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -34,6 +34,25 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `js/` | 47 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Tỉ lệ ghi bàn theo độ ngon của cơ hội V0.18.9
+
+- Trước đây mọi cơ hội có tỉ lệ khá giống nhau: đệm bóng cận thành của ngôi sao OVR 91 chỉ vào khoảng 1/3, trong khi sút xa lại vào tới 23%. Giờ mỗi tình huống dứt điểm có xG riêng, tỉ lệ = xG × hệ số kỹ năng:
+
+| Cơ hội | OVR 61 | OVR 76 | OVR 91 |
+|---|---|---|---|
+| Đệm lòng cận thành | 40% | 56% | 76% |
+| Đá bồi | 39% | 54% | 72% |
+| Đối mặt thủ môn | 28% | 40% | 53% |
+| Đánh đầu cột xa | 15% | 18% | 21% |
+| Sút xa 25 m | 10% | 12% | 14% |
+| Phạt đền | 74% | 82% | 89% |
+
+- **Sút xa và đá phạt giữ quanh 11%**. Cơ hội xG thấp ít nhạy với kỹ năng, chỉ số con, bối cảnh trận và đặc điểm, nên không thành cú sút "chắc vào".
+- Chỉ số con của V0.18.8 nhân tỉ lệ dứt điểm thay vì cộng thẳng. Pha khác vẫn cộng như cũ. Phạt đền tối đa 90%.
+- Để số bàn cả mùa hợp lý, tiền đạo có ít tình huống dứt điểm hơn trong mỗi trận (khoảng 1/5 số pha, thêm pha kiến thiết). Pha nối tiếp 70% là chuyền hoặc rê bóng. Tiền vệ tối đa 2 tình huống tự dứt điểm mỗi trận, hậu vệ tối đa 1.
+- Mô phỏng nhiều mùa ở một CLB Premier League, tiền đạo đá chính: OVR 61 khoảng 15 bàn, OVR 76 khoảng 40 bàn, OVR 91 khoảng 65 bàn mỗi mùa (trước đây 18 / 40 / 117). Tiền vệ khoảng 5 / 8 / 14 bàn. Hậu vệ khoảng 1–3 bàn, nhiều hơn nếu đá phạt đền.
+- Không thêm dữ liệu lưu. Bản lưu FL189 / version 189, đọc được bản FL188.
 
 ## Chỉ số con quyết định từng tình huống V0.18.8
 

@@ -1,4 +1,14 @@
-# Bàn giao FootLife · V0.18.8
+# Bàn giao FootLife · V0.18.9
+
+**V0.18.9** đổi công thức dứt điểm trong `js/16-match-engine.js`. Không có tệp mới, không có dữ liệu lưu mới.
+
+- Cột chất lượng (cột cuối) của mọi thẻ `finish` không phải phạt đền giờ là xG (%) của tiền đạo tầm trung, không nhân hệ số vị trí. Pha nối tiếp nhân 1,15. Đá phạt `setp187` có xG 10.
+- `options()`: `n = xG × (1 + (m − 1) × min(1, xG/40)) × FIN[3][pos]`, trong đó `m = cap(1 + (kỹ năng − 82) × 0,026, 0,5, 1,35)` và `FIN[3] = [1, .8, .6, .7]`. Lựa chọn khó là `n + max(1, 12% n)`. Chỉ số con (`facet188`) nhân `1 + bonus/50`. Bối cảnh trận và đặc điểm được giảm theo `min(1, r0/35)`, với `r0` là tỉ lệ trước bối cảnh. Chân không thuận nhân `0,68 + 0,07 × sao`. Phạt đền tối đa 90%.
+- `start()`: giới hạn thẻ `finish` (trừ mã 7) trong bộ bài: tiền đạo `round(len × FINSHARE + 0,5)` với `FINSHARE = 0,2`, tiền vệ 2, hậu vệ 1. Thẻ thừa thay bằng thẻ khác chưa có trong bộ bài. `card9`: pha nối tiếp của tiền đạo, tiền vệ có 70% là `pass`/`dribble`, của hậu vệ luôn là `pass`/`dribble`.
+- Đồng đội dứt điểm sau pha chuyền hoặc rê của tiền đạo: xG = chất lượng × `TEAMXG` (0,45, trước là 0,8), để số kiến tạo không vọt lên khi tiền đạo có nhiều pha kiến thiết hơn.
+- Khóa lưu `FL189-*`, tệp xuất version 189. Bài `test_goals189_conversion_by_chance`.
+
+## V0.18.8
 
 **V0.18.8** thêm `js/16d-facets.js` (`facet188`), nạp sau `16c-development.js`. Không có CSS mới, không có dữ liệu lưu mới.
 
@@ -577,11 +587,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.18.8 |
+| Thành phần | V0.18.9 |
 |---|---|
-| Khóa trình duyệt | `FL188-0` đến `FL188-4`, ô đang chọn là `FL188-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL188, sau đó FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":188,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL189-0` đến `FL189-4`, ô đang chọn là `FL189-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL189, sau đó FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":189,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
