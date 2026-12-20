@@ -150,6 +150,7 @@ function mediaMatch(a,rating,line){
  press151.report(a,rating,n)
  buzz152.match(a,rating,n,club,rival,line)
  profile180.record(n)
+ brand182.match(a,finished()&&rank()===1)
  celeb181.media(a,{line,club,comp:title(),lang:pro()>=1&&pro()<=8?'en':'vi'})
  goal171.after(a,{line,club,comp:title(),big:!!a.track?.derby||finished(),lang:pro()>=1&&pro()<=8?'en':'vi',league:true,n})
  rival160.match(a,rating,n)
@@ -361,7 +362,7 @@ function finishAd(){
 }
 function ads(){
  let m=M(),a=m.ad
- return fx84.card()+`<div class=brand><small>Thu nhập quảng cáo sau phí</small><h1>${pounds(m.paid)}</h1>${m.adCount} chiến dịch đã hoàn thành</div>`+
+ return choice('💼 Nhãn hàng đại sứ',(brand182.state().offers.length?brand182.state().offers.length+' lời mời đang chờ • ':'')+brand182.state().deals.length+'/4 hợp đồng dài hạn','brand182.open()')+fx84.card()+`<div class=brand><small>Thu nhập quảng cáo sau phí</small><h1>${pounds(m.paid)}</h1>${m.adCount} chiến dịch đã hoàn thành</div>`+
  (a?`<div class=box><b>${networks[a.brand][0]} • ${pounds(a.fee)}</b><p>${a.done}/${networks[a.brand][4]} bài • Đăng đủ trước khi đá vòng ${a.end}.</p>${choice('Đăng bài tài trợ',postLimit()||'Có gắn nhãn quảng cáo','compose(true)',!!postLimit())}</div>`:
  networks.map(([name,t,f,r,n],b)=>choice(name+' • '+pounds(adFee(b)),t+' • '+n+' bài • '+(eligibility(b)||'Xem đề nghị →'),'signAd('+b+')',!!eligibility(b))).join(''))+choice('Sao kê tài chính','Phí đại diện hiện tại '+agents[g.agent][1]+'%','finance()')
 }

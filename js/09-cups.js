@@ -260,6 +260,7 @@ function cupMedia({a,c,r,won,lost,title,rating,outcome,line,label,international=
   article('Lời hứa trước trận',kept?'Số '+g.no+' đã giữ lời':'Lời hẹn còn dang dở',detail)
   m.promise=null
  }
+ brand182.match(a,!!title)
  celeb181.media(a,{line,club:team,comp:competition,lang:!international&&pro()>=1&&pro()<=8?'en':'vi'})
  goal171.after(a,{line,club:team,comp:competition,big:!!title||!international&&c===0,lang:!international&&pro()>=1&&pro()<=8?'en':'vi',league:false})
  m.last={line,swing:m.fans-start};afterQuestion(line,rating)
