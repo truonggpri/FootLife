@@ -136,8 +136,9 @@ const matchEngine=(()=>{
   const derby=!!a.plan&&town(cupCountry(a.plan.other),a.plan.other%100)===here()
   const pool=[0,1,2,3,4,5,6]
   if(g.pos===1||g.pos===2||roll(12))pool.push(7)
-  const deck=a.times.map(()=>pool.splice(Math.floor(Math.random()*pool.length),1)[0])
-  a.track={auto,derby,deck,minute:0,teams:[side(),side()],plays:[],change:0,taunt:roll(derby?75:22)?1:-1}
+  // V0.16.2: trận có thể tới 10 pha, hết thẻ thì xáo lại bộ thẻ.
+  const full=[...pool],deck=a.times.map(()=>{if(!pool.length)pool.push(...full);return pool.splice(Math.floor(Math.random()*pool.length),1)[0]})
+  a.track={auto,derby,deck,base:[...a.times],minute:0,teams:[side(),side()],plays:[],change:0,taunt:roll(derby?75:22)?1:-1}
   const s=a.track,seed=Math.floor(Math.random()*2147483646)+1
   // V0.9.0: các trường mới của trận.
   Object.assign(s,{v:9,seed,mo:0,mh:[],goals:[],ob:0,obn:0,yc:0,ex:0,used:0,cx:[],
@@ -317,7 +318,8 @@ const matchEngine=(()=>{
   const skill=cap(base-tired-(annoyed?5:0),32,96)
   const rates=[skill,cap(skill+risk-base-3,18,90),Math.min(97,skill+7)]
   if(kind==='finish'||kind==='save'){
-   const n=(kind==='save'?100-quality:quality)+Math.round((skill-76)*(kind==='finish'&&g.pos===0?.6:.45))
+   // V0.16.2: số pha giờ theo đẳng cấp, nên tỉ lệ dứt điểm cơ bản thấp hơn và kỹ năng quyết định nhiều hơn (trừ phạt đền).
+   const n=kind==='finish'&&!pk?Math.round(quality*FIN[0])+Math.round((skill-FIN[1])*(g.pos===0?FIN[2]:FIN[2]*.7)):(kind==='save'?100-quality:quality)+Math.round((skill-76)*(kind==='finish'&&g.pos===0?.6:.45))
    rates[0]=cap(n,5,94);rates[1]=cap(n+(pk?-6:6),5,95)
   }
   // V0.13.2: tiền đạo có thể nhường cơ hội dứt điểm cho đồng đội đứng tốt hơn.
@@ -720,7 +722,7 @@ const matchEngine=(()=>{
   const list=(x,n)=>Array.isArray(x)&&x.length<=n
   const score=x=>Number.isFinite(x)&&x>=0&&x<=10
   function check(s){
-   if(!list(s.teams,2)||s.teams.length!==2||!list(s.plays,9)||typeof s.derby!=='boolean')throw Error()
+   if(!list(s.teams,2)||s.teams.length!==2||!list(s.plays,13)||typeof s.derby!=='boolean')throw Error()
    for(const t of s.teams)if(!num(t.pos,120)||!num(t.shots,150)||!num(t.target,t.shots)||!num(t.xg,t.shots*100)||!num(t.corners,t.shots))throw Error()
    for(const z of s.plays)if(!num(z.x,100)||!num(z.y,100)||!num(z.minute,90)||!Object.hasOwn(kinds,z.type)||!str(z.label)||!str(z.msg)||typeof z.ok!=='boolean'||z.k!==undefined&&![0,1,2,3].includes(z.k)||!Number.isFinite(z.delta)||Math.abs(z.delta)>2)throw Error()
   }
@@ -757,9 +759,11 @@ const matchEngine=(()=>{
  if(a&&!ast(a.ast)||!(p.league?.rounds??[]).every(r=>ast(r?.ast))||!(p.cups?.log??[]).every(x=>ast(x?.ast)))throw Error()
  if(s){
    check(s)
-   const times=schedule(a.start)
+   // V0.16.2: lịch gốc lưu trong track.base; trận cũ dùng lịch cố định.
+   if(s.base!==undefined&&!validBase(s.base,a.start))throw Error()
+   const times=s.base??schedule(a.start)
    if(!list(a.events,150)||!a.events.every(str)||![a.us,a.them].every((n,j)=>num(n,s.teams[j].target))||
-      !num(s.minute,a.extra?120:90)||!list(s.deck,6)||s.deck.length!==times.length||!s.deck.every(n=>num(n,7))||s.plays.length!==a.i||![-1,0,1].includes(s.change)||![-1,1].includes(s.taunt)||typeof s.auto!=='boolean')throw Error()
+      !num(s.minute,a.extra?120:90)||!list(s.deck,10)||s.deck.length!==times.length||!s.deck.every(n=>num(n,7))||s.plays.length!==a.i||![-1,0,1].includes(s.change)||![-1,1].includes(s.taunt)||typeof s.auto!=='boolean')throw Error()
    // Trận V0.9.0 có thể chèn thêm pha nối tiếp vào lịch, các trận cũ phải đúng lịch gốc.
    if(s.v===9){
     check9(s,true);check91(s);check92(s,false)
@@ -779,11 +783,45 @@ const matchEngine=(()=>{
   }
  }
  const schedule=start=>start?[9,26,43,61,76,89]:[63,77,89]
+ // V0.16.2 • Số pha theo OVR của bạn so với đối thủ, phong độ và tương quan hai đội.
+ // Tiền đạo, tiền vệ: out trình đối thủ, đội mạnh hơn, phong độ cao thì có nhiều bóng hơn.
+ // Hậu vệ, thủ môn: đối thủ càng mạnh càng nhiều việc. Đá chính 3–10 pha, dự bị 2–5 pha (chưa tính pha nối tiếp).
+ // Ưu ái cầu thủ của bạn một chút: thêm pha gốc (BASE) và tỉ lệ dứt điểm nhỉnh hơn.
+ const FIN=[.46,74,.65],BASE=[6.5,3.5]
+ const finite=x=>Number.isFinite(x)?x:0
+ function chanceEdge(){
+  const opp=finite(rivalStrength()),gap=finite(matchAdvantage()),me=opp?ovr()-opp:0,form=finite(formLevel())-6.5
+  const d=g.pos<2?me/7+gap/10+form*.8:g.pos===2?-gap/9+me/14+form*.6:-gap/7+form*.5
+  return {d,me,gap}
+ }
+ function chanceRange(start){
+  const {d}=chanceEdge(),lo=start?3:2,hi=start?10:5,mid=start?BASE[0]+d:BASE[1]+d*.4
+  return [cap(Math.round(mid-.5),lo,hi),cap(Math.round(mid+.5),lo,hi)]
+ }
+ function chanceTimes(start){
+  const {d}=chanceEdge(),lo=start?3:2,hi=start?10:5
+  const n=cap(Math.round((start?BASE[0]+d:BASE[1]+d*.4)+Math.random()-.5),lo,hi)
+  // Chia khoảng thời gian thành n đoạn bằng nhau, mỗi đoạn một pha ở phút ngẫu nhiên.
+  const from=start?2:60,to=89,span=(to-from+1)/n,out=[]
+  for(let i=0;i<n;i++){const a=from+Math.floor(i*span),b=Math.max(a,from+Math.floor((i+1)*span)-1);out.push(a+Math.floor(Math.random()*(b-a+1)))}
+  return out
+ }
+ // Dòng giới thiệu trước trận: dự kiến số pha và lý do chính.
+ function chanceNote(start){
+  const [lo,hi]=chanceRange(start),{me,gap}=chanceEdge(),form=finite(formLevel())-6.5,why=[]
+  if(g.pos<2){if(me>=8)why.push('bạn vượt trội đối thủ');else if(me<=-8)why.push('đối thủ mạnh hơn bạn')}
+  if(g.pos<2){if(gap>=8)why.push('đội nhà áp đảo');else if(gap<=-8)why.push('đội nhà dưới cơ')}
+  else{if(gap<=-6)why.push('đối thủ sẽ tấn công nhiều');else if(gap>=8)why.push('đội nhà kiểm soát thế trận')}
+  if(form>=1)why.push('phong độ cao');else if(form<=-1)why.push('phong độ thấp')
+  const n=lo===hi?lo:lo+'–'+hi
+  return (start?'Bạn đá chính':'Bạn vào sân từ phút 60')+' • dự kiến '+n+' pha xử lý'+(why.length?' • '+why.join(', ').replace(/^./,c=>c.toUpperCase()):'')+'.'
+ }
+ const validBase=(b,start)=>Array.isArray(b)&&b.length>=(start?3:2)&&b.length<=(start?10:5)&&b.every((n,j)=>Number.isInteger(n)&&n>=1&&n<=89&&(j===0||n>b[j-1]))
  function goal(a,team){
   if(a.track){shot(a,team,25,true);if(v9(a))a.track.goals.push([a.track.minute,team,scorer(a,team)[0],''])}
   else a[team?'them':'us']++
  }
- return {start,schedule,advance,goal,controls,choose,quick,finish,link,report,validate,autoChoice,options,buttons,metrics,grade,pulse,stamina,
+ return {start,schedule,chanceTimes,chanceRange,chanceEdge,chanceNote,advance,goal,controls,choose,quick,finish,link,report,validate,autoChoice,options,buttons,metrics,grade,pulse,stamina,
   order,leave,canLeave,talk,talkDue,talkButtons,orders,voice,setRole,askLeave,leaveNow,speak,moment}
 })()
 

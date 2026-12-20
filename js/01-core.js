@@ -198,7 +198,7 @@ function fixture(){
  if(finished())return summary()
  if(pro()&&absence())return unavailableFixture()
  let a=L().live
- if(!a)return modal((nextNT()?ntStage(nextNT()):nextCup()?'Đấu cúp':'Vòng '+(round()+1))+' • 15:00'+(pro()?' • '+venue(round()):''),(nextCup()?cupIntro(nextCup()):board('VS'))+offPitch.link()+(pro()&&!nextNT()?coachLink():'')+'<p>'+ (first()?'Bạn đá chính • 6 pha xử lý.':'Bạn vào sân phút 60 • 3 pha xử lý.')+'</p><p>Chọn cách xử lý theo tỷ số. Phần trăm là cơ hội thực hiện thành công. Đồng đội vẫn phải dứt điểm sau đường chuyền của bạn.</p>'+choice('Trực tiếp 2D','Xem cả trận · Bình luận và tự chọn pha bóng','kick(false,false,true)')+choice('Thi đấu','Đến ngay các pha của bạn','kick(false)')+choice('Mô phỏng nhanh','Tự động xử lý theo diễn biến trận đấu','kick(true)')+(beforeOpen()?choice('Phỏng vấn trước trận','Phát biểu trước giờ bóng lăn','interview('+(questions().length-1)+')'):''))
+ if(!a)return modal((nextNT()?ntStage(nextNT()):nextCup()?'Đấu cúp':'Vòng '+(round()+1))+' • 15:00'+(pro()?' • '+venue(round()):''),(nextCup()?cupIntro(nextCup()):board('VS'))+offPitch.link()+(pro()&&!nextNT()?coachLink():'')+'<p>'+ matchEngine.chanceNote(first())+'</p><p>Chọn cách xử lý theo tỷ số. Phần trăm là cơ hội thực hiện thành công. Đồng đội vẫn phải dứt điểm sau đường chuyền của bạn.</p>'+choice('Trực tiếp 2D','Xem cả trận · Bình luận và tự chọn pha bóng','kick(false,false,true)')+choice('Thi đấu','Đến ngay các pha của bạn','kick(false)')+choice('Mô phỏng nhanh','Tự động xử lý theo diễn biến trận đấu','kick(true)')+(beforeOpen()?choice('Phỏng vấn trước trận','Phát biểu trước giờ bóng lăn','interview('+(questions().length-1)+')'):''))
  if(a.live79&&!a.duel)return broadcast.open(a)
  if(a.i===a.times.length)return closeGame()
  if(a.track)return matchEngine.controls(a)
@@ -221,7 +221,7 @@ function kick(auto,early=false,watch=false){
  let start=early?false:first()
  g.h=start?15:16
  const plan=instruction()
- const a=L().live={...(plan?{plan}:{}),early,start,times:matchEngine.schedule(start),us:0,them:0,i:0,hits:0,trust:0,events:[]}
+ const a=L().live={...(plan?{plan}:{}),early,start,times:matchEngine.chanceTimes(start),us:0,them:0,i:0,hits:0,trust:0,events:[]}
  matchEngine.start(a,auto)
  if(watch)a.live79={speed:1,auto:false}
  if(auto){matchEngine.quick(a);return closeGame()}
