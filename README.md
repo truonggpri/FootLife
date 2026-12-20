@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.13.3
+# FootLife · Football Life V0.14.0
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -34,6 +34,23 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `js/` | 34 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Lương ngôi sao V0.14.0
+
+Lương trong đề nghị hợp đồng nhân thêm hệ số theo hạng thế giới lúc nhận lời mời:
+
+| Giải | Siêu sao (top 10) | Đẳng cấp thế giới (top 50) | Ngôi sao giải đấu |
+|---|---|---|---|
+| Anh, Tây Ban Nha, Ý, Đức, Pháp | ×2,4 | ×1,5 | ×1,12 |
+| Bồ Đào Nha, Hà Lan | ×1,6 | ×1,3 | ×1,1 |
+| Saudi Pro League | ×6,5 | ×3,2 | ×1,6 |
+| V.League | ×3 | ×2 | ×1,3 |
+
+- **Huyền thoại** (từng giành Quả bóng vàng hoặc 2 lần vào top 3) luôn được Saudi trả mức siêu sao, kể cả khi đã ra khỏi top 50.
+- Ví dụ một siêu sao 99 OVR: Premier League khoảng £900k/tuần (£46 triệu/năm). Saudi khoảng £3 triệu/tuần (£155 triệu/năm), thương lượng thêm có thể vượt £200 triệu/năm.
+- Đề nghị hợp đồng hiện thêm lương mỗi năm.
+- Cầu thủ AI từ 88 OVR cũng có phụ phí, mỗi điểm OVR trên 87 thêm 25%.
+- Bản lưu không đổi (FL133).
 
 ## Hệ quả của đội tuyển V0.13.3
 

@@ -143,8 +143,19 @@ function portrait(){
 
 const agents=[['Tự đại diện',0,0],['Mai Linh',4,10],['Alex Costa',8,22]],roles=['Ngôi sao','Đá chính','Xoay tua'],pounds=n=>'£'+Math.round(n).toLocaleString('en-GB')
 const value=()=>Math.round(1000000*Math.pow(1.127,ovr()-56)*Math.max(.12,1-Math.max(0,g.age-26)*.064)*(formLevel()/7)*nt133.worth())
+// V0.14.0 • Phụ phí ngôi sao theo hạng thế giới (star111): siêu sao top 10, đẳng cấp thế giới top 50, ngôi sao giải đấu.
+// Saudi Pro League trả cao nhất cho tên tuổi lớn, kể cả huyền thoại đã qua đỉnh cao (từng giành Quả bóng vàng hoặc 2 lần vào top 3).
+const starPayTable=[null,[2.4,1.5,1.12],[2.4,1.5,1.12],[2.4,1.5,1.12],[2.4,1.5,1.12],[2.4,1.5,1.12],[1.6,1.3,1.1],[1.6,1.3,1.1],[6.5,3.2,1.6],[3,2,1.3]]
+const legend140=()=>!!g.honours&&(winCount74('ball')>=1||g.honours.filter(s=>s.ball.slice(0,3).some(p=>p.id===0)).length>=2)
+function starPay(country){
+ const me=pro()&&!g.retired?star111.me():null
+ let tier=me?me.tier:3
+ if(country===8&&legend140())tier=0
+ return starPayTable[country]?.[tier]??1
+}
+const yearly=w=>{const n=w*52;return n>=1e6?'£'+(n/1e6).toFixed(1).replace('.',',')+' triệu/năm':pounds(n)+'/năm'}
 function contract(country,id,years,role){
- let wage=Math.max(1,Math.round(Math.max(2,(ovr()-45)**2/15)*(clubBase(country,id)/85)*payScale[country]*(1.12-role*.1)*formLevel()/7*fx84.wage()*10))*100
+ let wage=Math.max(1,Math.round(Math.max(2,(ovr()-45)**2/15)*(clubBase(country,id)/85)*payScale[country]*(1.12-role*.1)*formLevel()/7*fx84.wage()*starPay(country)*10))*100
  return {country,id,years,role,wage,bonus:Math.round(wage*.12),cup:wage*3}
 }
 function bank(amount,label){return salary(amount,label)}
@@ -161,7 +172,7 @@ function oldFinance(){
 function convertMoney(){if(g.wallet>=100)exchange(1)}
 function agentMenu(){modal('Người đại diện','<p>Hoa hồng trừ trực tiếp khi nhận lương và thưởng. Đại diện giỏi hơn giúp đàm phán và tìm CLB mạnh hơn.</p>'+agents.map(([name,fee,p],i)=>choice(name+(g.agent===i?' ✓':''),fee+'% hoa hồng • +'+p+' điểm % khi đàm phán','agentSet('+i+')')).join(''))}
 function agentSet(i){g.agent=i;note('Đại diện • '+agents[i][0]);render();market()}
-const clubName=d=>teams[d.country][d.id],detail=d=>roles[d.role]+' • '+pounds(d.wage)+'/tuần • '+d.years+' mùa'
+const clubName=d=>teams[d.country][d.id],detail=d=>roles[d.role]+' • '+pounds(d.wage)+'/tuần ('+yearly(d.wage)+') • '+d.years+' mùa'
 function market(){
  if(g.retired)return historyView()
  let d=g.deal,l=L(),end=l&&finished(),exit=end&&g.age>=39

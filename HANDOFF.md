@@ -1,4 +1,14 @@
-# Bàn giao FootLife · V0.13.3
+# Bàn giao FootLife · V0.14.0
+
+**V0.14.0** thêm phụ phí ngôi sao vào `contract()` (`js/02-career.js`).
+
+- `starPay(country)` đọc `star111.me().tier` (0 là top 10, 1 là top 50, 2 là ngôi sao giải đấu) và tra `starPayTable[country][tier]`. Không phải chuyên nghiệp hoặc đã giải nghệ thì hệ số là 1.
+- `legend140()`: `winCount74('ball') >= 1` hoặc 2 mùa vào top 3 Quả bóng vàng. Với Saudi (country 8), huyền thoại luôn tính tier 0.
+- `yearly(w)` hiển thị lương mỗi năm trong `detail(d)`.
+- `aiSalary` nhân thêm `1 + (o - 87) * 0.25` khi o từ 88.
+- Bản lưu không đổi: vẫn `FL133-*`, version 133. Bài `test_wage140_star_premium_and_saudi_legend`.
+
+## V0.13.3
 
 **V0.13.3** thêm `js/10b-nt-impact.js` (`nt133`), nạp sau `10a-nt-squad.js`.
 
