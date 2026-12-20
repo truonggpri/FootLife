@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.18.0
+# FootLife · Football Life V0.18.1
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,24 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 43 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 44 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Ăn mừng bàn thắng V0.18.1
+
+- Khi bạn ghi bàn trong trận, màn hình sau pha bóng hỏi **bạn ăn mừng thế nào**:
+  - 📣 Chạy về khán đài CĐV nhà: CĐV nhà phấn khích.
+  - 🛷 Trượt gối: khán giả trung lập thích thú.
+  - ☝️ Chỉ tay lên trời tri ân gia đình: khán giả Việt Nam xúc động, thêm uy tín.
+  - 🤝 Ôm đồng đội: HLV và phòng thay đồ hài lòng.
+  - 🤸 Nhào lộn: dễ thành clip lan truyền.
+  - 🤫 Suỵt khán đài đối phương: nhiều người theo dõi nhưng tranh cãi tăng, CĐV đối thủ nổi giận, có thể lên báo. Ở derby hoặc trước đội của kình địch, mọi tác động gấp đôi.
+  - 🙏 Không ăn mừng: trước CLB cũ thì được CĐV đội cũ quý trọng và lên báo; trận thường thì CĐV nhà hơi hụt hẫng.
+- **Ăn mừng thương hiệu**: tự chọn một kiểu (trừ đá xoáy và không ăn mừng) từ 5 lần, nhiều nhất trong các kiểu. Kiểu đó có thêm 50% người theo dõi, hashtag riêng, fan nhí bắt chước và huy hiệu trên trang cá nhân.
+- Sau trận, tài khoản ảnh đăng màn ăn mừng đáng chú ý nhất (đá xoáy, không ăn mừng trước đội cũ, thương hiệu và nhào lộn luôn được đăng; kiểu thường khoảng 1/3 số trận).
+- Mô phỏng nhanh và chế độ Trực tiếp 2D dùng kiểu mặc định, không bao giờ tự đá xoáy, và tự không ăn mừng trước CLB cũ nếu bật. Chỉnh ở **Trang cá nhân → Ăn mừng**, kèm số lần dùng mỗi kiểu.
+- Bản lưu FL181 / version 181.
 
 ## Trang cá nhân và báo chí kéo người theo dõi V0.18.0
 

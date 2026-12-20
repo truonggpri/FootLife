@@ -85,6 +85,7 @@ const profile180=(()=>{
   add('🗳️','Bàn thắng đẹp nhất vòng',g.goal171?.all??0)
   add('🎬','Clip highlight',g.goal171?.n??0)
   add('📈','Cột mốc người theo dõi',state().ms)
+  if(g.celeb181?.sig>=0)add(celeb181.list[g.celeb181.sig][2],'Ăn mừng thương hiệu: '+celeb181.list[g.celeb181.sig][0],1)
   if(verified())out.unshift(['✔️','Tài khoản xác minh',1])
   return out
  }
@@ -112,7 +113,7 @@ const profile180=(()=>{
    '<p class=bio180>'+esc(bio())+' <button class=edit180 onclick="profile180.edit()">✏️ Sửa</button></p>'+
    '<div class=count180><div><b>'+digits(m.fans)+'</b><small>Người theo dõi</small></div><div><b>'+digits(following())+'</b><small>Đang theo dõi</small></div><div><b>'+digits(likes())+'</b><small>Lượt thích</small></div><div><b>'+m.posts+'</b><small>Bài viết</small></div></div></div>'
  }
- const tabs=['Bài viết','Khoảnh khắc','Được gắn thẻ','Thống kê','Huy hiệu']
+ const tabs=['Bài viết','Khoảnh khắc','Được gắn thẻ','Thống kê','Huy hiệu','Ăn mừng']
  function open(tab=0){
   if(!M())return
   const s=state()
@@ -139,6 +140,7 @@ const profile180=(()=>{
    const b=badges(),next=marks[s.ms]
    body=(b.map(([i,n,c])=>'<div class="badge180"><span>'+i+'</span><b>'+esc(n)+'</b><i>'+(c>1?'×'+c:'')+'</i></div>').join('')||'<p>Chưa có huy hiệu nào.</p>')+(next?'<p class=mint>Cột mốc tiếp theo: '+short(next)+' người theo dõi (còn '+digits(Math.max(0,next-M().fans))+').</p>':'')
   }
+  if(tab===5)return celeb181.view()
   modal('Trang cá nhân',head()+'<div class=nav180 role=tablist>'+tabs.map((t,i)=>'<button class="'+(tab===i?'current':'')+'" onclick="profile180.open('+i+')">'+t+'</button>').join('')+'</div>'+body+back(0))
  }
  function edit(){

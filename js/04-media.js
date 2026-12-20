@@ -150,6 +150,7 @@ function mediaMatch(a,rating,line){
  press151.report(a,rating,n)
  buzz152.match(a,rating,n,club,rival,line)
  profile180.record(n)
+ celeb181.media(a,{line,club,comp:title(),lang:pro()>=1&&pro()<=8?'en':'vi'})
  goal171.after(a,{line,club,comp:title(),big:!!a.track?.derby||finished(),lang:pro()>=1&&pro()<=8?'en':'vi',league:true,n})
  rival160.match(a,rating,n)
  social('Khán đài '+club,line+'. '+detail,rating>=8?1:loss?-1:0,'result',false,rating>=8?'Màn trình diễn đáng nhớ! Bình chọn cho số '+g.no+'.':loss?'Trận tới phải chắt chiu cơ hội hơn.':'Vẫn còn nhiều điều để chờ đợi ở đội bóng này.')

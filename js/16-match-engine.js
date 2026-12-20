@@ -529,6 +529,7 @@ const matchEngine=(()=>{
   while(a.i<a.times.length){
    advance(a,a.times[a.i])
    play(a,autoChoice(a))
+   celeb181.after(a,true)
   }
   advance(a,90)
  }
@@ -575,14 +576,14 @@ const matchEngine=(()=>{
  function choose(a,k,auto){
   if(a.i>=a.times.length||![0,1,2,3].includes(k))return
   advance(a,a.times[a.i])
-  if(auto)return play(a,k)
+  if(auto){const r=play(a,k);celeb181.after(a,true);return r}
   const before=grade(a)
   const scene=broadcast.capture(a,()=>play(a,k))
-  const p=a.track.plays.at(-1)
+  const p=a.track.plays.at(-1),cheer=celeb181.after(a,false)
   render()
   modal(clock(p.minute)+' • '+p.label,board(a.us+' – '+a.them)+broadcast.field()+
    `<div class=hero78><small>ĐIỂM CÁ NHÂN</small><h2>${before.toFixed(1)} → ${grade(a).toFixed(1)}</h2>${esc(p.msg)}</div>
-   <button class=cta onclick="fixture()">${a.i===a.times.length?'Kết thúc trận':'Pha tiếp theo'} →</button>`)
+   ${cheer?celeb181.prompt(a):`<button class=cta onclick="fixture()">${a.i===a.times.length?'Kết thúc trận':'Pha tiếp theo'} →</button>`}`)
   broadcast.clip(a,{...scene,action:p,side:scene.shot?scene.side:+!p.ok})
  }
  // Other candidates are estimated by role, not season totals.
