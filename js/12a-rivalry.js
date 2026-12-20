@@ -19,10 +19,8 @@ const rival160=(()=>{
  const pl=(n,w)=>n+' '+w+(n===1?'':'s')
  const tag=s=>'#'+letters(String(g.name).trim().split(/\s+/).slice(-1)[0])+'Vs'+letters(surname(s.name))
  // Tìm kình địch trong dữ liệu thế giới mùa hiện tại.
- function find(id){
-  for(const c of compIds){const p=seasonData(c).players.find(x=>x.id===id);if(p)return p}
-  return null
- }
+ // V0.18.3: số liệu gộp giải VĐQG và cúp của mùa này, cùng nguồn với Thống kê mùa và hồ sơ.
+ function find(id){return stats161.find(id)}
  function rankOf(id){const i=star111.rows().findIndex(x=>x.p.id===id);return i<0?0:i+1}
  // Ứng viên: cùng vị trí, chênh tuổi tối đa 3, không cùng đội; điểm xếp hạng gần bạn, ưu tiên nhỉnh hơn một chút và cùng giải.
  function choose(skip=-1){
@@ -66,7 +64,7 @@ const rival160=(()=>{
    article2(l?'Rival '+s.name+' moves to '+to:'Kình địch '+s.name+' chuyển sang '+to,l?s.name+' leaves '+from+'. '+(p.c===pro()?'The two will now meet in '+title()+'.':'The race continues from afar.'):s.name+' rời '+from+'. '+(p.c===pro()?'Hai người sẽ gặp nhau ở '+title()+'.':'Cuộc đua tiếp tục từ xa.'))
    s.c=p.c;s.t=p.t
   }
-  const me=seasonData(pro()).players.find(x=>x.id===0)
+  const me=stats161.find(0)
   s.cur={y:yearNo(),me:[stat(me),me?.apps||0],him:[stat(p),p.apps||0],mr:rankOf(0),hr:rankOf(s.id)}
  }
  // Chốt mùa: ai có hạng thế giới cao hơn thì thắng cuộc đua mùa đó.
@@ -151,7 +149,7 @@ const rival160=(()=>{
   const s=state();if(!s)return
   const p=find(s.id),c=s.cur||{me:[0,0],him:[0,0],mr:0,hr:0}
   const row=(label,a,b)=>'<tr><td>'+a+'</td><th>'+label+'</th><td>'+b+'</td></tr>'
-  const me=seasonData(pro()).players.find(x=>x.id===0)
+  const me=stats161.find(0)
   const heat=s.heat>=70?'Nảy lửa':s.heat>=40?'Căng thẳng':'Âm ỉ'
   modal('Kình địch',`<div class=rival160v><div class=vs160><div><b>${esc(g.name)}</b><small>${esc(homeClub())} • ${g.age} tuổi</small></div><span>VS</span><div><b>${esc(s.name)}</b><small>${esc(teams[s.c][s.t])} • ${p?.age??'-'} tuổi</small></div></div>
    <p class=tag>MÙA NÀY • MỨC ĐỘ: ${heat.toUpperCase()}</p><table class=duel160>${row('OVR',ovr(),p?.o??'-')+row('Hạng thế giới',c.mr||'-',c.hr||'-')+row('Trận',me?.apps??0,p?.apps??0)+row('Bàn',me?.goals??0,p?.goals??0)+row('Kiến tạo',me?.assists??0,p?.assists??0)+row('Điểm TB',me?.apps?(me.points/me.apps).toFixed(2):'-',p?.apps?(p.points/p.apps).toFixed(2):'-')}</table>

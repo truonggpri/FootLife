@@ -3430,6 +3430,31 @@ class GameTest(unittest.TestCase):
         self.page.locator("input[type=file]").set_input_files({"name": "bad.json", "mimeType": "application/json", "buffer": bad.encode()})
         self.page.get_by_text("Không thể nhập", exact=True).wait_for(timeout=3000)
 
+    def test_season_stats_include_cup_assists(self):
+        # Kiến tạo ở trận cúp phải hiện ở Thống kê mùa và Kình địch như trong hồ sơ.
+        self.no_incidents()
+        self.js("create(); $('name').value = 'Cup Assist'; $('pos').selectedIndex = 0; sign(1, 5)")
+        self.js("let n = 0; while (!g.cups.log.some(x => x.ast > 0) && n++ < 60) fast(1); render()")
+        cupAst = self.js("g.cups.log.reduce((a, x) => a + (x.ast || 0), 0)")
+        self.assertGreater(cupAst, 0)
+        profile = self.js("matches71().reduce((a, x) => a + (x.ast || 0), 0)")
+        league = self.js("seasonData(pro()).players.find(p => p.id === 0).assists")
+        self.assertEqual(profile, league + cupAst)
+        self.assertEqual(self.js("stats161.find(0).assists"), profile)
+        self.assertEqual(self.js("stats161.find(0).goals"), self.js("matches71().reduce((a, x) => a + x.hits, 0)"))
+        # Bảng xếp hạng mặc định gộp cúp; chế độ "Chỉ giải VĐQG" giữ số liệu giải.
+        self.js("stats161.open(pro(), 'assists', 1)")
+        self.assertEqual(self.page.locator(".mine161 h1").inner_text(), str(profile))
+        self.js("stats161.open(pro(), 'assists', 0)")
+        self.assertEqual(self.page.locator(".mine161 h1").inner_text(), str(league))
+        self.js("stats161.open(pro(), 'assists', 1)")
+        # Kình địch dùng cùng nguồn.
+        self.js("rival160.sync(); rival160.tick()")
+        if self.js("!!g.rival160?.id"):
+            self.js("rival160.view()")
+            row = self.page.locator(".duel160 tr", has_text="Kiến tạo").first.inner_text()
+            self.assertTrue(row.startswith(str(profile)), row)
+
     def test_charity183_foundation_projects_pledge(self):
         self.no_incidents()
         self.js("create(); $('name').value = 'Heart Star'; sign(1, 5)")

@@ -241,7 +241,7 @@ function leagueView(c,mode=0,r=-1){
  }else{
  let key=['goals','assists','clean'][mode-2]
  let listed=leaderList(d,key).filter(p=>p[key]>0)
- html='<small>'+(mode===4?'Số trận giữ sạch lưới của thủ môn':mode===2?'Vua phá lưới':'Kiến tạo thành bàn')+' • Top 30</small>'+ (listed.slice(0,30).map((p,i)=>playerRow(p,p[key],i+1)).join('')||'<p>Chưa có dữ liệu.</p>')
+ html='<small>'+(mode===4?'Số trận giữ sạch lưới của thủ môn':mode===2?'Vua phá lưới':'Kiến tạo thành bàn')+' • Top 30 • Chỉ tính giải VĐQG</small>'+(pro()?'<button class=wLink onclick="stats161.open('+c+',\''+key+'\',1)">Xem cả cúp ở Thống kê mùa ›</button>':'')+ (listed.slice(0,30).map((p,i)=>playerRow(p,p[key],i+1)).join('')||'<p>Chưa có dữ liệu.</p>')
  }
  wModal(leagues[c],titleBar+html)
 }

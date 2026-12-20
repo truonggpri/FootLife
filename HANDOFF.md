@@ -9,6 +9,7 @@
 - `gala()` mỗi mùa một lần (`gala === yearNo()`): `galaAmount() = 5000 + fans × 0,02 + tổng phí đại sứ × 0,02`, làm tròn trăm, cộng vào `raised`.
 - Lối vào: nút **Quỹ** ở hàng nút cuối `offPitch.open()`, mục tìm kiếm `Quỹ từ thiện`. `profile180.badges()` thêm huy hiệu khi đã lập quỹ.
 - Trạng thái `g.charity183 = {y, on, fund, given, raised, pledge, ps, proj: [{k, sz, cost, start, end}], done: [{k, sz, y, d, pr}], gala, ap: {y, day, until, done, miss} | null, cnt: [4], n, last}`. `validate(p)` chạy khi nhập JSON. Khóa lưu `FL183-*`, tệp xuất version 183. Bài `test_charity183_foundation_projects_pledge`.
+- Sửa thống kê cúp: `stats161.totals()` trả `Map id → bản sao cầu thủ` với `apps, goals, assists, clean, points` của giải VĐQG cộng `cupStats(c)` của mọi cúp mùa này (khi `g.cups.season === L().opening`), suất nửa đầu mùa (id -1) gộp vào id 0 như `seasonHonours`. Lưu đệm theo ngày, số trận cúp đã đá và số vòng các giải. `stats161.open(scope, k, mode)`: `mode` 1 mọi giải đấu (mặc định), 0 chỉ VĐQG. `rival160.find` và dòng của bạn trong `rival160` dùng `stats161.find(id)`. Tab Ghi bàn/Kiến tạo của `leagueView` vẫn chỉ tính VĐQG. Bài `test_season_stats_include_cup_assists`.
 
 ## V0.18.2
 

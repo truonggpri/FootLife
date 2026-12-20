@@ -53,6 +53,7 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 - **Gala gây quỹ** mỗi mùa một lần: CĐV và các nhãn hàng đại sứ cùng quyên góp (tăng theo người theo dõi và phí đại sứ).
 - **Lời kêu gọi cứu trợ**: mỗi mùa có một đợt lũ lụt, mở trong 21 ngày. Đã có quỹ, từ 100K người theo dõi mà không ủng hộ thì khán giả Việt Nam phật lòng và báo chí lên tiếng.
 - Trang cá nhân có huy hiệu 🤝 Quỹ từ thiện kèm số dự án hoàn thành.
+- **Sửa lỗi thống kê**: bàn và kiến tạo ở trận cúp trước đây chỉ hiện trong hồ sơ. Giờ **Thống kê mùa** mặc định tính mọi giải đấu (VĐQG + cúp), có nút **Chỉ giải VĐQG** để xem riêng giải. Bảng so sánh ở **Kình địch** cũng tính cả cúp. Tab Ghi bàn và Kiến tạo trong trang giải đấu vẫn chỉ tính giải VĐQG, có ghi chú và lối sang Thống kê mùa.
 - Bản lưu FL183 / version 183.
 
 ## Nhãn hàng đại sứ V0.18.2
