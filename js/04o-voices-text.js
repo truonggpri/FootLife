@@ -1,10 +1,10 @@
-// V0.19.9 • Chữ bổ sung cho báo chí và mạng xã hội. Chỉ chứa dữ liệu, không chứa logic (logic ở 04p-voices.js).
-// Biến giống press81 và feed82text, thêm các biến ngữ cảnh do voice199.ctx() tính:
+// V0.20.0 • Chữ bổ sung cho báo chí và mạng xã hội. Chỉ chứa dữ liệu, không chứa logic (logic ở 04p-voices.js).
+// Biến giống press81 và feed82text, thêm các biến ngữ cảnh do voice200.ctx() tính:
 // {pos} hạng hiện tại, {pts} điểm, {apps} số trận mùa này, {tot} tổng số pha đóng góp mùa này, {unit} đơn vị (bàn thắng, kiến tạo…),
 // {unitEn} đơn vị tiếng Anh, {avg} điểm trung bình 5 trận, {value} giá trị (tiếng Việt), {valueEn} giá trị (tiếng Anh), {coach} HLV,
 // {posEn} hạng tiếng Anh (3rd), {age} tuổi, {fans} người theo dõi. Câu nào còn biến chưa có giá trị thì bị bỏ, nên viết thoải mái.
 // Báo và tài khoản mới chỉ được THÊM VÀO CUỐI danh sách của press81.outlets và feed82text.accounts vì bản lưu ghi theo chỉ số.
-const voice199text={
+const voice200text={
  // Tòa soạn mới: [tên, ngôn ngữ, giọng gốc (tabloid/analyst/warm, dùng cho quan hệ báo chí), chuyên mục]
  // Chuyên mục: gossip đời tư và hậu trường, insider tin chuyển nhượng, column bình luận gai góc.
  outlets:[

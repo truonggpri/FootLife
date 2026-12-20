@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.19.9
+# FootLife · Football Life V0.20.0
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -35,7 +35,7 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
 
-## Báo chí và mạng xã hội đa dạng hơn V0.19.9
+## Báo chí và mạng xã hội đa dạng hơn V0.20.0
 
 Báo chí và mạng xã hội giờ có nhiều giọng hơn, ít lặp lại hơn và nhắc tới số liệu thật của mùa giải.
 
@@ -45,7 +45,7 @@ Báo chí và mạng xã hội giờ có nhiều giọng hơn, ít lặp lại h
 - **Kho câu lớn hơn** cho bình luận, meme và tên người bình luận. Bình luận tránh lặp lại câu vừa xuất hiện ở các bài gần đây.
 - **Chuyện ngoài sân cỏ** có bình luận đúng chủ đề cho từng lựa chọn, cả trên mạng xã hội lẫn dưới bài báo. Ví dụ, khi bạn công bố ảnh gốc của bức ảnh bị cắt ghép, người ủng hộ khen minh bạch còn người chỉ trích nghi ngờ ngày chụp. Thử thách 7 điểm trước ống kính cũng có bình luận riêng cho lúc giữ lời và lúc lỡ hẹn.
 - **Bài khoe đồ** có bình luận theo loại (nhà, xe, đồ thời trang và phụ kiện, cơ sở kinh doanh) và theo thời điểm: khoe ngay sau trận thua sẽ bị chê, khoe sau trận hay thì được khen xứng đáng. Bài công khai tình cảm và bài phát biểu ở lễ trao giải cũng có bình luận riêng. Sửa lỗi khoe đồ không tính vào giới hạn một bài mỗi ngày.
-- Khóa lưu `FL199-*` đọc được các bản cũ. Quan hệ với tòa soạn mới bắt đầu ở mức 50.
+- Khóa lưu `FL200-*` đọc được các bản cũ. Quan hệ với tòa soạn mới bắt đầu ở mức 50.
 
 ## Lịch sử sự nghiệp V0.19.8
 

@@ -33,7 +33,7 @@ const opinion=(()=>{
    o.stories.filter(s=>s.heat<=0).forEach(close)
    o.day=g.day
   }
-  // V0.19.9: tòa soạn mới được nối vào cuối danh sách, quan hệ ban đầu 50.
+  // V0.20.0: tòa soạn mới được nối vào cuối danh sách, quan hệ ban đầu 50.
   while(o.press.length<T.outlets.length)o.press.push(50)
   if(context){o.lang=clubLang();o.league=pro()}
  }
@@ -90,7 +90,7 @@ const opinion=(()=>{
  // lang 'all': mọi nhóm cùng bình luận, mỗi nhóm bằng ngôn ngữ của mình (dùng cho bài đăng mạng xã hội).
  // opts.bank thay kho câu (V0.8.2 dùng feed82text.comments), opts.ctx thay bối cảnh, opts.bias cộng vào xác suất khen.
  function comments(event,lang,v,count=4,opts={}){
-  const o=state(),ctx=opts.ctx||context[event],used=new Set(),said=new Set(),out=[],banks=opts.bank||T.comments,recent=voice199.recent()
+  const o=state(),ctx=opts.ctx||context[event],used=new Set(),said=new Set(),out=[],banks=opts.bank||T.comments,recent=voice200.recent()
   const pool=lang==='all'?[HOME,FORMER,RIVAL,NATION,NEUTRAL,GLOBAL].filter(i=>o.seg[i][0]>0&&(i!==FORMER||o.former)):speakers(lang)
   const total=pool.reduce((n,i)=>n+o.seg[i][0],0)
   for(let k=0;k<count&&total;k++){
@@ -124,9 +124,9 @@ const opinion=(()=>{
   for(const lang of langs){
    let i=outletFor(event,lang)
    if(lang==='en'&&!abroad()&&T.outlets[i][2]==='tabloid')i=T.outlets.findIndex(([,l,s])=>l==='en'&&s==='warm')
-   // V0.19.9: tòa soạn chuyên mục có thể nhận bài, tiêu đề và nội dung chọn từ nhiều mẫu.
-   i=voice199.outlet(event,lang,i)
-   const [name]=T.outlets[i],[head,body]=voice199.article(event,lang,i,v),rel=state().press[i]
+   // V0.20.0: tòa soạn chuyên mục có thể nhận bài, tiêu đề và nội dung chọn từ nhiều mẫu.
+   i=voice200.outlet(event,lang,i)
+   const [name]=T.outlets[i],[head,body]=voice200.article(event,lang,i,v),rel=state().press[i]
    const tail=rel<35?T.tails[lang][0]:rel>=70?T.tails[lang][1]:null
    // V0.9.2: bài sau trận nhắc một khoảnh khắc có thật của trận vừa đá.
    const moment=v.moment?.[lang]?' '+v.moment[lang]:''
@@ -135,7 +135,7 @@ const opinion=(()=>{
    ;state().last[lang]=[event,i,g.day]
   }
   feed82.event(event,v)
-  voice199.post(event,v)
+  voice200.post(event,v)
   inbox83.event(event,v)
   fx84.event(event)
  }

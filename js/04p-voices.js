@@ -1,12 +1,12 @@
-// V0.19.9 • Báo chí và mạng xã hội đa dạng lời hơn. Chữ nằm trong voice199text (04o-voices-text.js).
+// V0.20.0 • Báo chí và mạng xã hội đa dạng lời hơn. Chữ nằm trong voice200text (04o-voices-text.js).
 // - Nối thêm câu vào các kho có sẵn (press81, feed82text) khi nạp tệp. Kho gốc giữ nguyên thứ tự.
 // - Thêm 6 tòa soạn chuyên mục (hậu trường, chuyển nhượng, bình luận gai góc) và 9 tài khoản mạng xã hội vào CUỐI danh sách.
 // - Bài báo chọn giữa mẫu gốc và mẫu mới, tránh tiêu đề đã dùng trong 40 bài gần nhất, ghép thêm câu mở bài và câu số liệu thật.
 // - Bình luận tránh câu đã xuất hiện ở các bài gần đây (opinion.comments gọi recent()).
 // - Sau mỗi sự kiện lên báo, có thể có một bài của tài khoản mới (thống kê, nguồn tin, anti-fan, trang quê nhà, KOL). Tối đa một bài mỗi ngày.
-// Không thêm trường lưu mới ngoài cờ v199 trên bài đăng. g.opinion.press được nối thêm cho tòa soạn mới (opinion.sync).
-const voice199=(()=>{
- const T=voice199text,OUTLET0=press81.outlets.length,ACCOUNT0=feed82text.accounts.length
+// Không thêm trường lưu mới ngoài cờ v200 trên bài đăng. g.opinion.press được nối thêm cho tòa soạn mới (opinion.sync).
+const voice200=(()=>{
+ const T=voice200text,OUTLET0=press81.outlets.length,ACCOUNT0=feed82text.accounts.length
  press81.outlets.push(...T.outlets.map(o=>o.slice(0,3)))
  feed82text.accounts.push(...T.accounts)
  function merge(dst,src){
@@ -104,7 +104,7 @@ const voice199=(()=>{
  const shape=s=>String(s).replace(/[\d.,]+/g,'#')
  function post(event,v,chance=.6){
   const m=M()
-  if(!m||g.retired||!who[event]||m.feed.some(p=>p.v199&&p.day===g.day)||Math.random()>=chance)return null
+  if(!m||g.retired||!who[event]||m.feed.some(p=>p.v200&&p.day===g.day)||Math.random()>=chance)return null
   const vv={...ctx(),...v},abroad=opinion.abroad(),used=new Set(m.feed.slice(0,30).map(p=>shape(p.text)))
   const options=who[event].map(kind=>{
    const lang=kind==='home'?'vi':abroad?'en':'vi',acct=account(kind,lang),all=acct<0?[]:lines(T.posts[kind]?.[lang]?.[event],vv)
@@ -115,7 +115,7 @@ const voice199=(()=>{
   social(opinion.fill(feed82text.accounts[o.acct][0],names()),rand(o.texts),tone,'',false)
   const p=m.feed[0],reach=o.kind==='home'||o.kind==='stats'?1.5:2.5
   p.likes=Math.round(p.likes*reach)
-  Object.assign(p,{acct:o.acct,verified:true,v199:o.kind,views:Math.round(p.likes*(8+Math.random()*6)),shares:Math.round(p.likes*(.03+Math.random()*.05))})
+  Object.assign(p,{acct:o.acct,verified:true,v200:o.kind,views:Math.round(p.likes*(8+Math.random()*6)),shares:Math.round(p.likes*(.03+Math.random()*.05))})
   p.comments=opinion.comments(event,'all',v,3)
   return p
  }

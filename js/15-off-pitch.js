@@ -76,7 +76,7 @@ const offPitch=(()=>{
    social('Khán đài',msg,good?1:-1,'',false,good?'Đã hứa là làm được!':'Trận sau cố lên nhé!')
    const post=M().feed[0]
    log(msg);article('Thử thách',msg,g.name+' đã nhận mục tiêu 7 điểm trước lần ra sân này.')
-   voice199.offPitch(good?'pledgeKeep':'pledgeMiss',[post,M().news[0]],good?.2:.55,'',post.comments[0])
+   voice200.offPitch(good?'pledgeKeep':'pledgeMiss',[post,M().news[0]],good?.2:.55,'',post.comments[0])
   }
  }
  const labels={fans:'người theo dõi',rep:'uy tín',heat:'tranh cãi',coach:'HLV',pressure:'áp lực',confidence:'tự tin',joy:'hạnh phúc',bond:'thân thiết',agent:'tin cậy'}
@@ -95,8 +95,8 @@ const offPitch=(()=>{
   if(o.fans||o.heat||o.rep){
    article('Ngoài sân cỏ',story.title,g.name+' • '+line)
    social('Bên đường biên',g.name+' • '+story.title+' — '+line,o.heat>0?-1:1)
-   // V0.19.9: bình luận bàn đúng câu chuyện và lựa chọn của bạn.
-   voice199.offPitch(id+'-'+i,[M().feed[0],M().news[0]],o.heat>0?.55:.2,p?.name||'')
+   // V0.20.0: bình luận bàn đúng câu chuyện và lựa chọn của bạn.
+   voice200.offPitch(id+'-'+i,[M().feed[0],M().news[0]],o.heat>0?.55:.2,p?.name||'')
   }
   impact(o.fans,o.rep,o.heat,o.coach)
   lifeEvent(story.title+' • '+line);log(line+' • '+describe(o))

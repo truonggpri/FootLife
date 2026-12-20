@@ -93,7 +93,7 @@ const gala170=(()=>{
     article('Lễ trao giải • '+awardYear(s.y),g.name+' phát biểu khi nhận '+names[k],['Khiêm tốn','Xúc động','Đầy tự tin'][i]+' trên sân khấu gala.',quotes.vi[i])
     social(g.name,quotes.vi[i].replace(/[“”]/g,'')+' 🏆',1,'',true)
     Object.assign(M().feed[0],{verified:true,tags:['#'+names[k].replace(/\s+/g,'')+String(2028+s.y)]})
-    voice199.gala(i,[M().feed[0],M().news[0]])
+    voice200.gala(i,[M().feed[0],M().news[0]])
    }
   }else{
    if(op){if(i===0){opinion.mood(4,2);opinion.mood(2,1)}else{opinion.mood(0,1);opinion.mood(4,-3);impact(0,0,4);press(j=>press81.outlets[j][2]==='tabloid'?3:0)}}

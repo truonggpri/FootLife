@@ -1,20 +1,20 @@
-# Bàn giao FootLife · V0.19.9
-
-## V0.19.9
-
-`js/04o-voices-text.js` (`voice199text`, chỉ có dữ liệu) và `js/04p-voices.js` (`voice199`) nạp sau `04n-war.js`. Không thêm trường lưu mới, trừ cờ `v199` trên bài đăng và các phần tử mới của `g.opinion.press`.
-
-- Khi nạp, `voice199` nối thêm câu vào `feed82text.memes`, `press81.comments`, `feed82text.comments` và `press81.names`, bỏ các câu trùng. Nó cũng nối 6 tòa soạn vào cuối `press81.outlets` (chỉ số 6–11) và 9 tài khoản vào cuối `feed82text.accounts` (chỉ số 6–14). Mỗi tòa soạn mới dùng một trong ba giọng gốc ở vị trí `[2]`, nên quan hệ báo chí, lễ trao giải và `profile180` vẫn tính như cũ. Chuyên mục (`gossip`, `insider`, `column`) nằm ở `voice199text.outlets[k][3]`. `press151` vẫn chỉ chấm điểm bằng tờ 0–5.
-- `opinion.publish` gọi `voice199.outlet()`, có 35% khả năng nhường bài cho tờ chuyên mục cùng ngôn ngữ (với tiếng Anh, chỉ khi `abroad()`). Sau đó gọi `voice199.article()`: chọn mẫu chưa có tiêu đề trong 40 bài gần nhất, hết mẫu thì lấy mẫu lâu chưa dùng nhất. Có 40% thêm câu mở bài và 50% thêm câu số liệu từ `voice199.ctx()`. Câu chốt theo quan hệ (`tails`) vẫn đứng cuối.
-- Mẫu câu của `voice199` dùng hàm điền riêng. Biến rỗng được coi là chưa có, và câu còn `{biến}` sẽ bị bỏ. Vì vậy có thể viết câu cần `{coach}` hay `{pos}` mà không lo hỏng bài ở U17. Câu số liệu tiếng Anh chỉ xuất hiện khi chơi ở nước ngoài.
-- `opinion.comments` bỏ câu đã có trong bình luận của 30 bài báo và 30 bài mạng xã hội gần nhất (`voice199.recent()`), khi kho vẫn còn câu khác.
-- `voice199.post(event, v)` chạy sau `feed82.event` trong `publish`, với xác suất 60%. Mỗi ngày tối đa một bài, và không lặp mẫu câu trong 30 bài gần nhất (so sánh sau khi bỏ chữ số). `feed82.notable` có thể chèn một bình luận của tài khoản mới vào hai bình luận đầu. `feed82.kindName` đọc thêm `voice199text.kinds`.
-- `voice199.offPitch(key, [bài, báo], tỉ lệ chê, người, bình luận đầu)` viết 4 bình luận từ `voice199text.offPitch`, với khóa `'câu chuyện-lựa chọn'` theo thứ tự trong `offPitch` (`15-off-pitch.js`), cộng thêm `pledgeKeep` và `pledgeMiss`. Bài đăng được gắn `t184` để `talk184` không thay bằng kho chung. Nếu đổi thứ tự `stories` trong `offPitch`, phải đổi khóa theo.
-- `voice199.talk(kho, bài, tỉ lệ chê, biến, bình luận đầu)` là hàm chung. `showOff(i, …, 'bad'|'good'|'')` chọn kho theo nhóm chỉ số trong `goods` (0–4 nhà, 5–9 xe, 10–19 đồ dùng, 20+ kinh doanh). `couple` được gọi khi công khai tình cảm (`07-people.js`), còn `gala(i)` được gọi sau bài phát biểu (`12b-gala.js`). `showOff` trước đây gọi `offPitch.shift` bằng biến `angry`/`ad` không tồn tại, nên báo lỗi trước khi ghi `lastPost`. Lỗi này đã được sửa.
-- `opinion.sync` nối `50` vào `press` cho tới khi đủ số tòa soạn. `opinion.validate` nhận độ dài từ 6 đến `press81.outlets.length`. Kiểm thử riêng bằng `python3 -m pytest -q -n 0 -k voice199`.
-- Đã biết: `test_rival160_rivalry_meetings_season_race` thỉnh thoảng thất bại từ trước bản này (3/60 lần trên V0.19.8). Khi kình địch ở cùng giải, test tự xóa cầu thủ khỏi đội hình bằng tay, làm lệch mã ô trong số liệu cúp. Vì code mới làm dãy số ngẫu nhiên khác đi, tần suất lỗi có thay đổi.
+# Bàn giao FootLife · V0.20.0
 
 > **Đề xuất tiếp theo** · [V0.19.9 · Tài chính CLB và ngân sách chuyển nhượng](docs/V0.19.9-club-finance-plan.md). Chưa triển khai, các thông số còn cần thử nghiệm.
+
+## V0.20.0
+
+`js/04o-voices-text.js` (`voice200text`, chỉ có dữ liệu) và `js/04p-voices.js` (`voice200`) nạp sau `04n-war.js`. Không thêm trường lưu mới, trừ cờ `v200` trên bài đăng và các phần tử mới của `g.opinion.press`.
+
+- Khi nạp, `voice200` nối thêm câu vào `feed82text.memes`, `press81.comments`, `feed82text.comments` và `press81.names`, bỏ các câu trùng. Nó cũng nối 6 tòa soạn vào cuối `press81.outlets` (chỉ số 6–11) và 9 tài khoản vào cuối `feed82text.accounts` (chỉ số 6–14). Mỗi tòa soạn mới dùng một trong ba giọng gốc ở vị trí `[2]`, nên quan hệ báo chí, lễ trao giải và `profile180` vẫn tính như cũ. Chuyên mục (`gossip`, `insider`, `column`) nằm ở `voice200text.outlets[k][3]`. `press151` vẫn chỉ chấm điểm bằng tờ 0–5.
+- `opinion.publish` gọi `voice200.outlet()`, có 35% khả năng nhường bài cho tờ chuyên mục cùng ngôn ngữ (với tiếng Anh, chỉ khi `abroad()`). Sau đó gọi `voice200.article()`: chọn mẫu chưa có tiêu đề trong 40 bài gần nhất, hết mẫu thì lấy mẫu lâu chưa dùng nhất. Có 40% thêm câu mở bài và 50% thêm câu số liệu từ `voice200.ctx()`. Câu chốt theo quan hệ (`tails`) vẫn đứng cuối.
+- Mẫu câu của `voice200` dùng hàm điền riêng. Biến rỗng được coi là chưa có, và câu còn `{biến}` sẽ bị bỏ. Vì vậy có thể viết câu cần `{coach}` hay `{pos}` mà không lo hỏng bài ở U17. Câu số liệu tiếng Anh chỉ xuất hiện khi chơi ở nước ngoài.
+- `opinion.comments` bỏ câu đã có trong bình luận của 30 bài báo và 30 bài mạng xã hội gần nhất (`voice200.recent()`), khi kho vẫn còn câu khác.
+- `voice200.post(event, v)` chạy sau `feed82.event` trong `publish`, với xác suất 60%. Mỗi ngày tối đa một bài, và không lặp mẫu câu trong 30 bài gần nhất (so sánh sau khi bỏ chữ số). `feed82.notable` có thể chèn một bình luận của tài khoản mới vào hai bình luận đầu. `feed82.kindName` đọc thêm `voice200text.kinds`.
+- `voice200.offPitch(key, [bài, báo], tỉ lệ chê, người, bình luận đầu)` viết 4 bình luận từ `voice200text.offPitch`, với khóa `'câu chuyện-lựa chọn'` theo thứ tự trong `offPitch` (`15-off-pitch.js`), cộng thêm `pledgeKeep` và `pledgeMiss`. Bài đăng được gắn `t184` để `talk184` không thay bằng kho chung. Nếu đổi thứ tự `stories` trong `offPitch`, phải đổi khóa theo.
+- `voice200.talk(kho, bài, tỉ lệ chê, biến, bình luận đầu)` là hàm chung. `showOff(i, …, 'bad'|'good'|'')` chọn kho theo nhóm chỉ số trong `goods` (0–4 nhà, 5–9 xe, 10–19 đồ dùng, 20+ kinh doanh). `couple` được gọi khi công khai tình cảm (`07-people.js`), còn `gala(i)` được gọi sau bài phát biểu (`12b-gala.js`). `showOff` trước đây gọi `offPitch.shift` bằng biến `angry`/`ad` không tồn tại, nên báo lỗi trước khi ghi `lastPost`. Lỗi này đã được sửa.
+- `opinion.sync` nối `50` vào `press` cho tới khi đủ số tòa soạn. `opinion.validate` nhận độ dài từ 6 đến `press81.outlets.length`. Kiểm thử riêng bằng `python3 -m pytest -q -n 0 -k voice200`.
+- Đã biết: `test_rival160_rivalry_meetings_season_race` thỉnh thoảng thất bại từ trước bản này (3/60 lần trên V0.19.8). Khi kình địch ở cùng giải, test tự xóa cầu thủ khỏi đội hình bằng tay, làm lệch mã ô trong số liệu cúp. Vì code mới làm dãy số ngẫu nhiên khác đi, tần suất lỗi có thay đổi.
 
 ## V0.19.8
 
@@ -613,8 +613,8 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `04l-charity.js` | Quỹ từ thiện: dự án, cam kết theo pha đóng góp, gala, lời kêu gọi cứu trợ (V0.18.3) |
 | `04m-comments.js` | Bình luận mạng xã hội theo chủ đề, tránh lặp lại (V0.18.4) |
 | `04n-war.js` | Cuộc chiến chuyển nhượng trên mạng xã hội (V0.19.7) |
-| `04o-voices-text.js` | `voice199text`: tòa soạn chuyên mục, tài khoản mới, mẫu bài, câu mở bài, câu số liệu, câu bổ sung cho các kho (V0.19.9) |
-| `04p-voices.js` | Module `voice199`: nối kho câu, chọn mẫu không lặp, số liệu ngữ cảnh, bài và bình luận của tài khoản mới (V0.19.9) |
+| `04o-voices-text.js` | `voice200text`: tòa soạn chuyên mục, tài khoản mới, mẫu bài, câu mở bài, câu số liệu, câu bổ sung cho các kho (V0.20.0) |
+| `04p-voices.js` | Module `voice200`: nối kho câu, chọn mẫu không lặp, số liệu ngữ cảnh, bài và bình luận của tài khoản mới (V0.20.0) |
 | `04d-social.js` | Module `feed82`: lượt xem, lan truyền, xu hướng, tài khoản nổi bật, trả lời bình luận |
 | `05-career-file.js` | `exportCareer`, `importCareer`, `restoreCareer` |
 | `06-life.js` | Tài chính, mua sắm, tài sản, chứng khoán, giải trí (`life()`) |
@@ -710,11 +710,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.19.9 |
+| Thành phần | V0.20.0 |
 |---|---|
-| Khóa trình duyệt | `FL199-0` đến `FL199-4`, ô đang chọn là `FL199-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL199, sau đó FL198, FL197, FL196, FL195, FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":199,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL200-0` đến `FL200-4`, ô đang chọn là `FL200-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL200, sau đó FL198, FL197, FL196, FL195, FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":200,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 200, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
