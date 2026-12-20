@@ -174,5 +174,5 @@ const inbox83=(()=>{
    ||!Array.isArray(s.asks)||s.asks.length>ASKS||!s.asks.every(a=>a&&int(a.pid,0,all.length-1)&&whos.includes(a.who)&&a.cls===cls(a.who)&&T.senders[a.ev]&&a.ctx===T.ctx[a.ev]&&(a.lang==='vi'||a.lang==='en')&&int(a.day,0,p.day))
    ||!all.every(x=>(x.in83===undefined||int(x.in83,0,p.day))&&(x.lang83===undefined||x.lang83==='vi'||x.lang83==='en')))throw Error()
  }
- return {sync,event,quick,answer,pending,waiting,validate,state,fill}
+ return {sync,event,quick,answer,pending,waiting,validate,state,fill,pron,agentContact,groupContact,nick}
 })()

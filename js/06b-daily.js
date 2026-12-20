@@ -167,5 +167,6 @@ const daily205=(()=>{
   if(!Object.entries(s.lang).every(([k,v])=>k in T.langNames&&int(v,0,100)))fail()
   if(s.mail!==null&&(!obj(s.mail)||!int(s.mail.day,1,30000)||!template(s.mail.k)||!int(s.mail.p,-1,100000)))fail()
  }
- return {open,act,list,mail,reply,today,level,validate,state,context}
+ const since=()=>{sync();return state().since}
+ return {open,act,list,mail,reply,today,level,validate,state,context,since}
 })()

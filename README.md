@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.20.5
+# FootLife · Football Life V0.20.6
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,31 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 70 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 72 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Tin nhắn đời thường của NPC V0.20.6
+
+Ngoài tin phản ứng sau sự kiện lớn, người thân và đồng nghiệp giờ nhắn cho bạn theo lịch và theo hoàn cảnh. Mỗi sáng có thể mở một mạch hội thoại mới, tối đa 4 mạch cùng lúc. Mạch không được trả lời sau 3 ngày sẽ đóng.
+
+- **Theo lịch**:
+  - **Tết Nguyên đán**: bố hoặc mẹ hỏi bạn có về ăn Tết không, từ 10 ngày trước. Hẹn gọi video thì đến giao thừa có thêm một lượt nhắn.
+  - **Sinh nhật bố mẹ**: anh chị em nhắc trước một ngày. Gửi quà làm người được nhắc vui hơn.
+  - **Sinh nhật đồng đội** trong nhóm chat của đội.
+  - **Giáng sinh** khi ở nước ngoài.
+  - **Mùa thi đại học** của em gái.
+  - **Lời chào của đồng đội** trong vài ngày đầu ở CLB mới.
+- **Theo hoàn cảnh**:
+  - Bố mẹ hỏi thăm khi bạn mới sang nước ngoài, kể chuyện ở quê.
+  - Đồng đội cũ mời dự đám cưới.
+  - Người đại diện báo tin thị trường. Tên CLB, số tiền còn chi được và vị trí đội đó thiếu lấy từ sổ tài chính V0.20.4.
+  - Nhóm chat bàn chuyện phiếm, phạt đi muộn.
+  - Người yêu nhắn tin.
+- **Nhiều lượt và có hệ quả**. Một số câu trả lời mở lượt tiếp theo. Lựa chọn ghi rõ ảnh hưởng: gắn bó, tinh thần, áp lực, niềm tin HLV và người đại diện, uy tín, tiền £ theo mức sống. Thiếu tiền thì lựa chọn tốn tiền bị khóa.
+- **NPC nhớ**. Không về Tết hoặc quên sinh nhật thì năm sau người nhà nhắc lại chuyện cũ.
+- Đồng đội ở CLB nước ngoài nhắn tiếng Anh. Người nhà luôn nhắn tiếng Việt.
+- Khóa lưu `FL206-*` đọc được các bản cũ.
 
 ## Sinh hoạt và hộp thư theo CLB V0.20.5
 
