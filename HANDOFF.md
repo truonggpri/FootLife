@@ -1,6 +1,30 @@
-# Bàn giao FootLife · V0.20.4
+# Bàn giao FootLife · V0.20.5
 
 > Kế hoạch [tài chính CLB](docs/V0.19.9-club-finance-plan.md) đã triển khai ở V0.20.4. Còn để ngỏ: khoản giữ chỗ H cho hợp đồng ký trước, nợ, trả góp và chủ sở hữu thay đổi.
+
+## V0.20.5
+
+`js/06a-daily-text.js` (`daily205text`, chỉ có dữ liệu) và `js/06b-daily.js` (`daily205`) nạp sau `06-life.js`. Đây là Đợt 1 của nâng cấp đời sống hằng ngày. Đợt 2 (tin nhắn NPC đời thường theo lịch) chưa làm.
+
+- **Điểm nối.**
+  - `actions(1)` gọi `daily205.open()` khi `pro()`. U17 vẫn dùng `baseList` và `seasonList`, gồm `act(i)` và `g.cash`.
+  - `inbox()` gọi `daily205.mail()` khi `pro()` và không phải ngày thi đấu. U17 vẫn dùng mảng `mail` cũ và `respond`.
+  - `leisure()` bỏ dòng tiền tiêu vặt ₫ khi `pro()`.
+  - `restoreCareer` gọi `daily205.validate(p)`.
+- **Trạng thái.** `g.daily205 = {lang, meet, club, since, last, mail}`, tạo khi cần.
+  - `lang` lưu trình độ theo mã ngôn ngữ, mặc định `{en: 20}`.
+  - `since` là ngày đến CLB hiện tại. `sync()` đặt lại khi `cupId()` đổi. Bản mới hoặc bản cũ khởi tạo bằng `L().opening`.
+  - `mail = {day, k, p}` chốt tin của ngày, nên render lại không đổi tin. `last` chặn lặp tin hôm trước.
+- **Sinh hoạt.** Mã trong `g.done` là `40 + id`. Tập luyện dùng 0–7.
+  - Các hoạt động: 0 món ăn (`meals[pro()]`), 1 ngủ trưa, 2 trị liệu (`medical().load` −20, giữ `last` để `fitLoad()` không nhảy), 3 cà phê với `mates()`, 4 học ngoại ngữ (`langs[pro()]`), 5 gặp CĐV (`meet` giới hạn 7 ngày), 6 livestream, 7 gọi về nhà (khi ở nước ngoài hoặc khác thành phố).
+  - Giá nhân `living[pro()] / 1600`, trả qua `ledger`.
+- **Ngoại ngữ.** `gain(n)` cộng điểm. Mỗi khi qua mốc 25, HLV +2 niềm tin, ghi `lifeEvent`. Ở nước ngoài, cả đội +2 thân thiết. Mỗi buổi học +`max(2, 6 − ⌊level/25⌋)`.
+- **Hộp thư.** `context()` trả các cờ: `hurt`, `pre` (còn ≤ 2 ngày tới trận), `big` (đối thủ có danh tiếng ≥ min(78, đội mình − 3), hoặc trận đội tuyển), `bench`, `tired` (năng lượng < 50 hoặc tải > 45), `lost`/`won` (trận giải trong 2 ngày qua), `new` (đến CLB chưa đủ 14 ngày), `abroad`, `any`.
+  - Chọn tin: `today()` chọn theo trọng số `w` bằng hạt giống `W().seed + g.day·7919`. Khi chấn thương, chỉ còn tin `hurt` (`rehab`), trừ khi hôm trước đã là `rehab`; khi đó bỏ các tin có tập luyện.
+  - Hiệu ứng `eff` gồm `c`, `m`, `e`, `k` (gọi `train(secondary())`), `load` (dương gọi `exertion`), `bond` (với người gửi), `fans`, `rep`, `lang`, `cost`.
+  - `reply(y)` chỉ chạy một lần mỗi ngày nhờ `g.read`.
+- **Ngôn ngữ.** Ở nước ngoài, tin hiển thị `en`, kèm bản dịch `vi` khi ngoại ngữ < 50. Ở V.League chỉ hiển thị `vi`. Tên người gửi lấy từ `staff[who]`.
+- Kiểm thử riêng bằng `python3 -m pytest -q -n 0 -k daily205`.
 
 ## V0.20.4
 
@@ -703,6 +727,8 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `04d-social.js` | Module `feed82`: lượt xem, lan truyền, xu hướng, tài khoản nổi bật, trả lời bình luận |
 | `05-career-file.js` | `exportCareer`, `importCareer`, `restoreCareer` |
 | `06-life.js` | Tài chính, mua sắm, tài sản, chứng khoán, giải trí (`life()`) |
+| `06a-daily-text.js` | Chữ cho `daily205`: món ăn theo giải, ngôn ngữ, người gửi và 17 mẫu tin hộp thư đội bóng (V0.20.5) |
+| `06b-daily.js` | Module `daily205`: sinh hoạt chuyên nghiệp, ngoại ngữ, hộp thư theo ngữ cảnh (V0.20.5) |
 | `07-people.js` | Quan hệ, gia đình, tin nhắn, `decide`, `relocate` (`R()`) |
 | `07a-messages-text.js` | `inbox83text`: người nhắn theo sự kiện, câu nhắn tiếng Việt và tiếng Anh, câu trả lời nhanh |
 | `07b-messages.js` | Module `inbox83`: tin nhắn theo sự kiện, nhóm chat đội, người đại diện, trả lời nhanh |
@@ -801,9 +827,9 @@ Quy tắc khi sửa:
 
 | Thành phần | V0.20.3 |
 |---|---|
-| Khóa trình duyệt | `FL204-0` đến `FL204-4`, ô đang chọn là `FL204-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL204, sau đó FL203, FL202, FL201, FL200, FL198, FL197, FL196, FL195, FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":204,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 200, 201, 202, 203, 204, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL205-0` đến `FL205-4`, ô đang chọn là `FL205-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL205, sau đó FL204, FL203, FL202, FL201, FL200, FL198, FL197, FL196, FL195, FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":205,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 200, 201, 202, 203, 204, 205, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 

@@ -172,7 +172,7 @@ function trade(i,n){let l=life(),v=n*l.prices[i];if(n>0&&g.wallet<v||l.stocks[i]
 const outings=[['Rạp chiếu phim',12,2,9,0],['Nhà hàng',85,2,10,18],['Mời đồng đội đi chơi',450,4,18,-10],['Tiệc sinh nhật',1500,5,25,-18],['Gửi tiền cho bố mẹ',500,1,14,0],['Quỹ bóng đá trẻ',2500,2,12,0],['Maldives',7000,48,45,40],['Dubai',4200,48,35,30],['Paris',2700,48,30,25],['Ibiza',3200,48,40,20]]
 function leisure(){
  let l=life()
- modal('Đời sống','<p>'+watch()+' • '+pounds(g.wallet)+' • '+money(g.cash)+'</p>'+choice('Sinh hoạt hằng ngày','Ăn uống, nghỉ ngơi, gặp bạn, làm thêm','actions(1)')+
+ modal('Đời sống','<p>'+watch()+' • '+pounds(g.wallet)+(pro()?'':' • '+money(g.cash))+'</p>'+choice('Sinh hoạt hằng ngày',pro()?'Ăn uống, hồi phục, ngoại ngữ, đồng đội, CĐV':'Ăn uống, nghỉ ngơi, gặp bạn, làm thêm','actions(1)')+
  (l.car>=0?'<p>Di chuyển bằng '+goods[l.car][0]+'</p>':'')+outings.map(([n,v,h,m,e],i)=>{
  let travel=i>=6;if(!travel&&i<4&&l.car>=0)h--
  let block=(l.used[i]===g.day||i===3&&l.party===g.age)?'Đã thực hiện':travel&&(!L()||matchDay()-g.day<=2)?'Cần 2 ngày trống trước trận':g.wallet<v?'Chưa đủ tiền':!travel&&g.h+h>22?'Quá 22 giờ':g.e+e<0?'Cần hồi sức':''
