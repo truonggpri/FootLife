@@ -15,7 +15,8 @@ const buzz152=(()=>{
  const langOf=c=>c===9?'vi':'en'
  // ---------- Chữ ----------
  const T={
-  tag:{hat:{vi:v=>'#'+letters(v.p)+'Hattrick',en:v=>'#'+letters(v.p)+'Hattrick'},
+  tag:{war:{vi:v=>'#'+letters(v.p)+'Ve'+letters(v.t),en:v=>'#'+letters(v.p)+'To'+letters(v.t)},
+   hat:{vi:v=>'#'+letters(v.p)+'Hattrick',en:v=>'#'+letters(v.p)+'Hattrick'},
    rout:{vi:v=>'#'+letters(v.t)+letters(v.o),en:v=>'#'+letters(v.t)+letters(v.o)},
    upset:{vi:v=>'#ĐịaChấn'+letters(v.t),en:v=>'#'+letters(v.t)+'Shock'},
    lead:{vi:v=>'#'+letters(v.t)+'ĐầuBảng',en:v=>'#'+letters(v.t)+'TopOfTheTable'},
@@ -161,5 +162,5 @@ const buzz152=(()=>{
   if(!s||typeof s!=='object'||!int(s.day,0,p.day)||typeof s.th!=='string'||!int(s.dm,-99,p.day)||!int(s.ap,-1,1000)||!int(s.n,0,1e6)
    ||!Array.isArray(s.tags)||s.tags.length>maxTags||!s.tags.every(t=>t&&typeof t.tag==='string'&&t.tag.startsWith('#')&&t.tag.length<=60&&['vi','en'].includes(t.lang)&&Object.hasOwn(T.tag,t.k)&&int(t.c,0,9)&&int(t.heat,1,100)&&int(t.day,0,p.day)&&int(t.count,0,1e9)))throw Error()
  }
- return {sync,world,strip,view,match,memeArt,quick,reply,validate,state,feedCap}
+ return {sync,world,hashtag,strip,view,match,memeArt,quick,reply,validate,state,feedCap}
 })()

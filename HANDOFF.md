@@ -1,6 +1,14 @@
-# Bàn giao FootLife · V0.19.6
+# Bàn giao FootLife · V0.19.7
 
-> **Việc tiếp theo** · [V0.19.7 · Cuộc chiến chuyển nhượng trên mạng xã hội](docs/V0.19.7-transfer-war-plan.md)
+## V0.19.7
+
+`js/04n-war.js` dùng chung bảng tin, hashtag của `buzz152`, bình luận của `talk184` và lời mời của `star111`. Xem [thiết kế](docs/V0.19.7-transfer-war-plan.md).
+
+- `war197.sync()` chạy trước `talk184.sync()` trong render. Điều kiện là giá trị từ £60 triệu, hat-trick hoặc 4 đóng góp trong 3 trận gần nhất theo `matches71()`. Tối đa 3 đợt, cách nhau 4 vòng. `skip` ghi vòng kết thúc tua nhanh để tải lại không tạo đợt từ các trận đã tua.
+- `g.war197` lưu mùa `y`, số đợt `n`, vòng gần nhất `last`, vòng cuối được miễn tin đồn `quiet`, giá sàn `floor`, danh sách CLB `clubs`, mã bài đã tính lượt thích `liked` và mức quan tâm `heat`. Bài mang `war197 = {k,c,y,n}` với `k` là want, fan, reply, loyal hoặc report. Hiệu ứng tương tác chỉ áp dụng trong đợt hiện tại.
+- CLB từ 78 điểm danh tiếng, cao hơn đội nhà và đủ nửa giá trị cầu thủ được ưu tiên theo độ hợp lối chơi. Nếu không đội nào đủ tiền, chỉ một hội CĐV lên tiếng. Không phát sinh thêm ngân sách. `social()` nhận hàm sinh số theo hạt giống cho các bài này.
+- Giá sàn tính bằng £. Mức thường bằng 1,5 lần giá trị, quy đổi theo £1 = €1,17 rồi làm tròn theo triệu euro. Khi xin đi, làm căng hoặc niềm tin dưới 45, sàn bằng giá trị thực. Nếu niềm tin từ 70 và còn ít nhất 2 mùa, sàn là −1 (không bán). `null` là chưa có tuyên bố. `star111.after()` và `leave()` kiểm tra sàn, giữ ngoại lệ giải phóng và lựa chọn làm căng khi bị từ chối.
+- Kiểm thử bằng `python3 -m pytest -q -n 0 -k war197`. Ba bài kiểm tra bảng tin và chuyển FL196, tình huống Newcastle mô phỏng, giới hạn mỗi mùa, giá sàn và điều khoản giải phóng.
 
 ## V0.19.6
 
@@ -577,6 +585,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `04k-brands.js` | Nhãn hàng đại sứ dài hạn, đàm phán, điều khoản đạo đức, giày signature (V0.18.2) |
 | `04l-charity.js` | Quỹ từ thiện: dự án, cam kết theo pha đóng góp, gala, lời kêu gọi cứu trợ (V0.18.3) |
 | `04m-comments.js` | Bình luận mạng xã hội theo chủ đề, tránh lặp lại (V0.18.4) |
+| `04n-war.js` | Cuộc chiến chuyển nhượng trên mạng xã hội (V0.19.7) |
 | `04d-social.js` | Module `feed82`: lượt xem, lan truyền, xu hướng, tài khoản nổi bật, trả lời bình luận |
 | `05-career-file.js` | `exportCareer`, `importCareer`, `restoreCareer` |
 | `06-life.js` | Tài chính, mua sắm, tài sản, chứng khoán, giải trí (`life()`) |
@@ -671,11 +680,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.19.6 |
+| Thành phần | V0.19.7 |
 |---|---|
-| Khóa trình duyệt | `FL196-0` đến `FL196-4`, ô đang chọn là `FL196-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL196, sau đó FL195, FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":196,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL197-0` đến `FL197-4`, ô đang chọn là `FL197-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL197, sau đó FL196, FL195, FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":197,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 

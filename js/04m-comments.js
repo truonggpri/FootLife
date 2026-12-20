@@ -104,6 +104,17 @@ const talk184=(()=>{
    en:[['Cannot stop rewatching this','Top of the weekly highlights for sure','Pure class','The stadium erupted','Number {no} is on another level','Put that in the coaching manual','Sending this to the group chat'],['Defending was non-existent','One clip, calm down']]},
   celeb:{vi:[['Ăn mừng cháy quá 🔥','Màn ăn mừng này phải lưu lại','Khoảnh khắc của trận đấu','Nhìn số {no} vui là cả khán đài vui','Ảnh này mà in áo thì bán hết','Năng lượng tích cực lan cả sân'],['Ăn mừng hơi lố rồi','Ghi bàn thì ăn mừng, nhưng đừng quá đà']],
    en:[['Scenes 🔥','Frame this photo','Moment of the match','When number {no} is happy, we are all happy','Put this on a shirt and it sells out'],['Bit over the top','Calm down, it is one goal']]},
+  war:{
+   buy:{
+    vi:['Mua ngay đi chủ tịch!','Đưa {s} về sân nhà thôi!','Số 10 vẫn đang chờ.','Ký trước khi đối thủ nhảy vào!','Chốt giá luôn được không?','Đã để dành tiền mua áo {s}.','Mở két đi ban lãnh đạo!','Tôi chờ ảnh cầm áo đây.','Cần đúng mẫu cầu thủ này.','Chốt xong là tôi mua vé mùa.','Cho {s} đá chính ngay nhé.','Đặt lịch khám y tế thôi!'],
+    en:['Sign him already!','Bring {s} home!','The number ten is waiting.','Get this done before our rivals do!','Pay the asking price!','Saving up for a {s} shirt.','Open the chequebook!','Waiting for the shirt reveal.','Just what our squad needs.','Sign him and I’ll renew my season ticket.','Straight into our starting XI.','Book the medical!']},
+   home:{
+    vi:['Đừng hòng!','Ở lại làm huyền thoại đi {s}!','Cậu ấy là của chúng tôi.','Không bán với bất cứ giá nào.','Gia hạn ngay đi!','Đừng lấy đi niềm tự hào của chúng tôi!','Cả khán đài muốn cậu ở lại.','Màu áo này hợp với cậu nhất.','Xây đội hình quanh {s} đi.','Tiền đâu mua được người thay thế.','Ở lại cùng chúng tôi nâng cúp nhé!','Sân nhà vẫn sẽ hát tên cậu.'],
+    en:['Hands off!','Stay and become a legend, {s}!','He’s one of our own.','Not for any price.','Give him a new contract!','Leave our pride and joy alone!','The whole stand wants you to stay.','These colours suit you best.','Build the team around {s}.','Money won’t replace him.','Stay and lift the cup with us!','We’ll keep singing your name at home.']},
+   neutral:{
+    vi:['Chờ Fabrizio xác nhận 😂','Thương vụ thế kỷ đây rồi.','Ai đang theo dõi chuyến bay thế?','Đại diện chắc đang cười tươi.','Kỳ chuyển nhượng còn dài mà.','Lại phải thức đêm hóng tin rồi!','Tôi chỉ vào đây đọc bình luận 🍿','Đếm xem bao nhiêu đội tham gia nào.','Chắc phải bán cả sân mới đủ.','Tin này có cả phần hai à?','Đợi ảnh ký hợp đồng đã.','Thêm một tập phim chuyển nhượng!'],
+    en:['Waiting for Fabrizio 😂','Deal of the century?','Who’s tracking the flights?','His agent must be smiling.','Long window ahead.','Another night refreshing the feed!','Just here for the comments 🍿','How many clubs are in this race?','Might have to sell the stadium.','Is there a sequel to this story?','Show me the signed contract first.','Another episode of transfer season!']}
+  },
   late:{vi:['Hôm nay mới đọc được, gửi lời chúc từ {city}!','Giờ mới thấy bài, vẫn kịp thả tim ❤️','Đọc lại vẫn thấy vui.','Bài này ai đi qua cũng phải dừng lại.','Hôm qua bận, giờ mới vào cổ vũ.','Chia sẻ cho cả nhóm rồi nhé.'],
    lateNeg:['Cả sáng nay mọi người chỉ bàn chuyện này thôi!','Chuyện này chắc còn lâu mới lắng xuống.','Đọc bình luận còn hay hơn bài 😅']}
  }
@@ -229,6 +240,16 @@ const talk184=(()=>{
  }
  function fix(p){
   if(!p.comments?.length)return
+  if(p.war197){
+   const lang=p.lang,k=p.war197.k,home=k==='reply'||k==='loyal'
+   const groups=home?['home','neutral','buy']:['buy','neutral','home']
+   const used=new Set(),taken=new Set(),seen=recent(p)
+   p.comments=p.comments.map((c,i)=>{
+    const side=groups[i%3]
+    return {...c,side,lang,name:who(lang,p.id*7+i,taken),msg:pick(B.war[side][lang],p.id+'war'+i,vars(p),used,seen)}
+   })
+   return
+  }
   const lang=langOf(p)
   if(p.thread152)return thread(p,lang)
   if(p.world152)return world(p,lang)
@@ -264,6 +285,7 @@ const talk184=(()=>{
  // Bình luận đến muộn (ngày hôm sau) dưới bài của bạn.
  function late(p){
   const used=new Set(p.comments.map(c=>c.msg)),seen=recent(p),taken=new Set(p.comments.map(c=>c.name))
+  if(p.war197)return {name:who(p.lang,p.id*13+g.day,taken),msg:pick(B.war.home[p.lang],p.id+'late',vars(p),used,seen),lang:p.lang,side:'home',neg:false}
   const msg=pick(p.tone<0?B.late.lateNeg:B.late.vi,p.id+'late'+g.day,vars(p),used,seen)
   return {name:who('vi',p.id*13+g.day,taken),msg,neg:p.tone<0}
  }

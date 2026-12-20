@@ -38,11 +38,13 @@ const star111=(()=>{
   for(const c of compIds)for(let id=0;id<teams[c].length;id++){
    if(c===pro()&&id===L().team||!youth141.abroadNow(c))continue
    const s=worldStrength(c,id)
-   if(s>=here-2)pool.push([s,c,id])
+   if(s>=here-2)pool.push([s+8*war197.heat(c*100+id),c,id])
   }
   if(!pool.length)return null
   pool.sort((a,b)=>b[0]-a[0]||a[1]-b[1]||a[2]-b[2])
   const top=pool.slice(0,t===0?3:6)
+  const keen=top.find(([,c,id])=>war197.heat(c*100+id))
+  if(keen&&seeded(W().seed+yearNo()*197)()<.75)return keen
   return top[(yearNo()*7+Number(g.no))%top.length]
  }
  // Gọi sau mỗi trận ở giải VĐQG: thông báo khi lên bậc, gửi lời mời giữa mùa khi đủ điều kiện.
@@ -66,6 +68,8 @@ const star111=(()=>{
   const funds=fundsFor(c*100+id),bid=Math.min(funds,Math.round(value()*[1.5,1.3,1.15][m.tier]/100000)*100000)
   const f=g.deal.rc&&g.deal.rc<=Math.min(funds,bid*1.25)?1:0
   g.ap={y:yearNo(),c,id,role:base.role,years:4,wage,bonus:Math.round(wage*.12),cup:wage*3,fee:f?g.deal.rc:bid,f,day:g.day,s:0,x:0}
+  war197.report(g.ap)
+  if(war197.reject(g.ap)){note('CLB từ chối lời mời • Mở Hợp đồng để phản hồi');save();return}
   note('📨 '+club(c,id)+' gửi lời mời! Mở Hợp đồng để trả lời.')
   if(opinion.state())opinion.publish('approach',opinion.vars({rival:club(c,id),n:pounds(g.ap.fee)}))
   save()
@@ -97,6 +101,7 @@ const star111=(()=>{
  }
  function leave(){
   const a=g.ap;if(!pending())return
+  if(war197.reject(a)){save();open();return}
   // CLB chủ quản chấp nhận khi điều khoản bị kích hoạt, giá cao, hoặc HLV không còn tin bạn.
   const yes=a.f||a.fee>=value()*1.45||g.c<45||roll(35)
   a.s=yes?1:4
