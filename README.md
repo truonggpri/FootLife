@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.20.4
+# FootLife · Football Life V0.20.5
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,31 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 68 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 70 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Sinh hoạt và hộp thư theo CLB V0.20.5
+
+Khi đã ký hợp đồng chuyên nghiệp, ngày thường không còn dùng nội dung của tuần thử việc U17.
+
+- **Sinh hoạt hằng ngày** trả bằng ví £ và đổi theo nơi bạn sống:
+  - Món ăn theo từng giải: Sunday roast ở Anh, tapas ở Tây Ban Nha, mì Ý ở trattoria, cơm mandi ở Saudi, phở bò ở V.League.
+  - **Trị liệu phục hồi**: giảm tải tập luyện và áp lực.
+  - **Cà phê với đồng đội**: tăng độ thân thiết.
+  - **Học ngoại ngữ** theo giải đang chơi. Ở V.League học tiếng Anh để chuẩn bị xuất ngoại.
+  - **Gặp CĐV và ký tặng**: mỗi tuần một lần.
+  - **Livestream**.
+  - **Gọi video về nhà**: khi bạn sống xa bố mẹ.
+  - Không còn phụ quán cà phê. U17 giữ nguyên danh sách cũ.
+- **Ngoại ngữ** đi từ "Chưa biết gì" đến "Thành thạo" (0–100). Cầu thủ Việt bắt đầu với 20/100 tiếng Anh. Mỗi mốc 25 điểm giúp HLV tin bạn hơn và, khi ở nước ngoài, thân thiết hơn với cả đội. Cà phê với đồng đội ở nước ngoài hiệu quả hơn khi bạn nói giỏi.
+- **Hộp thư đội bóng** có một tin mỗi ngày không thi đấu, từ người thật của CLB: HLV, đồng đội, đội trưởng, bác sĩ, chuyên viên vật lý trị liệu, phân tích video, ban truyền thông, giám đốc học viện, HLV thể lực, chuyên gia dinh dưỡng. Tin đổi theo hoàn cảnh:
+  - trước trận và trước trận lớn;
+  - khi ngồi dự bị, khi mệt, khi chấn thương (chỉ nhận giáo án phục hồi);
+  - sau trận thắng hoặc thua;
+  - khi mới đến CLB.
+  Không lặp tin của hôm trước. Ở nước ngoài, tin viết bằng tiếng Anh, kèm bản dịch cho đến khi ngoại ngữ đạt 50.
+- Khóa lưu `FL205-*` đọc được các bản cũ.
 
 ## Tài chính CLB và ngân sách chuyển nhượng V0.20.4
 
