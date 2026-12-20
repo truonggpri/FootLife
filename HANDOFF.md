@@ -1,6 +1,21 @@
-# Bàn giao FootLife · V0.20.2
+# Bàn giao FootLife · V0.20.3
 
 > **Đề xuất tiếp theo** · [V0.19.9 · Tài chính CLB và ngân sách chuyển nhượng](docs/V0.19.9-club-finance-plan.md). Chưa triển khai, các thông số còn cần thử nghiệm.
+
+## V0.20.3
+
+`js/13a-hurt-text.js` (`hurt203text`) và `js/13b-hurt.js` (`hurt203`) nạp sau `13-medical.js`. Code làm theo [kế hoạch phản ứng chấn thương](docs/V0.20.0-injury-fan-reactions-plan.md).
+
+- `newInjury(type, source)` gọi `hurt203.post(p)` sau tin Y tế, bọc trong `try`, nên lỗi truyền thông không chặn xử lý y tế. Bài đăng một lần cho mỗi hồ sơ. Hồ sơ lưu thêm `fan` (ID bài), và `validateMedical` kiểm tra trường này. Hồ sơ có `fan` thì không đăng lại.
+- `regretOf()` cộng điểm vai trò (`g.deal.role`: 0 → 2, 1 → 1, còn lại 0) với điểm phong độ, giới hạn 0–3. Điểm phong độ lấy từ `matches71()`, tối đa 5 trận có điểm và cần ít nhất 3 trận: trung bình ≥ 7,5 được +1, < 6,5 bị −1.
+- `plan()` dựng 4 chỗ bình luận: 1 câu động viên (chọn biến thể nặng, tái phát, sa sút được yêu mến, xoay tua hoặc thường), tiếp theo là đúng `regret` câu khoảng trống (câu đầu theo vị trí `gapPos[g.pos]`). Các chỗ còn lại lấy theo thứ tự: tái phát, fan tuyển (khi `camp`), châm chọc (khi đá dở, fan nhà dưới 0, ca nhẹ hoặc trung bình, không tái phát), fan đối thủ, fan đội cũ, fan tuyển, trung lập.
+- Quy tắc giọng điệu:
+  - “Đáng đời” (`gloat`) có xác suất 10%, chỉ khi fan nhà ≤ −40 và loại chấn thương ≤ 1. Câu này luôn kèm `defend` của fan nhà.
+  - Ca nặng (loại ≥ 2 hoặc ≥ 28 ngày) và tái phát dùng `rivalHeavy`, không có câu châm chọc.
+  - Tối đa 2 câu `neg`.
+- Hạt giống chọn câu tính từ ID bài, loại chấn thương và số ngày. Mỗi bình luận giữ `{name, msg, neg, seg, lang, k203}`. Ngôn ngữ lấy theo `opinion.segLang(seg)`. Bài gắn `t184` để `talk184` không viết lại, và gắn `hurt203 = {type, source, days, regret}`.
+- `storm202.kindOf` nhận bài chấn thương là loại `hurt` (`#MauKhỏe{s}` hoặc `#GetWell{s}`).
+- Kiểm thử riêng bằng `python3 -m pytest -q -n 0 -k hurt203`.
 
 ## V0.20.2
 
@@ -678,6 +693,8 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `12b-gala.js` | Lễ trao giải cuối mùa: đề cử, phát biểu, đội hình tiêu biểu (V0.17.0) |
 | `12c-career-history.js` | Lịch sử theo mùa, CLB và thương vụ (V0.19.8) |
 | `13-medical.js` | Chấn thương, thẻ phạt, vắng mặt |
+| `13a-hurt-text.js` | Chữ cho `hurt203`: bài cập nhật chấn thương và kho bình luận fan theo nhóm, Việt và Anh (V0.20.3) |
+| `13b-hurt.js` | Module `hurt203`: mức tiếc nuối theo vai trò và phong độ, chọn giọng fan, đăng một bài cho mỗi chấn thương (V0.20.3) |
 | `14-coaching.js` | HLV, sơ đồ và chiến thuật |
 | `14a-setpiece.js` | Vai trò đá phạt đền, đá phạt trực tiếp, phạt góc (V0.18.7) |
 | `14b-identity.js` | Bản sắc tấn công của từng đội, độ hợp lối chơi (V0.19.0) |
@@ -747,11 +764,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.20.2 |
+| Thành phần | V0.20.3 |
 |---|---|
-| Khóa trình duyệt | `FL202-0` đến `FL202-4`, ô đang chọn là `FL202-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL202, sau đó FL201, FL200, FL198, FL197, FL196, FL195, FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":202,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 200, 201, 202, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL203-0` đến `FL203-4`, ô đang chọn là `FL203-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL203, sau đó FL202, FL201, FL200, FL198, FL197, FL196, FL195, FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":203,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 200, 201, 202, 203, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 

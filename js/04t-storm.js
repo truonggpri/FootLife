@@ -156,6 +156,7 @@ const storm202=(()=>{
  // ---------- 3. Bảng xu hướng tuần ----------
  function kindOf(p){
   if(p.c202)return 'crisis'
+  if(p.hurt203)return 'hurt'
   if(p.j202||p.rival160)return 'rival'
   if(p.art==='result')return p.arg201?'argue':'match'
   if(p.h201==='meme'||p.meme152)return 'meme'

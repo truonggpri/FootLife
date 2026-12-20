@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.20.2
+# FootLife · Football Life V0.20.3
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,19 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 64 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 66 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Fan phản ứng khi chấn thương V0.20.3
+
+Mỗi lần bạn chấn thương (kể cả tái phát), bên cạnh tin Y tế còn có một bài cập nhật trên mạng xã hội. Bài ghi rõ chẩn đoán, hoàn cảnh (buổi tập, trận đấu, đợt tập trung đội tuyển, tái phát) và số ngày nghỉ dự kiến, kèm 4 bình luận của fan.
+
+- **Đội sẽ nhớ bạn đến đâu?** Mức tiếc nuối tính từ vai trò (ngôi sao, đá chính, xoay tua) và phong độ 5 trận gần nhất. Ngôi sao đang chơi hay có 3 câu tiếc về khoảng trống trong đội, ví dụ “Giờ ai ghi bàn cho đội đây?”. Cầu thủ xoay tua chỉ có 1.
+- **Fan nói gì với bạn?** Bài nào cũng có ít nhất một lời động viên. Fan yêu mến vẫn thừa nhận bạn đá đuối. Fan nhà đang bất mãn có thể châm chọc chuyện đá chính, và hiếm khi có câu “Đáng đời 😂”. Câu này luôn kèm một lời bênh. Ca nặng (gãy chân, đứt dây chằng) và tái phát không có câu hả hê. Tái phát thì fan chất vấn vì sao cho đá sớm.
+- **Ai bình luận?** Fan nhà, fan đối thủ, fan đội cũ, fan tuyển và người trung lập, mỗi nhóm dùng ngôn ngữ của mình. Chấn thương khi tập trung đội tuyển thì bài do đội tuyển đăng.
+- Nội dung bài được chốt khi đăng, nên tải lại hay chuyển CLB đều không đổi. Bài chấn thương cũng có thể lên **Bảng xu hướng tuần** với hashtag `#MauKhỏe…`.
+- Khóa lưu `FL203-*` đọc được các bản cũ. Hồ sơ chấn thương cũ không được đăng bù.
 
 ## Khủng hoảng truyền thông, kình địch khịa, xu hướng tuần V0.20.2
 
