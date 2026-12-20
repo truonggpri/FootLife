@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.19.4
+# FootLife · Football Life V0.19.5
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -34,6 +34,22 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `js/` | 47 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Giá trị theo tài năng và thành tích V0.19.5
+
+Giá trị chuyển nhượng giờ tính thêm tuổi trẻ, thành tích ghi bàn và danh tiếng:
+
+> Giá trị = cơ bản (OVR, tuổi, phong độ 5 trận, đội tuyển) × tài năng trẻ × thành tích × danh tiếng
+
+| Hệ số | Cách tính |
+|---|---|
+| Tài năng trẻ | 1 + 0,12 × (24 − tuổi): 18 tuổi ×1,72, 21 tuổi ×1,36, từ 24 tuổi ×1. Áp dụng cả cầu thủ AI. |
+| Thành tích | (bàn + 0,6 × kiến tạo) mỗi trận so với mức chuẩn theo vị trí (tiền đạo 0,5, tiền vệ 0,3, hậu vệ và thủ môn 0,1), hoặc điểm trung bình so với 6,8. Nhân độ mạnh giải (V.League 0,25 → Premier League 1). Tính dần, đủ sau 10 trận; mùa trước góp nửa trọng số. Thấp nhất ×0,8, cao nhất ×3,5. |
+| Danh tiếng | Danh tiếng báo chí trên 40 cộng tới ×1,2. |
+
+- Mục Hợp đồng hiện từng hệ số, ví dụ: Tài năng trẻ ×1,72 • Thành tích ×1,56 (10 bàn, 1 kiến tạo / 5 trận) • Danh tiếng ×1,20.
+- Phí chuyển nhượng vẫn giới hạn theo ngân sách CLB, nên CLB lớn vẫn gửi lời mời dù giá trị rất cao.
+- Khóa lưu mới `FL195-*`, vẫn đọc được bản lưu cũ.
 
 ## Sút cháy lưới V0.19.4
 

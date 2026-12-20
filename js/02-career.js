@@ -36,11 +36,11 @@ function strength(id){return worldStrength(pro(),id)}
 
 
 let active=0,batch=false,wall=0
-const storeKey=i=>'FL194-'+i, legacy=i=>i?key+'Europe'+i:key
+const storeKey=i=>'FL195-'+i, legacy=i=>i?key+'Europe'+i:key
 function read(k){try{return localStorage.getItem(k)}catch{return null}}
-function saved(i){try{return JSON.parse(read(storeKey(i))||read('FL193-'+i)||read('FL192-'+i)||read('FL191-'+i)||read('FL190-'+i)||read('FL189-'+i)||read('FL188-'+i)||read('FL187-'+i)||read('FL186-'+i)||read('FL185-'+i)||read('FL184-'+i)||read('FL183-'+i)||read('FL182-'+i)||read('FL181-'+i)||read('FL180-'+i)||read('FL171-'+i)||read('FL170-'+i)||read('FL162-'+i)||read('FL160-'+i)||read('FL152-'+i)||read('FL151-'+i)||read('FL150-'+i)||read('FL141-'+i)||read('FL133-'+i)||read('FL132-'+i)||read('FL131-'+i)||read('FL130-'+i)||read('FL113-'+i)||read('FL112-'+i)||read('FL111-'+i)||read('FL110-'+i)||read('FL102-'+i)||read('FL101-'+i)||read('FL100-'+i)||read('FL92-'+i)||read('FL91-'+i)||read('FL90-'+i)||read('FL84-'+i)||read('FL83-'+i)||read('FL82-'+i)||read('FL81-'+i)||read('FL80-'+i)||read('FL79-'+i)||read('FL78-'+i)||read('FL77-'+i)||read('FL76-'+i)||read('FL75-'+i)||read('FL74-'+i)||read('FL73-'+i)||read('FL72-'+i)||read('FL71-'+i)||read('FL70-'+i)||read('FL60-'+i)||read('FL50-'+i)||read('FL40-'+i)||read('FL30-'+i)||read(legacy(i)))}catch{return null}}
+function saved(i){try{return JSON.parse(read(storeKey(i))||read('FL194-'+i)||read('FL193-'+i)||read('FL192-'+i)||read('FL191-'+i)||read('FL190-'+i)||read('FL189-'+i)||read('FL188-'+i)||read('FL187-'+i)||read('FL186-'+i)||read('FL185-'+i)||read('FL184-'+i)||read('FL183-'+i)||read('FL182-'+i)||read('FL181-'+i)||read('FL180-'+i)||read('FL171-'+i)||read('FL170-'+i)||read('FL162-'+i)||read('FL160-'+i)||read('FL152-'+i)||read('FL151-'+i)||read('FL150-'+i)||read('FL141-'+i)||read('FL133-'+i)||read('FL132-'+i)||read('FL131-'+i)||read('FL130-'+i)||read('FL113-'+i)||read('FL112-'+i)||read('FL111-'+i)||read('FL110-'+i)||read('FL102-'+i)||read('FL101-'+i)||read('FL100-'+i)||read('FL92-'+i)||read('FL91-'+i)||read('FL90-'+i)||read('FL84-'+i)||read('FL83-'+i)||read('FL82-'+i)||read('FL81-'+i)||read('FL80-'+i)||read('FL79-'+i)||read('FL78-'+i)||read('FL77-'+i)||read('FL76-'+i)||read('FL75-'+i)||read('FL74-'+i)||read('FL73-'+i)||read('FL72-'+i)||read('FL71-'+i)||read('FL70-'+i)||read('FL60-'+i)||read('FL50-'+i)||read('FL40-'+i)||read('FL30-'+i)||read(legacy(i)))}catch{return null}}
 function save(){
- try{localStorage.setItem(storeKey(active),JSON.stringify(g));localStorage.setItem('FL194-current',active);return true}catch{return false}
+ try{localStorage.setItem(storeKey(active),JSON.stringify(g));localStorage.setItem('FL195-current',active);return true}catch{return false}
 }
 function load(i){phonePg=0;active=i;g=saved(i);pop.close();configure();g?render():create()}
 function slots(){
@@ -142,7 +142,7 @@ function portrait(){
 }
 
 const agents=[['Tự đại diện',0,0],['Mai Linh',4,10],['Alex Costa',8,22]],roles=['Ngôi sao','Đá chính','Xoay tua'],pounds=n=>'£'+Math.round(n).toLocaleString('en-GB')
-const value=()=>Math.round(1000000*Math.pow(1.127,ovr()-56)*Math.max(.12,1-Math.max(0,g.age-26)*.064)*(formLevel()/7)*nt133.worth())
+const value=()=>Math.round(1000000*Math.pow(1.127,ovr()-56)*Math.max(.12,1-Math.max(0,g.age-26)*.064)*(formLevel()/7)*nt133.worth()*worth195.factor())
 // V0.14.0 • Phụ phí ngôi sao theo hạng thế giới (star111): siêu sao top 10, đẳng cấp thế giới top 50, ngôi sao giải đấu.
 // Saudi Pro League trả cao nhất cho tên tuổi lớn, kể cả huyền thoại đã qua đỉnh cao (từng giành Quả bóng vàng hoặc 2 lần vào top 3).
 const starPayTable=[null,[2.4,1.5,1.12],[2.4,1.5,1.12],[2.4,1.5,1.12],[2.4,1.5,1.12],[2.4,1.5,1.12],[1.6,1.3,1.1],[1.6,1.3,1.1],[6.5,3.2,1.6],[3,2,1.3]]
@@ -176,7 +176,7 @@ const clubName=d=>teams[d.country][d.id],detail=d=>(d.yt?'Học viện':roles[d.
 function market(){
  if(g.retired)return historyView()
  let d=g.deal,l=L(),end=l&&finished(),exit=end&&g.age>=39
- let s=`<p class=tag>GIÁ TRỊ ƯỚC TÍNH • ${pounds(value())}</p>`
+ let s=`<p class=tag>GIÁ TRỊ ƯỚC TÍNH • ${pounds(value())}</p>`+(pro()?worth195.note():'')
  if(d)s+=`<div class=box><b>${clubName(d)} ${d.parent?'• Mượn từ '+clubName(d.parent):''}</b><p>${detail(d)}</p><small>Thưởng mỗi ${['bàn thắng','kiến tạo','pha cản phá','pha cứu thua'][g.pos]} ${pounds(d.bonus)} • Vô địch ${pounds(d.cup)}${d.rc?' • Điều khoản giải phóng '+pounds(d.rc):''}</small></div>`
  else s+='<p>Học viện • Hoàn thành mùa U17 để nhận lời mời từ các CLB chuyên nghiệp.</p>'
  if(end&&!exit)return windowMarket()
@@ -248,7 +248,7 @@ function archive(){
 function nextYear(i){
  if(!finished()||g.retired||i>=0&&deal110.withdrawn(L().offers?.[i]))return
  let oldCity=here(),previous=homeClub(),l=L(),d=i<0?null:l.offers[i],years=!pro()&&d?Math.max(1,youth141.target(d)-g.age):1
- archive()
+ archive();worth195.close()
  for(let step=1;step<=years;step++)closeWindow(yearNo()+step,step===years?d:null)
  if(pro())bank((52-total())*g.deal.wage,(52-total())+' tuần nghỉ giữa hai mùa')
  monthly(l.opening+364*years+1);ageUp(years);g.deal=d?{country:d.country,id:d.id,role:d.role,years:d.years,wage:d.wage,bonus:d.bonus,cup:d.cup,...(d.parent?{parent:d.parent}:{}),...(d.ln?{ln:d.ln}:{}),...(d.rc?{rc:d.rc}:{}),...(d.yt?{yt:{day:0,r:0}}:{})}:null

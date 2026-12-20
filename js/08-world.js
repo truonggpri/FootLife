@@ -85,7 +85,7 @@ function originalPlayer(c,t,k,year,batchYear){
  const o=limit((batchYear?pot:peak)-Math.max(0,23-age)*(batchYear?3:2)-Math.max(0,age-(pos===3?34:31))*2)
  const h=(pos===3?185:pos===2?178:167)+Math.floor(rng()*16)
  const foot=rng()<.07?'Cả hai':rng()<.28?'Trái':'Phải'
- const worth=Math.round(100*Math.pow(1.124,o-56)*Math.max(.1,1-Math.max(0,age-26)*.068))*10000
+ const worth=Math.round(100*Math.pow(1.124,o-56)*Math.max(.1,1-Math.max(0,age-26)*.068)*worth195.youth(age))*10000
  return {id,c,t,k,name,nation,pos,age,o,pot,h,kg:h-108+Math.floor(rng()*13),foot,worth,gen,apps:0,goals:0,assists:0,clean:0,points:0}
 }
 function pickMiddle(id){return ['Văn','Minh','Quang','Duy','Đức','Gia','Hữu','Hoàng','Đình','Thành','Khải'][(id+W().seed)%11]}
