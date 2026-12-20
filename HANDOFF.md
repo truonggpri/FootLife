@@ -1,4 +1,19 @@
-# Bàn giao FootLife · V0.19.4
+# Bàn giao FootLife · V0.19.5
+
+> **Việc tiếp theo** (thiết kế đã thống nhất, chưa có code), làm theo thứ tự:
+> 1. V0.19.6 · Bảng xếp hạng danh tiếng CLB (ngân sách, sức hút với cầu thủ): [docs/V0.19.6-club-prestige-plan.md](docs/V0.19.6-club-prestige-plan.md)
+> 2. V0.19.7 · Cuộc chiến chuyển nhượng trên mạng xã hội (dùng danh tiếng CLB): [docs/V0.19.7-transfer-war-plan.md](docs/V0.19.7-transfer-war-plan.md)
+
+**V0.19.5** thêm `js/11g-worth.js` (`worth195`), nạp sau `11f-fit.js`. Dữ liệu mới `g.worth195 = {n, gl, as, rt}` (thành tích mùa trước, chốt trong `nextYear` sau `archive()`).
+
+- `value()` nhân thêm `worth195.factor()` = `youth(tuổi) × form().mul × fame()`.
+- `youth(age)` = `1 + 0,12 × clamp(24 − age, 0, 7)`. Cũng nhân vào `worth` của cầu thủ AI trong `originalPlayer` (`08-world.js`), nên chi phí trong `planTransfers` của các kỳ sau thay đổi.
+- `form()`: lấy `matches71()` (giải + cúp mùa này) cộng nửa `g.worth195`. Bàn: tiền đạo `hits`, vị trí khác `gl`. Kiến tạo: tiền đạo `ast`, tiền vệ `hits`. `kg = (c / NORM[pos] − 1) × 0,35`, `kr = (điểm TB − 6,8) × 0,25`. Tiền đạo và tiền vệ lấy max; hậu vệ và thủ môn lấy `kr`, bàn thắng cộng tối đa +0,3. Nếu dương thì nhân `strong(giải)` = `(độ mạnh TB − 55) / 25` trong [0,25; 1]. `k` trong [−0,2; 2,5], `mul = 1 + min(1, n / 10) × k`.
+- `fame()` = `1 + clamp((M().rep − 40) / 60, 0, 1) × 0,2`. `note()` hiện trong `market()`.
+- Không dùng `stats161` (sẽ gọi đệ quy vì `seasonData` đọc `value()`).
+- Khóa lưu `FL195-*`, tệp xuất version 195. Bài `test_worth195_value_by_talent_and_output`.
+
+## V0.19.4
 
 **V0.19.4** thêm `js/16e-fire.js` (`fire194`), nạp sau `16d-facets.js`. Dữ liệu mới `g.fire194 = {cd, n}` và `L().live.track.fire = 1`.
 
@@ -571,6 +586,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `11c-winter.js` | Kỳ chuyển nhượng mùa đông `winter112` (chuyển giữa mùa, suất đóng băng, cup-tied) |
 | `11e-youth.js` | Ký chuyên nghiệp từ 16 tuổi, học viện nước ngoài, luật dưới 18 tuổi (V0.14.1) |
 | `11f-fit.js` | Độ hợp lối chơi trong lời mời chuyển nhượng (V0.19.2) |
+| `11g-worth.js` | Giá trị theo tài năng trẻ, thành tích và danh tiếng (V0.19.5) |
 | `11d-loan.js` | Cho mượn `loan113` (điều khoản, cam kết đá chính, gọi về, mua đứt) |
 | `12-honours.js` | Quả bóng vàng, Chiếc giày vàng, di sản |
 | `12a-rivalry.js` | Kình địch xuyên mùa: so kè, đại chiến, cuộc đua mùa (V0.16.0) |
@@ -645,11 +661,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.19.4 |
+| Thành phần | V0.19.5 |
 |---|---|
-| Khóa trình duyệt | `FL194-0` đến `FL194-4`, ô đang chọn là `FL194-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL194, sau đó FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":194,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL195-0` đến `FL195-4`, ô đang chọn là `FL195-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL195, sau đó FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":195,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
