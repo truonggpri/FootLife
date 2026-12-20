@@ -1,5 +1,7 @@
 # Bàn giao FootLife · V0.19.5
 
+> **Việc tiếp theo:** V0.19.6 · Cuộc chiến chuyển nhượng trên mạng xã hội. Thiết kế đã thống nhất, chưa có code: [docs/V0.19.6-transfer-war-plan.md](docs/V0.19.6-transfer-war-plan.md).
+
 **V0.19.5** thêm `js/11g-worth.js` (`worth195`), nạp sau `11f-fit.js`. Dữ liệu mới `g.worth195 = {n, gl, as, rt}` (thành tích mùa trước, chốt trong `nextYear` sau `archive()`).
 
 - `value()` nhân thêm `worth195.factor()` = `youth(tuổi) × form().mul × fame()`.
