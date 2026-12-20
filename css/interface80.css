@@ -150,3 +150,7 @@ progress::-moz-progress-bar{background:var(--fill)}
 .vs160 b{display:block;font-size:16px}.vs160 small{color:#bcd0e2;font-size:12px}.vs160 span{font-weight:800;font-size:20px;color:#ffca92}
 .duel160{width:100%;border-collapse:collapse;margin:4px 0}.duel160 td,.duel160 th{padding:6px 4px;border-bottom:1px solid #ffffff14;font-size:14px}
 .duel160 td{width:30%;text-align:center;font-weight:700}.duel160 th{font-weight:400;color:#aec5d6;text-align:center}
+/* V0.16.1 • Bảng thống kê mùa */
+.stats161{margin:6px 0}
+.mine161{margin:10px 0;text-align:center}.mine161 h1{margin:4px 0;font-size:30px}
+.gap161{text-align:center;margin:4px 0}

@@ -3000,6 +3000,35 @@ class GameTest(unittest.TestCase):
         self.page.locator("input[type=file]").set_input_files({"name": "bad-rival.json", "mimeType": "application/json", "buffer": raw.encode()})
         self.page.get_by_text("Không thể nhập", exact=True).wait_for(timeout=3000)
 
+    def test_stats161_season_leaderboards(self):
+        self.no_incidents()
+        self.js("create(); $('name').value = 'Thong Ke'; sign(1, 5); fast(10); render()")
+        # Nút Thống kê trên màn hình chính.
+        self.page.get_by_role("button", name="Thống kê", exact=True).click()
+        self.page.locator(".mine161").wait_for(timeout=3000)
+        self.assertIn("Premier League", self.page.locator(".mine161").inner_text())
+        # Bảng giải: sắp xếp giảm dần, top 30, dòng của bạn nổi hoặc thêm ở cuối với hạng thật.
+        goals = self.js("stats161.ranking(1, 'goals').map(p => p.goals)")
+        self.assertEqual(goals, sorted(goals, reverse=True))
+        rows = self.page.locator(".athlete")
+        rank = self.js("stats161.rankOf(1, 'goals')")
+        self.assertEqual(rows.count(), min(30, len(goals)) + (1 if rank > 30 else 0))
+        if rank:
+            self.assertEqual(self.page.locator(".athlete.mine span").first.inner_text(), str(rank))
+        # Gộp 9 giải nhiều cầu thủ hơn một giải.
+        self.assertGreater(self.js("stats161.ranking(0, 'apps').length"), self.js("stats161.ranking(1, 'apps').length"))
+        self.page.locator(".stats161 button", has_text="Toàn cầu").click()
+        self.assertIn("Gộp 9 giải", self.js("pop.innerText"))
+        # Sạch lưới chỉ có thủ môn, điểm TB cần đủ số trận.
+        self.assertTrue(self.js("stats161.ranking(1, 'clean').every(p => p.pos === 3)"))
+        self.assertTrue(self.js("(() => { const n = Math.max(3, Math.ceil(seasonData(1).rounds.length * .4)); return stats161.ranking(1, 'avg').every(p => p.apps >= n) })()"))
+        ga = self.js("stats161.ranking(0, 'ga').slice(0, 5).map(p => p.goals + p.assists)")
+        self.assertEqual(ga, sorted(ga, reverse=True))
+        self.page.locator(".stats161 button", has_text="Điểm TB").click()
+        self.assertIn("Tối thiểu", self.js("pop.innerText"))
+        # U17 chưa có bảng.
+        self.assertEqual(self.js("(() => { const c = g.league.country; g.league.country = 0; const out = stats161.link(); g.league.country = c; return out })()"), "")
+
     def test_loan113_summer_terms_buy_option(self):
         self.no_incidents()
         offers = self.js("""() => { create(); $('name').value = 'Loan Test'; sign(1, 0); fast(total());

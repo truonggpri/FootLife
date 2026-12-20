@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.16.0
+# FootLife · Football Life V0.16.1
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,17 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 39 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 40 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Bảng thống kê mùa V0.16.1
+
+- Nút **Thống kê** cạnh **Thế giới** trên màn hình chính (chỉ khi chơi chuyên nghiệp). Cũng mở được từ Bảng xếp hạng giải và ô tìm nhanh.
+- Xếp hạng cầu thủ mùa này theo 6 chỉ số: Bàn, Kiến tạo, Bàn + KT, Sạch lưới (chỉ thủ môn), Điểm TB (tối thiểu 40% số vòng, ít nhất 3 trận) và Ra sân.
+- Xem từng giải hoặc **Toàn cầu** (gộp 9 giải). Mỗi bảng hiện top 30.
+- Thẻ **BẠN** ở đầu bảng cho biết số liệu và hạng của bạn; khi xem giải của mình thì kèm hạng toàn cầu. Dòng của bạn được làm nổi; nếu ngoài top 30 thì hiện thêm ở cuối với hạng thật.
+- Chỉ đọc dữ liệu thế giới, không đổi bản lưu (vẫn FL160 / version 160).
 
 ## Kình địch V0.16.0
 
