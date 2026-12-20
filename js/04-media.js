@@ -40,7 +40,7 @@ function reactions(p){
  }
  return ['Cả hội ở '+g.city+' vẫn dõi theo bạn đấy!', 'Tôi thích xem số '+g.no+' ra sân hơn là trả lời báo chí.', 'Đọc xong lại muốn tới sân cổ vũ '+homeClub()+'.']
 }
-function addVoices(p){
+function addVoices(p,rng=Math.random){
  let m=M(),opposed=crowd()[2]/Math.max(1,m.fans),msgs=reactions(p)
  if(p.art==='result'&&matchFacts()?.star){
   let f=matchFacts()
@@ -48,7 +48,7 @@ function addVoices(p){
   return
  }
  if(p.art==='result')p.comments[1]={name:fanNames[(p.id+3)%10],msg:msgs[1],neg:false}
- let neg=roll(20+opposed*85+(p.tone<0?30:0))
+ let neg=rng()*100<20+opposed*85+(p.tone<0?30:0)
  if(p.art==='result'&&neg&&L().rounds.at(-1).hits===0)p.comments[2].msg=msgs[2]
  if(p.tone<0&&p.art!=='result')p.comments[1].msg=p.mine?msgs[1]:critic[p.id%5]
  if(!neg&&p.tone>=0)p.comments[2]={name:fanNames[(p.id+6)%10],msg:msgs[0],neg:false}
@@ -98,15 +98,15 @@ function article(tag,headline,body,quote=''){
  m.news.unshift({id:++m.id,tag,headline,body,quote,date:stamp(),club:homeClub(),seen:false})
  m.news.length=Math.min(press151.keep,m.news.length);m.unread[1]=true
 }
-function social(author,text,tone=0,art='',mine=false,feature=''){
- let m=M(),id=++m.id,likes=Math.max(2,Math.round(m.fans*(.026+Math.random()*.042)*(1+m.rep/110)*(tone<0?.65:1)))
+function social(author,text,tone=0,art='',mine=false,feature='',rng=Math.random){
+ let m=M(),id=++m.id,likes=Math.max(2,Math.round(m.fans*(.026+rng()*.042)*(1+m.rep/110)*(tone<0?.65:1)))
  let comments=Array.from({length:3},(_,i)=>{
   let neg=i===2||i===1&&(tone<0||m.heat>=45)
   let msg=i===0&&feature?feature:(neg?critic:supporter)[(id+i)%5]
   return {name:fanNames[(id+i*3)%10],msg,neg}
  })
  m.feed.unshift({id,author,text,tone,art,mine,likes,comments,liked:false,date:stamp(),club:homeClub(),colour:L()?paint[L().team]:colors[g.color],no:g.no})
- m.feed[0].day=g.day;addVoices(m.feed[0]);m.feed.length=Math.min(buzz152.feedCap,m.feed.length);m.unread[0]=true
+ m.feed[0].day=g.day;addVoices(m.feed[0],rng);m.feed.length=Math.min(buzz152.feedCap,m.feed.length);m.unread[0]=true
 }
 // V0.18.6: bàn thắng hiếm của tiền vệ, hậu vệ, thủ môn. Bàn của thủ môn thành khoảnh khắc lan truyền.
 function rareGoal186(a,team,comp){
@@ -184,7 +184,7 @@ function mediaMatch(a,rating,line){
   m.promise=null
  }
  if(rating<6&&loss&&a.hits===0)controversy('Một đoạn video cắt riêng pha xử lý hỏng của bạn đang lan truyền.')
- if(n===3||n===18||n===34)rumor()
+ if((n===3||n===18||n===34)&&!war197.muted()&&(batch||!pro()||!war197.hot()))rumor()
  if(finished()&&rank()===1){
   impact(pro()?10000:600,8,-10)
   article('Vô địch',club+' nâng cúp '+title(),g.name+' kết thúc mùa bóng trên đỉnh bảng. Đội giành '+table()[0].pts+' điểm.')
@@ -413,12 +413,14 @@ function publish(ad){
 }
 function likeIt(id,one=false){
  let p=M().feed.find(x=>x.id===id);if(!p)return
- p.liked=!p.liked;save()
- let b=$('heart'+id);b.classList.toggle('liked',p.liked);b.textContent=(p.liked?'♥ ':'♡ ')+digits(p.likes+Number(p.liked))
+ p.liked=!p.liked;war197.like(p);save()
+ let b=$('heart'+id);if(!b)return
+ if(p.liked&&p.war197)b.closest('article')?.querySelector('.warHint')?.remove()
+ b.classList.toggle('liked',p.liked);b.textContent=(p.liked?'♥ ':'♡ ')+digits(p.likes+Number(p.liked))
 }
 function comments(id){
  let p=M().feed.find(x=>x.id===id);if(!p)return
- modal('Bình luận',postCard(p,true)+p.comments.map((c,i)=>`<div class=log><small class="${c.neg?'warm':'mint'}">${esc(c.name)}${c.verified?' <i class=tick82>✓</i>':''} • ${Number.isInteger(c.seg)?press81.segments[c.seg][0]:c.verified?feed82.kindName(c.kind):c.neg?'Chỉ trích':'Ủng hộ'}</small><div>${esc(c.msg)}</div>${c.reply?'<p class=response>Bạn • '+esc(c.reply)+'</p>':g.retired||p.replied||L()?.live?'':'<button class="tiny response" onclick="replyTo('+id+','+i+')">Phản hồi</button>'}</div>`).join('')+back(0))
+ modal('Bình luận',postCard(p,true)+p.comments.map((c,i)=>`<div class=log><small class="${c.neg?'warm':'mint'}">${esc(c.name)}${c.verified?' <i class=tick82>✓</i>':''} • ${c.side?({buy:'CĐV muốn mua',home:'CĐV nhà',neutral:'Trung lập'})[c.side]:Number.isInteger(c.seg)?press81.segments[c.seg][0]:c.verified?feed82.kindName(c.kind):c.neg?'Chỉ trích':'Ủng hộ'}</small><div>${esc(c.msg)}</div>${c.reply?'<p class=response>Bạn • '+esc(c.reply)+'</p>':g.retired||p.replied||L()?.live?'':'<button class="tiny response" onclick="replyTo('+id+','+i+')">Phản hồi</button>'}</div>`).join('')+back(0))
 }
 function replyTo(id,i){
  let c=M().feed.find(x=>x.id===id).comments[i]
@@ -447,7 +449,7 @@ function graphic(p){if(p.meme152)return buzz152.memeArt(p);if(p.clip171)return g
 function postCard(p,single=false){
  return `<article class="post${p.viral?' viral82':''}"><div class=byline><b>${esc(p.author.slice(0,1))}</b><div><b>${esc(p.author)}</b>${feed82.badges(p)}<br><small>${p.date} • ${esc(p.club)}</small></div></div>
  <p>${esc(p.text)}</p>${p.tags?.length?'<p class=tags82>'+p.tags.map(esc).join(' ')+'</p>':''}${graphic(p)}
- <div class=tools><button class="${p.liked?'liked':''}" id="heart${p.id}" onclick="likeIt(${p.id})" aria-label="Thích bài viết">${p.liked?'♥':'♡'} ${digits(p.likes+Number(p.liked))}</button>${feed82.stats(p)}${single?'':'<button onclick="comments('+p.id+')">'+(p.comments.length+Number(!!p.replied))+' bình luận ›</button>'}</div></article>`
+ <div class=tools><button class="${p.liked?'liked':''}" id="heart${p.id}" onclick="likeIt(${p.id})" aria-label="Thích bài viết">${p.liked?'♥':'♡'} ${digits(p.likes+Number(p.liked))}</button>${feed82.stats(p)}${single?'':'<button onclick="comments('+p.id+')">'+(p.comments.length+Number(!!p.replied))+' bình luận ›</button>'}</div>${war197.button(p)}</article>`
 }
 function newsCard(p){
  return `<button class=story onclick="readStory(${p.id})"><small>${p.seen?'':'● '}${esc(p.tag)}${p.lang==='en'?' <i class=lang81>EN</i>':''} • ${p.date}</small><h3>${esc(p.headline)}</h3><div>${esc(p.body)}</div>${press151.chips(p)}</button>`
