@@ -119,7 +119,7 @@ function pitchXI(style,side){
 }
 function coachRoom(){
  const p=instruction(),boss=manager(cupId())
- let html='<div class=wMenu>'+mini('Đội hình','squad()')+(gameDay()&&!finished()?mini('Trận đấu →','fixture()'):'')+'</div><b>HLV '+boss.name+'</b><p>'+homeClub()+' • Sở trường '+systems[boss.style]+'</p>'
+ let html='<div class=wMenu>'+mini('Đội hình','squad()')+(gameDay()&&!finished()?mini('Trận đấu →','fixture()'):'')+'</div><b>HLV '+boss.name+'</b><p>'+homeClub()+' • Sở trường '+systems[boss.style]+'</p>'+setp187.link()
  if(p){
   const {side,rival,fit,need}=selection(),q=p.request
   const reason=p.leg?(p.leg>0?'Dẫn':'Thua')+' '+Math.abs(p.leg)+' bàn sau lượt đi':p.gap>=9?'Chiếm ưu thế về lực lượng':p.gap<=-5?'Đối thủ mạnh hơn':'Ưu tiên sở trường'

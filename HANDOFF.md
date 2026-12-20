@@ -1,4 +1,16 @@
-# Bàn giao FootLife · V0.18.6
+# Bàn giao FootLife · V0.18.7
+
+**V0.18.7** thêm `js/14a-setpiece.js` (`setp187`), nạp sau `14-coaching.js`. Không có CSS mới.
+
+- Trạng thái `g.setp187 = {club, r, ask, y, t, s, ct, cs, miss}`: `r` là ba vai trò (phạt đền, đá phạt, phạt góc) dạng 0/1, `ask` là ngày xin gần nhất, `t`/`s` là lần thực hiện và thành công trong mùa, `ct`/`cs` của cả sự nghiệp, `miss` là số quả phạt đền hỏng liên tiếp.
+- `sync()` chạy trong `render()`: đổi CLB (`cupId()`) thì xóa vai trò, sang mùa thì xóa thống kê mùa, niềm tin < 35 thì mất mọi vai trò, niềm tin ≥ 85 và chỉ số ≥ 78 thì HLV tự trao (mỗi vai trò 14 ngày một lần).
+- Chỉ số: Phạt đền `g.attr[0][5]`, Đá phạt `g.attr[1][6]`, Tạt bóng `g.attr[1][2]`.
+- Engine: `start()` gọi `setp187.inject(deck)`. Mỗi vai trò có xác suất 18% / 35% / 50% thay một pha trong bộ bài bằng mã 19 / 20 / 21 (không áp dụng trận đội tuyển). `options()` lấy tình huống từ `setp187.card(id)` khi `setp187.isSet(id)`. Mã 19 là phạt đền (`pk`) với mọi vị trí. `play()` gọi `setp187.record(k, ok)`, trong đó `ok` là đội nhà có bàn từ pha đó.
+- `validate`: `deck` nhận thêm 19–21, `s.used` tới 2^22 − 1. `setp187.validate(p)` chạy khi nhập JSON (thủ môn không có vai trò, hậu vệ không có phạt góc, thành công ≤ số lần).
+- Giao diện: `setp187.link()` trong `coachRoom()`, `setp187.open()` trong tìm nhanh.
+- Khóa lưu `FL187-*`, tệp xuất version 187. Bài `test_setp187_set_piece_roles`.
+
+## V0.18.6
 
 **V0.18.6** cho tiền vệ, hậu vệ và thủ môn ghi bàn. Bàn của các vị trí này lưu ở trường mới `gl`, tách khỏi `hits`, giống `ast` của tiền đạo.
 
@@ -492,6 +504,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `12b-gala.js` | Lễ trao giải cuối mùa: đề cử, phát biểu, đội hình tiêu biểu (V0.17.0) |
 | `13-medical.js` | Chấn thương, thẻ phạt, vắng mặt |
 | `14-coaching.js` | HLV, sơ đồ và chiến thuật |
+| `14a-setpiece.js` | Vai trò đá phạt đền, đá phạt trực tiếp, phạt góc (V0.18.7) |
 | `15-off-pitch.js` | Module `offPitch` |
 | `15a-consequences.js` | Module `fx84`: hình ảnh công chúng và tác động lên chuyển nhượng, lương, tài trợ, HLV, người đại diện, gia đình |
 | `16a-commentary.js` | Chữ bình luận `commentary92` (BLV tiếng Việt và tiếng Anh) |
@@ -554,11 +567,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.18.6 |
+| Thành phần | V0.18.7 |
 |---|---|
-| Khóa trình duyệt | `FL186-0` đến `FL186-4`, ô đang chọn là `FL186-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL186, sau đó FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":186,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL187-0` đến `FL187-4`, ô đang chọn là `FL187-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL187, sau đó FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":187,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 

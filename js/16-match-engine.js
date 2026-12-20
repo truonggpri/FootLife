@@ -184,6 +184,8 @@ const matchEngine=(()=>{
   if(g.pos===2)pool.push(16,17)
   // V0.16.2: trận có thể tới 10 pha, hết thẻ thì xáo lại bộ thẻ.
   const full=[...pool],deck=a.times.map(()=>{if(!pool.length)pool.push(...full);return pool.splice(Math.floor(Math.random()*pool.length),1)[0]})
+  // V0.18.7: vai trò đá phạt cố định thêm mã 19–21 vào bộ bài trận CLB.
+  setp187.inject(deck)
   a.track={auto,derby,deck,base:[...a.times],minute:0,teams:[side(),side()],plays:[],change:0,taunt:roll(derby?75:22)?1:-1}
   const s=a.track,seed=Math.floor(Math.random()*2147483646)+1
   // V0.9.0: các trường mới của trận.
@@ -357,8 +359,8 @@ const matchEngine=(()=>{
   return ids[Math.floor(rng()*ids.length)]
  }
  function options(a){
-  const s=a.track,nine=v9(a),id=nine?card9(a):s.deck[a.i],[text,easy,hard,kind,x,y,baseQuality]=cards[g.pos][id]
-  const pk=id===7&&(g.pos===0||g.pos===3)
+  const s=a.track,nine=v9(a),id=nine?card9(a):s.deck[a.i],[text,easy,hard,kind,x,y,baseQuality]=setp187.isSet(id)?setp187.card(id):cards[g.pos][id]
+  const pk=id===7&&(g.pos===0||g.pos===3)||id===19
   const tags=nine?situation(a):[],rng=nine?seeded(s.seed+Math.imul(a.i+1,15485863)):null
   const prompt=nine?tags.slice(0,2).map(t=>lead9[t][Math.floor(rng()*lead9[t].length)]).concat(text).join(' '):text
   const quality=pk?baseQuality:Math.round(baseQuality*[.9,1,1,.72][g.pos])+(tags.includes('chain')?10:0)
@@ -463,6 +465,7 @@ const matchEngine=(()=>{
    }
   }
   if(hit)a.hits++
+  if(setp187.isSet(id))setp187.record(id-setp187.FIRST,a.us>before[0])
   a.trust+=ok?[1,3,0][k]:[-1,-2,-1][k]
   if(nine){
    const rng=seeded(s.seed+Math.imul(a.i+1,32452843))
@@ -783,7 +786,7 @@ const matchEngine=(()=>{
   function check9(s,live){
    if(!list(s.goals,30)||!s.goals.every(x=>list(x,4)&&x.length===4&&num(x[0],120)&&(x[1]===0||x[1]===1)&&str(x[2])&&str(x[3]))
     ||!list(s.mh,24)||!s.mh.every(x=>int(x,-60,60))||!int(s.ob,-80,80)||!num(s.obn,200))throw Error()
-   if(live&&(!Number.isSafeInteger(s.seed)||s.seed<1||!int(s.mo,-60,60)||!num(s.yc,1)||!num(s.ex,60)||!num(s.used,524287)||!list(s.cx,3)||!s.cx.every((x,j)=>int(x,1,9)&&(!j||x>s.cx[j-1]))||![-1,0,1].includes(s.home)
+   if(live&&(!Number.isSafeInteger(s.seed)||s.seed<1||!int(s.mo,-60,60)||!num(s.yc,1)||!num(s.ex,60)||!num(s.used,4194303)||!list(s.cx,3)||!s.cx.every((x,j)=>int(x,1,9)&&(!j||x>s.cx[j-1]))||![-1,0,1].includes(s.home)
     ||!num(s.st0,100)||!num(s.dr,100)||!list(s.tn,2)||s.tn.length!==2||!s.tn.every(str)
     ||!list(s.sq,2)||s.sq.length!==2||s.sq[0].length!==10||s.sq[1].length!==11||!s.sq.every(t=>t.every(x=>list(x,2)&&str(x[0])&&num(x[1],3)))))throw Error()
   }
@@ -817,7 +820,7 @@ const matchEngine=(()=>{
    if(s.base!==undefined&&!validBase(s.base,a.start))throw Error()
    const times=s.base??schedule(a.start)
    if(!list(a.events,150)||!a.events.every(str)||![a.us,a.them].every((n,j)=>num(n,s.teams[j].target))||
-      !num(s.minute,a.extra?120:90)||!list(s.deck,10)||s.deck.length!==times.length||!s.deck.every(n=>num(n,Math.max(...cards.map(c=>c.length))-1))||s.plays.length!==a.i||![-1,0,1].includes(s.change)||![-1,1].includes(s.taunt)||typeof s.auto!=='boolean')throw Error()
+      !num(s.minute,a.extra?120:90)||!list(s.deck,10)||s.deck.length!==times.length||!s.deck.every(n=>num(n,Math.max(...cards.map(c=>c.length))-1)||n>=19&&n<=21)||s.plays.length!==a.i||![-1,0,1].includes(s.change)||![-1,1].includes(s.taunt)||typeof s.auto!=='boolean')throw Error()
    // Trận V0.9.0 có thể chèn thêm pha nối tiếp vào lịch, các trận cũ phải đúng lịch gốc.
    if(s.v===9){
     check9(s,true);check91(s);check92(s,false)
