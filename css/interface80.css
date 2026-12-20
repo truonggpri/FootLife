@@ -205,3 +205,11 @@ progress::-moz-progress-bar{background:var(--fill)}
 .card182 small{display:block;opacity:.8;font-size:12px;margin-top:2px}
 .offer182{border:1px solid #a597ff66}
 .amb180{color:#fcd34d}
+/* V0.18.3 • Quỹ từ thiện */
+.card183{display:flex;gap:12px;align-items:center;padding:12px;margin:8px 0;border-radius:14px;background:linear-gradient(135deg,#ffffff10,#ffffff05)}
+.card183>span{font-size:28px}
+.card183 b{display:block}
+.card183 small{display:block;opacity:.8;font-size:12px;margin-top:2px}
+.appeal183{border:1px solid #38bdf866}
+#pop .row .on183{background:#13ad89;color:#fff}
+#pop .pl183 button{flex:1;min-height:40px;padding:6px 4px;font-size:14px;white-space:nowrap}

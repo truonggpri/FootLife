@@ -89,6 +89,7 @@ const profile180=(()=>{
   add('📈','Cột mốc người theo dõi',state().ms)
   if(g.brand182?.deals?.length)add('💼','Đại sứ nhãn hàng',g.brand182.deals.length)
   if(g.brand182?.deals?.some(d=>d.sig))add('👟','Giày signature',1)
+  if(g.charity183?.on>=0)add('🤝','Quỹ từ thiện • dự án hoàn thành',g.charity183.done.length)
   if(g.celeb181?.sig>=0)add(celeb181.list[g.celeb181.sig][2],'Ăn mừng thương hiệu: '+celeb181.list[g.celeb181.sig][0],1)
   if(verified())out.unshift(['✔️','Tài khoản xác minh',1])
   return out

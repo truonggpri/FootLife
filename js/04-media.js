@@ -151,6 +151,7 @@ function mediaMatch(a,rating,line){
  buzz152.match(a,rating,n,club,rival,line)
  profile180.record(n)
  brand182.match(a,finished()&&rank()===1)
+ charity183.match(a)
  celeb181.media(a,{line,club,comp:title(),lang:pro()>=1&&pro()<=8?'en':'vi'})
  goal171.after(a,{line,club,comp:title(),big:!!a.track?.derby||finished(),lang:pro()>=1&&pro()<=8?'en':'vi',league:true,n})
  rival160.match(a,rating,n)
