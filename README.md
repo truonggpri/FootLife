@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.13.2
+# FootLife · Football Life V0.13.3
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,19 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 33 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 34 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Hệ quả của đội tuyển V0.13.3
+
+- **Xếp hạng thế giới**: phong độ các trận tuyển trong 2 mùa gần nhất (±2) và danh hiệu (World Cup +3, Asian Cup +2, AFF Cup +1, vào chung kết +0,5) cộng vào điểm xếp hạng, tổng từ −2 đến +4.
+- **Giá trị chuyển nhượng**: mỗi điểm cộng xếp hạng đổi thành 3% giá trị, nằm trong khoảng −6% đến +12%. Màn hình Tuyển hiện mức ảnh hưởng hiện tại.
+- **Dư luận Việt Nam**: khi giải lớn kết thúc và bạn đã ra sân trong mùa, nhóm CĐV tuyển Việt Nam thay đổi theo thành tích của cả đội: vô địch +22, vào chung kết +10, vào vòng loại trực tiếp +4, sớm dừng bước −12. Báo chí có bài riêng về bạn.
+- **Chấn thương sau tập trung**: sau mỗi trận tuyển có 2–9% nguy cơ chấn thương nhẹ. Nguy cơ cao hơn khi bạn chơi ở nước ngoài, thể lực dưới 45, từ 30 tuổi hoặc đá trận loại trực tiếp. CLB phàn nàn và HLV CLB −3. Bệnh án ghi "Sau tập trung ĐT".
+- **CLB không nhả người**: AFF Cup không nằm trong lịch FIFA. Khi bạn được gọi, CLB nước ngoài có 55% từ chối, CLB Việt Nam có 20% nếu đang ở top 3.
+  - Mở Tuyển để chọn: **Ở lại CLB** (vắng AFF Cup, HLV CLB +4, CĐV tuyển −8) hoặc **Lên tuyển** (HLV CLB −12, CĐV tuyển +8, CĐV CLB −8).
+  - Không quyết định trước ngày khai mạc thì bạn ở lại CLB.
 
 ## Cơ hội và kiến tạo của tiền đạo V0.13.2
 

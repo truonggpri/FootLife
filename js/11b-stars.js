@@ -12,7 +12,8 @@ const star111=(()=>{
  function score(p){
   const n=p.apps||0,avg=n?p.points/n:6.5,w=Math.min(1,n/5)
   const out=n?(p.pos===0?p.goals+.5*p.assists:p.pos===1?p.assists+.5*p.goals:.5*p.clean)/n:0
-  return +(p.o+depth[p.c]*.5+Math.max(-4,Math.min(4,(avg-6.5)*4))*w+Math.min(8,out*10)*w).toFixed(2)
+  // V0.13.3: thành tích đội tuyển cộng vào điểm của bạn.
+  return +(p.o+depth[p.c]*.5+Math.max(-4,Math.min(4,(avg-6.5)*4))*w+Math.min(8,out*10)*w+(p.id===0?nt133.rankBonus():0)).toFixed(2)
  }
  // Toàn bộ cầu thủ của 9 giải, xếp theo điểm. Lưu tạm theo ngày.
  function rows(){

@@ -140,7 +140,7 @@ function medicalStyle(i){
 }
 function healthHistory(){
  const h=medical()
- const rows=[...h.injuries.map(p=>[p.day,diagnoses[p.type][0],({match:'Thi đấu',training:'Tập luyện',relapse:'Tái phát'})[p.source]+' • '+(p.until-p.day)+' ngày • '+p.rehab+' buổi phục hồi'+(p.cost?' • Bác sĩ '+pounds(p.cost):'')+(p.early?' • Ra sân sớm':'')]),
+ const rows=[...h.injuries.map(p=>[p.day,diagnoses[p.type][0],({match:'Thi đấu',training:'Tập luyện',relapse:'Tái phát',camp:'Sau tập trung ĐT'})[p.source]+' • '+(p.until-p.day)+' ngày • '+p.rehab+' buổi phục hồi'+(p.cost?' • Bác sĩ '+pounds(p.cost):'')+(p.early?' • Ra sân sớm':'')]),
  ...h.cards.map(c=>[c.day,cardNames[c.type],contestName(c.key)+' • '+pounds(c.fine)+(c.ban?' • Treo giò '+c.ban+' trận':'')]),
  ...h.missed.map(m=>[m.day,'Vắng mặt • '+esc(m.rival),contestName(m.key)+' • '+m.reason])]
  wModal('Bệnh án & kỷ luật',mini('← Y tế','medicalHub()')+(rows.sort((a,b)=>b[0]-a[0]).map(([d,title,text])=>'<div class=log><small>'+healthDate(d)+'</small><div>'+title+'</div><small>'+text+'</small></div>').join('')||'<p>Chưa có sự kiện.</p>'))
@@ -231,7 +231,7 @@ function validateMedical(p){
   list.forEach((x,i)=>{if(!valid(x.day,p.day)||i&&x.day<list[i-1].day)throw Error()})
  }
  h.injuries.forEach((x,i)=>{
-  if(!valid(x.type,3)||!['training','match','relapse'].includes(x.source)||!valid(x.until-x.day,diagnoses[x.type][2])||!valid(x.rehab,Math.ceil(diagnoses[x.type][2]/4))||!valid(x.cost,1e10))throw Error()
+  if(!valid(x.type,3)||!['training','match','relapse','camp'].includes(x.source)||!valid(x.until-x.day,diagnoses[x.type][2])||!valid(x.rehab,Math.ceil(diagnoses[x.type][2]/4))||!valid(x.cost,1e10))throw Error()
   if(i&&h.injuries[i-1].until>x.day)throw Error()
   for(const d of [x.early,x.lastSession])if(d!=null&&(!valid(d,p.day)||d<x.day||d>x.until))throw Error()
  })

@@ -1,4 +1,16 @@
-# Bàn giao FootLife · V0.13.2
+# Bàn giao FootLife · V0.13.3
+
+**V0.13.3** thêm `js/10b-nt-impact.js` (`nt133`), nạp sau `10a-nt-squad.js`.
+
+- `rankBonus()` đọc `g.nt.seasons.slice(-2)`. `star111.score` cộng giá trị này cho `id === 0`, còn `value()` nhân thêm `nt133.worth()`. Không có trường lưu mới.
+- `stage(s)` trả `champ` / `final` / `ko` / `out` dựa trên `s.champ` và `s.bracket`. `verdict(s)` chạy một lần mỗi mùa (đánh dấu `s.imp = 1`), chỉ khi bạn đã ra sân. Hàm này chỉnh trực tiếp `g.opinion.seg[3]` (CĐV tuyển) và `seg[0]`.
+- `syncNT()` giờ là vỏ bọc: chạy `syncNT130()`, sau đó `nt133.sync()` (hết hạn quyết định nhả người, chốt dư luận).
+- `release(s)` được gọi trong `affSync` khi bạn được triệu tập. Hàm này đi qua `medicalRoll` để test tắt được. `s.rel`: 0 chờ quyết định, 1 ở lại (các trận stage ≥ 3 chuyển `called = false`), 2 lên tuyển. Hạn chót là `ntAffDay(s) - 1`.
+- `camp(m)` chạy trong `closeNT` sau `nt131.after()`. Khi trúng, đặt `m.ci = 1` và gọi `newInjury(type, 'camp')`. Nguồn chấn thương mới `camp` đã thêm vào kiểm tra và bệnh án.
+- `validate(p)` kiểm tra `imp`, `rel` (chỉ mùa AFF) và `ci`.
+- Khóa lưu `FL133-*`, tệp xuất version 133. Bài `test_nt133_release_injury_verdict_and_ranking`.
+
+## V0.13.2
 
 **V0.13.2** chỉnh cơ hội và kiến tạo của tiền đạo trong `js/16-match-engine.js`.
 
@@ -268,6 +280,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `09-cups.js` | Cúp quốc gia và Champions League |
 | `10-national-team.js` | Đội tuyển Việt Nam và World Cup |
 | `10a-nt-squad.js` | HLV tuyển, cạnh tranh vị trí, băng đội trưởng, cột mốc (V0.13.1) |
+| `10b-nt-impact.js` | Hệ quả đội tuyển: xếp hạng, giá trị, dư luận, chấn thương sau tập trung, CLB không nhả người (V0.13.3) |
 | `11-transfers.js` | Chuyển nhượng toàn cầu và học viện |
 | `11a-negotiation.js` | Bàn đàm phán hợp đồng `deal110` (đề nghị ngược, kiên nhẫn, phí lót tay, điều khoản giải phóng) |
 | `11b-stars.js` | Xếp hạng cầu thủ thế giới và lời mời giữa mùa `star111` |
@@ -338,11 +351,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.13.2 |
+| Thành phần | V0.13.3 |
 |---|---|
-| Khóa trình duyệt | `FL132-0` đến `FL132-4`, ô đang chọn là `FL132-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL132, sau đó FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":132,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL133-0` đến `FL133-4`, ô đang chọn là `FL133-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL133, sau đó FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":133,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
