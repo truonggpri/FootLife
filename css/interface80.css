@@ -123,3 +123,12 @@ progress::-moz-progress-bar{background:var(--fill)}
 #panel.phone .pages7 .app:hover:not(:disabled){border-color:var(--purple)}
 .tile i{position:absolute;top:-3px;border-radius:50%;background:#ff4866;width:11px;height:11px;border:2px solid var(--surface);right:-2px}
 #panel #save{font-size:11px;color:#a3a6bd;letter-spacing:.4px}
+/* V0.15.0 • Bản tin nóng toàn cầu */
+.ticker.hot150 b{color:#fff;background:#d6314a;padding:2px 6px;border-radius:5px}
+.ticker.hot150 small{background:#d6314a;color:#fff;border-radius:9px;padding:1px 7px;font-size:11px;font-weight:700}
+.wire150{display:grid;gap:3px}
+.wire150 b{font-size:15px}
+.wire150.new150{border-left:3px solid #d6314a;padding-left:9px}
+.chips150{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
+.chips150 button{flex:none;white-space:nowrap;padding:6px 12px;border-radius:99px;font-size:12px;width:auto}
+.chips150 button.current{background:var(--m,#c9ff52);color:#121420}
