@@ -1,4 +1,15 @@
-# Bàn giao FootLife · V0.16.1
+# Bàn giao FootLife · V0.16.2
+
+**V0.16.2** đổi số pha trong `js/16-match-engine.js`.
+
+- `chanceEdge()` tính `d` từ `me = ovr() - rivalStrength()`, `gap = matchAdvantage()` và `form = formLevel() - 6.5`. Tiền đạo/tiền vệ: `me/7 + gap/10 + form*.8`. Hậu vệ: `-gap/9 + me/14 + form*.6`. Thủ môn: `-gap/7 + form*.5`.
+- `chanceTimes(start)`: đá chính `6 + d`, dự bị `3 + d*.4`, cộng nhiễu ±0.5, giới hạn 3–10 / 2–5. Phút rải đều thành n đoạn từ phút 2 (dự bị từ phút 60) đến 89. `kick()` dùng hàm này thay cho `schedule()`.
+- `start()` lưu `track.base` (lịch gốc) và xáo lại bộ thẻ khi trận có nhiều pha hơn số thẻ. `validate` dùng `track.base` nếu có (tăng dần, 1–89, số pha trong giới hạn), không có thì dùng `schedule()` như cũ. `deck` tối đa 10, `plays` tối đa 13.
+- `chanceRange(start)` và `chanceNote(start)` cho dòng dự kiến ở màn hình trước trận (`fixture()` trong `01-core.js`).
+- Dứt điểm (không phải phạt đền): `quality*FIN[0] + (skill-FIN[1])*FIN[2]` (tiền vệ dùng 70% độ dốc), `FIN = [.44, 74, .65]`.
+- Các bài cũ dựa vào lịch 6 pha gọi `self.fixed_chances()` để giữ lịch cố định. Khóa lưu `FL162-*`, tệp xuất version 162. Bài `test_chances162_count_follows_ovr_form_and_teams`.
+
+## V0.16.1
 
 **V0.16.1** thêm `js/08a-stats.js` (`stats161`), nạp sau `08-world.js`. CSS ở cuối `css/interface80.css`. Bản lưu không đổi.
 
@@ -434,11 +445,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.16.0 |
+| Thành phần | V0.16.2 |
 |---|---|
-| Khóa trình duyệt | `FL160-0` đến `FL160-4`, ô đang chọn là `FL160-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL160, sau đó FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":160,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL162-0` đến `FL162-4`, ô đang chọn là `FL162-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL162, sau đó FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":162,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 

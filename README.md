@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.16.1
+# FootLife · Football Life V0.16.2
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -34,6 +34,16 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `js/` | 40 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Số pha theo đẳng cấp V0.16.2
+
+- Trước đây trận nào cũng có 6 pha khi đá chính (3 pha khi dự bị). Giờ số pha gốc tính lúc bóng lăn:
+  - **Tiền đạo, tiền vệ**: OVR của bạn so với sức mạnh đối thủ, tương quan hai đội (kể cả sân nhà/khách) và phong độ 5 trận. Out trình đối thủ thì nhiều bóng hơn hẳn.
+  - **Hậu vệ, thủ môn**: đối thủ càng mạnh càng nhiều pha cản phá, cứu thua.
+  - Đá chính **3–10 pha**, dự bị **2–5 pha** (vào khoảng phút 60). Pha nối tiếp vẫn cộng thêm tối đa 3. Phút của các pha được rải ngẫu nhiên.
+- Màn hình trước trận ghi số pha dự kiến và lý do, ví dụ "dự kiến 8–9 pha xử lý • Bạn vượt trội đối thủ, phong độ cao".
+- **Cân bằng lại dứt điểm** (trừ phạt đền): tỉ lệ cơ bản thấp hơn, kỹ năng quyết định nhiều hơn, để nhiều pha không thành lạm phát bàn. Mô phỏng một mùa Premier League ở Tottenham, đá chính đủ 38 trận: OVR 60 khoảng 6–8 bàn, OVR 75 khoảng 20–25, OVR 90 khoảng 50, OVR 99 khoảng 65–85 bàn. Mùa 50+ bàn là có thể khi bạn ở đẳng cấp hàng đầu.
+- Bản lưu FL162 / version 162. Trận đá dở từ bản cũ vẫn tiếp tục theo lịch cũ.
 
 ## Bảng thống kê mùa V0.16.1
 
