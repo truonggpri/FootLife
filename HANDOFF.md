@@ -1,6 +1,39 @@
-# Bàn giao FootLife · V0.20.3
+# Bàn giao FootLife · V0.20.4
 
-> **Đề xuất tiếp theo** · [V0.19.9 · Tài chính CLB và ngân sách chuyển nhượng](docs/V0.19.9-club-finance-plan.md). Chưa triển khai, các thông số còn cần thử nghiệm.
+> Kế hoạch [tài chính CLB](docs/V0.19.9-club-finance-plan.md) đã triển khai ở V0.20.4. Còn để ngỏ: khoản giữ chỗ H cho hợp đồng ký trước, nợ, trả góp và chủ sở hữu thay đổi.
+
+## V0.20.4
+
+`js/11h-finance-data.js` (`finance204data`, chỉ có tham số) và `js/11i-finance.js` (`finance204`) nạp sau `11g-worth.js`. Code làm theo [kế hoạch tài chính CLB](docs/V0.19.9-club-finance-plan.md). Tên module dùng số 204 vì 199 đã được dùng.
+
+- **Dữ liệu.** `markets[c]` chứa tham số từng giải (triệu £): `tv [cố định, theo hạng]`, `gate` (£ mỗi khán giả), `cap [nhỏ, lớn]`, `spon`, `merch`, `k`, `L`, `F` (dạng `[nhỏ, lớn]`), `own`, `cup`, `prize`, `euro`. `profile(id)` nội suy theo vị trí `clubBase` trong giải, `s` từ 0 đến 1. Công thức nội suy là `a + (b − a)·s^e`, với e = 1,3 cho sức chứa, 2 cho k, 1,5 cho L và F, 3 cho chủ sở hữu. Sau đó `clubs[tên]` ghi đè. `euro` là bảng thưởng lũy kế Champions League.
+- **Trạng thái.** `W().finance204 = {y, t, b, k, h}`, tạo lần đầu khi đọc.
+  - `y` là chu kỳ hiện tại, bằng `yearNo()+1`, trùng cách đánh số kỳ đông.
+  - `t[id] = [bản quyền, ngày thi đấu, tài trợ, hàng lưu niệm, thưởng, O, q%, C, S, P]`, đơn vị £ nguyên.
+  - `b[id] = [L, F, B, nhu cầu mỗi trận]`.
+  - `k[id] = [C1, VĐQG, cúp]` chỉ lưu với đội có danh hiệu trong game.
+  - `h[id]` giữ tối đa 5 mục `[chu kỳ, P, S]`. N là tổng P − S của hai mục cuối.
+- **Hạn mức.** `sheet(id, ds, dp)` tính theo mục 4 của kế hoạch (`base`, `left`, `year`, `three`, `avail`, `by`, `carry`). `fundsFor(team)` trả `finance204.avail(team)`. Trước khi có thế giới, hàm này dùng `annualFunds`. `annualFunds` chỉ còn dùng cho bản lưu chưa có thế giới và cho test cũ.
+- **Dòng tiền.**
+  - `planTransfers` giữ `cash[team] = [S, P]` của kỳ hè. `room(team)` = `finance204.avail(team, S, P)` và được tính lại sau mỗi thương vụ.
+  - AI có tối đa 3 lượt. Lượt sau chỉ gồm các đội vừa mua thành công ở lượt trước. Cầu thủ đã đổi được cập nhật `c`, `t`, `k` để lượt sau xếp đúng ô.
+  - Giới hạn `maxMoves = 300`. `validateTransfers` nhận tối đa `maxMoves + 1` (thêm thương vụ của bạn).
+  - Quy tắc giữ trụ cột dùng 4% doanh thu bên bán thay cho 40% `annualFunds`.
+  - Trả về thêm `cash`. `closeWindow` gọi `finance204.close(year, cash, home)` và không ghi `transfers.funds` nữa.
+  - `winter112.shift` gọi `finance204.book(from, to, fee)`: cộng S bên bán, P bên mua và xóa `universe.forecast`.
+- **Chốt chu kỳ.** `close` chỉ chạy khi `year === s.y`, nên không chốt trùng.
+  - Lịch sử: ghi `h`. Tiền dư = min(25% `left`, 10% R cũ).
+  - Doanh thu mới: tính từ bảng xếp hạng `leagueRows(seasonData(c, true))`, `stage(id)` ở Champions League (0 dự, 1 vòng 1/8, 2 tứ kết, 3 bán kết, 4 chung kết, 5 vô địch) và nhà vô địch cúp quốc nội.
+  - Thương hiệu: L, F và nhu cầu cập nhật theo chênh lệch giữa hạng thật và hạng theo danh tiếng. B = 0,95·B + 0,05·(0,4L + 0,4F + 0,2P).
+  - Bước U17 tua nhiều năm (`step > 1`) dùng `prestige196.order(c)` để ước lượng, không cập nhật thương hiệu.
+  - Đăng tin `Tài chính CLB` cho đội của bạn mùa tới.
+- **Chuyển từ bản cũ.** `init()` chạy một lần.
+  - Số dư `transfers.funds` cũ trừ phần phí kỳ đông bên bán đã được cộng, rồi giới hạn ở 10% R. Kết quả thành C.
+  - Giao dịch `transfers.winter` của chu kỳ hiện tại được ghi lại thành S và P.
+  - Sau đó `transfers.funds = {}`.
+- **Giao diện.** Nút ngân sách ở `clubView` mở `finance204.show(id)`. Màn hình có hạn mức, giới hạn đang chi phối (màu vàng), vốn và nguồn thu, sân và cộng đồng, cùng lịch sử chu kỳ. Hero `CÓ THỂ CHI THÊM` của `marketHub(…, team)` có nút sang ngân sách chi tiết. CSS nằm cuối `interface80.css` (`.fin204r`, `.fin204t`).
+- **Đã đo.** Mô phỏng 12 mùa trên một hạt giống: mỗi kỳ chạm trần 300 thương vụ, tổng phí £3,9–5 tỷ, phí lớn nhất £74–118 triệu. Ngân sách lớn nhất Premier League ổn định ở £294–351 triệu. Bản lưu tăng khoảng 37 KB mỗi mùa.
+- **Kiểm thử.** Chạy riêng bằng `python3 -m pytest -q -n 0 -k finance204`. Test gồm ba ví dụ của kế hoạch, kịch bản £300 triệu, quy mô sân, khoảng mục tiêu, giá £170 triệu, kỳ đông, chốt mùa, lưu và nhập, dữ liệu hỏng và chuyển từ bản cũ.
 
 ## V0.20.3
 
@@ -687,6 +720,8 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `11e-youth.js` | Ký chuyên nghiệp từ 16 tuổi, học viện nước ngoài, luật dưới 18 tuổi (V0.14.1) |
 | `11f-fit.js` | Độ hợp lối chơi trong lời mời chuyển nhượng (V0.19.2) |
 | `11g-worth.js` | Giá trị theo tài năng trẻ, thành tích và danh tiếng (V0.19.5) |
+| `11h-finance-data.js` | Tham số tài chính CLB: thị trường 9 giải, ghi đè CLB lớn, thưởng Champions League (V0.20.4) |
+| `11i-finance.js` | Module `finance204`: doanh thu, vốn, ba giới hạn chi, dòng tiền hai phía, màn hình ngân sách (V0.20.4) |
 | `11d-loan.js` | Cho mượn `loan113` (điều khoản, cam kết đá chính, gọi về, mua đứt) |
 | `12-honours.js` | Quả bóng vàng, Chiếc giày vàng, di sản |
 | `12a-rivalry.js` | Kình địch xuyên mùa: so kè, đại chiến, cuộc đua mùa (V0.16.0) |
@@ -766,9 +801,9 @@ Quy tắc khi sửa:
 
 | Thành phần | V0.20.3 |
 |---|---|
-| Khóa trình duyệt | `FL203-0` đến `FL203-4`, ô đang chọn là `FL203-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL203, sau đó FL202, FL201, FL200, FL198, FL197, FL196, FL195, FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":203,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 200, 201, 202, 203, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL204-0` đến `FL204-4`, ô đang chọn là `FL204-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL204, sau đó FL203, FL202, FL201, FL200, FL198, FL197, FL196, FL195, FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":204,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 200, 201, 202, 203, 204, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 

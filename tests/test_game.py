@@ -110,14 +110,14 @@ class GameTest(unittest.TestCase):
             delete old.media.cupFacts;
             localStorage.setItem('FL70-2', JSON.stringify(old));
             localStorage.setItem('FL70-current', '2');
-            localStorage.removeItem('FL203-current');
+            localStorage.removeItem('FL204-current');
             return [old.league, old.wallet, old.people, old.life, old.trophies];
         }""")
         self.page.reload()
         self.assertEqual(self.js("active"), 2)
         self.assertEqual(before, self.js("[L(), g.wallet, g.people, g.life, g.trophies]"))
         self.assertTrue(self.js("g.cups.legacy && g.cups.log.length === 0"))
-        self.assertTrue(self.js("!!localStorage.getItem('FL70-2') && !!localStorage.getItem('FL203-2')"))
+        self.assertTrue(self.js("!!localStorage.getItem('FL70-2') && !!localStorage.getItem('FL204-2')"))
 
     def test_penalties_and_export_import(self):
         self.fixed_chances()
@@ -149,7 +149,7 @@ class GameTest(unittest.TestCase):
         path = download.value.path()
         exported = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(exported["game"], "Football Life")
-        self.assertEqual(exported["version"], 203)
+        self.assertEqual(exported["version"], 204)
         self.page.locator("input[type=file]").set_input_files(path)
         self.page.locator('button[onclick="restoreCareer(1)"]').click()
         self.page.reload()
@@ -193,7 +193,7 @@ class GameTest(unittest.TestCase):
             delete old.world.transfers; delete old.nt
             localStorage.setItem('FL71-3',JSON.stringify(old))
             localStorage.setItem('FL71-current','3')
-            localStorage.removeItem('FL203-current')
+            localStorage.removeItem('FL204-current')
         }""")
         self.page.reload()
         self.assertEqual(self.js("[active,round(),ntSeason().games.length]"), [3,4,0])
@@ -280,10 +280,11 @@ class GameTest(unittest.TestCase):
             return {
                 refreshed: early !== forecast && JSON.stringify(forecast)===JSON.stringify(projected.moves),
                 forecast: JSON.stringify(forecast)===JSON.stringify(w.moves),
+                // V0.20.4: đối chiếu từng dòng tiền thay cho bảo toàn tổng ngân sách cũ.
                 budget: allClubs.every(t=>projected.funds[t]>=0 &&
-                    transferData().funds[t]===Math.floor(projected.funds[t]*.25)),
-                balanced: Object.values(projected.funds).reduce((a,b)=>a+b,0)===
-                    allClubs.reduce((n,t)=>n+annualFunds(t),0),
+                    JSON.stringify(finance204.state().h[t].at(-1))===JSON.stringify([1,(projected.cash[t]||[0,0])[1],(projected.cash[t]||[0,0])[0]])),
+                balanced: Object.values(projected.cash).reduce((a,c)=>a+c[0],0)===Object.values(projected.cash).reduce((a,c)=>a+c[1],0) &&
+                    Object.values(projected.cash).reduce((a,c)=>a+c[1],0)===projected.moves.reduce((a,m)=>a+m[4],0),
                 moved: player.name===name && player.age===age+1 && player.pos===pos &&
                     player.c*100+player.t===to && replacement.c*100+replacement.t===from,
                 unique: players.length===3936 && new Set(players.map(p=>p.id)).size===3936,
@@ -344,7 +345,7 @@ class GameTest(unittest.TestCase):
             old.people.all.forEach(p=>delete p.playerId)
             localStorage.setItem('FL72-4',JSON.stringify(old))
             localStorage.setItem('FL72-current','4')
-            localStorage.removeItem('FL203-current')
+            localStorage.removeItem('FL204-current')
             return [L(),g.wallet,findPlayer(20300)]
         }""")
         self.page.reload()
@@ -400,7 +401,7 @@ class GameTest(unittest.TestCase):
             delete old.honours
             localStorage.setItem('FL73-2',JSON.stringify(old))
             localStorage.setItem('FL73-current','2')
-            localStorage.removeItem('FL203-current')
+            localStorage.removeItem('FL204-current')
         }""")
         self.page.reload()
         self.assertEqual(self.js("[active,round(),!!g.honours]"),[2,12,False])
@@ -497,7 +498,7 @@ class GameTest(unittest.TestCase):
             delete old.medical
             localStorage.setItem('FL74-2',JSON.stringify(old))
             localStorage.setItem('FL74-current','2')
-            localStorage.removeItem('FL203-current')
+            localStorage.removeItem('FL204-current')
         }""")
         self.page.reload()
         self.assertEqual(self.js("[active,medical().missed.length]"),[2,0])
@@ -700,7 +701,7 @@ class GameTest(unittest.TestCase):
                    delete g.coaching; delete L().live.plan
                    localStorage.setItem('FL75-3',JSON.stringify(g))
                    localStorage.setItem('FL75-current','3')
-                   localStorage.removeItem('FL203-current')""")
+                   localStorage.removeItem('FL204-current')""")
         live = self.js("L().live")
         self.page.reload()
         self.assertEqual(self.js("[active,L().live,g.coaching.since]"),[3,live,1])
@@ -750,14 +751,14 @@ class GameTest(unittest.TestCase):
                    delete g.offPitch
                    localStorage.setItem('FL76-2',JSON.stringify(g))
                    localStorage.setItem('FL76-current','2')
-                   localStorage.removeItem('FL203-current')""")
+                   localStorage.removeItem('FL204-current')""")
         live = self.js("L().live")
         self.page.reload()
         self.assertEqual(self.js("[active,L().live,g.offPitch.pressure]"),[2,live,25])
         self.assertTrue(self.js("""() => {
             const old=JSON.parse(localStorage.getItem('FL76-2'))
             offPitch.validate(old,76)
-            if(old.offPitch || !localStorage.getItem('FL203-2'))return false
+            if(old.offPitch || !localStorage.getItem('FL204-2'))return false
             const bad=structuredClone(g)
             bad.offPitch.event=99
             try{offPitch.validate(bad,77)}catch{return true}
@@ -884,7 +885,7 @@ class GameTest(unittest.TestCase):
             Object.assign(a,{times:[18,53,87],i:1,hits:1,us:1,them:0,events:['18′ • Ghi bàn!']})
             localStorage.setItem('FL77-3',JSON.stringify(g))
             localStorage.setItem('FL77-current','3')
-            localStorage.removeItem('FL203-current')
+            localStorage.removeItem('FL204-current')
             return a
         }""")
         self.page.reload()
@@ -1069,11 +1070,11 @@ class GameTest(unittest.TestCase):
         self.js("""delete L().live.live79;fixture();touchBall(0)
                    localStorage.setItem('FL78-3',JSON.stringify(g))
                    localStorage.setItem('FL78-current','3')
-                   localStorage.removeItem('FL203-current')""")
+                   localStorage.removeItem('FL204-current')""")
         old=self.js("L().live")
         self.page.reload()
         self.assertEqual(self.js("[active,L().live]"),[3,old])
-        self.assertTrue(self.js("!!localStorage.getItem('FL78-3')&&!!localStorage.getItem('FL203-3')"))
+        self.assertTrue(self.js("!!localStorage.getItem('FL78-3')&&!!localStorage.getItem('FL204-3')"))
         self.js("fixture()")
         self.assertEqual(self.page.locator('dialog button[onclick^="touchBall"]').count(),3+self.js("+!!matchEngine.options(L().live).special + !!fire194.button(L().live, matchEngine.options(L().live), '')"))
 
@@ -1152,11 +1153,11 @@ class GameTest(unittest.TestCase):
         self.js("""sign(1,4);rest(matchDay()-g.day);kick(false,false,true);frames79(20)
                    localStorage.setItem('FL79-2',JSON.stringify(g))
                    localStorage.setItem('FL79-current','2')
-                   localStorage.removeItem('FL203-current')""")
+                   localStorage.removeItem('FL204-current')""")
         old = self.js("({game:'Football Life',version:79,data:g})")
         self.page.reload()
         self.assertEqual(self.js("[active,L().live]"), [2, old["data"]["league"]["live"]])
-        self.assertTrue(self.js("!!localStorage.getItem('FL79-2') && !!localStorage.getItem('FL203-2')"))
+        self.assertTrue(self.js("!!localStorage.getItem('FL79-2') && !!localStorage.getItem('FL204-2')"))
         self.page.locator("header .world").click()
         self.page.locator("input[type=file]").set_input_files({
             "name": "old.json", "mimeType": "application/json", "buffer": json.dumps(old).encode()
@@ -1345,7 +1346,7 @@ class GameTest(unittest.TestCase):
         self.page.locator('button[onclick="restoreCareer(2)"]').click(timeout=4000)
         self.assertEqual(self.js("g.opinion.seg.length"), 6)
         self.assertEqual(self.js("g.opinion.stories"), [])
-        self.assertTrue(self.js("!!localStorage.getItem('FL203-2')"))
+        self.assertTrue(self.js("!!localStorage.getItem('FL204-2')"))
 
     # V0.8.2 • Mạng xã hội
     def post(self, text="Buổi tập hôm nay rất tốt!", topic=0, tag=None, rnd=None):
@@ -1469,7 +1470,7 @@ class GameTest(unittest.TestCase):
         self.js("create(); $('name').value='Test Player'; sign(1,3); render()")
         self.opinion_match(rating=9.2, won=True, hits=2, line="Chelsea 3 – 0 Rival FC")
         state = self.js("g.social82")
-        raw = self.js("({game:'Football Life',version:203,data:g})")
+        raw = self.js("({game:'Football Life',version:204,data:g})")
         for bad in (("heat", 500), ("event", "riot"), ("tag", "no-hash")):
             broken = json.loads(json.dumps(raw))
             broken["data"]["social82"]["trends"][0][bad[0]] = bad[1]
@@ -1486,7 +1487,7 @@ class GameTest(unittest.TestCase):
             "name": "v81.json", "mimeType": "application/json", "buffer": json.dumps(legacy).encode()})
         self.page.locator('button[onclick="restoreCareer(2)"]').click(timeout=4000)
         self.assertEqual(self.js("g.social82.trends"), [])
-        self.assertTrue(self.js("!!localStorage.getItem('FL203-2')"))
+        self.assertTrue(self.js("!!localStorage.getItem('FL204-2')"))
 
     # V0.8.3 • Tin nhắn
     def lucky(self, code):
@@ -1638,7 +1639,7 @@ class GameTest(unittest.TestCase):
         self.js("create(); $('name').value='Test Player'; sign(1,3); g.agent=2; render()")
         self.lucky("opinion.scandal()")
         state = self.js("g.inbox83")
-        raw = self.js("({game:'Football Life',version:203,data:g})")
+        raw = self.js("({game:'Football Life',version:204,data:g})")
         for bad in (("who", "stranger"), ("pid", 999), ("ctx", "good"), ("lang", "fr")):
             broken = json.loads(json.dumps(raw))
             broken["data"]["inbox83"]["asks"][0][bad[0]] = bad[1]
@@ -1655,7 +1656,7 @@ class GameTest(unittest.TestCase):
             "name": "v82.json", "mimeType": "application/json", "buffer": json.dumps(legacy).encode()})
         self.page.locator('button[onclick="restoreCareer(2)"]').click(timeout=4000)
         self.assertEqual(self.js("g.inbox83.asks"), [])
-        self.assertTrue(self.js("!!localStorage.getItem('FL203-2')"))
+        self.assertTrue(self.js("!!localStorage.getItem('FL204-2')"))
 
     # V0.8.4 • Hệ quả
     def set_image(self, mood, rep, heat=0, scandal=0):
@@ -1791,7 +1792,7 @@ class GameTest(unittest.TestCase):
         self.lucky("fx84.event('viral')")
         state = self.js("g.fx84")
         self.assertIsNotNone(state["offer"])
-        raw = self.js("({game:'Football Life',version:203,data:g})")
+        raw = self.js("({game:'Football Life',version:204,data:g})")
         for bad in (("brand", "Fake Corp"), ("fee", -5), ("lang", "fr")):
             broken = json.loads(json.dumps(raw))
             broken["data"]["fx84"]["offer"][bad[0]] = bad[1]
@@ -1808,7 +1809,7 @@ class GameTest(unittest.TestCase):
             "name": "v83.json", "mimeType": "application/json", "buffer": json.dumps(legacy).encode()})
         self.page.locator('button[onclick="restoreCareer(2)"]').click(timeout=4000)
         self.assertIsNone(self.js("g.fx84.offer"))
-        self.assertTrue(self.js("!!localStorage.getItem('FL203-2')"))
+        self.assertTrue(self.js("!!localStorage.getItem('FL204-2')"))
 
     # V0.9.0 • Lõi trận đấu
     def seed90(self, test):
@@ -1967,7 +1968,7 @@ class GameTest(unittest.TestCase):
         self.fixed_chances()
         self.no_incidents()
         self.js("create(); $('name').value='Test Player'; sign(1,4); rest(matchDay()-g.day); kick(false); touchBall(0); slots()")
-        raw = self.js("({game:'Football Life',version:203,data:g})")
+        raw = self.js("({game:'Football Life',version:204,data:g})")
         before = self.js("L().live")
         for path, value in ((("mo",), 99), (("sq", 0), []), (("cx",), [5]), (("goals",), [[10, 2, "X", ""]]), (("seed",), 0)):
             broken = json.loads(json.dumps(raw))
@@ -2145,7 +2146,7 @@ class GameTest(unittest.TestCase):
         self.page.reload()
         self.assertEqual(self.js("L().live"), state)
         self.js("slots()")
-        raw = self.js("({game:'Football Life',version:203,data:g})")
+        raw = self.js("({game:'Football Life',version:204,data:g})")
         for change in (lambda t, a: t.update(role=5), lambda t, a: t.update(role=1),
                        lambda t, a: t.update(rl=[[0, 2], [0, 2]], role=2), lambda t, a: t.update(out=[9, 0]),
                        lambda t, a: t.update(ht=9), lambda t, a: t.update(rx=999)):
@@ -2219,7 +2220,7 @@ class GameTest(unittest.TestCase):
         self.assertTrue(self.page.locator(".pr92 .me92").is_visible())
         self.assertTrue(self.page.locator("summary", has_text="Tường thuật").is_visible())
         # Nhập JSON hỏng ở phần mới bị từ chối.
-        raw = self.js("({game:'Football Life',version:203,data:g})")
+        raw = self.js("({game:'Football Life',version:204,data:g})")
         for change in (lambda r: r["pr"][0].pop(), lambda r: r["sh"].append([1, 2, 50, 50, 10, 0]),
                        lambda r: r.update(cl="fr"), lambda r: r["cm"].append([1, 5])):
             broken = json.loads(json.dumps(raw))
@@ -2307,7 +2308,7 @@ class GameTest(unittest.TestCase):
         self.assertTrue(self.page.get_by_text("Chân không thuận 4★ → 5★").is_visible())
         self.js("matchEngine.validate(g); growth100.validate(g)")
         # Nhập JSON hỏng ở phần kinh nghiệm bị từ chối.
-        raw = self.js("({game:'Football Life',version:203,data:g})")
+        raw = self.js("({game:'Football Life',version:204,data:g})")
         for change in (lambda d: d["xp"]["t"].pop(), lambda d: d["xp"].update(w=-1),
                        lambda d: d["reports78"][0].update(xl=4), lambda d: d["reports78"][0]["plays"][0].update(k=5)):
             broken = json.loads(json.dumps(raw))
@@ -2345,7 +2346,7 @@ class GameTest(unittest.TestCase):
         self.assertTrue(self.page.get_by_text("ĐẶC ĐIỂM RIÊNG").is_visible())
         self.assertTrue(self.page.get_by_text("✦ Sát thủ vòng cấm").is_visible())
         self.js("growth100.validate(g)")
-        raw = self.js("({game:'Football Life',version:203,data:g})")
+        raw = self.js("({game:'Football Life',version:204,data:g})")
         for change in (lambda d: d["tr"]["c"].pop(), lambda d: d["tr"]["h"].append([0, 1]),
                        lambda d: d["reports78"][0].update(tu=[9])):
             broken = json.loads(json.dumps(raw))
@@ -2422,7 +2423,7 @@ class GameTest(unittest.TestCase):
         self.assertEqual(self.js("[dev102.decline(4,29), dev102.decline(4,30), dev102.decline(4,33), dev102.decline(0,30), dev102.decline(0,31), dev102.decline(0,35), dev102.decline(5,33), dev102.decline(5,34)]"),
                          [None, -1.5, -4, None, -0.5, -2.5, None, -0.25])
         self.js("dev102.set(1, 1); dev102.validate(g)")
-        raw = self.js("({game:'Football Life',version:203,data:g})")
+        raw = self.js("({game:'Football Life',version:204,data:g})")
         for change in (lambda d: d["wk"].update(i=5), lambda d: d.update(sc=101), lambda d: d["wk"].update(w=999)):
             broken = json.loads(json.dumps(raw))
             change(broken["data"])
@@ -2483,7 +2484,7 @@ class GameTest(unittest.TestCase):
         self.js(f"deal110.take({j})")
         self.assertEqual(self.js(f"L().offers[{j}].t.s"), 1)
         # Dữ liệu đàm phán hỏng bị từ chối khi nhập.
-        raw = self.js("({game:'Football Life',version:203,data:g})")
+        raw = self.js("({game:'Football Life',version:204,data:g})")
         for change in (lambda o: o[i]["t"].update(s=7), lambda o: o[j]["t"]["a"].pop(), lambda o: o[j].update(sb=-5)):
             broken = json.loads(json.dumps(raw))
             change(broken["data"]["league"]["offers"])
@@ -2546,7 +2547,7 @@ class GameTest(unittest.TestCase):
         self.js(f"g = JSON.parse({json.dumps(snap)}); star111.press(); const t = deal110.get(-1).t; t.l = 50; t.a[0] = 160; deal110.send(-1); deal110.send(-1)")
         self.assertEqual(self.js("[g.ap.s, star111.leaving()]"), [5, True])
         self.js("star111.validate(g); deal110.validate(g)")
-        raw = self.js("({game:'Football Life',version:203,data:g})")
+        raw = self.js("({game:'Football Life',version:204,data:g})")
         for change in (lambda d: d["ap"].update(s=9), lambda d: d["st"].update(t=7), lambda d: d["ap"]["r"]["t"].update(s=8)):
             broken = json.loads(json.dumps(raw))
             change(broken["data"])
@@ -3161,8 +3162,8 @@ class GameTest(unittest.TestCase):
         self.assertEqual(self.js("g.gala170.y"), self.js("yearNo()"))
         # Bản lưu và nhập JSON.
         self.js("save()")
-        self.assertTrue(self.js("JSON.parse(localStorage.getItem('FL203-' + active)).gala170.past.length === 2"))
-        bad = self.js("JSON.stringify({game:'Football Life',version:203,data:{...g,gala170:{...g.gala170,picks:{ball:7}}}})")
+        self.assertTrue(self.js("JSON.parse(localStorage.getItem('FL204-' + active)).gala170.past.length === 2"))
+        bad = self.js("JSON.stringify({game:'Football Life',version:204,data:{...g,gala170:{...g.gala170,picks:{ball:7}}}})")
         self.js("slots()")
         self.page.locator("input[type=file]").set_input_files({"name": "bad.json", "mimeType": "application/json", "buffer": bad.encode()})
         self.page.get_by_text("Không thể nhập", exact=True).wait_for(timeout=3000)
@@ -3234,8 +3235,8 @@ class GameTest(unittest.TestCase):
         self.page.locator("#pop").get_by_text("cú vô lê ngay nhịp đầu").first.wait_for(timeout=3000)
         # Lưu và nhập JSON hỏng.
         self.js("save()")
-        self.assertTrue(self.js("JSON.parse(localStorage.getItem('FL203-' + active)).goal171.top.length >= 1"))
-        bad = self.js("JSON.stringify({game:'Football Life',version:203,data:{...g,goal171:{...g.goal171,top:[{s:500,st:'volley',m:1,line:'',comp:'',d:1}]}}})")
+        self.assertTrue(self.js("JSON.parse(localStorage.getItem('FL204-' + active)).goal171.top.length >= 1"))
+        bad = self.js("JSON.stringify({game:'Football Life',version:204,data:{...g,goal171:{...g.goal171,top:[{s:500,st:'volley',m:1,line:'',comp:'',d:1}]}}})")
         self.js("slots()")
         self.page.locator("input[type=file]").set_input_files({"name": "bad.json", "mimeType": "application/json", "buffer": bad.encode()})
         self.page.get_by_text("Không thể nhập", exact=True).wait_for(timeout=3000)
@@ -3301,8 +3302,8 @@ class GameTest(unittest.TestCase):
         self.assertIn("Tài khoản xác minh", [b[1] for b in self.js("profile180.badges()")])
         # Lưu và nhập JSON hỏng.
         self.js("save()")
-        self.assertEqual(self.js("JSON.parse(localStorage.getItem('FL203-' + active)).prof180.bio"), "Sát thủ vòng cấm 🎯")
-        bad = self.js("JSON.stringify({game:'Football Life',version:203,data:{...g,prof180:{...g.prof180,av:9}}})")
+        self.assertEqual(self.js("JSON.parse(localStorage.getItem('FL204-' + active)).prof180.bio"), "Sát thủ vòng cấm 🎯")
+        bad = self.js("JSON.stringify({game:'Football Life',version:204,data:{...g,prof180:{...g.prof180,av:9}}})")
         self.js("slots()")
         self.page.locator("input[type=file]").set_input_files({"name": "bad.json", "mimeType": "application/json", "buffer": bad.encode()})
         self.page.get_by_text("Không thể nhập", exact=True).wait_for(timeout=3000)
@@ -3363,7 +3364,7 @@ class GameTest(unittest.TestCase):
         self.assertEqual(self.js("[g.celeb181.def, g.celeb181.resp]"), [4, False])
         self.js("celeb181.validate(g)")
         self.js("save()")
-        bad = self.js("JSON.stringify({game:'Football Life',version:203,data:{...g,celeb181:{...g.celeb181,def:5}}})")
+        bad = self.js("JSON.stringify({game:'Football Life',version:204,data:{...g,celeb181:{...g.celeb181,def:5}}})")
         self.js("slots()")
         self.page.locator("input[type=file]").set_input_files({"name": "bad.json", "mimeType": "application/json", "buffer": bad.encode()})
         self.page.get_by_text("Không thể nhập", exact=True).wait_for(timeout=3000)
@@ -3437,7 +3438,7 @@ class GameTest(unittest.TestCase):
         self.js("profile180.open()")
         self.page.locator(".amb180").wait_for(timeout=3000)
         self.js("brand182.validate(g); save()")
-        bad = self.js("JSON.stringify({game:'Football Life',version:203,data:{...g,brand182:{...g.brand182,deals:[...g.brand182.deals,{...g.brand182.deals[0]}]}}})")
+        bad = self.js("JSON.stringify({game:'Football Life',version:204,data:{...g,brand182:{...g.brand182,deals:[...g.brand182.deals,{...g.brand182.deals[0]}]}}})")
         self.js("slots()")
         self.page.locator("input[type=file]").set_input_files({"name": "bad.json", "mimeType": "application/json", "buffer": bad.encode()})
         self.page.get_by_text("Không thể nhập", exact=True).wait_for(timeout=3000)
@@ -3489,7 +3490,7 @@ class GameTest(unittest.TestCase):
         self.assertEqual(self.js("L().live.track.plays.length"), 1)
         # Bản lưu giữa trận với mã mới đọc lại được; mã ngoài bảng bị từ chối.
         self.js("matchEngine.validate(g)")
-        bad = self.js("JSON.stringify({game:'Football Life',version:203,data:{...g,league:{...g.league,live:{...g.league.live,track:{...g.league.live.track,deck:g.league.live.track.deck.map(() => 25)}}}}})")
+        bad = self.js("JSON.stringify({game:'Football Life',version:204,data:{...g,league:{...g.league,live:{...g.league.live,track:{...g.league.live.track,deck:g.league.live.track.deck.map(() => 25)}}}}})")
         self.js("slots()")
         self.page.locator("input[type=file]").set_input_files({"name": "bad.json", "mimeType": "application/json", "buffer": bad.encode()})
         self.page.get_by_text("Không thể nhập", exact=True).wait_for(timeout=3000)
@@ -3567,7 +3568,7 @@ class GameTest(unittest.TestCase):
         self.assertIn(self.js("pounds("+str(summer)+")"), self.page.locator(".career198").inner_text())
         self.js("""async () => {
             validateHonours(g)
-            await importCareer(new File([JSON.stringify({game:'Football Life',version:203,data:g})],'winter.json'))
+            await importCareer(new File([JSON.stringify({game:'Football Life',version:204,data:g})],'winter.json'))
         }""")
         self.assertIn("Nhập sự nghiệp", self.page.locator("dialog").inner_text())
         result = self.js("career198.data()")
@@ -3590,10 +3591,10 @@ class GameTest(unittest.TestCase):
             const old=structuredClone(g); delete old.career198
             localStorage.setItem('FL197-2',JSON.stringify(old))
             localStorage.setItem('FL197-current','2')
-            localStorage.removeItem('FL203-current')
+            localStorage.removeItem('FL204-current')
         }""")
         self.page.reload()
-        self.assertTrue(self.js("active===2 && !!read('FL203-2')"))
+        self.assertTrue(self.js("active===2 && !!read('FL204-2')"))
         self.js("historyView()")
         self.assertIn("Tổng hai CLB", self.page.locator(".career198").inner_text())
         self.assertIn("Chưa ghi nhận", self.page.locator(".career198").inner_text())
@@ -3610,7 +3611,7 @@ class GameTest(unittest.TestCase):
         self.assertEqual(move["price"], price)
         self.assertGreater(move["fee"], 0)
         self.js("""async () => {
-            await importCareer(new File([JSON.stringify({game:'Football Life',version:203,data:g})],'career.json'))
+            await importCareer(new File([JSON.stringify({game:'Football Life',version:204,data:g})],'career.json'))
         }""")
         self.page.locator('button[onclick="restoreCareer(2)"]').click(timeout=5000)
         self.assertEqual(self.js("career198.data().moves[0]"), move)
@@ -3641,10 +3642,10 @@ class GameTest(unittest.TestCase):
             delete g.war197
             localStorage.setItem('FL196-2',JSON.stringify(g))
             localStorage.setItem('FL196-current','2')
-            localStorage.removeItem('FL203-current')
+            localStorage.removeItem('FL204-current')
         }""")
         self.page.reload()
-        self.assertTrue(self.js("active===2 && !!read('FL203-2')"))
+        self.assertTrue(self.js("active===2 && !!read('FL204-2')"))
         self.assertEqual(self.js("[g.war197.n,g.war197.floor]"), [1,-1])
         posts = self.js("M().feed.filter(p=>p.war197)")
         self.assertEqual([posts[0]["war197"]["k"], posts[0]["lang"]], ["reply","vi"])
@@ -3689,7 +3690,7 @@ class GameTest(unittest.TestCase):
             delete g.war197
             localStorage.setItem('FL196-3',JSON.stringify(g))
             localStorage.setItem('FL196-current','3')
-            localStorage.removeItem('FL203-current')
+            localStorage.removeItem('FL204-current')
         }""")
         self.page.reload()
         self.assertEqual(self.js("[homeClub(),g.war197.n,g.war197.last]"), ["Newcastle",1,4])
@@ -3739,10 +3740,10 @@ class GameTest(unittest.TestCase):
             delete W().prestige196
             localStorage.setItem('FL195-2', JSON.stringify(g))
             localStorage.setItem('FL195-current', '2')
-            localStorage.removeItem('FL203-current')
+            localStorage.removeItem('FL204-current')
         }""")
         self.page.reload()
-        self.assertEqual(self.js("Object.keys(JSON.parse(read('FL203-2')).world.prestige196.p).length"), 164)
+        self.assertEqual(self.js("Object.keys(JSON.parse(read('FL204-2')).world.prestige196.p).length"), 164)
         self.js("worldHome()")
         self.page.locator('button[onclick="prestige196.show()"]').click()
         self.assertEqual(self.page.locator(".prestigeTable .wLink").count(), 50)
@@ -4078,7 +4079,7 @@ class GameTest(unittest.TestCase):
         self.js("coachRoom()")
         self.assertIn("Đá phạt cố định", self.page.locator("dialog").inner_text())
         # Thủ môn không có vai trò; dữ liệu sai bị từ chối khi nhập.
-        bad = self.js("JSON.stringify({game:'Football Life',version:203,data:{...g,setp187:{...g.setp187,miss:5}}})")
+        bad = self.js("JSON.stringify({game:'Football Life',version:204,data:{...g,setp187:{...g.setp187,miss:5}}})")
         self.js("slots()")
         self.page.locator("input[type=file]").set_input_files({"name": "bad.json", "mimeType": "application/json", "buffer": bad.encode()})
         self.page.get_by_text("Không thể nhập", exact=True).wait_for(timeout=3000)
@@ -4126,7 +4127,7 @@ class GameTest(unittest.TestCase):
         self.assertTrue(self.js("M().news.some(n => n.headline.includes('Thủ môn Keeper ghi bàn'))"))
         self.assertEqual(self.js("L().rounds.at(-1).gl"), 1)
         # gl ngoài khoảng hợp lệ bị từ chối khi nhập.
-        bad = self.js("JSON.stringify({game:'Football Life',version:203,data:{...g,league:{...g.league,rounds:g.league.rounds.map(r => ({...r, gl: 12}))}}})")
+        bad = self.js("JSON.stringify({game:'Football Life',version:204,data:{...g,league:{...g.league,rounds:g.league.rounds.map(r => ({...r, gl: 12}))}}})")
         self.js("slots()")
         self.page.locator("input[type=file]").set_input_files({"name": "bad.json", "mimeType": "application/json", "buffer": bad.encode()})
         self.page.get_by_text("Không thể nhập", exact=True).wait_for(timeout=3000)
@@ -4166,7 +4167,7 @@ class GameTest(unittest.TestCase):
         self.js("delete g.talk184; M().feed.forEach(p => delete p.t184); render()")
         self.assertTrue(self.js("M().feed.filter(p => p.day < g.day).every(p => !p.t184)"))
         self.js("talk184.validate(g)")
-        bad = self.js("JSON.stringify({game:'Football Life',version:203,data:{...g,talk184:{from:-5,n:0}}})")
+        bad = self.js("JSON.stringify({game:'Football Life',version:204,data:{...g,talk184:{from:-5,n:0}}})")
         self.js("slots()")
         self.page.locator("input[type=file]").set_input_files({"name": "bad.json", "mimeType": "application/json", "buffer": bad.encode()})
         self.page.get_by_text("Không thể nhập", exact=True).wait_for(timeout=3000)
@@ -4248,7 +4249,7 @@ class GameTest(unittest.TestCase):
         self.assertIn("Quỹ từ thiện • dự án hoàn thành", [b[1] for b in self.js("profile180.badges()")])
         # Xuất/nhập JSON: dữ liệu sai bị từ chối.
         self.js("charity183.validate(g); save()")
-        bad = self.js("JSON.stringify({game:'Football Life',version:203,data:{...g,charity183:{...g.charity183,pledge:9}}})")
+        bad = self.js("JSON.stringify({game:'Football Life',version:204,data:{...g,charity183:{...g.charity183,pledge:9}}})")
         self.js("slots()")
         self.page.locator("input[type=file]").set_input_files({"name": "bad.json", "mimeType": "application/json", "buffer": bad.encode()})
         self.page.get_by_text("Không thể nhập", exact=True).wait_for(timeout=3000)
@@ -4329,7 +4330,7 @@ class GameTest(unittest.TestCase):
         self.assertTrue(self.js("winter112.tied(0)"))
         self.assertFalse(self.js("winter112.tied(pro()) && pro() !== L().wi.c"))
         self.assertTrue(self.js("!nextCup() || nextCup().c !== 0"))
-        raw = self.js("({game:'Football Life',version:203,data:g})")
+        raw = self.js("({game:'Football Life',version:204,data:g})")
         for change in (lambda d: d["league"]["wi"].update(n=999), lambda d: d["league"]["wi"]["rounds"].pop(),
                        lambda d: d["world"]["transfers"]["winter"][0].append(1)):
             broken = json.loads(json.dumps(raw))
@@ -4947,6 +4948,144 @@ class GameTest(unittest.TestCase):
         self.assertIn("Medical update", post["text"])
         self.assertTrue(all(c["lang"] == "en" for c in post["comments"] if c["seg"] == 0))
         self.assertEqual(post["tags"], ["#GetWellPlayer"])
+
+    def club_id(self, name):
+        return self.js("n => allClubs.find(i => cupName(i) === n)", name)
+
+    def test_finance204_plan_examples_and_revenue(self):
+        self.js("create(); $('name').value='Test Player'; sign(1,4); render()")
+        mu, spurs = self.club_id("Manchester United"), self.club_id("Tottenham")
+        # Ba tình huống kiểm tra của kế hoạch (triệu £).
+        case = """([id, R, O, C, S, N]) => {
+            const s = finance204.state(), m = 1e6
+            s.t[id] = [R*m, 0, 0, 0, 0, O*m, 30, C*m, S*m, 0]
+            s.h[id] = N ? [[s.y - 1, N*m, 0]] : []
+            const x = finance204.sheet(id)
+            return [x.left, x.year, x.three, x.avail].map(v => v / m).concat(x.by)
+        }"""
+        self.assertEqual(self.js(case, [mu, 600, 50, 20, 0, 300]), [250, 270, 360, 250, "left"])
+        self.assertEqual(self.js(case, [spurs, 500, 30, 20, 125, 300]), [300, 350, 375, 300, "left"])
+        self.assertEqual(self.js(case, [spurs, 500, 30, 20, 125, 520]), [300, 350, 155, 155, "three"])
+        # Tottenham mua £140 + £100 + £60 triệu: chi £300 triệu, chi ròng £175 triệu, còn £0.
+        self.js(case, [spurs, 500, 30, 20, 0, 300])
+        self.assertEqual(self.js("id => finance204.avail(id, 125e6, 300e6)", spurs), 0)
+        self.assertEqual(self.js("id => finance204.avail(id, 125e6, 40e6)", spurs), 260e6)
+        # MU bán thêm £62,5 triệu: hạn mức từ £250 lên £300 triệu.
+        self.js(case, [mu, 600, 50, 20, 0, 300])
+        self.assertEqual(self.js("id => finance204.avail(id, 62.5e6, 0)", mu), 300e6)
+        # Quy mô sân: 19 trận sân nhà, thu £50 mỗi khán giả.
+        self.js("window.keep204 = finance204data.clubs['Tottenham']")
+        gate = """([cap, d]) => {
+            finance204data.clubs['Tottenham'] = {cap, gate: 50}
+            const id = allClubs.find(i => cupName(i) === 'Tottenham')
+            return finance204.revenue(id, 5, 20, -1, false, [50, 50, 50, d])
+        }"""
+        self.assertEqual(self.js(gate, [40000, 60000])[1], 38e6)
+        self.assertEqual(self.js(gate, [70000, 60000])[1], 57e6)
+        self.assertEqual(self.js(gate, [40000, 30000])[1], 28.5e6)
+        self.assertEqual(self.js(gate, [70000, 30000])[1], 28.5e6)
+        # Mỗi yếu tố chỉ đổi đúng nguồn thu liên quan.
+        diff = self.js("""id => {
+            const base = finance204.revenue(id, 5, 20, -1, false, [50, 50, 50, 30000])
+            const ch = r => r.map((v, i) => v !== base[i] ? i : -1).filter(i => i >= 0)
+            return [ch(finance204.revenue(id, 5, 20, -1, false, [50, 80, 50, 30000])),
+                ch(finance204.revenue(id, 5, 20, -1, false, [50, 50, 90, 30000])),
+                ch(finance204.revenue(id, 5, 20, 2, false, [50, 50, 50, 30000])),
+                ch(finance204.revenue(id, 0, 20, -1, false, [50, 50, 50, 30000]))]
+        }""", spurs)
+        self.assertEqual(diff, [[3], [2], [4], [0, 4]])
+        self.js("finance204data.clubs['Tottenham'] = keep204")
+        # Khoảng mục tiêu kỳ hè đầu tiên (triệu £), trước khi bán người.
+        self.js("create(); $('name').value='Test Player'; sign(1,4); render()")
+        target = {"Manchester City": (180, 300), "Chelsea": (150, 300), "Manchester United": (150, 300),
+                  "Arsenal": (130, 250), "Tottenham": (100, 220), "Newcastle": (100, 250),
+                  "Real Madrid": (150, 300), "Barcelona": (50, 150)}
+        for name, (lo, hi) in target.items():
+            with self.subTest(club=name):
+                v = self.js("id => fundsFor(id) / 1e6", self.club_id(name))
+                self.assertTrue(lo <= v <= hi, (name, v))
+        # Cùng danh tiếng không có nghĩa cùng ngân sách: chủ sở hữu và doanh thu khác nhau.
+        self.assertNotEqual(self.js("id => finance204.sheet(id).O", self.club_id("Newcastle")),
+                            self.js("id => finance204.sheet(id).O", self.club_id("Tottenham")))
+        # V.League không dùng bản quyền Premier League.
+        self.assertLess(self.js("id => finance204.R(id)", self.club_id("Hà Nội FC")), 20e6)
+        # Màn hình ngân sách và lối vào từ trang CLB.
+        self.js("clubView(1, 2)")
+        self.page.locator("#pop button", has_text="Ngân sách • Có thể chi").click()
+        self.page.get_by_text("CÓ THỂ CHI THÊM", exact=False).first.wait_for(timeout=3000)
+        self.assertTrue(self.js("pop.scrollWidth <= pop.clientWidth"))
+        self.page.set_viewport_size({"width": 320, "height": 700})
+        self.js("finance204.show(%d)" % mu)
+        self.assertTrue(self.js("pop.scrollWidth <= pop.clientWidth"))
+
+    def test_finance204_cash_flows_star_bid_and_save(self):
+        self.js("create(); $('name').value='Test Player'; sign(1,4); render()")
+        mu, city = self.club_id("Manchester United"), self.club_id("Manchester City")
+        # Một ngôi sao £170 triệu: đội giàu trả đủ phí, bên bán thu đúng một lần.
+        report = self.js("""([mu, city]) => {
+            const plan = planTransfers(yearNo() + 1, {country: 1, id: 2, fee: 170e6})
+            const S = Object.values(plan.cash).reduce((a, c) => a + c[0], 0)
+            const P = Object.values(plan.cash).reduce((a, c) => a + c[1], 0)
+            return {first: plan.moves[0], cityPaid: plan.cash[city][1] >= 170e6, muGot: plan.cash[mu][0] >= 170e6,
+                    balanced: S === P && P === plan.moves.reduce((a, m) => a + m[4], 0),
+                    rounds: plan.moves.length > 165, cap: plan.moves.length <= maxMoves + 1,
+                    multi: Object.values(plan.moves.reduce((a, m) => (a[m[3]] = (a[m[3]] || 0) + 1, a), {})).some(n => n > 1),
+                    room: allClubs.every(t => plan.funds[t] >= 0)}
+        }""", [mu, city])
+        self.assertEqual(report["first"], [0, None, mu, city, 170e6, "transfer"])
+        self.assertEqual([k for k, v in report.items() if v is False], [])
+        # Kỳ đông: ghi hai phía, xóa dự báo cũ.
+        flow = self.js("""([mu, city]) => {
+            marketHub(); const before = [finance204.state().t[mu][8], finance204.state().t[city][9], finance204.avail(city)]
+            finance204.book(mu, city, 30e6)
+            return [finance204.state().t[mu][8] - before[0], finance204.state().t[city][9] - before[1],
+                    before[2] - finance204.avail(city), universe.forecast === undefined]
+        }""", [mu, city])
+        self.assertEqual(flow, [30e6, 30e6, 30e6, True])
+        # Chốt mùa: lịch sử chu kỳ, tiền dư ≤ 10% doanh thu, tin tài chính, dự báo khớp giao dịch thật.
+        out = self.js("""([mu, city]) => {
+            fast(total()); marketHub(); const forecast = JSON.stringify(universe.forecast)
+            const oldR = Object.fromEntries(allClubs.map(t => [t, finance204.R(t)]))
+            market(); nextYear(0); validateTransfers(g); finance204.validate(g)
+            const s = finance204.state(), w = transferData().windows.at(-1)
+            return {forecast: forecast === JSON.stringify(w.moves), y: s.y === yearNo() + 1,
+                    hist: s.h[city].at(-1)[0] === 1 && s.h[city].at(-1)[1] >= 30e6 && s.h[mu].at(-1)[2] >= 30e6,
+                    carry: allClubs.every(t => s.t[t][7] <= Math.floor(.1 * oldR[t])),
+                    reset: allClubs.every(t => !s.t[t][8] && !s.t[t][9]),
+                    news: M().news.some(n => n.tag === 'Tài chính CLB' && n.headline.includes('Manchester United')),
+                    legacy: Object.keys(transferData().funds).length === 0}
+        }""", [mu, city])
+        self.assertEqual([k for k, v in out.items() if not v], [])
+        # Lưu và tải lại không đổi tiền, không thu phí lần hai.
+        state = self.js("JSON.stringify(finance204.state())")
+        self.js("render(); save(); load(active); render()")
+        self.assertEqual(self.js("JSON.stringify(finance204.state())"), state)
+        raw = self.js("({game:'Football Life',version:204,data:g})")
+        self.js("slots()")
+        self.page.locator("input[type=file]").set_input_files({
+            "name": "ok.json", "mimeType": "application/json", "buffer": json.dumps(raw).encode()})
+        self.page.wait_for_timeout(300)
+        self.assertEqual(self.js("JSON.stringify(finance204.state())"), state)
+        self.assertLess(len(json.dumps(raw)), 2_000_000)
+        for path, bad in (("t", "x"), ("q", 90), ("b", 120), ("h", "dup")):
+            broken = json.loads(json.dumps(raw))
+            f = broken["data"]["world"]["finance204"]
+            key = str(city)
+            if path == "t": f["t"][key][0] = "x"
+            if path == "q": f["t"][key][6] = 90
+            if path == "b": f["b"][key][2] = 120
+            if path == "h": f["h"][key] = f["h"][key] * 2
+            with self.subTest(bad=path):
+                self.assertTrue(self.js("p => { try { finance204.validate(p) } catch { return true } return false }", broken["data"]))
+        # Bản cũ (FL203): khởi tạo một lần từ số dư cũ, dựng lại kỳ đông và bỏ cộng dồn.
+        legacy = self.js("""([mu, city]) => {
+            delete W().finance204
+            transferData().funds = {[mu]: 5e6, [city]: 1e6}
+            ;(transferData().winter ??= []).push([yearNo() + 1, mu, city, 4e6])
+            const s = finance204.state()
+            return [s.t[mu][7], s.t[mu][8], s.t[city][9], Object.keys(transferData().funds).length]
+        }""", [mu, city])
+        self.assertEqual(legacy, [1e6, 4e6, 4e6, 0])
 
 if __name__ == "__main__":
     unittest.main()

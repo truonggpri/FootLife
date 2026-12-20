@@ -5,6 +5,7 @@ const rosterSlots=allClubs.flatMap(team=>Array.from({length:24},(_,k)=>team*100+
 const slotClub=slot=>Math.floor(slot%100000/100)
 const cohort=id=>Math.floor(id/100000)
 const transferData=()=>W().transfers
+const maxMoves=300 // V0.20.4: AI mua tối đa ba lượt, giữ bản lưu 20 mùa dưới giới hạn tệp.
 function annualFunds(team){
  const c=cupCountry(team)
  return Math.round((4+Math.pow(1.16,38+prestige196.score(team)/1.9-64))*payScale[c]*1e6)
@@ -25,7 +26,8 @@ function playerInfo(c,t,k,year=yearNo()){
 }
 // V0.14.0: cầu thủ AI từ 88 OVR cũng nhận phụ phí ngôi sao.
 const aiSalary=(o,c)=>Math.max(100,Math.round(10*(o-35)**2/19*payScale[c]*(o>=88?1+(o-87)*.25:1))*100)
-const fundsFor=team=>annualFunds(team)+(transferData().funds[team]||0)
+// V0.20.4: hạn mức "Có thể chi thêm" của tài chính CLB (finance204).
+const fundsFor=team=>W()?.transfers?finance204.avail(team):annualFunds(team)
 function retirementAge(p){
  const rng=seeded(W().seed+Math.imul(p.id,2654435761))
  return (p.pos===3?37:35)+Math.floor(rng()*3)
@@ -41,9 +43,16 @@ function teamNeeds(squad){
 }
 function planTransfers(year,signing=null){
  const rng=seeded(W().seed+year*17239),funds={},rosters={},moves=[],retired=[],used=new Set()
- const pools=codes.map(()=>[]),sales={}
+ const pools=codes.map(()=>[]),sales={},cash={}
+ // V0.20.4: dòng tiền của kỳ hè [S thu, P trả]; hạn mức tính lại sau từng thương vụ.
+ const room=team=>{const [S,P]=cash[team]||[0,0];return finance204.avail(team,S,P)}
+ const pay=(from,to,fee)=>{
+  if(!fee)return
+  ;(cash[from]??=[0,0])[0]+=fee;(cash[to]??=[0,0])[1]+=fee
+  funds[from]=room(from);funds[to]=room(to)
+ }
  for(const team of allClubs){
-  funds[team]=fundsFor(team)
+  funds[team]=room(team)
   const squad=rosters[team]=[]
   for(let k=0;k<24;k++){
    let p=playerInfo(cupCountry(team),team%100,k,year)
@@ -61,45 +70,60 @@ function planTransfers(year,signing=null){
   const owner=loan113.owner(),to=signing.country*100+signing.id,ret=!!g.deal.parent&&to===owner,from=ret?cupId():owner
   if(from!==to){
    const fee=Math.min(funds[to],Math.max(0,Math.round(signing.fee||0)))
-   funds[to]-=fee;funds[from]+=fee
+   pay(from,to,fee)
    const kind=signing.parent?'loan':ret?'return':fee?'transfer':'free'
    moves.push([0,null,from,to,fee,kind])
   }
  }
  const order=allClubs.map(team=>[team,rng()]).sort((a,b)=>a[1]-b[1])
- for(const [buyer] of order){
+ // V0.20.4: tối đa ba lượt, mỗi CLB mua nhiều nhất một người mỗi lượt và tính lại tuyến yếu sau mỗi lần mua.
+ let active=order.map(([team])=>team)
+ for(let turn=0;turn<3&&active.length;turn++){
+  const next=[]
+  for(const buyer of active){
+   if(moves.length>=maxMoves)break
+   if(buy(buyer))next.push(buyer)
+  }
+  active=next
+ }
+ function buy(buyer){
   const squad=rosters[buyer]
   for(const {weak} of teamNeeds(squad)){
-   if(used.has(weak.id)||weak.age<19)continue
+   if(!weak||used.has(weak.id)||weak.age<19)continue
    let best=null,score=-Infinity,fee=0
+   const budget=funds[buyer]
    for(const p of pools[weak.pos]){
     const seller=p.c*100+p.t
     if(sales[seller]>=3||seller===buyer||used.has(p.id)||p.o<=weak.o||p.o-weak.o>10)continue
     const cost=Math.max(50000,p.worth-weak.worth,Math.round(p.worth*.2))
-    if(cost>funds[buyer])continue
-    // Chỉ bán trụ cột khi có người thay thế phù hợp hoặc phí đủ cao.
-    if(p.k<11&&weak.o+4<p.o&&cost<annualFunds(seller)*.4)continue
+    if(cost>budget)continue
+    // Chỉ bán trụ cột khi có người thay thế phù hợp hoặc phí đủ cao (4% doanh thu bên bán).
+    if(p.k<11&&weak.o+4<p.o&&cost<finance204.R(seller)*.04)continue
     const drop=prestige196.score(seller)-prestige196.score(buyer)
-    if(p.o>=82&&drop>15&&funds[buyer]<3*cost)continue
-    const merit=p.o-.05*drop+.24*(p.pot-p.o)-.3*Math.max(0,p.age-27)-4*cost/funds[buyer]+rng()*3
+    if(p.o>=82&&drop>15&&budget<3*cost)continue
+    const merit=p.o-.05*drop+.24*(p.pot-p.o)-.3*Math.max(0,p.age-27)-4*cost/budget+rng()*3
     if(merit>score){best=p;score=merit;fee=cost}
    }
    if(!best)continue
    const seller=best.c*100+best.t
-   funds[buyer]-=fee;funds[seller]+=fee
+   pay(seller,buyer,fee)
    sales[seller]=(sales[seller]||0)+1
    moves.push([best.id,weak.id,seller,buyer,fee])
    used.add(best.id);used.add(weak.id)
    rosters[seller][best.k]=weak;squad[weak.k]=best
-   break
+   // Hai cầu thủ đã đổi chỗ: cập nhật vị trí trong đội mới.
+   const k=best.k;best.k=weak.k;weak.k=k
+   best.c=cupCountry(buyer);best.t=buyer%100;weak.c=cupCountry(seller);weak.t=seller%100
+   return true
   }
+  return false
  }
- return {year,rosters,funds,moves,retired}
+ return {year,rosters,funds,moves,retired,cash}
 }
 function closeWindow(year,signing){
  const data=transferData()
  if(data.windows.at(-1)?.year>=year)return
- const {rosters,funds,moves,retired}=planTransfers(year,signing)
+ const {rosters,moves,retired,cash}=planTransfers(year,signing)
  const slots={}
  for(const team of allClubs){
   const squad=rosters[team]
@@ -111,10 +135,10 @@ function closeWindow(year,signing){
     if(id!==slot)slots[slot]=id
    }
   }
-  data.funds[team]=Math.floor(funds[team]*.25)
- }
+  }
  data.slots=slots
  data.windows.push({year,moves,retired})
+ finance204.close(year,cash,signing&&pro()?signing.country*100+signing.id:pro()?cupId():-1)
  for(const [id,other,from,to] of moves){
   if(W().favs.includes(id))article('Đang theo dõi',transferName(id)+' đến '+cupName(to),'Chia tay '+cupName(from)+' trong kỳ hè '+(2027+year)+'.')
   if(W().favs.includes(other))article('Đang theo dõi',transferName(other)+' đến '+cupName(from),'Rời '+cupName(to)+' theo chiều ngược lại.')
@@ -149,7 +173,7 @@ function marketHub(tab=0,page=0,team=0){
  let body='<div class=wMenu>'+pathHome()+(team?mini('Đội hình','clubView('+cupCountry(team)+','+team%100+')'):'')+'</div>'
  if(team){
   const squad=seasonData(cupCountry(team)).all[team%100].squad
-  body+='<div class=wHero><span class=tag>NGÂN SÁCH KỲ TỚI</span><h2>'+pounds(fundsFor(team))+'</h2><small>Ưu tiên • '+positions[teamNeeds(squad)[0].pos]+'</small></div>'
+  body+='<div class=wHero><span class=tag>CÓ THỂ CHI THÊM</span><h2>'+pounds(fundsFor(team))+'</h2><small>Ưu tiên • '+positions[teamNeeds(squad)[0].pos]+' • '+finance204.label(team)+'</small></div>'+choice('Ngân sách chi tiết','Doanh thu, vốn đầu kỳ, giới hạn chi','finance204.show('+team+')')
  }else body+='<div class=wHero><span class=tag>THỊ TRƯỜNG • '+yr()+'</span><h2>'+(last?last.moves.length+' thương vụ':'Kỳ hè '+(yr()+1))+'</h2><small>'+(last?last.retired.length+' cầu thủ giải nghệ • '+last.retired.length+' tân binh học viện':'164 CLB • 9 giải đấu')+'</small></div>'
  body+='<div class=wMenu>'+labels.map((s,i)=>'<button class="wMini '+(i===tab?'selected':'')+'" onclick="marketHub('+i+',0,'+team+')">'+s+'</button>').join('')+'</div>'
  let rows=[],draw
@@ -164,7 +188,7 @@ function marketHub(tab=0,page=0,team=0){
  }else{
   if(tab===0){
    if(!g.retired)rows=(universe.forecast??=planTransfers(yearNo()+1).moves).map(m=>[m,yearNo()+1])
-   body+='<p>Dự kiến cho mùa tới. CLB trả phí và đổi một cầu thủ cùng vị trí. Danh sách có thể thay đổi khi cập nhật danh tiếng cuối mùa hoặc khi bạn ký hợp đồng.</p>'
+   body+='<p>Dự kiến cho mùa tới. CLB trả phí và đổi một cầu thủ cùng vị trí, tối đa ba lượt nếu còn ngân sách. Danh sách có thể thay đổi khi cập nhật danh tiếng cuối mùa hoặc khi bạn ký hợp đồng.</p>'
   }else rows=data.windows.slice().reverse().flatMap(w=>w.moves.map(m=>[m,w.year]))
   if(team)rows=rows.filter(([m])=>m[2]===team||m[3]===team)
   if(tab!==1)rows.sort((a,b)=>b[0][4]-a[0][4])
@@ -211,7 +235,7 @@ function validateTransfers(p){
  if(!data.slots||!data.funds||Array.isArray(data.slots)||Array.isArray(data.funds))throw Error()
  const active=new Map(rosterSlots.map(slot=>[slot,slotClub(slot)]))
  for(const [j,w] of data.windows.entries()){
-  if(w.year!==data.start+j+1||!Array.isArray(w.moves)||w.moves.length>165||!Array.isArray(w.retired)||w.retired.length>slots.size)throw Error()
+  if(w.year!==data.start+j+1||!Array.isArray(w.moves)||w.moves.length>maxMoves+1||!Array.isArray(w.retired)||w.retired.length>slots.size)throw Error()
   for(const pair of w.retired){
    const [old,id]=pair
    if(!Array.isArray(pair)||pair.length!==2||cohort(old)>=w.year||!valid(id)||active.get(old)!==slotClub(id)||!active.delete(old)||cohort(id)!==w.year||active.has(id))throw Error()

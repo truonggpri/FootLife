@@ -258,7 +258,7 @@ function clubView(c,t){
  wModal(team.name,`<div class=wMenu>${pathHome()}${mini(leagues[c],'leagueView('+c+')')}</div>
  <div class="brand row">${emblem(c,t)}<div><b>${town(c,t)} • HLV ${manager(c*100+t).name} • ${tactics[manager(c*100+t).style]}</b><p>Hạng ${leagueRows(d).indexOf(team)+1} • ${team.pts} điểm • ${team.gf} bàn</p><p>${prestige196.line(c,t)}</p><small>5 trận gần đây &nbsp; ${form||'—'}</small></div></div>
  ${c===pro()&&t===L().team&&!g.retired?coachLink()+`<div class=box><b>${captain()?'Đội trưởng • ':''}${finished()?'Đã kết mùa':absence()||(first()?'Đá chính':'Dự bị')}</b><p>Niềm tin HLV ${g.c}/${threshold()} • Năng lượng ${g.e}/60</p><small>Sau trận ra mắt, suất đá chính phụ thuộc phong độ 5 trận, đối thủ cùng vị trí, chiến thuật và vai trò trong hợp đồng.</small></div>`:''}
- ${choice('Ngân sách • '+pounds(fundsFor(c*100+t)),'Ưu tiên '+positions[teamNeeds(team.squad)[0].pos].toLowerCase()+' • Xem thị trường','marketHub(0,0,'+(c*100+t)+')')}
+ ${choice('Ngân sách • Có thể chi '+pounds(fundsFor(c*100+t)),'Doanh thu '+pounds(finance204.R(c*100+t))+' • Ưu tiên '+positions[teamNeeds(team.squad)[0].pos].toLowerCase(),'finance204.show('+(c*100+t)+')')}
  <div class="row log"><b>Đội hình • ${roster.length}</b><span class=mint>OVR</span></div>${roster.map(p=>playerRow(p,p.o)).join('')}`)
 }
 function findPlayer(id){
