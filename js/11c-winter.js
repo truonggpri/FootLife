@@ -45,6 +45,7 @@ const winter112=(()=>{
   if(oldCity!==here())life().home=-1
   // Truyền thông: bài chính thức, mạng xã hội, dư luận đổi CLB.
   impact(2200,2,-4)
+  prestige196.joined(to)
   article(t.kind?'Cho mượn':'Chính thức',t.head||g.name+' gia nhập '+homeClub()+' giữa mùa',t.body||'Rời '+previous+' ở kỳ chuyển nhượng mùa đông với giá '+pounds(t.fee)+'. Số '+g.no+' ra mắt ngay ở vòng '+(k+1)+'.')
   social(homeClub(),t.post||'Chào mừng '+g.name+' đến với đội bóng! Hẹn gặp ở vòng '+(k+1)+'.',1,'kit')
   opinion.season(previous,true)

@@ -1,8 +1,17 @@
-# Bàn giao FootLife · V0.19.5
+# Bàn giao FootLife · V0.19.6
 
-> **Việc tiếp theo** (thiết kế đã thống nhất, chưa có code), làm theo thứ tự:
-> 1. V0.19.6 · Bảng xếp hạng danh tiếng CLB (ngân sách, sức hút với cầu thủ): [docs/V0.19.6-club-prestige-plan.md](docs/V0.19.6-club-prestige-plan.md)
-> 2. V0.19.7 · Cuộc chiến chuyển nhượng trên mạng xã hội (dùng danh tiếng CLB): [docs/V0.19.7-transfer-war-plan.md](docs/V0.19.7-transfer-war-plan.md)
+> **Việc tiếp theo** · [V0.19.7 · Cuộc chiến chuyển nhượng trên mạng xã hội](docs/V0.19.7-transfer-war-plan.md)
+
+## V0.19.6
+
+`js/08b-prestige.js` lưu `W().prestige196 = {y, p, prev, log, news}`. Khóa đội là `c * 100 + t`. Dùng `prestige196.score(id)` và `prestige196.order(c)` (bỏ c để lấy toàn cầu). Điểm bằng nhau được xếp theo mã đội.
+
+- `ensureWorld()` tạo điểm ban đầu bằng (clubBase − 38) × 1,9. `annualFunds` dùng phép đảo. Không thay đổi cách sinh cầu thủ. `sync()` chạy trong render sau khi xử lý cúp. `news` đánh dấu mùa đã đăng top 5, `y` đánh dấu mùa đã chốt điểm, `log` giữ 30 lần đổi hạng gần nhất.
+- Trần giải bằng 100 + 2 × (clubBase trung bình − 76), làm tròn và giới hạn 60–100. Mục tiêu bằng (100 − 4 × chỉ số thứ hạng từ 0) × trần / 100, cộng 2/4/8/15 cho dự Champions League/tứ kết/chung kết/vô địch (lấy mức cao nhất) và 4 nếu vô địch cúp quốc nội. Điểm mới giữ 85% cũ và 15% mục tiêu, giới hạn từ 5 đến trần, làm tròn một chữ số thập phân.
+- AI cộng 0,05 × chênh lệch điểm bên mua so với bên bán vào merit. Từ 82 OVR, giảm hơn 15 điểm thì bên mua cần có ít nhất 3 lần phí chuyển nhượng. `getOffers()` dùng thứ tự danh tiếng trong giải. `contract()` nhân lương với 1 + (60 − P) / 400. `joined()` thưởng khi đổi đội hè hoặc đông.
+- Bài `test_prestige196_club_prestige_table` và mô phỏng `CHROMIUM_PATH=/usr/bin/chromium python3 tools/prestige_balance.py` (đổi đường dẫn theo máy). Script dùng hạt giống 196, in top 10 và khoảng ngân sách gồm tiền dư trước mỗi kỳ hè.
+
+## V0.19.5
 
 **V0.19.5** thêm `js/11g-worth.js` (`worth195`), nạp sau `11f-fit.js`. Dữ liệu mới `g.worth195 = {n, gl, as, rt}` (thành tích mùa trước, chốt trong `nextYear` sau `archive()`).
 
@@ -576,6 +585,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `07b-messages.js` | Module `inbox83`: tin nhắn theo sự kiện, nhóm chat đội, người đại diện, trả lời nhanh |
 | `08-world.js` | `registerLeague`, `ensureWorld`, mô phỏng giải, tra cứu cầu thủ (`W()`) |
 | `08a-stats.js` | Bảng thống kê mùa: giải và toàn cầu (V0.16.1) |
+| `08b-prestige.js` | Danh tiếng CLB, bảng xếp hạng và tin tức (V0.19.6) |
 | `09-cups.js` | Cúp quốc gia và Champions League |
 | `10-national-team.js` | Đội tuyển Việt Nam và World Cup |
 | `10a-nt-squad.js` | HLV tuyển, cạnh tranh vị trí, băng đội trưởng, cột mốc (V0.13.1) |
@@ -661,11 +671,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.19.5 |
+| Thành phần | V0.19.6 |
 |---|---|
-| Khóa trình duyệt | `FL195-0` đến `FL195-4`, ô đang chọn là `FL195-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL195, sau đó FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":195,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL196-0` đến `FL196-4`, ô đang chọn là `FL196-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL196, sau đó FL195, FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":196,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 

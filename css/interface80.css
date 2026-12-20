@@ -213,3 +213,11 @@ progress::-moz-progress-bar{background:var(--fill)}
 .appeal183{border:1px solid #38bdf866}
 #pop .row .on183{background:#13ad89;color:#fff}
 #pop .pl183 button{flex:1;min-height:40px;padding:6px 4px;font-size:14px;white-space:nowrap}
+
+/* V0.19.6 */
+#pop .prestigeTabs{flex-wrap:wrap}
+#pop .prestigeTabs .wMini{flex:1 1 28%}
+#pop .prestigeTabs [aria-pressed=true]{color:#102d29;background:#7afbdd}
+.world7 .prestigeTable td:nth-child(2){width:38px}
+.world7 .prestigeTable td:nth-child(3){text-align:left}
+.world7 .prestigeTable td:last-child{white-space:nowrap}
