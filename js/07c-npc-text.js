@@ -87,6 +87,25 @@ const npc206text={
     ['Tham gia cho vui','Get involved','😂😂😂','😂😂😂',{g:1,j:2}],
     ['Cà khịa lại một câu','Fire back a joke','Chuẩn bài, không cãi được 😂','No comeback for that one 😂',{g:2,j:2,p:-2}],
     ['Tắt thông báo nhóm','Mute the chat','…','…',{}]]}]},
+  // V0.20.7: tin tài chính của CLB đang khoác áo.
+  takeover:{who:'group',steps:[{
+   vi:['{mate}: Đọc tin chưa anh em? {club} đổi chủ rồi, nghe nói hè này sắm cả loạt tân binh 👀'],
+   en:['{mate}: Seen the news lads? New owners at {club}. Word is they are splashing out this summer 👀'],
+   opts:[
+    ['Tốt, cạnh tranh cho đá chính càng gắt','Good. Fight for places just got tougher','Vậy thì tập cho đàng hoàng 😤','Better start training properly then 😤',{g:1,m:2,p:2}],
+    ['Miễn lương về đúng hạn là được 😂','As long as wages land on time 😂','Chuẩn 😂','Fair 😂',{g:2,j:1}]]}]},
+  austerity:{who:'group',steps:[{
+   vi:['{mate}: Chủ sở hữu rút vốn rồi. Ban lãnh đạo bảo hè này phải bán trước khi mua 😬'],
+   en:['{mate}: The owners are pulling their money out. Board says we sell before we buy this summer 😬'],
+   opts:[
+    ['Mình ở lại, cùng nhau vượt qua','I am staying. We get through this together','Đó mới là đồng đội 💪','That is what a teammate says 💪',{g:3,m:2,j:1}],
+    ['Để xem người đại diện nói gì đã','Let me hear what my agent says first','Ừ, ai cũng có lựa chọn riêng.','Fair, everyone has to think about themselves.',{g:-1,p:-1}]]}]},
+  debt:{who:'group',steps:[{
+   vi:['{mate}: CLB đang nợ {fine2}. Nghe nói ai có giá tốt cũng có thể bị bán đấy 😟'],
+   en:['{mate}: Club is {fine2} in debt. Rumour is anyone with a good price tag could be sold 😟'],
+   opts:[
+    ['Chỉ cần đá tốt, chuyện đó để ban lãnh đạo lo','Just play well. Leave that to the board','Đúng, tập trung vào sân cỏ 💪','Right, focus on the pitch 💪',{g:2,m:2}],
+    ['Có khi đến lúc mình phải đi','Maybe it is time for me to move on','Đừng nói thế chứ 😢','Do not say that 😢',{g:-2,p:-2}]]}]},
   partner:{who:'partner',steps:[{
    vi:['Hôm nay em nấu món mới, tối về ăn thử nhé?','Em vừa xem lại bàn thắng của anh mười lần rồi 😍','Cuối tuần này mình đi xem phim không anh?','Anh có mệt không? Tối nay em xoa bóp vai cho.'],
    opts:[

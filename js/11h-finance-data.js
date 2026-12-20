@@ -16,6 +16,11 @@ const finance204data={
   8:{tv:[6,10],gate:8,cap:[5000,25000],spon:400,merch:30,k:[.02,.12],L:[5,30],F:[3,20],own:10,cup:2,prize:5,euro:0},
   9:{tv:[.2,.3],gate:2.5,cap:[6000,20000],spon:4,merch:.6,k:[.1,.8],L:[10,50],F:[2,15],own:1.2,cup:.05,prize:.1,euro:0}
  },
+ // V0.20.7 • Trả góp, nợ, đổi chủ.
+ // min, share: phí từ £min triệu và từ share × doanh thu bên mua thì trả góp; now: phần trả ngay, còn lại chia đều hai kỳ sau.
+ // owe: tổng khoản trả góp còn nợ tối đa (× doanh thu). owner, broke: xác suất đổi chủ mỗi mùa (bình thường, đang nợ).
+ // boost: hỗ trợ của chủ mới (× doanh thu), takeover: tỷ lệ chủ mới bơm tiền (còn lại là rút vốn), cut: % doanh thu bị cắt khi rút vốn.
+ plan207:{min:20,share:.12,now:.4,owe:.5,owner:.015,broke:.15,boost:[.05,.12],takeover:.6,cut:6},
  // Thưởng lũy kế Champions League: dự, vào 1/8, tứ kết, bán kết, chung kết, vô địch.
  euro:[25,10,12,15,18,20],
  clubs:{

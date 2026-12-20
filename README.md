@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.20.6
+# FootLife · Football Life V0.20.7
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -34,6 +34,24 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `js/` | 72 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Trả góp, nợ và đổi chủ V0.20.7
+
+Đợt 2 của tài chính CLB. Ngân sách giờ có thể kéo dài qua nhiều mùa.
+
+- **Trả góp**: phí từ £20 triệu và từ 12% doanh thu bên mua được trả 40% ngay, 30% ở mỗi kỳ trong hai kỳ sau.
+  - Bên bán cũng nhận dần theo lịch đó.
+  - Tổng khoản trả góp còn nợ không vượt 50% doanh thu, nên đội giàu mua được ngôi sao đắt hơn mà không vung tiền vô hạn.
+  - Màn hình Ngân sách có thêm mục **Trả góp các kỳ sau**.
+- **Đổi chủ**: sau mỗi mùa, mỗi CLB có 1,5% khả năng đổi chủ (15% nếu đang nợ).
+  - **Chủ mới bơm tiền**: hỗ trợ 5–12% doanh thu mỗi kỳ và dành thêm 3% doanh thu cho chuyển nhượng.
+  - **Chủ sở hữu rút vốn**: cắt hỗ trợ, bớt 6% doanh thu dành cho chuyển nhượng và đòi lại khoản hỗ trợ mùa trước.
+  - **Giải cứu**: CLB đang nợ được chủ mới xóa nợ.
+- **Nợ**: khi tiền còn lại âm, CLB mang nợ sang kỳ sau, vốn đầu kỳ bị trừ đi.
+  - CLB đang nợ sẵn sàng bán trụ cột và bán tối đa 4 người mỗi lượt thay vì 3.
+- **Với CLB của bạn**: có tin Tài chính CLB, và nhóm chat của đội bàn tán khi CLB đổi chủ, bị rút vốn hoặc mang nợ.
+- Mô phỏng 12 mùa: tổng chi tăng khoảng 5% so với V0.20.6. Mỗi mùa có 1–5 vụ đổi chủ và 0–2 CLB mang nợ. Phần tài chính trong bản lưu tăng khoảng 3 KB.
+- Khóa lưu `FL207-*` đọc được các bản cũ.
 
 ## Tin nhắn đời thường của NPC V0.20.6
 

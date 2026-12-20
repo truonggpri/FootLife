@@ -43,14 +43,19 @@ function teamNeeds(squad){
 }
 function planTransfers(year,signing=null){
  const rng=seeded(W().seed+year*17239),funds={},rosters={},moves=[],retired=[],used=new Set()
- const pools=codes.map(()=>[]),sales={},cash={}
+ const pools=codes.map(()=>[]),sales={},cash={},later=[],owe={}
  // V0.20.4: dòng tiền của kỳ hè [S thu, P trả]; hạn mức tính lại sau từng thương vụ.
  const room=team=>{const [S,P]=cash[team]||[0,0];return finance204.avail(team,S,P)}
+ // V0.20.7: phí lớn trả góp; kỳ này chỉ ghi phần trả ngay, phần còn lại chuyển cho finance204.close.
  const pay=(from,to,fee)=>{
   if(!fee)return
-  ;(cash[from]??=[0,0])[0]+=fee;(cash[to]??=[0,0])[1]+=fee
+  const [n,a,b]=finance204.split(fee,to)
+  ;(cash[from]??=[0,0])[0]+=n;(cash[to]??=[0,0])[1]+=n
+  if(a){later.push([from,to,a,b]);owe[to]=(owe[to]||0)+a+b}
   funds[from]=room(from);funds[to]=room(to)
  }
+ const fits=(team,fee)=>{const [S,P]=cash[team]||[0,0];return finance204.fits(team,fee,S,P,owe[team]||0)}
+ const reach=team=>{const [S,P]=cash[team]||[0,0];return finance204.reach(team,S,P,owe[team]||0)}
  for(const team of allClubs){
   funds[team]=room(team)
   const squad=rosters[team]=[]
@@ -69,7 +74,7 @@ function planTransfers(year,signing=null){
   // V0.11.3: khi đang mượn, cầu thủ thuộc CLB chủ quản (trừ khi trở về).
   const owner=loan113.owner(),to=signing.country*100+signing.id,ret=!!g.deal.parent&&to===owner,from=ret?cupId():owner
   if(from!==to){
-   const fee=Math.min(funds[to],Math.max(0,Math.round(signing.fee||0)))
+   const fee=Math.min(reach(to),Math.max(0,Math.round(signing.fee||0)))
    pay(from,to,fee)
    const kind=signing.parent?'loan':ret?'return':fee?'transfer':'free'
    moves.push([0,null,from,to,fee,kind])
@@ -94,14 +99,15 @@ function planTransfers(year,signing=null){
    const budget=funds[buyer]
    for(const p of pools[weak.pos]){
     const seller=p.c*100+p.t
-    if(sales[seller]>=3||seller===buyer||used.has(p.id)||p.o<=weak.o||p.o-weak.o>10)continue
+    const broke=finance204.debt(seller)>0
+    if(sales[seller]>=(broke?4:3)||seller===buyer||used.has(p.id)||p.o<=weak.o||p.o-weak.o>10)continue
     const cost=Math.max(50000,p.worth-weak.worth,Math.round(p.worth*.2))
-    if(cost>budget)continue
-    // Chỉ bán trụ cột khi có người thay thế phù hợp hoặc phí đủ cao (4% doanh thu bên bán).
-    if(p.k<11&&weak.o+4<p.o&&cost<finance204.R(seller)*.04)continue
+    if(!fits(buyer,cost))continue
+    // Chỉ bán trụ cột khi có người thay thế phù hợp hoặc phí đủ cao (4% doanh thu bên bán). CLB đang nợ thì bán.
+    if(!broke&&p.k<11&&weak.o+4<p.o&&cost<finance204.R(seller)*.04)continue
     const drop=prestige196.score(seller)-prestige196.score(buyer)
     if(p.o>=82&&drop>15&&budget<3*cost)continue
-    const merit=p.o-.05*drop+.24*(p.pot-p.o)-.3*Math.max(0,p.age-27)-4*cost/budget+rng()*3
+    const merit=p.o-.05*drop+.24*(p.pot-p.o)-.3*Math.max(0,p.age-27)-4*cost/Math.max(budget,1)+rng()*3
     if(merit>score){best=p;score=merit;fee=cost}
    }
    if(!best)continue
@@ -118,12 +124,12 @@ function planTransfers(year,signing=null){
   }
   return false
  }
- return {year,rosters,funds,moves,retired,cash}
+ return {year,rosters,funds,moves,retired,cash,later}
 }
 function closeWindow(year,signing){
  const data=transferData()
  if(data.windows.at(-1)?.year>=year)return
- const {rosters,moves,retired,cash}=planTransfers(year,signing)
+ const {rosters,moves,retired,cash,later}=planTransfers(year,signing)
  const slots={}
  for(const team of allClubs){
   const squad=rosters[team]
@@ -138,7 +144,7 @@ function closeWindow(year,signing){
   }
  data.slots=slots
  data.windows.push({year,moves,retired})
- finance204.close(year,cash,signing&&pro()?signing.country*100+signing.id:pro()?cupId():-1)
+ finance204.close(year,cash,signing&&pro()?signing.country*100+signing.id:pro()?cupId():-1,later)
  for(const [id,other,from,to] of moves){
   if(W().favs.includes(id))article('Đang theo dõi',transferName(id)+' đến '+cupName(to),'Chia tay '+cupName(from)+' trong kỳ hè '+(2027+year)+'.')
   if(W().favs.includes(other))article('Đang theo dõi',transferName(other)+' đến '+cupName(from),'Rời '+cupName(to)+' theo chiều ngược lại.')
