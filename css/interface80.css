@@ -154,3 +154,14 @@ progress::-moz-progress-bar{background:var(--fill)}
 .stats161{margin:6px 0}
 .mine161{margin:10px 0;text-align:center}.mine161 h1{margin:4px 0;font-size:30px}
 .gap161{text-align:center;margin:4px 0}
+/* V0.17.0 • Lễ trao giải */
+.ticker.gala170 b{color:#2a1a00;background:linear-gradient(90deg,#ffe39a,#e9a530);padding:2px 6px;border-radius:5px}
+.gala170v{text-align:center;padding:16px 12px;border-radius:18px;background:radial-gradient(circle at 50% 0,#6b4a12,#1a1730 70%)}
+.gala170v>small{color:#ffd98a;letter-spacing:.5px}.gala170v h1{margin:8px 0 12px;font-size:24px;color:#ffe9b0}
+.nom170{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:9px 12px;margin:6px 0;border-radius:12px;background:#ffffff10}
+.nom170 b{display:block}.nom170 small{color:#bcd0e2;font-size:12px}.nom170 i{font-style:normal;font-size:22px}
+.win170{background:linear-gradient(90deg,#e9a53033,#ffffff10);border:1px solid #e9a53088}.me170{outline:2px solid #56f9ca}
+.xi170{display:flex;flex-direction:column;gap:8px;padding:12px 4px;border-radius:14px;background:linear-gradient(#1d6b4a,#155238)}
+.xi170 div{display:flex;justify-content:space-around;gap:4px}
+.xi170 span{display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:700;min-width:0;max-width:24%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xi170 span small{font-weight:400;color:#cfe9dc;font-size:10px}.xi170 span.me170{outline:none;color:#56f9ca}

@@ -1,4 +1,14 @@
-# Bàn giao FootLife · V0.16.2
+# Bàn giao FootLife · V0.17.0
+
+**V0.17.0** thêm `js/12b-gala.js` (`gala170`), nạp sau `12a-rivalry.js`. CSS ở cuối `css/interface80.css`.
+
+- `sync()` chạy trong `render()` sau `rival160.tick()`. Khi `finished()` và `g.honours.at(-1).year === yearNo()`, tạo gala: `build(h)` lấy `pool(c)` (cầu thủ `apps*2 >= rounds`, điểm `star111.score`, từ `seasonData(k, true)`), giải `young` (≤ 21 tuổi), `gk`, `poty` (giải `pro()`), `boot` và `ball` (top 3 của `honours`), `xi`/`lxi` bằng `eleven()` (4-3-3).
+- Trạng thái `g.gala170 = {y, open, picks, awards: [{k, w, n}], xi, lxi, past}`. Mỗi dòng cầu thủ là `[id, tên, mã đội c*100+t, vị trí, giá trị]` (đội hình bỏ giá trị). `past` giữ 25 mùa `{y, awards, xi, lxi, me}`.
+- `mine(gl)` trả về `{won, nom}`. `pick(k, i)` áp tác động một lần cho mỗi giải: phát biểu 0 khiêm tốn, 1 xúc động, 2 tự tin; phản ứng 0 vỗ tay, 1 thất vọng. Dùng `impact`, `lifeEvent`, `opinion.mood`, `opinion.state().press`, `article`, `social`.
+- `open(step)` vẽ từng bước theo `order`; bước cuối gọi `finish()` rồi `history(0)`. Gala còn mở khi sang mùa thì `sync()` tự `finish(true)` với lựa chọn 0.
+- `link()` là thanh `.ticker.gala170` trên màn hình chính; `awardsHub` có lối vào `gala170.history()`. `validate(p)` chạy khi nhập JSON. Khóa lưu `FL170-*`, tệp xuất version 170. Bài `test_gala170_awards_speeches_history`.
+
+## V0.16.2
 
 **V0.16.2** đổi số pha trong `js/16-match-engine.js`.
 
@@ -381,6 +391,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `11d-loan.js` | Cho mượn `loan113` (điều khoản, cam kết đá chính, gọi về, mua đứt) |
 | `12-honours.js` | Quả bóng vàng, Chiếc giày vàng, di sản |
 | `12a-rivalry.js` | Kình địch xuyên mùa: so kè, đại chiến, cuộc đua mùa (V0.16.0) |
+| `12b-gala.js` | Lễ trao giải cuối mùa: đề cử, phát biểu, đội hình tiêu biểu (V0.17.0) |
 | `13-medical.js` | Chấn thương, thẻ phạt, vắng mặt |
 | `14-coaching.js` | HLV, sơ đồ và chiến thuật |
 | `15-off-pitch.js` | Module `offPitch` |
@@ -445,11 +456,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.16.2 |
+| Thành phần | V0.17.0 |
 |---|---|
-| Khóa trình duyệt | `FL162-0` đến `FL162-4`, ô đang chọn là `FL162-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL162, sau đó FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":162,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL170-0` đến `FL170-4`, ô đang chọn là `FL170-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL170, sau đó FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":170,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 

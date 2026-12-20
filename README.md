@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.16.2
+# FootLife · Football Life V0.17.0
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,20 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 40 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 41 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Lễ trao giải V0.17.0
+
+- Hết mùa chuyên nghiệp, thanh **🏆 GALA** xuất hiện trên màn hình chính. Bấm vào để dự lễ trao giải, lần lượt từng hạng mục với 3 đề cử:
+  - **Cầu thủ trẻ xuất sắc** (tối đa 21 tuổi), **Thủ môn xuất sắc**, **Cầu thủ xuất sắc nhất giải** (giải bạn đang đá), **Chiếc giày vàng**, **Quả bóng vàng**.
+  - **Đội hình tiêu biểu giải** và **Đội hình tiêu biểu thế giới** theo sơ đồ 4-3-3.
+  - Chỉ tính cầu thủ ra sân ít nhất nửa số vòng, xếp theo điểm xếp hạng thế giới của mùa.
+- Khi thắng, bạn chọn bài phát biểu: **khiêm tốn** (CĐV nhà, khán giả trung lập và báo chí thiện cảm), **xúc động** (khán giả Việt Nam, báo quê nhà) hoặc **tự tin** (uy tín tăng nhưng tranh cãi và CĐV đối thủ ghét hơn, báo lá cải thích). Có tên trong đề cử mà trượt thì chọn vỗ tay chúc mừng hoặc thất vọng ra mặt.
+- Mỗi giải thắng cộng CĐV, uy tín, ghi vào nhật ký đời sống. Báo chí đăng bài người thắng và đội hình tiêu biểu; bài phát biểu lên báo và thành bài đăng mạng xã hội kèm hashtag.
+- Sang mùa mới mà chưa dự, game tự chọn phát biểu khiêm tốn. Xem lại các mùa gala ở **Thế giới → Giải thưởng & di sản → Lễ trao giải**.
+- Bản lưu FL170 / version 170.
 
 ## Số pha theo đẳng cấp V0.16.2
 
