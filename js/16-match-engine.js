@@ -214,7 +214,7 @@ const matchEngine=(()=>{
    st0:cap(Math.round(g.e*.6+40),40,100),dr:Math.round(((a.plan?.us===0?60:45)+(g.age>=31?8:0))*facet188.drain()),
    tn:[nextNT()?'Việt Nam':homeClub(),nextRival()],sq:squads(a,seed),
    // V0.9.2: BLV nước sở tại nói tiếng Anh khi bạn chơi ở giải nước ngoài.
-   cl:pro()>=1&&pro()<=8&&!nextNT()?'en':'vi',blv:seed%3,cm:[],sh:[]})
+   cl:pro()>=1&&pro()<=8&&!nextNT()?'en':'vi',blv:seed%3,cm:[],sh:[],ids:[own,opp]})
   say(a,'kickoff')
   const intro=style190.kickoff(own,opp,s.tn,s.cl);if(intro)s.cm.push([0,intro])
   if(derby)a.events.push('Derby • Hai đội cùng thành phố, nhịp trận đấu tăng.')

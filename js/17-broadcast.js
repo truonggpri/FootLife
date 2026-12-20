@@ -92,6 +92,9 @@ const broadcast=(()=>{
     const push=(scene.shot?70:34)+18*Math.cos(m*.83)
     return [x+(sign*push+tilt+back)*(keeper?.08:1)+Math.sin(i*7+m)*7,y+wing*(keeper?12:26)+Math.sin(i*3+m)*11]
    })
+   // V0.19.1: khối đội hình và đường bóng theo bản sắc tấn công của hai đội.
+   const ids=pitch191.ids(s),id=ids[side]
+   pitch191.shape(points,ids,side)
    const p=scene.action
    if(p&&me>=0)points[me]=spot(p.x,p.y)
    const keeper=side?0:11
@@ -104,7 +107,7 @@ const broadcast=(()=>{
    if(helper===shooter)helper=side*11+4
    const at=i=>[points[i][0]+sign*14,points[i][1]+9]
    const goalMouth=[360+sign*344,228+lane*16]
-   let route,actors=[helper,shooter],pen=false
+   let route,actors=[helper,shooter],pen=false,lift=null,kind=''
    const where=scene.sh?spot(scene.sh[2],scene.sh[3]):null
    if(scene.pen&&scene.shot){
     // Phạt đền: mọi người đứng ngoài vòng cấm, thủ môn trên vạch.
@@ -125,6 +128,10 @@ const broadcast=(()=>{
     if(scene.onTarget&&!scene.goal)points[keeper]=[360+sign*322,228+lane*8]
     const start=scene.counter?[360-sign*150,228-lane*40]:origin
     route=p?.type==='finish'||p?.type==='save'?[at(shooter),mix(at(shooter),end,.5),end]:[start,at(helper),from,end]
+    if(!p&&id>=0){
+     const plan=pitch191.shot(id,{sign,lane,from,end,start,points,helper,shooter,side,m})
+     if(plan)({route,lift,kind}=plan)
+    }
     if(p?.type==='save'&&p.ok)route=[at(shooter),points[me],scene.corner?end:points[me]]
     actors=scene.onTarget?[helper,shooter,keeper]:[helper,shooter]
    }else if(scene.setup){
@@ -136,6 +143,8 @@ const broadcast=(()=>{
     actors=[me,helper]
    }else{
     route=[origin,at(helper),at(shooter)]
+    const plan=id>=0?pitch191.build(id,{sign,lane,origin,points,helper,shooter,side,m}):null
+    if(plan)({route,lift,kind}=plan)
    }
    // Tách các chấm quá gần, không đẩy người đang chạm bóng.
    const fixed=new Set([me,...(scene.shot?[shooter,keeper]:[])])
@@ -178,7 +187,7 @@ const broadcast=(()=>{
     const k=Math.min(segs-1,Math.floor(t*segs)),v=t*segs-k
     const [x,y]=pen&&k===0?route[0]:mix(route[k],route[k+1],1-(1-v)**1.2)
     const last=scene.shot&&k===segs-1
-    const h=Math.sin(Math.PI*v)*(high&&(last||k>0)?16:3)
+    const h=Math.sin(Math.PI*v)*(lift?lift[k]??3:high&&(last||k>0)?16:3)
     shadow.setAttribute('transform','translate('+x.toFixed(1)+' '+(y+5).toFixed(1)+')')
     ball.setAttribute('transform','translate('+x.toFixed(1)+' '+(y-h).toFixed(1)+') rotate('+Math.round(t*660)+') scale('+(1+h/70).toFixed(3)+')')
     banner.textContent=replay
@@ -189,7 +198,7 @@ const broadcast=(()=>{
     banner.setAttribute('x',(view[0]+view[2]/2).toFixed(1));banner.setAttribute('y',(view[1]+44).toFixed(1))
    }
    const lerp=u=>points.map((q,i)=>mix(from[i],q,u))
-   return t=>{
+   const draw=t=>{
     if(scene.goal&&scene.shot){
      // Bàn thắng: diễn ra, phát lại chậm, rồi ăn mừng.
      if(t<.42){const u=t/.42;place(lerp(ease(clamp01(u*1.55))),u,'')}
@@ -201,6 +210,9 @@ const broadcast=(()=>{
     place(lerp(ease(clamp01(t*1.55))),t,'')
     if(t===1){previous=points;origin=route.at(-1)}
    }
+   // V0.19.1: kiểu đường bóng của cảnh (để kiểm thử và chú thích).
+   draw.kind=kind;draw.route=route;draw.lift=lift
+   return draw
   }
  }
  // Compare the counters on either side of one engine step, including corners and saves.
@@ -401,6 +413,6 @@ const broadcast=(()=>{
   else show({side:0,text:a.extra&&s.minute===90?'Tỷ số vẫn cân bằng. Bắt đầu hiệp phụ.':s.minute?'Tiếp tục trận đấu • '+s.minute+'′':undefined},800)
   scheduleFrame()
  }
- return {open,field,clip,capture}
+ return {open,field,clip,capture,director}
 })()
 

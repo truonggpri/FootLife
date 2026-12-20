@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.19.0
+# FootLife · Football Life V0.19.1
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -34,6 +34,18 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `js/` | 47 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Sân 2D chạy theo lối chơi V0.19.1
+
+Trực tiếp 2D giờ vẽ trận đấu theo bản sắc tấn công của từng đội (V0.19.0):
+
+- **Ban bật, chọc khe**: khối đội hình hẹp, bóng đi qua ba đường chuyền ngắn sát đất trước cú sút.
+- **Tạt cánh, đánh đầu**: đội hình dàn rộng, cầu thủ biên dâng cao, bóng được treo bổng từ đường biên ngang.
+- **Phản công tốc độ**: lùi sâu khi không có bóng, đẩy bóng từ phần sân nhà cho một người chạy dài.
+- **Bóng dài, sức mạnh**: đội hình kéo giãn, hậu vệ phất bổng cho người làm tường chỉnh bóng.
+- **Sút xa, áp đặt**: dâng cao, người hỗ trợ đứng xa, cú sút bay căng.
+
+Mỗi đội đá theo lối của mình: đội bạn và đối thủ khác bản sắc sẽ trông khác nhau trên cùng một sân. Pha bóng của bạn và quả phạt đền vẫn vẽ như cũ. Hình ảnh chỉ đọc kết quả đã tính, không đổi tỉ số. Khóa lưu mới `FL191-*`, đọc được bản lưu cũ.
 
 ## Bản sắc tấn công của từng đội V0.19.0
 
