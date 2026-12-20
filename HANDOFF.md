@@ -1,4 +1,15 @@
-# Bàn giao FootLife · V0.17.1
+# Bàn giao FootLife · V0.18.0
+
+**V0.18.0** thêm `js/04i-profile.js` (`profile180`), nạp sau `04h-goals.js`. CSS ở cuối `css/interface80.css`.
+
+- `press(rates)` gọi trong `press151.report` (sau khi gắn `rates`). Mỗi tòa soạn `i`: `d = điểm - 6.5`, `b = 1 + (quan hệ - 50)/100`, người theo dõi `= scale() * reach[i] * (d ≥ 0 ? d*b*1.3 : d/b)` với `scale()` 80 (chuyên nghiệp) hoặc 8, `reach = [1.2, .7, 1, 1.5, 1, 1.1]` theo thứ tự `press81.outlets`. `d ≥ 1` cộng `opinion.mood` khán giả quốc tế (báo EN) hoặc Việt Nam; `d ≤ -1.5` cộng tranh cãi (lá cải 3, còn lại 1). Gọi `impact(total, 0, heat)`.
+- `feature(size, lang)` cho bài đặc biệt: `goal171.after` (pha từ 80 điểm, `size = (s-70)/4`) và `gala170.pick` khi thắng (Quả bóng vàng 25, Đội hình thế giới/POTY 8, còn lại 4).
+- `record(n)` gọi trong `mediaMatch` trước `goal171.after`, ghi `[năm, vòng, người theo dõi]` (tối đa 80). `sync()` chạy trong `render()` sau `gala170.sync()`: vượt mốc `marks` thì đăng bài CLB (`ms180`), `note` và cộng uy tín. `ms` khởi tạo theo số người theo dõi hiện có nên bản lưu cũ không bị dồn bài.
+- `open(tab)`: 0 Bài viết (bài `mine`, ghim `pin`), 1 Khoảnh khắc (`clip171` và `goal171.top`), 2 Được gắn thẻ (bài người khác nhắc tên bạn, clip, cột mốc), 3 Thống kê (biểu đồ SVG từ `hist` của mùa này và mùa trước, tỉ lệ `opinion.state().seg`, `press` từng tòa soạn), 4 Huy hiệu (`badges()`). `edit/saveBio`, `pinIt(id)` (chỉ ghim bài của bạn), `frame()`.
+- Lối vào: nút `.prof180btn` đầu tab Bảng tin của `hub(0)` và một lựa chọn trong `audience()`.
+- Trạng thái `g.prof180 = {y, bio, pin, av, hist, ms, press: [6], pt, key}`; `press` đặt lại khi sang năm. `validate(p)` chạy khi nhập JSON. Khóa lưu `FL180-*`, tệp xuất version 180. Bài `test_profile180_page_press_followers`.
+
+## V0.17.1
 
 **V0.17.1** thêm `js/04h-goals.js` (`goal171`), nạp sau `04g-buzz.js`. CSS `.clip171` ở cuối `css/interface80.css`.
 
@@ -382,6 +393,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `04f-press.js` | Nhận định, chấm điểm đa tờ báo, chuyên mục, phân trang tin (V0.15.1) |
 | `04g-buzz.js` | Tài khoản thế giới, hashtag thế giới, thread trận, meme, tin nhắn từ cầu thủ khác (V0.15.2) |
 | `04h-goals.js` | Mạng xã hội bàn tán từng pha: kiểu bàn, điểm đẹp, clip highlight, bình chọn vòng (V0.17.1) |
+| `04i-profile.js` | Trang cá nhân mạng xã hội và báo chí kéo người theo dõi (V0.18.0) |
 | `04d-social.js` | Module `feed82`: lượt xem, lan truyền, xu hướng, tài khoản nổi bật, trả lời bình luận |
 | `05-career-file.js` | `exportCareer`, `importCareer`, `restoreCareer` |
 | `06-life.js` | Tài chính, mua sắm, tài sản, chứng khoán, giải trí (`life()`) |
@@ -467,11 +479,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.17.1 |
+| Thành phần | V0.18.0 |
 |---|---|
-| Khóa trình duyệt | `FL171-0` đến `FL171-4`, ô đang chọn là `FL171-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL171, sau đó FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":171,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL180-0` đến `FL180-4`, ô đang chọn là `FL180-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL180, sau đó FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":180,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 

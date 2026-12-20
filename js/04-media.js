@@ -20,7 +20,7 @@ function audience(){
  modal('Cộng đồng của bạn',`<div class=brand><small>Tổng người theo dõi</small><h1>${digits(m.fans)}</h1><div style="display:flex;height:10px;border-radius:5px;overflow:hidden">${split.map((n,i)=>'<div style="width:'+100*n/Math.max(1,m.fans)+'%;background:'+['#4affa9','#91bdf8','#ff9b74'][i]+'"></div>').join('')}</div></div>
  ${split.map((v,i)=>'<div class="log row"><span class="'+['mint','','warm'][i]+'">'+['CĐV trung thành','Người xem trung lập','Anti-fan'][i]+'</span><b>'+digits(v)+'</b></div>').join('')}
  <p>${m.heat>=65?'Tranh cãi đang khiến nhãn hàng tạm dừng đề nghị mới.':'Uy tín cao giúp giữ chân người hâm mộ. Tranh cãi làm tăng tỷ lệ phản đối.'}</p>
- <div class=box>${m.posts} bài cá nhân • ${digits(my.reduce((n,p)=>n+p.likes+Number(p.liked),0))} lượt thích trên các bài cá nhân còn trong bảng tin.</div>
+ ${choice('Trang cá nhân','Biểu đồ người theo dõi, khán giả, báo chí và huy hiệu','profile180.open(3)')}<div class=box>${m.posts} bài cá nhân • ${digits(my.reduce((n,p)=>n+p.likes+Number(p.liked),0))} lượt thích trên các bài cá nhân còn trong bảng tin.</div>
  <p class=tag>BIẾN ĐỘNG GẦN ĐÂY</p>${(m.trend||[]).slice(0,5).map(([when,d])=>'<div class="log row"><span>'+when+'</span><b class="'+(d<0?'warm':'mint')+'">'+change(d)+'</b></div>').join('')||'<p>Đăng bài hoặc thi đấu để bắt đầu.</p>'}`+back(0))
 }
 function reactions(p){
@@ -149,6 +149,7 @@ function mediaMatch(a,rating,line){
  article(title()+' • Vòng '+n,press151.headline(a,rating,n,club,rival),line+'. '+detail,a.events.at(-1))
  press151.report(a,rating,n)
  buzz152.match(a,rating,n,club,rival,line)
+ profile180.record(n)
  goal171.after(a,{line,club,comp:title(),big:!!a.track?.derby||finished(),lang:pro()>=1&&pro()<=8?'en':'vi',league:true,n})
  rival160.match(a,rating,n)
  social('Khán đài '+club,line+'. '+detail,rating>=8?1:loss?-1:0,'result',false,rating>=8?'Màn trình diễn đáng nhớ! Bình chọn cho số '+g.no+'.':loss?'Trận tới phải chắt chiu cơ hội hơn.':'Vẫn còn nhiều điều để chờ đợi ở đội bóng này.')
@@ -443,7 +444,7 @@ function pressDesk(){
 function hub(tab=0,msg=''){
  let m=M();m.unread[tab]=false;render()
  let contents
- if(tab===0)contents=(g.retired?'':`<button class=cta onclick="compose()" ${postLimit()?'disabled':''}>${postLimit()||'＋ Đăng bài mới'}</button>`)+feed82.strip()+buzz152.strip()+m.feed.map(p=>postCard(p)).join('')
+ if(tab===0)contents='<button class="prof180btn" onclick="profile180.open()">👤 Trang cá nhân'+(profile180.verified()?' ✔':'')+'</button>'+(g.retired?'':`<button class=cta onclick="compose()" ${postLimit()?'disabled':''}>${postLimit()||'＋ Đăng bài mới'}</button>`)+feed82.strip()+buzz152.strip()+m.feed.map(p=>postCard(p)).join('')
  if(tab===1)contents='<div class=filter81>'+[['','Tất cả'],['vi','Trong nước'],['en','Quốc tế']].map(([k,s])=>'<button class="'+(newsLang81===k?'current':'')+'" onclick="newsLang81=\''+k+'\';press151.reset();hub(1)">'+s+'</button>').join('')+'</div>'+(press151.list(m.news.filter(p=>!newsLang81||(p.lang||'vi')===newsLang81))||'<p>Chưa có bài viết nào.</p>')
  if(tab===2)contents=pressDesk()
  if(tab===3)contents=g.retired?'<p>Thu nhập quảng cáo • '+pounds(m.paid)+'</p>':ads()
