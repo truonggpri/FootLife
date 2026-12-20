@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.14.1
+# FootLife · Football Life V0.15.0
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,24 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 35 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 36 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Bản tin nóng toàn cầu V0.15.0
+
+- Thanh **NÓNG** trên màn hình chính hiện tin mới nhất và số tin chưa đọc. Chạm vào để mở **Bản tin toàn cầu**, lọc theo giải.
+- Tin được tạo từ dữ liệu thế giới game đã mô phỏng ở cả 9 giải:
+  - hat-trick của cầu thủ AI;
+  - trận thắng cách biệt từ 4 bàn;
+  - địa chấn (đội yếu hơn từ 10 bậc sức mạnh thắng);
+  - đổi ngôi đầu bảng, vô địch;
+  - cột mốc 10/20/30 bàn của vua phá lưới;
+  - 3 bom tấn chuyển nhượng mỗi kỳ;
+  - số 1 thế giới mới (xét mỗi 5 vòng).
+- Mỗi tuần giữ tối đa 3 tin nóng nhất, ưu tiên 5 giải lớn, giải bạn đang đá và V.League. Tin trùng loại hoặc trùng giải bị trừ điểm để bản tin đa dạng. Trận của đội bạn không đưa vào vì đã có báo chí riêng.
+- Chơi ở giải nước ngoài thì bản tin là hãng tin quốc tế viết tiếng Anh (Global Football Wire). Ở Việt Nam thì là "Tin nóng thế giới" bằng tiếng Việt.
+- Lưu 60 tin gần nhất. Bản lưu FL150 / version 150.
 
 ## Ký chuyên nghiệp từ 16 tuổi và học viện nước ngoài V0.14.1
 

@@ -1,4 +1,16 @@
-# Bàn giao FootLife · V0.14.1
+# Bàn giao FootLife · V0.15.0
+
+**V0.15.0** thêm `js/04e-wire.js` (`wire150`), nạp sau `04d-social.js`. CSS ở cuối `css/interface80.css`.
+
+- `sync()` chạy trong `render()` ngay sau `advanceWorld()`. Hàm đọc các vòng mới của `universe.data[c].rounds` (đánh dấu `g.wire.done[c]`), sinh ứng viên `hat`, `rout`, `upset` từ `notes` (sự kiện ghi bàn của `lineupStats`), và `lead`, `title`, `goals` từ bảng xếp hạng.
+- Bom tấn đọc từ `transferData().windows` (`g.wire.win`). Số 1 thế giới đọc `star111.rows()[0]` mỗi 5 vòng (`g.wire.top`).
+- Ứng viên được gom theo tuần (vòng của bạn ứng với vòng giải đó). `pick()` chọn 3 tin, trừ 25 điểm cho mỗi tin trùng loại và 12 cho mỗi tin trùng giải.
+- Sang mùa (`g.wire.y`): đặt lại `done`, `lead`, `marks`, giữ `items`, `read`, `win`, `top`.
+- Dữ liệu thế giới được tạo lại từ seed khi tải, nên `done` giúp không sinh tin trùng sau khi tải lại.
+- `ticker()` nằm dưới thanh "Tin mới". `view(league)` mở danh sách và đặt `read`. `validate(p)` kiểm tra cấu trúc `g.wire`.
+- Khóa lưu `FL150-*`, tệp xuất version 150. Bài `test_wire150_world_breaking_news`.
+
+## V0.14.1
 
 **V0.14.1** thêm `js/11e-youth.js` (`youth141`), nạp sau `11d-loan.js`.
 
@@ -293,6 +305,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `04a-press-text.js` | `press81`: tòa soạn, mẫu bài báo, bình luận tiếng Việt và tiếng Anh |
 | `04b-opinion.js` | Module `opinion`: nhóm khán giả, mạch chuyện, quan hệ báo chí, màn hình Dư luận |
 | `04c-social-text.js` | `feed82text`: tài khoản nổi bật, hashtag, meme, bình luận theo chủ đề bài, câu trả lời |
+| `04e-wire.js` | Bản tin nóng toàn cầu (V0.15.0) |
 | `04d-social.js` | Module `feed82`: lượt xem, lan truyền, xu hướng, tài khoản nổi bật, trả lời bình luận |
 | `05-career-file.js` | `exportCareer`, `importCareer`, `restoreCareer` |
 | `06-life.js` | Tài chính, mua sắm, tài sản, chứng khoán, giải trí (`life()`) |
@@ -375,11 +388,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.14.1 |
+| Thành phần | V0.15.0 |
 |---|---|
-| Khóa trình duyệt | `FL141-0` đến `FL141-4`, ô đang chọn là `FL141-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL141, sau đó FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":141,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL150-0` đến `FL150-4`, ô đang chọn là `FL150-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL150, sau đó FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":150,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
