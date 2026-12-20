@@ -58,6 +58,8 @@ function newInjury(type,source){
  note(text);lifeEvent(text)
  inbox83.event('injury')
  article('Y tế',g.name+' gặp chấn thương',name+' ('+severity.toLowerCase()+'). Dự kiến trở lại ngày '+healthDate(p.until)+'.')
+ // V0.20.3: một bài mạng xã hội kèm bình luận fan cho mỗi hồ sơ chấn thương.
+ try{hurt203.post(p)}catch{}
  return text
 }
 function exertion(cost,early=false,scale=1){
@@ -234,6 +236,7 @@ function validateMedical(p){
   if(!valid(x.type,3)||!['training','match','relapse','camp'].includes(x.source)||!valid(x.until-x.day,diagnoses[x.type][2])||!valid(x.rehab,Math.ceil(diagnoses[x.type][2]/4))||!valid(x.cost,1e10))throw Error()
   if(i&&h.injuries[i-1].until>x.day)throw Error()
   for(const d of [x.early,x.lastSession])if(d!=null&&(!valid(d,p.day)||d<x.day||d>x.until))throw Error()
+  if(x.fan!=null&&(!Number.isSafeInteger(x.fan)||x.fan<1))throw Error()
  })
  for(const x of h.cards)if(!key(x.key)||!valid(x.type,2)||!valid(x.ban,2)||!valid(x.fine,1e10))throw Error()
  for(const x of h.missed)if(!key(x.key)||typeof x.rival!=='string'||!['Treo giò','Chấn thương','Chấn thương và treo giò','Tập trung AFF Cup','Điều khoản CLB chủ quản','Thi đấu cho đội trẻ'].includes(x.reason))throw Error()

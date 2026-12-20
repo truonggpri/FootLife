@@ -88,10 +88,10 @@ const storm202text={
  // Bảng xu hướng tuần.
  week:{
   title:'🔥 BẢNG XU HƯỚNG TUẦN',
-  kinds:{match:'Trận đấu',wave:'Tin nóng',rumor:'Tin đồn',rival:'Kình địch',crisis:'Khủng hoảng',war:'Chuyển nhượng',mine:'Bài của bạn',world:'Thế giới',argue:'Khẩu chiến',meme:'Meme'},
+  kinds:{match:'Trận đấu',wave:'Tin nóng',rumor:'Tin đồn',rival:'Kình địch',crisis:'Khủng hoảng',war:'Chuyển nhượng',mine:'Bài của bạn',world:'Thế giới',argue:'Khẩu chiến',meme:'Meme',hurt:'Chấn thương'},
   tags:{
-   vi:{match:'#{club}',wave:'#{s}',rumor:'#{s}Đến{rival}',rival:'#{s}Vs{rival}',crisis:'{tag}',argue:'#ĐạiChiến{club}',meme:'#Meme{s}',mine:'#{s}Official'},
-   en:{match:'#{club}',wave:'#{s}',rumor:'#{s}To{rival}',rival:'#{s}Vs{rival}',crisis:'{tag}',argue:'#{club}Banter',meme:'#{s}Memes',mine:'#{s}Official'}
+   vi:{match:'#{club}',wave:'#{s}',rumor:'#{s}Đến{rival}',rival:'#{s}Vs{rival}',crisis:'{tag}',argue:'#ĐạiChiến{club}',meme:'#Meme{s}',mine:'#{s}Official',hurt:'#MauKhỏe{s}'},
+   en:{match:'#{club}',wave:'#{s}',rumor:'#{s}To{rival}',rival:'#{s}Vs{rival}',crisis:'{tag}',argue:'#{club}Banter',meme:'#{s}Memes',mine:'#{s}Official',hurt:'#GetWell{s}'}
   },
   news:{
    vi:{top:['Tuần của {p}: {tag} đứng đầu xu hướng','Bảng xu hướng tuần qua gọi tên {p}. {tag} có khoảng {n} bài viết, nhiều hơn mọi chủ đề khác.'],
