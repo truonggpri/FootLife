@@ -68,5 +68,5 @@ const style190=(()=>{
   return lang==='en'?tn[0]+' are known for '+en[own]+', while '+tn[1]+' rely on '+en[opp]+'.'
    :tn[0]+' nổi tiếng với lối chơi '+names[own].toLowerCase()+', còn '+tn[1]+' thiên về '+names[opp].toLowerCase()+'.'
  }
- return {names,icons,pair,club,nation,tags,weight,fit,preview,card,kickoff,keys}
+ return {names,icons,blurb,pair,club,nation,tags,weight,fit,preview,card,kickoff,keys}
 })()

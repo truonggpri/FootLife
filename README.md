@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.19.1
+# FootLife · Football Life V0.19.2
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -34,6 +34,22 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `js/` | 47 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Độ hợp lối chơi trong chuyển nhượng V0.19.2
+
+Mỗi lời mời trong kỳ chuyển nhượng ghi lối chơi của CLB (bản sắc tấn công V0.19.0) và độ hợp của bạn. Độ hợp tính từ 4 chỉ số tiêu biểu của lối chơi đó so với trung bình chỉ số của bạn.
+
+| Độ hợp | Lương đề nghị | Vai trò | Độ tin tưởng của HLV khi đến |
+|---|---|---|---|
+| Rất hợp | +8% | Hứa cao hơn một bậc | +6 |
+| Hợp | +4% | Giữ nguyên | +3 |
+| Bình thường | Giữ nguyên | Giữ nguyên | 0 |
+| Chưa hợp | −5% | Giữ nguyên | −6 |
+
+- Mở một lời mời để xem lối chơi, độ hợp, 4 chỉ số tiêu biểu và ảnh hưởng tới điều khoản.
+- Không áp dụng cho các lời mời: ở lại, gia hạn, cho mượn, trở về sau hạn mượn, học viện.
+- Thủ môn không bị ảnh hưởng.
+- Khóa lưu mới `FL192-*`, vẫn đọc được bản lưu cũ.
 
 ## Sân 2D chạy theo lối chơi V0.19.1
 

@@ -1,4 +1,14 @@
-# Bàn giao FootLife · V0.19.1
+# Bàn giao FootLife · V0.19.2
+
+**V0.19.2** thêm `js/11f-fit.js` (`fit192`), nạp sau `11e-youth.js`. Lời mời trong `L().offers` có thể có `f192` (1..4 = Chưa hợp, Bình thường, Hợp, Rất hợp).
+
+- `styleOf(d)` = `style190.club(d.country × 100 + d.id)`. `level(d)` lấy nhãn từ `style190.fit(style)`, −1 với thủ môn.
+- `adjust(out)` chạy trong `getOffers()` sau `youth141.allowed`, trước khi ghép với lời mời đã lưu. Bỏ qua lời mời ở lại/gia hạn (`fixed`, CLB hiện tại), mượn (`ln`), trở về (`parent`), học viện (`yt`) và lời mời đã có `f192`. Lương × [0,95; 1; 1,04; 1,08] (làm tròn 100), thưởng tính lại (12%, ×3), Rất hợp giảm `role` một bậc.
+- `nextYear()`: `g.c` ban đầu ở CLB mới = `[85, 70, 40][role] + trust(d)`, `trust` = [−6, 0, 3, 6].
+- Hiển thị: `tag(d)` trong danh sách `windowMarket()`, `box(d)` trong `discuss()`. `style190` xuất thêm `blurb`.
+- `fit192.validate(p)` chặn `f192` ngoài 1..4. Khóa lưu `FL192-*`, tệp xuất version 192. Bài `test_fit192_style_fit_in_transfers`.
+
+## V0.19.1
 
 **V0.19.1** thêm `js/17a-pitch.js` (`pitch191`), nạp sau `17-broadcast.js`: sân 2D chạy theo bản sắc tấn công. Bản lưu có thêm `L().live.track.ids = [đội nhà, đối thủ]` (bản sắc 0–4 hoặc −1), ghi khi `matchEngine.start()`.
 
@@ -538,6 +548,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `11b-stars.js` | Xếp hạng cầu thủ thế giới và lời mời giữa mùa `star111` |
 | `11c-winter.js` | Kỳ chuyển nhượng mùa đông `winter112` (chuyển giữa mùa, suất đóng băng, cup-tied) |
 | `11e-youth.js` | Ký chuyên nghiệp từ 16 tuổi, học viện nước ngoài, luật dưới 18 tuổi (V0.14.1) |
+| `11f-fit.js` | Độ hợp lối chơi trong lời mời chuyển nhượng (V0.19.2) |
 | `11d-loan.js` | Cho mượn `loan113` (điều khoản, cam kết đá chính, gọi về, mua đứt) |
 | `12-honours.js` | Quả bóng vàng, Chiếc giày vàng, di sản |
 | `12a-rivalry.js` | Kình địch xuyên mùa: so kè, đại chiến, cuộc đua mùa (V0.16.0) |
@@ -610,11 +621,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.19.1 |
+| Thành phần | V0.19.2 |
 |---|---|
-| Khóa trình duyệt | `FL191-0` đến `FL191-4`, ô đang chọn là `FL191-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL191, sau đó FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":191,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL192-0` đến `FL192-4`, ô đang chọn là `FL192-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL192, sau đó FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":192,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
