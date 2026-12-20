@@ -1,6 +1,28 @@
-# Bàn giao FootLife · V0.20.1
+# Bàn giao FootLife · V0.20.2
 
 > **Đề xuất tiếp theo** · [V0.19.9 · Tài chính CLB và ngân sách chuyển nhượng](docs/V0.19.9-club-finance-plan.md). Chưa triển khai, các thông số còn cần thử nghiệm.
+
+## V0.20.2
+
+`js/04s-storm-text.js` (`storm202text`, chỉ có dữ liệu) và `js/04t-storm.js` (`storm202`) nạp sau `04r-heat.js`. Lưu ở `g.storm202 = {cr, cl, past, jd, wk, b, pv}`, tạo khi cần. `storm202.validate` chạy trong `restoreCareer`. `morning()` gọi `storm202.tick()` ngay sau `heat201.tick()`.
+
+- **Khủng hoảng.** `controversy()` gọi `storm202.crisis(reason)` sau khi đặt câu hỏi `crisis`. Khủng hoảng chỉ mở khi `M().heat >= 50`, chưa có khủng hoảng nào và đã qua ít nhất 7 ngày từ khủng hoảng trước (`cl`). Ngoài ra, `tick` tự mở khủng hoảng khi tranh cãi từ 80 trở lên.
+  - Cấu trúc: `cr = {d0, lvl 1–3, plan (-1 chưa xử lý, 1 im lặng), reason, tag, l}`.
+  - Diễn tiến: khi chưa xử lý, `lvl` tăng khi `g.day - d0 >= lvl`. Mỗi cấp có bài báo của tờ 6/9, một bài lan truyền mang hashtag `storm202text.crisis.tags[l][lvl-1]` (`c202`), cộng thêm hiệu ứng `impact` và dư luận. Khi `g.day - d0 >= 4`, khủng hoảng kết thúc bằng `quiet` hoặc `flare`. Tranh cãi tụt dưới 30 thì kết thúc bằng `calm`.
+  - Xử lý: `respond(k)` gồm 0 xin lỗi (`apology`, hoặc `late` ở cấp 3), 1 im lặng, 2 phản bác (thành công với xác suất `.3 + rep/200`, ra `rebut` hoặc `backfire`), 3 CLB lên tiếng (`club`, −3 niềm tin HLV).
+  - Phòng họp báo: `answer()` gọi `storm202.press(i)` cho câu hỏi `crisis`. Lựa chọn 0 và 1 khép khủng hoảng mà không cộng thêm hiệu ứng. Lựa chọn 2 chuyển sang im lặng.
+  - `end()` xóa câu hỏi `crisis` còn lại và lưu tối đa 6 mục vào `past`.
+- **Kình địch khịa.** `mediaMatch` gọi `storm202.match(a, rating, n)` trước `heat201.match`.
+  - Điều kiện: cần `g.rival160` và giải chuyên nghiệp. Bài khịa có khi gặp nhau trong trận (`rival160.done === roundKey()`, 60%), khi điểm dưới 6 hoặc từ 8,5 trở lên (50%). Cách nhau ít nhất 5 ngày (`jd`).
+  - Bài đăng dưới tên kình địch, gắn `j202 = {k, l, j, t}`. `comments(id)` chèn `storm202.html(p)`.
+  - Trả lời: `answer(id, k)` chỉ chạy một lần mỗi bài. Đáp trả cộng 8 tranh cãi và 15 vào `rival160.heat`. Khen lại trừ 10 ở `rival160.heat`.
+- **Xu hướng tuần.** `tick` chốt bảng khi `Math.floor(g.day / 7)` đổi.
+  - Nguồn dữ liệu: `board(from, to)` gom các bài trong tuần theo loại (`kindOf`). Điểm mỗi bài là `likes + bình luận × 40 + chia sẻ × 3`, nhân 0,15 thành số bài. Tin đồn trong tuần lấy từ `g.heat201.rum`.
+  - Chủ đề thế giới: hai chủ đề thế giới (bài `world152` và `buzz152.tags` cùng ngôn ngữ) cùng 4 chủ đề chung (`week.filler`) có quy mô từ 0,35 đến 1,8 lần chủ đề lớn nhất của bạn.
+  - Kết quả: `b` giữ 6 mục `{t, n, k, me, mv}`. `mv` = hạng tuần trước − hạng tuần này, 99 là mới lên bảng. `pv` lưu hạng tuần trước.
+  - Báo và phần thưởng: khi có chủ đề của bạn, tờ 0/3 viết bài tổng kết (`w202`). Đứng đầu bảng được cộng người theo dõi.
+- Dải cảnh báo khủng hoảng và bảng xu hướng nằm trên `feed82.strip()` ở Bảng tin (`storm202.strip()`).
+- Kiểm thử riêng bằng `python3 -m pytest -q -n 0 -k storm202`. Test bảng xu hướng chặn `buzz152.world`, vì chủ đề thế giới thay đổi theo ngày.
 
 ## V0.20.1
 
@@ -628,6 +650,8 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `04p-voices.js` | Module `voice200`: nối kho câu, chọn mẫu không lặp, số liệu ngữ cảnh, bài và bình luận của tài khoản mới (V0.20.0) |
 | `04q-heat-text.js` | Chữ cho `heat201`: tin nhanh, phân tích, bài CĐV, meme, tin đồn ba giai đoạn, khẩu chiến, bài báo sáng sau phỏng vấn (V0.20.1) |
 | `04r-heat.js` | Module `heat201`: sóng tin theo ngày, tin đồn và độ tin cậy tòa soạn, khẩu chiến dưới bài kết quả, câu đá xoáy (V0.20.1) |
+| `04s-storm-text.js` | Chữ cho `storm202`: tin và hashtag khủng hoảng theo cấp, kết cục, bài khịa của kình địch, bảng xu hướng tuần (V0.20.2) |
+| `04t-storm.js` | Module `storm202`: khủng hoảng truyền thông, kình địch khịa công khai, bảng xu hướng tuần (V0.20.2) |
 | `04d-social.js` | Module `feed82`: lượt xem, lan truyền, xu hướng, tài khoản nổi bật, trả lời bình luận |
 | `05-career-file.js` | `exportCareer`, `importCareer`, `restoreCareer` |
 | `06-life.js` | Tài chính, mua sắm, tài sản, chứng khoán, giải trí (`life()`) |
@@ -723,11 +747,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.20.1 |
+| Thành phần | V0.20.2 |
 |---|---|
-| Khóa trình duyệt | `FL201-0` đến `FL201-4`, ô đang chọn là `FL201-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL201, sau đó FL200, FL198, FL197, FL196, FL195, FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":201,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 200, 201, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL202-0` đến `FL202-4`, ô đang chọn là `FL202-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL202, sau đó FL201, FL200, FL198, FL197, FL196, FL195, FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":202,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 200, 201, 202, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
