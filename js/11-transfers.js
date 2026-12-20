@@ -7,7 +7,7 @@ const cohort=id=>Math.floor(id/100000)
 const transferData=()=>W().transfers
 function annualFunds(team){
  const c=cupCountry(team)
- return Math.round((4+Math.pow(1.16,clubBase(c,team%100)-64))*payScale[c]*1e6)
+ return Math.round((4+Math.pow(1.16,38+prestige196.score(team)/1.9-64))*payScale[c]*1e6)
 }
 function ensureTransfers(){
  W().transfers??={start:yearNo(),slots:{},funds:{},windows:[]}
@@ -79,7 +79,9 @@ function planTransfers(year,signing=null){
     if(cost>funds[buyer])continue
     // Chỉ bán trụ cột khi có người thay thế phù hợp hoặc phí đủ cao.
     if(p.k<11&&weak.o+4<p.o&&cost<annualFunds(seller)*.4)continue
-    const merit=p.o+.24*(p.pot-p.o)-.3*Math.max(0,p.age-27)-4*cost/funds[buyer]+rng()*3
+    const drop=prestige196.score(seller)-prestige196.score(buyer)
+    if(p.o>=82&&drop>15&&funds[buyer]<3*cost)continue
+    const merit=p.o-.05*drop+.24*(p.pot-p.o)-.3*Math.max(0,p.age-27)-4*cost/funds[buyer]+rng()*3
     if(merit>score){best=p;score=merit;fee=cost}
    }
    if(!best)continue
@@ -162,7 +164,7 @@ function marketHub(tab=0,page=0,team=0){
  }else{
   if(tab===0){
    if(!g.retired)rows=(universe.forecast??=planTransfers(yearNo()+1).moves).map(m=>[m,yearNo()+1])
-   body+='<p>Dự kiến cho mùa tới. CLB trả phí và đổi một cầu thủ cùng vị trí. Danh sách có thể thay đổi khi bạn ký hợp đồng.</p>'
+   body+='<p>Dự kiến cho mùa tới. CLB trả phí và đổi một cầu thủ cùng vị trí. Danh sách có thể thay đổi khi cập nhật danh tiếng cuối mùa hoặc khi bạn ký hợp đồng.</p>'
   }else rows=data.windows.slice().reverse().flatMap(w=>w.moves.map(m=>[m,w.year]))
   if(team)rows=rows.filter(([m])=>m[2]===team||m[3]===team)
   if(tab!==1)rows.sort((a,b)=>b[0][4]-a[0][4])

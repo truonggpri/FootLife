@@ -43,6 +43,7 @@ function ensureWorld(){
    }
   }
  }
+ prestige196.ensure()
  ensureTransfers()
  if(universe?.owner!==g||universe.year!==yearNo()){
   universe={owner:g,year:yearNo(),data:[],ratings:{},shapes:{}}
@@ -216,6 +217,7 @@ function worldHome(){
  wModal('Thế giới bóng đá',`<div class=wHero><svg viewBox="0 0 140 140"><g transform="rotate(30 70 70)" fill="none" stroke="#7afbdd" stroke-width="1"><circle cx="70" cy="70" r="65"/>${[20,38,53,62].map(x=>'<ellipse cx="70" cy="70" rx="'+x+'" ry="65"/><ellipse cx="70" cy="70" rx="65" ry="'+x+'"/>').join('')}</g></svg><span class=tag>MÙA ${yr()} / ${String(yr()+1).slice(-2)}</span><h2>${digits(n)} trận đã đấu</h2><small>9 giải • 164 CLB • 3.936 cầu thủ mô phỏng</small></div>
  ${L()?choice('Đấu cúp','Champions League • 9 cúp quốc gia','cupHub()'):''}
  ${honourLink()}
+ ${choice('Danh tiếng CLB','Top 50 thế giới • Xếp hạng từng giải','prestige196.show()')}
  ${choice('Chuyển nhượng','Tin đồn • Thương vụ • Học viện','marketHub()')}
  ${pro()?mySeasonCard():''}
  <div class=wMenu>${mini('Cầu thủ','scout()')}${mini('Theo dõi '+W().favs.length,'scout(1)')}${mini('Lịch sử','worldPast()')}</div>
@@ -254,7 +256,7 @@ function clubView(c,t){
  let d=seasonData(c),team=d.all[t],roster=team.squad.slice().sort((a,b)=>b.o-a.o)
  let form=d.rounds.slice(-5).map(w=>{let m=w.find(m=>m.a===t||m.b===t),v=(m.x-m.y)*(m.a===t?1:-1);return '<span style="color:'+(v===0?'#b2c4db':v>0?'#56f9ca':'#ff8d87')+'">'+(v===0?'H':v>0?'T':'B')+'</span>'}).join(' · ')
  wModal(team.name,`<div class=wMenu>${pathHome()}${mini(leagues[c],'leagueView('+c+')')}</div>
- <div class="brand row">${emblem(c,t)}<div><b>${town(c,t)} • HLV ${manager(c*100+t).name} • ${tactics[manager(c*100+t).style]}</b><p>Hạng ${leagueRows(d).indexOf(team)+1} • ${team.pts} điểm • ${team.gf} bàn</p><small>5 trận gần đây &nbsp; ${form||'—'}</small></div></div>
+ <div class="brand row">${emblem(c,t)}<div><b>${town(c,t)} • HLV ${manager(c*100+t).name} • ${tactics[manager(c*100+t).style]}</b><p>Hạng ${leagueRows(d).indexOf(team)+1} • ${team.pts} điểm • ${team.gf} bàn</p><p>${prestige196.line(c,t)}</p><small>5 trận gần đây &nbsp; ${form||'—'}</small></div></div>
  ${c===pro()&&t===L().team&&!g.retired?coachLink()+`<div class=box><b>${captain()?'Đội trưởng • ':''}${finished()?'Đã kết mùa':absence()||(first()?'Đá chính':'Dự bị')}</b><p>Niềm tin HLV ${g.c}/${threshold()} • Năng lượng ${g.e}/60</p><small>Sau trận ra mắt, suất đá chính phụ thuộc phong độ 5 trận, đối thủ cùng vị trí, chiến thuật và vai trò trong hợp đồng.</small></div>`:''}
  ${choice('Ngân sách • '+pounds(fundsFor(c*100+t)),'Ưu tiên '+positions[teamNeeds(team.squad)[0].pos].toLowerCase()+' • Xem thị trường','marketHub(0,0,'+(c*100+t)+')')}
  <div class="row log"><b>Đội hình • ${roster.length}</b><span class=mint>OVR</span></div>${roster.map(p=>playerRow(p,p.o)).join('')}`)

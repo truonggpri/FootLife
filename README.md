@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.19.5
+# FootLife · Football Life V0.19.6
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,19 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 47 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 56 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Danh tiếng CLB V0.19.6
+
+Mở **Thế giới → Danh tiếng CLB** để xem top 50 thế giới hoặc chọn một trong 9 giải. Chạm tên đội để mở trang CLB. Dòng tô sáng là đội của bạn. ▲ và ▼ cho biết điểm tăng hay giảm so với mùa trước.
+
+- Cuối mùa, thứ hạng giải, cúp quốc nội và Champions League quyết định 15% điểm mới. CLB giữ lại 85% điểm cũ. Đọc bản lưu cũ lần đầu vẫn giữ nguyên ngân sách cơ sở.
+- Năm hạng gồm Nhỏ, Tầm trung (45+), Thế lực quốc nội (62+), Ông lớn châu Âu (78+) và Huyền thoại (90+).
+- Đội danh tiếng cao có ngân sách lớn và dễ thu hút ngôi sao. Với cùng điều kiện, đội càng danh tiếng càng ít phải trả thêm lương. Bạn có thể xem điểm của từng CLB ngay trong lời mời.
+- Khi chuyển đến đội từ 62 điểm, bạn nhận thêm 1, 3 hoặc 6 điểm danh tiếng cá nhân theo hạng cùng 1.000, 3.000 hoặc 6.000 người theo dõi. Báo chí đưa tin khi CLB đổi hạng và công bố top 5 đầu mùa.
+- Khóa lưu mới `FL196-*`, đọc được các bản cũ, kể cả `FL195-*`.
 
 ## Giá trị theo tài năng và thành tích V0.19.5
 
