@@ -138,7 +138,7 @@ const profile180=(()=>{
    const sp=audienceSplit(),pt=s.press.reduce((x,y)=>x+y,0)
    body='<p class=tag>NGƯỜI THEO DÕI</p>'+chart()+
     '<p class=tag>KHÁN GIẢ</p>'+(sp.map(([n,p,mood])=>'<div class="log row"><span>'+n+'</span><b class="'+(mood<0?'warm':'mint')+'">'+p+'%</b></div>').join('')||'<p>Chưa có dữ liệu.</p>')+
-    '<p class=tag>BÁO CHÍ MANG LẠI MÙA NÀY • '+change(pt)+'</p>'+press81.outlets.map(([name,lang],i)=>'<div class="log row"><span>'+esc(name.replace('{city}',g.city))+(lang==='en'?' <i class=lang81>EN</i>':'')+'</span><b class="'+(s.press[i]<0?'warm':'mint')+'">'+change(s.press[i])+'</b></div>').join('')+
+    '<p class=tag>BÁO CHÍ MANG LẠI MÙA NÀY • '+change(pt)+'</p>'+press81.outlets.slice(0,s.press.length).map(([name,lang],i)=>'<div class="log row"><span>'+esc(name.replace('{city}',g.city))+(lang==='en'?' <i class=lang81>EN</i>':'')+'</span><b class="'+(s.press[i]<0?'warm':'mint')+'">'+change(s.press[i])+'</b></div>').join('')+
     '<p>Báo chí cả sự nghiệp: '+change(s.pt)+' người theo dõi. Báo tiếng Anh kéo khán giả quốc tế, báo trong nước kéo khán giả Việt Nam. Quan hệ tốt với tòa soạn giúp bài khen lan rộng hơn.</p>'
   }
   if(tab===4){

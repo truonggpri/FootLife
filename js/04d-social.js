@@ -63,6 +63,9 @@ const feed82=(()=>{
   if(mate&&roll55())add(mate.name,'mate',lang,{mate:mate.id})
   if(roll55())add(T.accounts[1][0],'fanclub','vi',{acct:1})
   if(topic==='challenge'||topic==='training'&&Math.random()<.3)add(T.accounts[lang==='en'?5:4][0],'pundit',lang,{acct:lang==='en'?5:4})
+  // V0.19.9: thống kê, trang quê nhà, anti-fan hoặc KOL có thể chen vào hai bình luận đầu.
+  const extra=voice199.notable(topic,v)
+  if(extra)out.splice(Math.floor(Math.random()*(Math.min(1,out.length)+1)),0,extra)
   return out.slice(0,2)
  }
  // Gọi ngay sau khi bài của người chơi được tạo (p = M().feed[0]). topic: 0 tập luyện, 1 tri ân, 2 thách đấu, 3 quảng cáo.
@@ -140,5 +143,5 @@ const feed82=(()=>{
     &&int(t.heat,1,100)&&int(t.day,0,p.day)&&int(t.count,0,1e12)&&Array.isArray(t.posts)&&t.posts.length<=3
     &&t.posts.every(c=>c&&str(c.name,60)&&str(c.msg,300)&&typeof c.neg==='boolean'&&int(c.seg,0,5))))throw Error()
  }
- return {sync,event,trend,afterPost,replyText,replied,strip,view,tagOptions,badges,stats,validate,compact,kindName:k=>kinds[k]||'Tài khoản nổi bật'}
+ return {sync,event,trend,afterPost,replyText,replied,strip,view,tagOptions,badges,stats,validate,compact,kindName:k=>kinds[k]||voice199.kindName(k)||'Tài khoản nổi bật'}
 })()

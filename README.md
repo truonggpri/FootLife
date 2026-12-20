@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.19.8
+# FootLife · Football Life V0.19.9
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,19 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 58 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 60 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Báo chí và mạng xã hội đa dạng hơn V0.19.9
+
+Báo chí và mạng xã hội giờ có nhiều giọng hơn, ít lặp lại hơn và nhắc tới số liệu thật của mùa giải.
+
+- **Bài báo** chọn từ nhiều mẫu cho mỗi sự kiện và tránh tiêu đề đã đăng trong 40 bài gần nhất. Bài có thể mở đầu bằng một câu dẫn theo giọng tòa soạn và kết bằng một con số thật, như thứ hạng của CLB, số trận và số bàn mùa này, điểm trung bình 5 trận, giá trị hoặc tên HLV.
+- **Sáu tòa soạn chuyên mục mới**, mỗi ngôn ngữ ba tờ: Hậu Trường Sân Cỏ và Backpage Gossip chuyên đời tư và hậu trường, Góc Chuyển Nhượng và The Transfer Desk chuyên tin chuyển nhượng, Bút Chiến Thể Thao và The Hot Take Column chuyên bình luận gai góc. Quan hệ với các tờ này xem ở mục **Dư luận**. Báo tiếng Anh chỉ viết khi bạn chơi ở nước ngoài.
+- **Chín tài khoản mạng xã hội mới**: trang thống kê, nguồn tin chuyển nhượng, hội anti-fan, trang quê nhà và người có ảnh hưởng. Sau một sự kiện lên báo, một trong số đó có thể đăng bài. Mỗi ngày tối đa một bài như vậy. Các tài khoản này cũng có thể bình luận dưới bài đăng của bạn. Anti-fan thường xuất hiện khi bạn thách đấu.
+- **Kho câu lớn hơn** cho bình luận, meme và tên người bình luận. Bình luận tránh lặp lại câu vừa xuất hiện ở các bài gần đây.
+- Khóa lưu `FL199-*` đọc được các bản cũ. Quan hệ với tòa soạn mới bắt đầu ở mức 50.
 
 ## Lịch sử sự nghiệp V0.19.8
 
