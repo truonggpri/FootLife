@@ -190,6 +190,7 @@ const goal171=(()=>{
   // Lan truyền: pha càng đẹp càng hút CĐV, khán giả trung lập và quốc tế.
   impact(Math.round((pro()?260:30)*t*(1+best.s/100)),t>=2?1:0,t>=3?-2:0)
   if(t>=2){opinion.mood(4,t);if(lang==='en')opinion.mood(5,t)}
+  if(best.s>=80)profile180.feature((best.s-70)/4,lang)
   if(best.s>=80)article(lang==='vi'?'Siêu phẩm • '+ctx.comp:'Highlight • '+ctx.comp,fill(pick(T.article[lang],key),v),(lang==='vi'?'Phút '+best.m+', '+g.name+' tạo ra '+desc[best.st][0]+'. Đoạn clip đạt hàng triệu lượt xem chỉ sau vài giờ.':'In minute '+best.m+', '+g.name+' produced '+desc[best.st][1]+'. The clip racked up millions of views within hours.'))
   const goal=list.find(h=>h.kind==='goal')
   if(ctx.league&&goal)vote(goal,ctx,key)

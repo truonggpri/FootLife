@@ -83,6 +83,7 @@ const gala170=(()=>{
    const big=k==='goal'?.8:k==='ball'?2:k==='xi'||k==='poty'?1.2:1
    impact(Math.round((pro()?6000:600)*big),Math.round(3*big))
    lifeEvent('Nhận giải '+names[k]+' • '+awardYear(s.y))
+   profile180.feature(k==='ball'?25:k==='xi'||k==='poty'?8:4)
    if(op){
     if(i===0){opinion.mood(0,3);opinion.mood(4,2);press(3)}
     if(i===1){opinion.mood(3,5);opinion.mood(0,1);press(j=>j===2?6:1)}

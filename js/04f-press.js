@@ -86,6 +86,7 @@ const press151=(()=>{
  function report(a,rating,n){
   const r=ratings(rating,n)
   Object.assign(M().news[0],{rates:r})
+  profile180.press(r)
  }
  const chips=p=>p.rates?.length?'<p class=rates151>'+p.rates.map(([i,s])=>'<span><small>'+esc(outletName(i))+'</small><b>'+s+'</b></span>').join('')+'</p>':''
  const table151=p=>p.rates?.length?'<p class=tag>CHẤM ĐIỂM TỪ BÁO CHÍ</p>'+p.rates.map(([i,s,t])=>'<div class=log><small>'+esc(outletName(i))+(press81.outlets[i][1]==='en'?' <i class=lang81>EN</i>':'')+'</small><p><b>'+s+'/10</b> • '+esc(t)+'</p></div>').join(''):''

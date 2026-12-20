@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.17.1
+# FootLife · Football Life V0.18.0
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,23 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 42 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 43 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Trang cá nhân và báo chí kéo người theo dõi V0.18.0
+
+- **Trang cá nhân**: nút 👤 Trang cá nhân ở đầu bảng tin Mạng XH (hoặc từ màn hình Người theo dõi).
+  - Ảnh bìa màu CLB, avatar chữ cái đầu kèm số áo (chạm để đổi khung), tên tài khoản @, **dấu tích xanh** từ 100K người theo dõi hoặc uy tín 75.
+  - Tiểu sử tự sửa (tối đa 120 ký tự), số người theo dõi, đang theo dõi, lượt thích và bài viết.
+  - Tab **Bài viết** (ghim một bài lên đầu trang), **Khoảnh khắc** (clip highlight và top pha đẹp mùa), **Được gắn thẻ**, **Thống kê** (biểu đồ người theo dõi theo vòng, tỉ lệ các nhóm khán giả, báo chí mang lại bao nhiêu người theo dõi), **Huy hiệu** (giải gala, bàn thắng đẹp nhất vòng, clip, cột mốc).
+  - Cán mốc 10K, 50K, 100K, 500K, 1 triệu, 5 triệu, 10 triệu, 50 triệu, 100 triệu người theo dõi có bài chúc mừng từ CLB và thông báo.
+- **Báo chí kéo người theo dõi**: sau mỗi trận giải, 3 tờ báo chấm điểm bạn. Mỗi tòa soạn có độ phủ riêng (lá cải quốc tế rộng nhất, báo chuyên môn hẹp nhất).
+  - Bài khen kéo thêm người theo dõi: báo tiếng Anh kéo khán giả quốc tế, báo trong nước kéo khán giả Việt Nam.
+  - Bài chê làm mất người theo dõi; bài chê của báo lá cải làm tăng tranh cãi.
+  - Quan hệ tốt với tòa soạn giúp bài khen lan rộng hơn và bài chê nhẹ hơn.
+  - Siêu phẩm từ 80 điểm và giải thưởng ở gala lên báo cũng kéo người theo dõi.
+- Bản lưu FL180 / version 180.
 
 ## Mạng xã hội bàn tán từng pha V0.17.1
 
