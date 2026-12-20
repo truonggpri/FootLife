@@ -128,7 +128,9 @@ function lineupStats(team,scored,conceded,rnd,record,style,best){
  for(let i=0;i<scored;i++){
   let own=user&&record&&!record.missed&&i<record.hits
   let shooter=own&&user.pos===0?user:finish[Math.floor(rnd()*finish.length)]
-  let helper=own&&user.pos===1?user:rnd()<.77?assist[Math.floor(rnd()*assist.length)]:null
+  // V0.13.2: tiền đạo có số kiến tạo thật từ trận, các bàn tiếp theo sau bàn của bạn là bàn bạn kiến tạo.
+  const made=user&&record&&!record.missed&&user.pos===0&&i>=record.hits&&i<record.hits+(record.ast||0)
+  let helper=own&&user.pos===1||made?user:rnd()<.77?assist[Math.floor(rnd()*assist.length)]:null
   if(helper===shooter)helper=null
   shooter.goals++;if(helper)helper.assists++
   events.push([shooter,helper])

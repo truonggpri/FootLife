@@ -225,10 +225,10 @@ function closeCupGame({c,r,m}){
  const label=cupNames[c]+' • '+cupLabel(c,r),line=cupLine(m)
  const outcome=title?'Vô địch '+cupNames[c]+'!':eliminated?'Dừng bước tại '+cupNames[c]:m.win?'Giành vé đi tiếp':c===0&&r===7?(d.order.indexOf(id)<8?'Vào thẳng vòng 1/8':'Giành vé play-off'):won?'Chiến thắng!':lost?'Thất bại':'Hòa trận'
  assess(a,rating);growth100.learn(a,c?1:2)
- m.player={...(a.plan?{shape:a.plan.initial}:{}),hits:a.hits,rating,start:a.start}
+ m.player={...(a.plan?{shape:a.plan.initial}:{}),hits:a.hits,...(a.track&&g.pos===0?{ast:a.ast||0}:{}),rating,start:a.start}
  const reward=Math.round(g.deal.wage*(c?.12:.35))+a.hits*g.deal.bonus+(title?g.deal.cup*(c?1:3):0)
  const paid=bank(reward,label+(title?' • Vô địch':''))
- g.cups.log.push({c,r,day:g.day,title,paid,rating,hits:a.hits,start:a.start})
+ g.cups.log.push({c,r,day:g.day,title,paid,rating,hits:a.hits,...(m.player.ast!=null?{ast:m.player.ast}:{}),start:a.start})
  L().live=null;g.h=20
  g.c=clamp(g.c+a.trust+(rating>=8?4:-2));g.e=clamp(g.e-tacticalCost(a)+(g.style===2?8:0)-(m.et?12:0));g.m=clamp(g.m+(won?12:lost?-12:0))
  grow(g.pos,rating>=8?.2:.06);grow(5,.09);sync()
@@ -420,7 +420,7 @@ function playerCups(p){
 function matches71(){
  const l=L()
  if(!l)return []
- const weeks=winter112.weeks().concat(l.rounds.flatMap((m,i)=>m.missed?[]:[{day:l.opening+(i+1)*7,rating:m.rating,start:m.start,hits:m.hits}]))
+ const weeks=winter112.weeks().concat(l.rounds.flatMap((m,i)=>m.missed?[]:[{day:l.opening+(i+1)*7,rating:m.rating,start:m.start,hits:m.hits,...(m.ast!=null?{ast:m.ast}:{})}]))
  if(g.cups?.season!==l.opening)return weeks
  return weeks.concat(g.cups.log).sort((a,b)=>a.day-b.day)
 }
