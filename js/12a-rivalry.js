@@ -116,7 +116,7 @@ const rival160=(()=>{
   const d=seasonData(pro()),res=d.rounds[n-1]?.find(r=>r.a===s.t&&r.b===L().team||r.b===s.t&&r.a===L().team)
   let hg=0,ha=0
   if(res){const side=res.a===s.t?0:1;for(const [sh,he] of res.notes?.[side]||[]){if(sh?.id===s.id)hg++;if(he?.id===s.id)ha++}}
-  const mg=g.pos===0?a.hits:0,ma=a.ast||0,won=a.us>a.them,lost=a.us<a.them
+  const mg=g.pos===0?a.hits:a.gl||0,ma=a.ast||0,won=a.us>a.them,lost=a.us<a.them
   s.h2h[won?0:lost?2:1]++
   // Ai hơn trong trận: đóng góp bàn + kiến tạo, hòa thì xét kết quả đội.
   const mine=mg+ma,his=hg+ha,duel=mine>his?0:mine<his?2:won?0:lost?2:1

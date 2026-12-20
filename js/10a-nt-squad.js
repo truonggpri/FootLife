@@ -22,7 +22,7 @@ const nt131=(()=>{
   return list
  }
  const caps=()=>(g.nt?.seasons||[]).flatMap(y=>y.games).filter(m=>m.rating!=null)
- const goals=()=>g.pos<2?caps().reduce((n,m)=>n+m.hits,0):0
+ const goals=()=>caps().reduce((n,m)=>n+(g.pos===0?m.hits:m.gl||0),0)
  // Điểm tuyển của bạn: OVR, phong độ CLB, kinh nghiệm quốc tế, theo tiêu chí HLV.
  function score(){
   const n=caps().length,[,,way]=coach()

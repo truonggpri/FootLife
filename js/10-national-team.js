@@ -195,7 +195,7 @@ function closeNT(m){
  const title=ntFinal(m)&&won,rating=matchEngine.finish(a,won,lost,ntStage(m),'Việt Nam',nations[m.b],m.pk)
  const label=ntStage(m),outcome=title?'Vô địch '+cup.name+'!':ntKO(m)?(won?'Giành vé đi tiếp':'Dừng bước'):(won?'Chiến thắng':lost?'Thất bại':'Hòa trận')
  offPitch.result(rating);growth100.learn(a,3)
- Object.assign(m,{x:a.us,y:a.them,rating,start:a.start,hits:a.hits,title})
+ Object.assign(m,{x:a.us,y:a.them,rating,start:a.start,hits:a.hits,...(a.gl&&g.pos?{gl:a.gl}:{}),title})
  nt131.after();nt133.camp(m)
  L().live=null
  g.h=20;g.e=clamp(g.e-tacticalCost(a)-(a.extra?12:0));g.m=clamp(g.m+(won?12:lost?-12:0))
@@ -246,8 +246,9 @@ function validateNT(p){
    if(m.missed!=null){
     if(!m.called||m.x==null||!['Chấn thương','Treo giò','Chấn thương và treo giò'].includes(m.missed)||m.rating!=null||m.hits!=null||m.paid!=null||m.title!=null&&!(ntFinal(m)&&m.title===true&&ntWinner(m)===0))throw Error()
    }else if(m.called&&m.x!=null){
-    if(!Number.isFinite(m.rating)||!score(m.hits)||!Number.isFinite(m.paid)||typeof m.title!=='boolean')throw Error()
-   }else if(m.rating!=null||m.hits!=null||m.title!=null)throw Error()
+    if(!Number.isFinite(m.rating)||!score(m.hits)||m.gl!==undefined&&!(Number.isInteger(m.gl)&&m.gl>=1&&m.gl<=9)||!Number.isFinite(m.paid)||typeof m.title!=='boolean')throw Error()
+   }else if(m.rating!=null||m.hits!=null||m.gl!=null||m.title!=null)throw Error()
+   if(m.missed!=null&&m.gl!=null)throw Error()
   }
   if(aff){
    if(s.group!==undefined){
@@ -270,7 +271,7 @@ function ntHub(){
  const feat=['bàn thắng','kiến tạo','pha cản phá','pha cứu thua'][g.pos]
  const upcoming=nextNT()
  const action=upcoming&&!g.retired?choice(L().live?'Tiếp tục trận đấu':gameDay()?(absence()?'Xem trận':'Ra sân'):'Tới trận tuyển',date(upcoming.day)+' • '+nations[upcoming.b],gameDay()?'fixture()':'advance(true)'):''
- const note=m=>'<br><small>'+(m.rating!=null?'Điểm '+m.rating+' • '+m.hits+' '+feat:m.missed||(m.injured?'Chấn thương khi xét tuyển':m.called?'Được triệu tập':'Không được triệu tập'))+(m.form!=null?' • Phong độ '+m.form.toFixed(2):'')+'</small>'
+ const note=m=>'<br><small>'+(m.rating!=null?'Điểm '+m.rating+' • '+m.hits+' '+feat+(m.gl?' • '+m.gl+' bàn':''):m.missed||(m.injured?'Chấn thương khi xét tuyển':m.called?'Được triệu tập':'Không được triệu tập'))+(m.form!=null?' • Phong độ '+m.form.toFixed(2):'')+'</small>'
  const row=m=>'<div class=log>'+date(m.day)+' • '+(m.x==null?'Việt Nam – '+nations[m.b]:ntLine(m))+note(m)+'</div>'
  const rows=(y,lo,hi)=>y.games.filter(m=>m.stage>=lo&&m.stage<=hi).map(row).join('')
  const bracket=y=>y.bracket.map((ties,i)=>'<p class=tag>'+ntStage({stage:i+3,kind:ntKind(y)})+'</p>'+ties.map(t=>{const m=t.a===0&&ntGame(y,i+3);return '<div class=log>'+(t.x==null?date(ntDay(y,i+3))+' • '+nations[t.a]+' – '+nations[t.b]:ntLine(t))+(m?.missed?'<br><small>Vắng mặt • '+esc(m.missed)+'</small>':m?.rating!=null?'<br><small>Điểm '+m.rating+' • '+m.hits+' '+feat+'</small>':'')+'</div>'}).join('')).join('')
@@ -288,7 +289,7 @@ function ntHub(){
    '<p>Đạt '+cup.need+' điểm sau 3 trận để dự vòng chung kết '+cup.name+' 8 đội sau mùa giải.'+(y.bracket.length?(ntPoints(y)<cup.need?' Việt Nam bị loại.':y.squad?' Bạn có tên trong danh sách.':y.injured?' Bạn vắng mặt vì chấn thương.':' Bạn không được triệu tập.'):'')+'</p>'+bracket(y)+(y.champ!=null?'<p class=mint>Vô địch '+cup.name+' • '+nations[y.champ]+'</p>':'')
  }
  const cup=ntCups[ntKind(s)]
- wModal('Đội tuyển Việt Nam','<div class="card nt72"><small>★ &nbsp; VIỆT NAM • SỰ NGHIỆP</small><h2>'+caps.length+' trận • '+caps.reduce((n,m)=>n+m.hits,0)+' '+feat+'</h2>'+caps.filter(m=>m.start).length+' đá chính • '+ntTitleText()+(g.nt.cap?' • Đội trưởng':'')+'</div>'+action+(g.retired?'':nt133.card()+nt131.card())+
+ wModal('Đội tuyển Việt Nam','<div class="card nt72"><small>★ &nbsp; VIỆT NAM • SỰ NGHIỆP</small><h2>'+caps.length+' trận • '+caps.reduce((n,m)=>n+m.hits,0)+' '+feat+(caps.some(m=>m.gl)?' • '+caps.reduce((n,m)=>n+(m.gl||0),0)+' bàn':'')+'</h2>'+caps.filter(m=>m.start).length+' đá chính • '+ntTitleText()+(g.nt.cap?' • Đội trưởng':'')+'</div>'+action+(g.retired?'':nt133.card()+nt131.card())+
  '<p>Phong độ CLB '+(round()?formLevel().toFixed(2):'—')+' / 10. Cần từ 6,70 trong 5 trận gần nhất khi chốt danh sách sau vòng 5, 12, 19, trước AFF Cup và trước vòng chung kết. Lịch 4 mùa: World Cup, AFF Cup, Asian Cup, AFF Cup.</p>'+season(s)+
  ntWindows.map((r,i)=>ntGame(s,i)||g.retired?'':'<div class=log>'+date(ntDay(s,i))+' • '+nations[cup&&s.kind?cup.opp[i]:i+1]+' • Chờ xét tuyển</div>').join('')+
  g.nt.seasons.slice(0,-1).reverse().map(y=>'<details><summary>Mùa '+(2027+Math.floor(y.opening/364))+(ntKind(y)?' • '+ntCups[ntKind(y)].name:'')+'</summary>'+season(y)+'</details>').join(''))

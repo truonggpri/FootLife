@@ -78,7 +78,7 @@ const charity183=(()=>{
  }
  // Sau mỗi trận: góp theo cam kết.
  function match(a){
-  const s=state(),per=pledges[s.pledge],hits=a?.hits||0
+  const s=state(),per=pledges[s.pledge],hits=(a?.hits||0)+(a?.gl||0)
   if(!founded()||!per||!hits||g.retired)return 0
   const amt=per*hits
   if(g.wallet<amt){

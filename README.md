@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.18.5
+# FootLife · Football Life V0.18.6
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -34,6 +34,15 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `js/` | 47 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Tiền vệ, hậu vệ, thủ môn ghi bàn V0.18.6
+
+- Mọi vị trí giờ đều có thể ghi bàn trong trận. Áp dụng cho cả chế độ **Thi đấu** và **Trực tiếp 2D**.
+  - **Tiền vệ**: sút xa khi bóng bật ra rìa vòng cấm, băng vào từ tuyến hai đón bóng chéo về, đón quả tạt ở cột gần. Khoảng 3–6 bàn mỗi mùa, tăng dần theo kỹ năng.
+  - **Hậu vệ**: dâng lên đánh đầu ở phạt góc và đá phạt. Khoảng vài trận mới có một bàn.
+  - **Thủ môn**: chỉ khi đội nhà bị dẫn từ phút 88, HLV có thể ra hiệu dâng lên tham gia phạt góc. Rất hiếm. Nếu ghi bàn, báo chí và mạng xã hội lan truyền khắp nơi.
+- Bàn thắng của các vị trí này được tính riêng, không lẫn với kiến tạo, tắc bóng hay cứu thua. Bàn có trong hồ sơ, Thống kê mùa (gồm cả cúp), Kình địch, phong độ báo chí, đội tuyển, và được trả thưởng như một đóng góp theo hợp đồng, nhãn hàng, quỹ từ thiện.
+- Ăn mừng, clip highlight và bình chọn bàn thắng đẹp nhận diện các bàn này như bàn của tiền đạo. Bản lưu FL186 / version 186, đọc được bản FL185.
 
 ## Thêm dạng tình huống trong trận V0.18.5
 

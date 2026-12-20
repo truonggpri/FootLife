@@ -108,6 +108,24 @@ function social(author,text,tone=0,art='',mine=false,feature=''){
  m.feed.unshift({id,author,text,tone,art,mine,likes,comments,liked:false,date:stamp(),club:homeClub(),colour:L()?paint[L().team]:colors[g.color],no:g.no})
  m.feed[0].day=g.day;addVoices(m.feed[0]);m.feed.length=Math.min(buzz152.feedCap,m.feed.length);m.unread[0]=true
 }
+// V0.18.6: bàn thắng hiếm của tiền vệ, hậu vệ, thủ môn. Bàn của thủ môn thành khoảnh khắc lan truyền.
+function rareGoal186(a,team,comp){
+ const n=a?.gl||0
+ if(!n||!g.pos)return
+ const late=a.track?.goals?.filter(x=>x[2]===g.name).at(-1)?.[0]
+ if(g.pos===3){
+  impact(2500+M().fans*.04,6,-6,4,10)
+  article('Lan truyền','Thủ môn '+g.name+' ghi bàn cho '+team+'!',g.name+' bỏ khung thành dâng lên ở quả phạt góc cuối trận'+(late?' phút '+late:'')+' và ghi bàn tại '+comp+'. Khoảnh khắc hiếm có này đang được chia sẻ khắp mạng xã hội.','“Tôi chỉ nghĩ phải thử một lần.”')
+  social('Bóng Đá Lan Truyền','🧤⚽ THỦ MÔN GHI BÀN! '+g.name+' lên tham gia phạt góc và đánh bại thủ môn đối phương. Không thể tin nổi!',1,'kit',false,'Xem lại 10 lần rồi vẫn nổi da gà!')
+  M().feed[0].likes*=6
+ }else if(g.pos===2){
+  impact(300*n,2,0,1,3)
+  social('Khán đài '+team,'💪 Trung vệ '+g.name+' dâng lên không chiến và ghi '+(n>1?n+' bàn':'bàn')+'! Hậu vệ mà như tiền đạo.',1,'',false,'Ông này đánh đầu như máy!')
+ }else if(n>=2||Math.random()<.35){
+  impact(150*n,1,0,0,2)
+  social('Khán đài '+team,'🎯 '+g.name+' từ tuyến hai cũng biết ghi bàn: '+n+' bàn trong trận này.',1,'',false,'Tiền vệ toàn diện thật sự!')
+ }
+}
 function question(type,tag,text,extra={}){
  let m=M()
  m.questions=m.questions.filter(q=>q.type!==type)
@@ -144,7 +162,7 @@ function mediaMatch(a,rating,line){
  let move=Math.round((pro()?210:22)*(rating-6.5+(victory?1:loss?-1:0)))
  let swing=impact(move,rating>=8?2:rating<6?-3:0,rating>=8?-4:rating<6?8:-1)
  let unit=['bàn thắng','kiến tạo','pha cản phá','pha cứu thua'][g.pos]
- let detail=g.name+(a.start?' đá chính':' vào sân từ ghế dự bị')+' và có '+a.hits+' '+unit+'. Điểm cá nhân '+rating+'/10. '+club+' xếp thứ '+rank()+' sau vòng '+n+'.'
+ let detail=g.name+(a.start?' đá chính':' vào sân từ ghế dự bị')+' và có '+a.hits+' '+unit+(a.gl&&g.pos?', ghi '+a.gl+' bàn':'')+'. Điểm cá nhân '+rating+'/10. '+club+' xếp thứ '+rank()+' sau vòng '+n+'.'
  press151.column(n)
  article(title()+' • Vòng '+n,press151.headline(a,rating,n,club,rival),line+'. '+detail,a.events.at(-1))
  press151.report(a,rating,n)
@@ -152,6 +170,7 @@ function mediaMatch(a,rating,line){
  profile180.record(n)
  brand182.match(a,finished()&&rank()===1)
  charity183.match(a)
+ rareGoal186(a,club,title())
  celeb181.media(a,{line,club,comp:title(),lang:pro()>=1&&pro()<=8?'en':'vi'})
  goal171.after(a,{line,club,comp:title(),big:!!a.track?.derby||finished(),lang:pro()>=1&&pro()<=8?'en':'vi',league:true,n})
  rival160.match(a,rating,n)
