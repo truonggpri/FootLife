@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.18.6
+# FootLife · Football Life V0.18.7
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -34,6 +34,16 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `js/` | 47 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Chuyên gia đá phạt cố định V0.18.7
+
+- Ba vai trò ở CLB: **đá phạt đền**, **đá phạt trực tiếp**, **đá phạt góc**. Thủ môn không đảm nhận vai trò nào, hậu vệ không đá phạt góc.
+- Xin vai trò trong **HLV & chiến thuật → Đá phạt cố định** (hoặc tìm nhanh "Đá phạt cố định"). Mỗi vai trò xin được 14 ngày một lần. Khả năng HLV đồng ý tăng theo niềm tin và chỉ số Phạt đền, Đá phạt, Tạt bóng. Bị từ chối thì niềm tin −1.
+- Niềm tin từ 85 và chỉ số liên quan từ 78 thì HLV tự trao vai trò, kèm bài báo và bài đăng.
+- Có vai trò thì trận CLB có thể có thêm tình huống dành riêng cho bạn: phạt đền, đá phạt trực tiếp cự ly 23 m, phạt góc. Không áp dụng cho đội tuyển. Bàn và kiến tạo được tính như mọi pha khác (tiền vệ, hậu vệ ghi bàn tính như V0.18.6).
+- Thống kê mùa và sự nghiệp cho từng vai trò. Đá phạt thành bàn có bài đăng của khán đài.
+- Hỏng 2 quả phạt đền liên tiếp thì mất quyền đá phạt đền. Niềm tin dưới 35 thì mất mọi vai trò. Chuyển CLB thì bắt đầu lại. Có thể tự nhường vai trò cho đồng đội.
+- Bản lưu FL187 / version 187, đọc được bản FL186.
 
 ## Tiền vệ, hậu vệ, thủ môn ghi bàn V0.18.6
 
