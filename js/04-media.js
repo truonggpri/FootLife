@@ -143,7 +143,7 @@ function afterQuestion(line,rating){
 }
 function rumor(){
  let rival=pro()?teams[pro()===1?2:1][Math.min(19,Math.max(0,Math.round((88-ovr())*.63+(7-formLevel())*2-g.agent*2)+(pro()===1?-1:1)))]:teams[1][18]
- article('Tin đồn',rival+' đang theo dõi '+g.name+'?', 'Một nguồn tin bên lề cho rằng tuyển trạch viên của '+rival+' đã xem băng thi đấu của số '+g.no+'. Hai CLB chưa xác nhận. Hiện chưa có đề nghị chính thức.')
+ if(!heat201.rumor(rival))article('Tin đồn',rival+' đang theo dõi '+g.name+'?', 'Một nguồn tin bên lề cho rằng tuyển trạch viên của '+rival+' đã xem băng thi đấu của số '+g.no+'. Hai CLB chưa xác nhận. Hiện chưa có đề nghị chính thức.')
  question('rumor','Tin chuyển nhượng','Có tin '+rival+' đang liên hệ với bạn. Bạn có sẵn sàng rời '+homeClub()+'?')
  opinion.rumor(rival)
 }
@@ -192,6 +192,7 @@ function mediaMatch(a,rating,line){
  m.last.swing=m.fans-openingFans
  afterQuestion(line,rating)
  opinion.match({kind:'league',rating,won:victory,lost:loss,hits:a.hits,start:a.start,rival,line,comp:title(),title:finished()&&rank()===1,derby:!!pro()&&town(pro(),opponent(n-1))===here()})
+ heat201.match({rival,line,won:victory,lost:loss,derby:!!pro()&&town(pro(),opponent(n-1))===here(),rating,hits:a.hits})
  if(m.ad&&m.ad.end<=n)expireAd()
  m.unread[3]=m.ad?true:m.dealDate<=n&&m.heat<65&&!finished()
 }
@@ -254,6 +255,14 @@ function reaction(f,i){
   room=win?'Cậu có quyền tự hào. Bọn mình cần những khoảnh khắc như thế.':'Cậu đã làm tốt phần mình. Tiếc là đội chưa thắng.'
   fan=praise+' Tự tin thế mới đúng!'
   other=loss?'Đội vừa thua, tôi muốn nghe về cách cả đội sẽ đứng dậy.':'Tôi vẫn muốn cậu nhắc đến những người đã hỗ trợ mình.'
+ }else if(i===5){
+  // V0.20.1: đá xoáy đối thủ. Thua mà vẫn cà khịa thì phản tác dụng.
+  const rival=opinion.rivalFrom(f.line,homeClub())||'đối thủ'
+  headline=loss?'Lời cà khịa '+rival+' trong ngày thua trận':win?'Đá xoáy '+rival+' sau chiến thắng':'Câu nói gây sóng gió với '+rival
+  values=loss?[8,-4,16,-2,-1]:win?[30,-1,10,-1,3]:[15,-2,12,-1,1]
+  room=loss?'Thua rồi mà còn nói vậy, lượt về áp lực lắm đấy.':'Nói vậy là trận gặp lại căng đấy. Nhưng anh em thích!'
+  fan=win?'Nói hay! '+rival+' phải nghe câu này.':'Tự tin thì tốt, nhưng trước hết phải thắng đã.'
+  other='CĐV '+rival+' sẽ nhớ câu này đấy. Hẹn trận sau.'
  }else if(i===2){
   headline=score<6?'Lời tự khen khó thuyết phục':'Phát biểu tự tin gây ý kiến trái chiều'
   values=score<6?[10,-5,12,-4,-1]:[9,-1,4,-1,0]
@@ -279,7 +288,7 @@ function reaction(f,i){
  const voices=[[reporter,headline+'. '+feat+', '+score+'/10.',values[1]<0],[team,room,values[3]<0],['Hà Vy • CĐV trung thành',fan,false],['Góc khán đài • Khắt khe',other,i>=2||loss]]
  return {headline,values,voices,crisis}
 }
-const postLines=f=>[f.score>=8?'Đồng đội đã hỗ trợ tôi rất nhiều.':'Tôi sẽ xem lại từng pha bóng cùng HLV.',f.score>=8?'Gia đình luôn ở bên tôi. Xin cảm ơn mọi người!':'Tôi nhận trách nhiệm. Cảm ơn mọi người đã góp ý.',f.key?'Hôm nay chính tôi đã tạo ra khác biệt.':'Tôi đã chơi xuất sắc hôm nay.',f.win?'Đội thắng hoàn toàn nhờ tôi.':'Một mình tôi đã gánh cả đội.','Tôi cần được đồng đội hỗ trợ tốt hơn.']
+const postLines=f=>[f.score>=8?'Đồng đội đã hỗ trợ tôi rất nhiều.':'Tôi sẽ xem lại từng pha bóng cùng HLV.',f.score>=8?'Gia đình luôn ở bên tôi. Xin cảm ơn mọi người!':'Tôi nhận trách nhiệm. Cảm ơn mọi người đã góp ý.',f.key?'Hôm nay chính tôi đã tạo ra khác biệt.':'Tôi đã chơi xuất sắc hôm nay.',f.win?'Đội thắng hoàn toàn nhờ tôi.':'Một mình tôi đã gánh cả đội.','Tôi cần được đồng đội hỗ trợ tốt hơn.',heat201.jabLine(f)]
 function reportPost(f,i,s,repair=false){
  const m=M(),r=reaction(f,i),[fans,rep,heat,c,mood]=r.values
  impact(repair?0:fans*(pro()?10:1),rep,heat,c,mood)
@@ -310,7 +319,7 @@ function interview(index){
  const pending=questions()[index]
  if(pending?.type==='post'&&matchFacts()){
   const f=matchFacts()
-  return modal('Phỏng vấn',`<div class=mic><small>${esc(f.stampLine)}</small><h2>${f.hat?'Bạn vừa lập hat-trick. Bạn đánh giá thế nào về đóng góp của mình?':f.loss?'Bạn nhìn lại vai trò của mình thế nào sau thất bại này?':'Bạn đánh giá màn trình diễn hôm nay thế nào?'}</h2></div>`+postLines(f).map((line,i)=>choice(line,['Đề cao tập thể',f.score>=8?'Tri ân gia đình':'Nhận trách nhiệm','Tự tin','Nhận hết công','Trách đồng đội'][i],'answer('+index+','+i+')')).join('')+back(2))
+  return modal('Phỏng vấn',`<div class=mic><small>${esc(f.stampLine)}</small><h2>${f.hat?'Bạn vừa lập hat-trick. Bạn đánh giá thế nào về đóng góp của mình?':f.loss?'Bạn nhìn lại vai trò của mình thế nào sau thất bại này?':'Bạn đánh giá màn trình diễn hôm nay thế nào?'}</h2></div>`+postLines(f).map((line,i)=>choice(line,['Đề cao tập thể',f.score>=8?'Tri ân gia đình':'Nhận trách nhiệm','Tự tin','Nhận hết công','Trách đồng đội',heat201text.jab.label+' • Lên báo sáng mai'][i],'answer('+index+','+i+')')).join('')+back(2))
  }
 
  let q=questions()[index];if(!q)return hub(2)
@@ -329,6 +338,7 @@ function answer(index,i){
   const f=matchFacts()
   s=postLines(f)[i]
   response=reportPost(f,i,s)
+  heat201.quote(i,s,f)
  }else{
  let [r,h,c,t]=[[2,-6,4,1],[4,-3,0,3],[-3,14,-5,2]][i]
  if(q.type==='crisis'&&i!==2)h=-32
@@ -339,7 +349,7 @@ function answer(index,i){
  }
  offPitch.shift(i===0?-4:i===1?4:9,i===0?1:3)
  opinion.answered(i)
- if(kind==='romance')romanceQuote(i);if(q.type==='post')mates().forEach(p=>bond(p,i===0?2:i>=3?-4:0,0));m.answers.unshift([q.tag,s]);m.answers.length=Math.min(m.answers.length,10)
+ if(kind==='romance')romanceQuote(i);if(q.type==='post')mates().forEach(p=>bond(p,i===0?2:i===3||i===4?-4:0,0));m.answers.unshift([q.tag,s]);m.answers.length=Math.min(m.answers.length,10)
  note('Đã trả lời phỏng vấn • '+q.tag)
  render()
  modal('Phản hồi sau phỏng vấn',`<p>“${esc(s)}”</p>${response}<div class=box>${[m.fans,m.rep,m.heat,g.c,g.m].map((n,j)=>'<div class="row log">'+['Người theo dõi','Uy tín','Tranh cãi','Niềm tin HLV','Tinh thần'][j]+'<b>'+change(n-was[j])+'</b></div>').join('')}</div>`+choice('Đọc bài báo','Xem trích dẫn của bạn','hub(1)')+back(2))
@@ -420,7 +430,7 @@ function likeIt(id,one=false){
 }
 function comments(id){
  let p=M().feed.find(x=>x.id===id);if(!p)return
- modal('Bình luận',postCard(p,true)+p.comments.map((c,i)=>`<div class=log><small class="${c.neg?'warm':'mint'}">${esc(c.name)}${c.verified?' <i class=tick82>✓</i>':''} • ${c.side?({buy:'CĐV muốn mua',home:'CĐV nhà',neutral:'Trung lập'})[c.side]:Number.isInteger(c.seg)?press81.segments[c.seg][0]:c.verified?feed82.kindName(c.kind):c.neg?'Chỉ trích':'Ủng hộ'}</small><div>${esc(c.msg)}</div>${c.reply?'<p class=response>Bạn • '+esc(c.reply)+'</p>':g.retired||p.replied||L()?.live?'':'<button class="tiny response" onclick="replyTo('+id+','+i+')">Phản hồi</button>'}</div>`).join('')+back(0))
+ modal('Bình luận',postCard(p,true)+p.comments.map((c,i)=>`<div class=log><small class="${c.neg?'warm':'mint'}">${esc(c.name)}${c.verified?' <i class=tick82>✓</i>':''} • ${c.side?({buy:'CĐV muốn mua',home:'CĐV nhà',neutral:'Trung lập'})[c.side]:Number.isInteger(c.seg)?press81.segments[c.seg][0]:c.verified?feed82.kindName(c.kind):c.neg?'Chỉ trích':'Ủng hộ'}</small><div>${esc(c.msg)}</div>${c.reply?'<p class=response>Bạn • '+esc(c.reply)+'</p>':g.retired||p.replied||L()?.live?'':'<button class="tiny response" onclick="replyTo('+id+','+i+')">Phản hồi</button>'}</div>`).join('')+heat201.html(p)+back(0))
 }
 function replyTo(id,i){
  let c=M().feed.find(x=>x.id===id).comments[i]
@@ -457,7 +467,7 @@ function newsCard(p){
 function readStory(id){
  let p=M().news.find(n=>n.id===id);if(!p)return
  p.seen=true;save()
- modal('Bản tin 90′',`<div class=article><p class=tag>${esc(p.tag)} • ${p.date}</p><h1>${esc(p.headline)}</h1><p>${esc(p.body)}</p>${p.quote?'<blockquote>'+esc(p.quote)+'</blockquote>':''}${press151.table(p)}<small>${p.outlet!=null?esc(p.tag)+' • '+(p.lang==='en'?'Báo quốc tế':'Báo trong nước'):'Ban thể thao'} • ${esc(p.club)}</small></div>${opinionComments(p)}`+back(1))
+ modal('Bản tin 90′',`<div class=article><p class=tag>${esc(p.tag)} • ${p.date}</p><h1>${esc(p.headline)}</h1><p>${esc(p.body)}</p>${p.quote?'<blockquote>'+esc(p.quote)+'</blockquote>':''}${press151.table(p)}<small>${p.outlet!=null?esc(p.tag)+' • '+(p.lang==='en'?'Báo quốc tế':'Báo trong nước'):'Ban thể thao'} • ${esc(p.club)}</small></div>${heat201.story(p)}${opinionComments(p)}`+back(1))
 }
 function back(tab){return '<button class="tiny goBack" onclick="hub('+tab+')">← '+channels[tab]+'</button>'}
 function pressDesk(){

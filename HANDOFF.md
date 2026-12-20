@@ -1,6 +1,17 @@
-# Bàn giao FootLife · V0.20.0
+# Bàn giao FootLife · V0.20.1
 
 > **Đề xuất tiếp theo** · [V0.19.9 · Tài chính CLB và ngân sách chuyển nhượng](docs/V0.19.9-club-finance-plan.md). Chưa triển khai, các thông số còn cần thử nghiệm.
+
+## V0.20.1
+
+`js/04q-heat-text.js` (`heat201text`, chỉ có dữ liệu) và `js/04r-heat.js` (`heat201`) nạp sau `04p-voices.js`. Lưu ở `g.heat201 = {n, q, rum, cred, block, w, u}`, tạo khi cần. `heat201.validate` chạy trong `restoreCareer`.
+
+- **Sóng tin.** `opinion.publish` gọi `heat201.wave(event, v)` trước khi viết bài chính. Nhóm lấy từ `heat201text.groups` (good, bad, drama), mỗi nhóm cách nhau ít nhất 7 ngày (`w`). Tin nhanh (`h201:'flash'`) do tờ 0/6 (vi) hoặc 3/9 (en) viết ngay. Hàng đợi `q` giữ bài phân tích (tờ 1/8 hoặc 4/11) và bài CĐV cho ngày hôm sau, meme cho hai ngày sau. `morning()` gọi `heat201.tick()` để phát các mục đến hạn, rồi đẩy tin đồn sang giai đoạn tiếp. Bài mạng xã hội của `heat201` gắn `t184` để `talk184` không viết lại.
+- **Tin đồn.** `rumor()` trong `04-media.js` gọi `heat201.rumor(rival)` trước. Nếu được tạo, bài “Tin đồn” cũ không được viết nữa. Tờ đưa tin là 0, 6, 7 (vi) hoặc 3, 9, 10 (en), trừ các tờ trong `block`. Đúng hay sai (`t`) được quyết định ngay, với xác suất bằng `cred[tờ]`/100. `cred` khởi tạo theo giọng: lá cải 40, hậu trường 35, chuyển nhượng 70, chuyên môn 60, quê nhà 55, bình luận 55. Giai đoạn `s`: 0 → 1 sau 2 ngày → 3 sau 2 ngày nữa. Tin đúng thì tờ đó viết bài ✅, `cred` +8 (tối đa 95). Tin sai thì tờ 1 hoặc 4 viết bài bác bỏ (`h201:'debunk'`), `cred` −15 (tối thiểu 5). Lựa chọn tin/không tin (`b`) được tính khi tin đồn kết thúc. Bài tin đồn mang `r201`, và `readStory` hiện khối của `heat201.story(p)`. Tối đa 2 tin đồn đang chạy, lưu 6 tin gần nhất.
+- **Khẩu chiến.** `mediaMatch` gọi `heat201.match()` sau `opinion.match`, gắn `arg201 = {k, l, t:[[phe, tên, câu]...], j, v}` vào bài kết quả của ngày. Trận derby và trận có điểm từ 8,5 trở lên hoặc từ 5,5 trở xuống luôn có, các trận khác có 35%. `comments(id)` chèn `heat201.html(p)`. `heat201.join(id, k)` chỉ chạy một lần mỗi bài (`j`). Cà khịa (k=1) xếp bài `argPress` của tờ 6 vào sáng hôm sau.
+- **Phỏng vấn.** `postLines` có thêm câu thứ 6 (`heat201.jabLine(f)`), `reaction` có nhánh `i===5`. Đồng đội chỉ giảm thân thiết với lựa chọn 3 và 4. `heat201.quote(i, s, f)` xếp bài báo sáng: `toneOf` cho 0–1 khiêm tốn (tờ 2/5), 2–3 tự tin (tờ 1/4), 5 đá xoáy (tờ 6/9, kèm bài đáp trả của CĐV đối thủ). Riêng lựa chọn 4 (trách đồng đội) không có bài, vì đã có tranh cãi riêng. Đá xoáy sau trận thua có mã `backfire`.
+- Mẫu câu được nhớ theo 24 ký tự đầu (`u`, tối đa 30), nên mẫu vừa dùng không bị chọn lại ngay. Câu còn `{biến}` bị bỏ, và đóng góp “0 …” không được điền vào `{feat}`.
+- Kiểm thử riêng bằng `python3 -m pytest -q -n 0 -k heat201`. Các test đếm bài báo của `opinion.publish` cần lọc `!n.h201`, vì tin nhanh cũng có `outlet`.
 
 ## V0.20.0
 
@@ -615,6 +626,8 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `04n-war.js` | Cuộc chiến chuyển nhượng trên mạng xã hội (V0.19.7) |
 | `04o-voices-text.js` | `voice200text`: tòa soạn chuyên mục, tài khoản mới, mẫu bài, câu mở bài, câu số liệu, câu bổ sung cho các kho (V0.20.0) |
 | `04p-voices.js` | Module `voice200`: nối kho câu, chọn mẫu không lặp, số liệu ngữ cảnh, bài và bình luận của tài khoản mới (V0.20.0) |
+| `04q-heat-text.js` | Chữ cho `heat201`: tin nhanh, phân tích, bài CĐV, meme, tin đồn ba giai đoạn, khẩu chiến, bài báo sáng sau phỏng vấn (V0.20.1) |
+| `04r-heat.js` | Module `heat201`: sóng tin theo ngày, tin đồn và độ tin cậy tòa soạn, khẩu chiến dưới bài kết quả, câu đá xoáy (V0.20.1) |
 | `04d-social.js` | Module `feed82`: lượt xem, lan truyền, xu hướng, tài khoản nổi bật, trả lời bình luận |
 | `05-career-file.js` | `exportCareer`, `importCareer`, `restoreCareer` |
 | `06-life.js` | Tài chính, mua sắm, tài sản, chứng khoán, giải trí (`life()`) |
@@ -710,11 +723,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.20.0 |
+| Thành phần | V0.20.1 |
 |---|---|
-| Khóa trình duyệt | `FL200-0` đến `FL200-4`, ô đang chọn là `FL200-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL200, sau đó FL198, FL197, FL196, FL195, FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":200,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 200, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL201-0` đến `FL201-4`, ô đang chọn là `FL201-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL201, sau đó FL200, FL198, FL197, FL196, FL195, FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":201,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 200, 201, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
