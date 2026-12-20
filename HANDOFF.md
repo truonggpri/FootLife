@@ -1,4 +1,14 @@
-# Bàn giao FootLife · V0.19.0
+# Bàn giao FootLife · V0.19.1
+
+**V0.19.1** thêm `js/17a-pitch.js` (`pitch191`), nạp sau `17-broadcast.js`: sân 2D chạy theo bản sắc tấn công. Bản lưu có thêm `L().live.track.ids = [đội nhà, đối thủ]` (bản sắc 0–4 hoặc −1), ghi khi `matchEngine.start()`.
+
+- `pitch191.ids(s)` đọc `s.ids` (giá trị lạ thành −1); trận đang đá từ bản cũ suy lại bằng `style190.pair()`.
+- `shape(points, ids, side)`: mỗi đội dịch khối theo bản sắc của mình. Ban bật dồn hẹp (×0,84 quanh trục dọc), tạt cánh dàn rộng (×1,16) và đẩy người biên lên, phản công lùi 38 khi không có bóng và đẩy tuyến trên khi tấn công, bóng dài kéo giãn chiều dọc (×1,2), sút xa dâng 24 khi tấn công.
+- `shot(id, c)`: cú sút của đồng đội hoặc đối thủ (không phải pha của bạn, không phải phạt đền) đi theo bản sắc đội cầm bóng: `onetwo` (ba đường chuyền ngắn), `cross` (tạt từ biên ngang, chỉ khi cú sút trong 1/3 cuối), `run` (từ phần sân nhà, người chạy dài), `long` (hậu vệ phất bổng, người làm tường chỉnh), `drive` (người hỗ trợ đứng xa, cú sút căng). `build(id, c)` cho pha triển khai: `onetwo`, `cross`, `long`.
+- `lift` là độ bổng từng đoạn đường bóng; `null` giữ cách vẽ cũ. `director` gắn `draw.kind`, `draw.route`, `draw.lift` và được xuất trong `broadcast` để kiểm thử. Không gọi `Math.random`.
+- Khóa lưu `FL191-*`, tệp xuất version 191. Bài `test_pitch191_broadcast_follows_identity`.
+
+## V0.19.0
 
 **V0.19.0** thêm `js/14b-identity.js` (`style190`), nạp sau `14a-setpiece.js`. Không có dữ liệu lưu mới, chỉ một lớp CSS `st190` (dùng `.box` có sẵn).
 
@@ -544,6 +554,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `16c-development.js` | Giáo án tuần, đường cong tuổi và tiềm năng qua lời HLV `dev102` |
 | `16d-facets.js` | Chỉ số con quyết định từng lựa chọn trong trận, Thể lực và tốc độ tụt thể lực (V0.18.8) |
 | `17-broadcast.js` | Module `broadcast` (Trực tiếp 2D) |
+| `17a-pitch.js` | Đội hình và đường bóng trên sân 2D theo bản sắc tấn công (V0.19.1) |
 | `18-boot.js` | Lệnh khởi động. Luôn nạp sau cùng |
 
 Quy tắc khi sửa:
@@ -599,11 +610,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.19.0 |
+| Thành phần | V0.19.1 |
 |---|---|
-| Khóa trình duyệt | `FL190-0` đến `FL190-4`, ô đang chọn là `FL190-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL190, sau đó FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":190,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL191-0` đến `FL191-4`, ô đang chọn là `FL191-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL191, sau đó FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":191,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
