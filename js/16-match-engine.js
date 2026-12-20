@@ -191,7 +191,7 @@ const matchEngine=(()=>{
   // V0.9.0: các trường mới của trận.
   Object.assign(s,{v:9,seed,mo:0,mh:[],goals:[],ob:0,obn:0,yc:0,ex:0,used:0,cx:[],
    home:nextNT()?0:venue(round())==='Sân nhà'?1:-1,
-   st0:cap(Math.round(g.e*.6+40),40,100),dr:(a.plan?.us===0?60:45)+(g.age>=31?8:0),
+   st0:cap(Math.round(g.e*.6+40),40,100),dr:Math.round(((a.plan?.us===0?60:45)+(g.age>=31?8:0))*facet188.drain()),
    tn:[nextNT()?'Việt Nam':homeClub(),nextRival()],sq:squads(a,seed),
    // V0.9.2: BLV nước sở tại nói tiếng Anh khi bạn chơi ở giải nước ngoài.
    cl:pro()>=1&&pro()<=8&&!nextNT()?'en':'vi',blv:seed%3,cm:[],sh:[]})
@@ -378,6 +378,9 @@ const matchEngine=(()=>{
   const safe=pk?(g.pos===3?'Giữ vị trí giữa khung thành':'Sút chắc vào giữa'):square?'Chuyền cho đồng đội':kind==='save'?'Đẩy ra phạt góc':kind==='finish'&&g.pos>=1?'Chuyền về giữ nhịp':g.pos>=2?'Phá bóng ra biên':'Chuyền về giữ nhịp'
   if(pk||kind==='save')rates[2]=pk?Math.max(5,rates[0]-12):Math.min(95,rates[0]+7)
   else if(square)rates[2]=cap(skill-4,30,90)
+  // V0.18.8: chỉ số con của từng lựa chọn cộng hoặc trừ tỉ lệ.
+  const fl=[easy,hard,safe].map((label,k)=>facet188.pick(label,kind,text,pk,k))
+  fl.forEach((list,k)=>{rates[k]=cap(rates[k]+facet188.bonus(list),5,97)})
   if(nine){
    // Bối cảnh trận đấu: đang thua thì liều đáng giá hơn, đang dẫn thì chắc chắn đáng giá hơn.
    const bend=(k,d)=>{rates[k]=cap(rates[k]+d,5,97)}
@@ -396,7 +399,7 @@ const matchEngine=(()=>{
    if(kind==='finish'&&g.weak>=2){special='Dứt điểm bằng chân không thuận';rates[3]=cap(rates[1]-(5-g.weak)*5+4,5,95)}
    else if((kind==='dribble'||kind==='pass')&&g.trick>=2){special='Động tác kỹ thuật '+['đảo chân','xỏ háng','đánh gót','Rabona','Elastico'][Math.min(4,g.trick-1)];rates[3]=cap(rates[1]-(5-g.trick)*5+6,5,95)}
   }
-  const o={prompt,easy,hard,kind,x,y,quality,pk,safe,rates,annoyed,special,tags,id,stamina:stamina(a),trait:-1,square,mate:square?mateChance(quality):0}
+  const o={prompt,easy,hard,kind,x,y,quality,pk,safe,rates,facets:fl,annoyed,special,tags,id,stamina:stamina(a),trait:-1,square,mate:square?mateChance(quality):0}
   // V0.10.1: đặc điểm riêng cộng tỉ lệ thành công.
   if(nine&&!a.off)o.trait=growth100.bend(o,a.times[a.i])
   return o
@@ -606,7 +609,7 @@ const matchEngine=(()=>{
  }
  function buttons(o,mode){
   return (o.annoyed?'<small class=warm>Đối thủ khiêu khích • Giảm 5 điểm kỹ năng ở pha này.</small>':'')+
-   [o.easy,o.hard,o.safe].map((label,k)=>choice(label,o.rates[k]+'% thành công · '+['HLV +1','HLV +3 · Phạt nặng hơn khi hỏng','HLV +0'][k]+(k===1&&o.kind!=='save'&&o.kind!=='finish'&&o.kind!=='pass'&&g.pos>=1?' · Có thể nhận thẻ':''),mode==='live'?'':'touchBall('+k+')')).join('')+
+   [o.easy,o.hard,o.safe].map((label,k)=>choice(label,o.rates[k]+'% thành công · '+['HLV +1','HLV +3 · Phạt nặng hơn khi hỏng','HLV +0'][k]+(k===1&&o.kind!=='save'&&o.kind!=='finish'&&o.kind!=='pass'&&g.pos>=1?' · Có thể nhận thẻ':'')+facet188.note(o,k),mode==='live'?'':'touchBall('+k+')')).join('')+
    (o.special?choice('★ '+o.special,o.rates[3]+'% thành công · Thưởng thêm điểm khi thành công',mode==='live'?'':'touchBall(3)'):'')
  }
  function controls(a){

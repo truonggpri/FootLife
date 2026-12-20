@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.18.7
+# FootLife · Football Life V0.18.8
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -34,6 +34,27 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `js/` | 47 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Chỉ số con quyết định từng tình huống V0.18.8
+
+- Trước đây trận đấu chỉ dùng OVR và điểm trung bình nhóm, nên Đánh đầu 20 hay 99 thì pha đánh đầu chỉ chênh khoảng 3%. Giờ mỗi lựa chọn trong trận gắn với 1–3 chỉ số con liên quan. Ví dụ:
+  - Đánh đầu → Đánh đầu + Bật nhảy
+  - Sút xa → Sút xa + Lực sút
+  - Đá phạt → Đá phạt + Lực sút
+  - Phạt đền → Phạt đền + Bình tĩnh
+  - Đối mặt → Dứt điểm + Bình tĩnh
+  - Vô lê, móc bóng → Vô lê + Thăng bằng
+  - Rê bóng → Rê bóng + Nhanh nhẹn
+  - Tạt bóng → Tạt bóng + Tầm nhìn
+  - Xoạc, tắc → Xoạc bóng + Tắc bóng
+  - Đua tốc độ → Tốc độ + Tăng tốc
+  - Thủ môn bay người → Đổ người + Phản xạ
+  - Thủ môn đối mặt → Đối mặt + Ra vào
+  - Không chiến của thủ môn → Chỉ huy + Ra vào + Bật nhảy
+- Tỉ lệ cộng (trung bình chỉ số − 65) × 0,25, giới hạn −12% đến +10%. Chỉ số 40 khoảng −6%, chỉ số 90 khoảng +6%. Từ 20 lên 99, pha đánh đầu chênh khoảng 13% thay vì 3%.
+- Mỗi lựa chọn ghi rõ chỉ số đang dùng, ví dụ "Đánh đầu 82 · Bật nhảy 75".
+- Chỉ số **Thể lực** quyết định tốc độ tụt thể lực trong trận: 90 tụt chậm hơn khoảng 20%, 30 tụt nhanh hơn 10%.
+- Không thêm dữ liệu lưu. Bản lưu FL188 / version 188, đọc được bản FL187.
 
 ## Chuyên gia đá phạt cố định V0.18.7
 

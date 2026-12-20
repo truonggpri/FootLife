@@ -1,4 +1,13 @@
-# Bàn giao FootLife · V0.18.7
+# Bàn giao FootLife · V0.18.8
+
+**V0.18.8** thêm `js/16d-facets.js` (`facet188`), nạp sau `16c-development.js`. Không có CSS mới, không có dữ liệu lưu mới.
+
+- `facet188.pick(label, kind, text, pk, k)` suy ra danh sách `[nhóm, chỉ số]` trong `g.attr` từ nhãn lựa chọn, lời dẫn của tình huống và kiểu pha. Lựa chọn an toàn có quy tắc riêng. Có quy tắc riêng cho thủ môn. Khi thêm tình huống mới, kiểm tra nhãn rơi vào quy tắc nào: in bảng bằng `matchEngine.options(a).facets` cho từng mã.
+- `options()`: sau khi tính `rates` (kể cả phạt đền, cứu thua, chuyền cho đồng đội), cộng `facet188.bonus(list)` = (trung bình − 65) × 0,25, giới hạn −12 … +10, rồi mới áp bối cảnh trận và đặc điểm. Lựa chọn đặc biệt (k = 3) tính từ `rates[1]` nên hưởng theo. `o.facets` dùng cho dòng mô tả (`facet188.note`).
+- `start()`: `s.dr` nhân `facet188.drain()` = 1,25 − Thể lực/200, giới hạn 0,75 … 1,15.
+- Khóa lưu `FL188-*`, tệp xuất version 188. Bài `test_facet188_attributes_drive_situations`.
+
+## V0.18.7
 
 **V0.18.7** thêm `js/14a-setpiece.js` (`setp187`), nạp sau `14-coaching.js`. Không có CSS mới.
 
@@ -511,6 +520,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `16-match-engine.js` | Module `matchEngine` |
 | `16b-growth.js` | Kinh nghiệm và đặc điểm riêng `growth100` (XP theo loại pha, nuôi chỉ số, lên sao, mở đặc điểm theo cột mốc) |
 | `16c-development.js` | Giáo án tuần, đường cong tuổi và tiềm năng qua lời HLV `dev102` |
+| `16d-facets.js` | Chỉ số con quyết định từng lựa chọn trong trận, Thể lực và tốc độ tụt thể lực (V0.18.8) |
 | `17-broadcast.js` | Module `broadcast` (Trực tiếp 2D) |
 | `18-boot.js` | Lệnh khởi động. Luôn nạp sau cùng |
 
@@ -567,11 +577,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.18.7 |
+| Thành phần | V0.18.8 |
 |---|---|
-| Khóa trình duyệt | `FL187-0` đến `FL187-4`, ô đang chọn là `FL187-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL187, sau đó FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":187,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL188-0` đến `FL188-4`, ô đang chọn là `FL188-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL188, sau đó FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":188,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
