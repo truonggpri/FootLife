@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.18.4
+# FootLife · Football Life V0.18.5
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -34,6 +34,16 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `js/` | 47 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Thêm dạng tình huống trong trận V0.18.5
+
+- Mỗi vị trí có thêm 8 dạng tình huống, từ 7 lên 15 (chưa tính phạt đền). Áp dụng cho cả chế độ **Thi đấu** và **Trực tiếp 2D**.
+  - **Tiền đạo**: đá bồi khi thủ môn đẩy bóng ra, cướp đường chuyền về hụt, đệm bóng tạt sệt, đá phạt trực tiếp 22 m, xoay người hoặc ngả người móc bóng, đua tốc độ với trung vệ, phản công ba đánh hai, bóng bật ra sau phạt góc.
+  - **Tiền vệ**: đoạt bóng giữa sân, thoát pressing tầm cao, chọc khe cho tiền đạo quay lưng, lốp bóng qua hàng thủ, phối hợp với hậu vệ chạy chồng biên, đệm bóng bổng, phạt góc ngắn, thoát vòng vây hai người.
+  - **Hậu vệ**: đeo bám tiền đạo quay lưng, phá bóng tạt sớm, chặn cú sút xa, phát động tấn công, đối mặt pha rê bóng tốc độ, đua bóng dài, bẫy việt vị khi đối thủ đá phạt, thoát áp sát trước vòng cấm.
+  - **Thủ môn**: đối mặt tiền đạo đi bóng một mình, băng ra bắt bóng bổng, cú sút chìm sát cột gần, xử lý đường chuyền về mạnh, cú lốp từ giữa sân, đá phạt sát vòng cấm, bóng hỗn loạn sau phạt góc, cú sút xa 30 m.
+- Số pha mỗi trận vẫn theo đẳng cấp như V0.16.2 (3–10 pha khi đá chính). Chỉ có thêm nhiều dạng tình huống hơn, nên ít gặp lại cùng một tình huống.
+- Các động tác mới được nhận diện trong clip highlight và bàn thắng đẹp. Bản lưu FL185 / version 185.
 
 ## Bình luận mạng xã hội V0.18.4
 
