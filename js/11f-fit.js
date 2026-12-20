@@ -7,7 +7,7 @@
 const fit192=(()=>{
  const LABELS=['Chưa hợp','Bình thường','Hợp','Rất hợp']
  const WAGE=[.95,1,1.04,1.08],TRUST=[-6,0,3,6]
- const styleOf=d=>d&&Number.isInteger(d.country)&&Number.isInteger(d.id)?style190.club(d.country*100+d.id):-1
+ const styleOf=d=>d&&Number.isInteger(d.country)&&Number.isInteger(d.id)?style190.club(d.country*100+d.id,coach193.ahead()):-1
  // Mức độ hợp 0..3, −1 khi không áp dụng (thủ môn, học viện, chưa rõ bản sắc).
  function level(d){
   const s=styleOf(d),f=s>=0?style190.fit(s):null

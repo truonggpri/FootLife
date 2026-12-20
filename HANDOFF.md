@@ -1,4 +1,17 @@
-# Bàn giao FootLife · V0.19.2
+# Bàn giao FootLife · V0.19.3
+
+**V0.19.3** thêm `js/14c-coach.js` (`coach193`), nạp sau `14b-identity.js`. Dữ liệu mới `W().coach193 = {y, m, h, log}`.
+
+- `h[id] = [[t, bản sắc], ...]`, với `t = năm × 1000 + vòng` bắt đầu hiệu lực (hè: `(năm + 1) × 1000`). `gen(id, t)` là số lần đổi tới thời điểm `t`, `style(id, t)` là bản sắc mới nhất. `now()` = `yearNo() × 1000 + round()`. `ahead()` = mùa sau khi giải đã xong (dùng cho lời mời).
+- `manager(id, t)`: seed `W().seed + id × 37 + gen × 7919`, đổi seed (+3) nếu trùng tên HLV trước. `style190.club(id, t)` dùng `coach193.style` nếu có. Khi `gen = 0`, kết quả giống hệt bản cũ.
+- `sync()` (trong `render`): giữa mùa gọi `midseason()`. Tại `floor(total/3)` và `floor(2·total/3)`, nếu CLB của bạn ở nhóm 3 đội cuối hoặc kém kỳ vọng (theo `strength`) từ 6 bậc, xác suất 0,55. Khi giải xong gọi `summer()` một lần mỗi năm (`y`): xác suất [0,04; 0,10; 0,35] theo top 3 / giữa / nhóm 3 đội cuối của `leagueRows(seasonData(c, true))`. Bỏ qua CLB đã đổi HLV trong năm.
+- `roll(id, k)` là hàm băm số nguyên, không dùng `Math.random`. Bản sắc mới: 20% giữ, còn lại `(cũ + 1 + ⌊…×4⌋) mod 5`.
+- CLB của bạn: `g.c += (mức hợp mới − cũ) × 4 − 2` (thủ môn chỉ −2), xóa `g.coaching.request`, `article` "Ghế nóng"/"Thay tướng". Bản tin hè tổng hợp các CLB cùng giải. `note()` hiện trong `coachRoom()`.
+- `log` (tối đa 20) chỉ giữ CLB cùng giải với bạn: `{t, id, a, b, s0, s1, why (0 hè, 1 sa thải), d}`.
+- Tải lại không đổi kết quả cũ: mô phỏng giải của bạn đọc kết quả đã lưu, các giải khác chỉ đổi HLV từ mùa sau.
+- `fit192.styleOf` dùng `coach193.ahead()`. Khóa lưu `FL193-*`, tệp xuất version 193. Bài `test_coach193_new_coach_new_identity`.
+
+## V0.19.2
 
 **V0.19.2** thêm `js/11f-fit.js` (`fit192`), nạp sau `11e-youth.js`. Lời mời trong `L().offers` có thể có `f192` (1..4 = Chưa hợp, Bình thường, Hợp, Rất hợp).
 
@@ -557,6 +570,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `14-coaching.js` | HLV, sơ đồ và chiến thuật |
 | `14a-setpiece.js` | Vai trò đá phạt đền, đá phạt trực tiếp, phạt góc (V0.18.7) |
 | `14b-identity.js` | Bản sắc tấn công của từng đội, độ hợp lối chơi (V0.19.0) |
+| `14c-coach.js` | Thay HLV (hè, giữa mùa), HLV mới đổi bản sắc (V0.19.3) |
 | `15-off-pitch.js` | Module `offPitch` |
 | `15a-consequences.js` | Module `fx84`: hình ảnh công chúng và tác động lên chuyển nhượng, lương, tài trợ, HLV, người đại diện, gia đình |
 | `16a-commentary.js` | Chữ bình luận `commentary92` (BLV tiếng Việt và tiếng Anh) |
@@ -621,11 +635,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.19.2 |
+| Thành phần | V0.19.3 |
 |---|---|
-| Khóa trình duyệt | `FL192-0` đến `FL192-4`, ô đang chọn là `FL192-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL192, sau đó FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":192,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL193-0` đến `FL193-4`, ô đang chọn là `FL193-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL193, sau đó FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":193,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 

@@ -9,9 +9,14 @@ function ensureCoaching(){
  }
 }
 const tacticalSeason=()=>!!pro()&&yearNo()>=g.coaching?.since
-function manager(id){
- const c=cupCountry(id),[a,b]=nameSets[c],seed=W().seed+id*37
- return {name:[a[seed%a.length],c===9?pickMiddle(id):'',b[Math.floor(seed/7)%b.length]].filter(Boolean).join(' ').replaceAll('_',' '),style:(Math.floor(seed/11)+id)%4}
+// V0.19.3: t = thời điểm (năm × 1000 + vòng); mỗi lần đổi HLV (coach193) sinh HLV mới từ seed khác.
+function manager(id,t){
+ const k=coach193.gen(id,t),base=W().seed+id*37
+ const name=seed=>{const c=cupCountry(id),[a,b]=nameSets[c];return [a[seed%a.length],c===9?pickMiddle(id):'',b[Math.floor(seed/7)%b.length]].filter(Boolean).join(' ').replaceAll('_',' ')}
+ // HLV mới không trùng tên HLV trước.
+ let seed=base+k*7919
+ if(k&&name(seed)===name(base+(k-1)*7919))seed+=3
+ return {name:name(seed),style:(Math.floor(seed/11)+id)%4}
 }
 function strategy(id,gap,lead){
  if(lead<0||gap>=9&&lead===0)return 0
@@ -119,7 +124,7 @@ function pitchXI(style,side){
 }
 function coachRoom(){
  const p=instruction(),boss=manager(cupId())
- let html='<div class=wMenu>'+mini('Đội hình','squad()')+(gameDay()&&!finished()?mini('Trận đấu →','fixture()'):'')+'</div><b>HLV '+boss.name+'</b><p>'+homeClub()+' • Sở trường '+systems[boss.style]+'</p>'+style190.card()+setp187.link()
+ let html='<div class=wMenu>'+mini('Đội hình','squad()')+(gameDay()&&!finished()?mini('Trận đấu →','fixture()'):'')+'</div><b>HLV '+boss.name+'</b><p>'+homeClub()+' • Sở trường '+systems[boss.style]+'</p>'+coach193.note()+style190.card()+setp187.link()
  if(p){
   const {side,rival,fit,need}=selection(),q=p.request
   const reason=p.leg?(p.leg>0?'Dẫn':'Thua')+' '+Math.abs(p.leg)+' bàn sau lượt đi':p.gap>=9?'Chiếm ưu thế về lực lượng':p.gap<=-5?'Đối thủ mạnh hơn':'Ưu tiên sở trường'
