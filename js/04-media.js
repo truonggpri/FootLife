@@ -96,7 +96,7 @@ function impact(fans=0,rep=0,heat=0,coach=0,mood=0){
 function article(tag,headline,body,quote=''){
  let m=M()
  m.news.unshift({id:++m.id,tag,headline,body,quote,date:stamp(),club:homeClub(),seen:false})
- m.news.length=Math.min(32,m.news.length);m.unread[1]=true
+ m.news.length=Math.min(press151.keep,m.news.length);m.unread[1]=true
 }
 function social(author,text,tone=0,art='',mine=false,feature=''){
  let m=M(),id=++m.id,likes=Math.max(2,Math.round(m.fans*(.026+Math.random()*.042)*(1+m.rep/110)*(tone<0?.65:1)))
@@ -145,8 +145,9 @@ function mediaMatch(a,rating,line){
  let swing=impact(move,rating>=8?2:rating<6?-3:0,rating>=8?-4:rating<6?8:-1)
  let unit=['bàn thắng','kiến tạo','pha cản phá','pha cứu thua'][g.pos]
  let detail=g.name+(a.start?' đá chính':' vào sân từ ghế dự bị')+' và có '+a.hits+' '+unit+'. Điểm cá nhân '+rating+'/10. '+club+' xếp thứ '+rank()+' sau vòng '+n+'.'
- let headline=a.hits>=3&&g.pos===0?g.name+' lập hat-trick trước '+rival:rating>=9?'Điểm sáng của '+club+' mang áo số '+g.no:loss?club+' mất điểm trước '+rival:victory?club+' giành trọn 3 điểm':'Bất phân thắng bại ở vòng '+n
- article(title()+' • Vòng '+n,headline,line+'. '+detail,a.events.at(-1))
+ press151.column(n)
+ article(title()+' • Vòng '+n,press151.headline(a,rating,n,club,rival),line+'. '+detail,a.events.at(-1))
+ press151.report(a,rating,n)
  social('Khán đài '+club,line+'. '+detail,rating>=8?1:loss?-1:0,'result',false,rating>=8?'Màn trình diễn đáng nhớ! Bình chọn cho số '+g.no+'.':loss?'Trận tới phải chắt chiu cơ hội hơn.':'Vẫn còn nhiều điều để chờ đợi ở đội bóng này.')
  m.last={line,swing}
  if(m.promise){
@@ -423,12 +424,12 @@ function postCard(p,single=false){
  <div class=tools><button class="${p.liked?'liked':''}" id="heart${p.id}" onclick="likeIt(${p.id})" aria-label="Thích bài viết">${p.liked?'♥':'♡'} ${digits(p.likes+Number(p.liked))}</button>${feed82.stats(p)}${single?'':'<button onclick="comments('+p.id+')">'+(p.comments.length+Number(!!p.replied))+' bình luận ›</button>'}</div></article>`
 }
 function newsCard(p){
- return `<button class=story onclick="readStory(${p.id})"><small>${p.seen?'':'● '}${esc(p.tag)}${p.lang==='en'?' <i class=lang81>EN</i>':''} • ${p.date}</small><h3>${esc(p.headline)}</h3><div>${esc(p.body)}</div></button>`
+ return `<button class=story onclick="readStory(${p.id})"><small>${p.seen?'':'● '}${esc(p.tag)}${p.lang==='en'?' <i class=lang81>EN</i>':''} • ${p.date}</small><h3>${esc(p.headline)}</h3><div>${esc(p.body)}</div>${press151.chips(p)}</button>`
 }
 function readStory(id){
  let p=M().news.find(n=>n.id===id);if(!p)return
  p.seen=true;save()
- modal('Bản tin 90′',`<div class=article><p class=tag>${esc(p.tag)} • ${p.date}</p><h1>${esc(p.headline)}</h1><p>${esc(p.body)}</p>${p.quote?'<blockquote>'+esc(p.quote)+'</blockquote>':''}<small>${p.outlet!=null?esc(p.tag)+' • '+(p.lang==='en'?'Báo quốc tế':'Báo trong nước'):'Ban thể thao'} • ${esc(p.club)}</small></div>${opinionComments(p)}`+back(1))
+ modal('Bản tin 90′',`<div class=article><p class=tag>${esc(p.tag)} • ${p.date}</p><h1>${esc(p.headline)}</h1><p>${esc(p.body)}</p>${p.quote?'<blockquote>'+esc(p.quote)+'</blockquote>':''}${press151.table(p)}<small>${p.outlet!=null?esc(p.tag)+' • '+(p.lang==='en'?'Báo quốc tế':'Báo trong nước'):'Ban thể thao'} • ${esc(p.club)}</small></div>${opinionComments(p)}`+back(1))
 }
 function back(tab){return '<button class="tiny goBack" onclick="hub('+tab+')">← '+channels[tab]+'</button>'}
 function pressDesk(){
@@ -440,7 +441,7 @@ function hub(tab=0,msg=''){
  let m=M();m.unread[tab]=false;render()
  let contents
  if(tab===0)contents=(g.retired?'':`<button class=cta onclick="compose()" ${postLimit()?'disabled':''}>${postLimit()||'＋ Đăng bài mới'}</button>`)+feed82.strip()+m.feed.map(p=>postCard(p)).join('')
- if(tab===1)contents='<div class=filter81>'+[['','Tất cả'],['vi','Trong nước'],['en','Quốc tế']].map(([k,s])=>'<button class="'+(newsLang81===k?'current':'')+'" onclick="newsLang81=\''+k+'\';hub(1)">'+s+'</button>').join('')+'</div>'+(m.news.filter(p=>!newsLang81||(p.lang||'vi')===newsLang81).map(newsCard).join('')||'<p>Chưa có bài viết nào.</p>')
+ if(tab===1)contents='<div class=filter81>'+[['','Tất cả'],['vi','Trong nước'],['en','Quốc tế']].map(([k,s])=>'<button class="'+(newsLang81===k?'current':'')+'" onclick="newsLang81=\''+k+'\';press151.reset();hub(1)">'+s+'</button>').join('')+'</div>'+(press151.list(m.news.filter(p=>!newsLang81||(p.lang||'vi')===newsLang81))||'<p>Chưa có bài viết nào.</p>')
  if(tab===2)contents=pressDesk()
  if(tab===3)contents=g.retired?'<p>Thu nhập quảng cáo • '+pounds(m.paid)+'</p>':ads()
  modal(mediaTitles[tab],`<div class=media><div class=buzz><button class=bare onclick="audience()"><b>${digits(m.fans)}</b>Người theo dõi ›</button><div><b>${m.rep}</b>Uy tín</div><div><b class=warm>${m.heat}</b>Tranh cãi</div><button class=bare onclick="opinion.open()"><b class="${opinion.pulse()<0?'warm':''}">${change(opinion.pulse())}</b>Dư luận ›</button></div>

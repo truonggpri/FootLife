@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.15.0
+# FootLife · Football Life V0.15.1
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,22 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 36 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 37 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Báo chí năng nổ V0.15.1
+
+- **Nhận định trước trận**: sáng ngày thi đấu vòng giải, báo chuyên môn đăng bài nhận định với sân nhà/sân khách, thứ hạng, phong độ 5 trận của hai đội, dự đoán tỉ số và đội hình dự kiến (bạn đá chính, dự bị hay vắng mặt, cùng 3 đồng đội nổi bật).
+- **Chấm điểm đa tờ báo**: sau mỗi trận giải, ba tờ báo chấm điểm bạn kèm một câu nhận xét theo giọng riêng. Báo lá cải chấm cực đoan hơn, báo chuyên môn sát điểm thật, báo quê nhà ưu ái hơn. Quan hệ báo chí làm điểm lệch thêm. Ở nước ngoài, hai tờ quốc tế viết tiếng Anh, báo quê nhà vẫn viết tiếng Việt.
+- **Tít bài đa dạng**: mỗi kiểu kết quả (thắng đậm, thắng, hòa 0-0, hòa có bàn, thua, thua đậm, hat-trick, điểm 9+) có nhiều tít, không lặp lại tít vừa dùng. Bỏ tít cũ "Bất phân thắng bại ở vòng n".
+- **Chuyên mục mỗi 4 vòng**, xoay vòng:
+  - so sánh với cầu thủ dẫn đầu cùng vị trí trong giải;
+  - thống kê 4 trận gần nhất;
+  - cột mốc sắp tới trong mùa;
+  - tin đồn bám lời hỏi mua thật giữa mùa (CLB, giá và trạng thái thương vụ).
+- Mục Báo chí lưu 80 bài (trước là 32), chia trang 10 bài.
+- Bản lưu FL151 / version 151.
 
 ## Bản tin nóng toàn cầu V0.15.0
 
