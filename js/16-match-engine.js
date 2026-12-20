@@ -447,7 +447,26 @@ const matchEngine=(()=>{
    s.plays.push({minute,x:50,y:50,type:'duel',ok:false,label:'Đã rời sân',delta:0,msg:'Bạn không còn trên sân.'})
    a.i++;return 'Bạn không còn trên sân.'
   }
-  const {easy,hard,safe,rates,kind,quality,x,y,pk,special,id,trait,square,mate}=options(a)
+  const o0=options(a),{easy,hard,safe,rates,kind,quality,x,y,pk,special,id,trait,square,mate}=o0
+  // V0.19.4: sút cháy lưới, chắc chắn ghi bàn.
+  if(k===fire194.K){
+   if(!fire194.ready(a,o0))k=0
+   else{
+    fire194.use(a);if(nine)s.used|=1<<id
+    shot(a,0,Math.max(quality,30),true,true,[x,y])
+    if(g.pos===0)a.hits++;else a.gl=(a.gl||0)+1
+    a.trust+=2
+    const label='🔥 Sút cháy lưới'
+    let msg='Bạn tung cú sút cháy lưới! ⚽ '+g.name
+    s.goals.push([minute,0,g.name,'']);nudge(s,-8);nudge(s,5)
+    say(a,'mineGoal',{l:label.toLowerCase(),p:g.name},0)
+    s.plays.push({minute,x,y,type:'finish',ok:true,label,delta:1.3,msg,k:4})
+    a.events.push(clock(minute)+' • '+label+' • '+msg)
+    a.i++
+    if(minute>=46)g.h=16
+    return msg
+   }
+  }
   if(nine){s.used|=1<<id;if(k===3&&!special)k=1}
   const fancy=k===3;if(fancy)k=1
   const pass=square&&k===2,simple=k===2&&!pk&&kind!=='save'&&!pass,type=simple||pass?(g.pos>=2&&kind!=='finish'?'duel':'pass'):kind
@@ -641,7 +660,8 @@ const matchEngine=(()=>{
  function buttons(o,mode){
   return (o.annoyed?'<small class=warm>Đối thủ khiêu khích • Giảm 5 điểm kỹ năng ở pha này.</small>':'')+
    [o.easy,o.hard,o.safe].map((label,k)=>choice(label,o.rates[k]+'% thành công · '+['HLV +1','HLV +3 · Phạt nặng hơn khi hỏng','HLV +0'][k]+(k===1&&o.kind!=='save'&&o.kind!=='finish'&&o.kind!=='pass'&&g.pos>=1?' · Có thể nhận thẻ':'')+facet188.note(o,k),mode==='live'?'':'touchBall('+k+')')).join('')+
-   (o.special?choice('★ '+o.special,o.rates[3]+'% thành công · Thưởng thêm điểm khi thành công',mode==='live'?'':'touchBall(3)'):'')
+   (o.special?choice('★ '+o.special,o.rates[3]+'% thành công · Thưởng thêm điểm khi thành công',mode==='live'?'':'touchBall(3)').replace('<button ','<button data-k="3" '):'')+
+   fire194.button(L()?.live,o,mode)
  }
  function controls(a){
   const t=a.track
@@ -662,7 +682,7 @@ const matchEngine=(()=>{
   broadcast.clip(a,{setup:true,action:o,side:g.pos>=2?1:0})
  }
  function choose(a,k,auto){
-  if(a.i>=a.times.length||![0,1,2,3].includes(k))return
+  if(a.i>=a.times.length||![0,1,2,3,fire194.K].includes(k))return
   advance(a,a.times[a.i])
   if(auto){const r=play(a,k);celeb181.after(a,true);return r}
   const before=grade(a)
@@ -703,6 +723,7 @@ const matchEngine=(()=>{
  }
  function finish(a,won,lost,competition,us,them,pk=null){
   if(!a.track)return a.grade??+(5+4*a.hits/a.i+(won?1:lost?0:.5)).toFixed(1)
+  fire194.after(a)
   const s=a.track
   const result=won ? .4 : lost ? -.3 : 0
   const clean=g.pos>=2&&a.them===0 ? .5 : 0
@@ -813,7 +834,7 @@ const matchEngine=(()=>{
   function check(s){
    if(!list(s.teams,2)||s.teams.length!==2||!list(s.plays,13)||typeof s.derby!=='boolean')throw Error()
    for(const t of s.teams)if(!num(t.pos,120)||!num(t.shots,150)||!num(t.target,t.shots)||!num(t.xg,t.shots*100)||!num(t.corners,t.shots))throw Error()
-   for(const z of s.plays)if(!num(z.x,100)||!num(z.y,100)||!num(z.minute,90)||!Object.hasOwn(kinds,z.type)||!str(z.label)||!str(z.msg)||typeof z.ok!=='boolean'||z.k!==undefined&&![0,1,2,3].includes(z.k)||!Number.isFinite(z.delta)||Math.abs(z.delta)>2)throw Error()
+   for(const z of s.plays)if(!num(z.x,100)||!num(z.y,100)||!num(z.minute,90)||!Object.hasOwn(kinds,z.type)||!str(z.label)||!str(z.msg)||typeof z.ok!=='boolean'||z.k!==undefined&&![0,1,2,3,4].includes(z.k)||!Number.isFinite(z.delta)||Math.abs(z.delta)>2)throw Error()
   }
   // Trường riêng của V0.9.0, dùng cho cả trận đang đá và báo cáo.
   const int=(x,lo,hi)=>Number.isInteger(x)&&x>=lo&&x<=hi
@@ -854,7 +875,7 @@ const matchEngine=(()=>{
    if(s.base!==undefined&&!validBase(s.base,a.start))throw Error()
    const times=s.base??schedule(a.start)
    if(!list(a.events,150)||!a.events.every(str)||![a.us,a.them].every((n,j)=>num(n,s.teams[j].target))||
-      !num(s.minute,a.extra?120:90)||!list(s.deck,10)||s.deck.length!==times.length||!s.deck.every(n=>num(n,Math.max(...cards.map(c=>c.length))-1)||n>=19&&n<=21)||s.plays.length!==a.i||![-1,0,1].includes(s.change)||![-1,1].includes(s.taunt)||typeof s.auto!=='boolean')throw Error()
+      !num(s.minute,a.extra?120:90)||!list(s.deck,10)||s.deck.length!==times.length||!s.deck.every(n=>num(n,Math.max(...cards.map(c=>c.length))-1)||n>=19&&n<=21)||s.plays.length!==a.i||![-1,0,1].includes(s.change)||![-1,1].includes(s.taunt)||typeof s.auto!=='boolean'||s.fire!==undefined&&s.fire!==1)throw Error()
    // Trận V0.9.0 có thể chèn thêm pha nối tiếp vào lịch, các trận cũ phải đúng lịch gốc.
    if(s.v===9){
     check9(s,true);check91(s);check92(s,false)
