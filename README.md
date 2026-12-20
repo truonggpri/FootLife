@@ -43,6 +43,7 @@ Báo chí và mạng xã hội giờ có nhiều giọng hơn, ít lặp lại h
 - **Sáu tòa soạn chuyên mục mới**, mỗi ngôn ngữ ba tờ: Hậu Trường Sân Cỏ và Backpage Gossip chuyên đời tư và hậu trường, Góc Chuyển Nhượng và The Transfer Desk chuyên tin chuyển nhượng, Bút Chiến Thể Thao và The Hot Take Column chuyên bình luận gai góc. Quan hệ với các tờ này xem ở mục **Dư luận**. Báo tiếng Anh chỉ viết khi bạn chơi ở nước ngoài.
 - **Chín tài khoản mạng xã hội mới**: trang thống kê, nguồn tin chuyển nhượng, hội anti-fan, trang quê nhà và người có ảnh hưởng. Sau một sự kiện lên báo, một trong số đó có thể đăng bài. Mỗi ngày tối đa một bài như vậy. Các tài khoản này cũng có thể bình luận dưới bài đăng của bạn. Anti-fan thường xuất hiện khi bạn thách đấu.
 - **Kho câu lớn hơn** cho bình luận, meme và tên người bình luận. Bình luận tránh lặp lại câu vừa xuất hiện ở các bài gần đây.
+- **Chuyện ngoài sân cỏ** có bình luận đúng chủ đề cho từng lựa chọn, cả trên mạng xã hội lẫn dưới bài báo. Ví dụ, khi bạn công bố ảnh gốc của bức ảnh bị cắt ghép, người ủng hộ khen minh bạch còn người chỉ trích nghi ngờ ngày chụp. Thử thách 7 điểm trước ống kính cũng có bình luận riêng cho lúc giữ lời và lúc lỡ hẹn.
 - Khóa lưu `FL199-*` đọc được các bản cũ. Quan hệ với tòa soạn mới bắt đầu ở mức 50.
 
 ## Lịch sử sự nghiệp V0.19.8

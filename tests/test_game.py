@@ -1,6 +1,7 @@
 """Browser regression checks for the standalone Football Life game."""
 
 import json
+import re
 import math
 import mimetypes
 import os
@@ -4480,6 +4481,40 @@ class GameTest(unittest.TestCase):
         label = self.js("k => feed82.kindName(k)", c["kind"])
         self.assertTrue(self.page.locator("#pop").get_by_text(label).first.is_visible())
         self.assertEqual(self.js("voice199.kindName('rivalfan')"), "Anti-fan")
+
+    def test_voice199_off_pitch_comments_stay_on_topic(self):
+        self.js("create(); $('name').value='Test Player'; sign(1,6); render()")
+        ran = 0
+        for story, option in ((3, 0), (3, 1), (1, 1), (2, 1), (7, 0), (0, 1), (4, 1), (5, 0), (7, 1), (1, 0)):
+            if not self.js("""([s, i]) => { const st = g.offPitch, top = M().feed[0]?.id; st.event = s; st.next = g.day + 7
+                    offPitch.decide(s, i); render(); return M().feed[0]?.id !== top && M().feed[0].text.includes(' — ') }""", [story, option]):
+                continue  # Câu chuyện cần người thân hoặc người đại diện mà sự nghiệp thử chưa có.
+            key = f"{story}-{option}"
+            bank = self.js("""k => voice199text.offPitch[k].flat().map(s => s.replaceAll('{p}', g.name).replaceAll('{no}', g.no)
+                .replaceAll('{club}', homeClub()).replaceAll('{city}', g.city))""", key)
+            post = self.js("M().feed[0]")
+            news = self.js("M().news.find(n => n.tag === 'Ngoài sân cỏ')")
+            for target in (post, news):
+                self.assertEqual(len(target["comments"]), 4, key)
+                for c in target["comments"]:
+                    # {who} là tên người trong câu chuyện, khớp bất kỳ tên nào.
+                    self.assertTrue(any(re.fullmatch(re.escape(t).replace(re.escape("{who}"), ".+"), c["msg"]) for t in bank), (key, c))
+                    self.assertNotRegex(c["msg"], r"\{\w+\}")
+            self.assertTrue(post.get("t184"))
+            ran += 1
+            self.js("g.day += 1")
+        self.assertGreaterEqual(ran, 7)
+        # talk184 không ghi đè bình luận đã viết theo chủ đề.
+        before = self.js("M().feed.find(p => p.text.includes(' — ')).comments.map(c => c.msg)")
+        self.js("talk184.sync(); render()")
+        self.assertEqual(self.js("M().feed.find(p => p.text.includes(' — ')).comments.map(c => c.msg)"), before)
+        # Thử thách 7 điểm: giữ lời chúc mừng, lỡ hẹn bị trách. Bình luận đầu của bài giữ nguyên.
+        for rating, key, first in ((8.1, "pledgeKeep", "Đã hứa là làm được!"), (5.2, "pledgeMiss", "Trận sau cố lên nhé!")):
+            self.js("r => { g.offPitch.pledge = true; offPitch.result(r); render() }", rating)
+            post = self.js("M().feed.find(p => p.author === 'Khán đài')")
+            self.assertEqual(post["comments"][0]["msg"], first)
+            bank = self.js("k => voice199text.offPitch[k].flat().map(s => s.replaceAll('{p}', g.name).replaceAll('{no}', g.no))", key)
+            self.assertTrue(all(c["msg"] in bank for c in post["comments"][1:]), post["comments"])
 
 if __name__ == "__main__":
     unittest.main()

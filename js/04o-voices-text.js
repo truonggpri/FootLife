@@ -383,6 +383,35 @@ const voice199text={
    en:{ad:'Solid gear, can confirm 👍',challenge:'Saturday just got interesting 🍿',viral:'Trending worldwide 🚀'}
   }
  },
+ // Bình luận dưới bài "Ngoài sân cỏ" (15-off-pitch.js), khóa là 'câu chuyện-lựa chọn' theo thứ tự trong offPitch.
+ // Mỗi mục [ủng hộ, chỉ trích]. Biến: {p} tên, {no} số áo, {club} CLB, {city} quê, {who} người trong câu chuyện (nếu có).
+ offPitch:{
+  '0-1':[['Xem clip hồi nhỏ của {p} mà rưng rưng luôn 🥹','Mẹ của {p} nói chuyện dễ thương quá','Thì ra từ bé đã đá hay vậy rồi','Clip này phải lưu lại làm kỷ niệm','Gia đình là hậu phương vững chắc nhất ❤️','Xem xong muốn gọi về cho mẹ liền'],
+   ['Chuyện nhà mà cũng đem lên sóng','Lo đá bóng đi, PR gia đình làm gì','Lại chiêu kéo fan quen thuộc','Mẹ thì dễ thương, còn phong độ thì chưa thấy']],
+  '1-0':[['Lời khẳng định này fan {club} chờ lâu rồi ❤️','Trung thành vậy mới đáng làm đội trưởng','Ở lại xây dựng {club} nha số {no}','Câu trả lời dứt khoát, quá đã','Nghe câu này là yên tâm ngủ ngon'],
+   ['Nói vậy thôi, có giá là đi liền','Cam kết thì ai chả nói được','Năm ngoái cũng có người nói y chang rồi đi đó','Đợi hết kỳ chuyển nhượng rồi tính']],
+  '1-1':[['Có tham vọng là tốt, ở đây phí tài quá','Cầu thủ chuyên nghiệp phải nghĩ cho sự nghiệp','Ai trả lương cao thì đi, bình thường mà','Thành thật vậy còn hơn nói một đằng làm một nẻo'],
+   ['Vậy là sắp bỏ {club} rồi hả? 💔','Đang giữa mùa mà nói vậy là phá phòng thay đồ','Thương bao nhiêu giờ thất vọng bấy nhiêu','Muốn đi thì đi luôn đi, đừng úp mở','HLV nghe câu này chắc không vui đâu','Người đại diện lại thả thính để đòi lương rồi']],
+  '2-1':[['Bị nói thì phải đáp chứ, có sai đâu','Đứng về phía {p}, giữ bóng là vì không ai chạy chỗ','Cá tính vậy mới là ngôi sao','Ai tung đoạn ghi âm ra mới là có vấn đề'],
+   ['Chuyện nội bộ mà đem lên mạng, thiếu chuyên nghiệp','Đáp trả đồng đội công khai là hết đường hòa giải','{who} nói đúng mà, giữ bóng lâu thật','Phòng thay đồ {club} sắp loạn tới nơi','Cãi nhau trên mạng thì thắng ai được chứ','HLV mà xử lý thì chỉ có ngồi dự bị']],
+  '3-0':[['Thấy chưa, ảnh cũ mà cũng đem ra bịa chuyện','Minh bạch vậy là quá chuẩn 👏','Có ngày chụp rõ ràng, khỏi cãi','Mấy trang đăng ảnh cắt ghép xin lỗi đi','Xử lý khủng hoảng điểm 10','Tin {p} từ đầu, giờ thì rõ rồi'],
+   ['Ảnh cũ hay mới thì cũng là đi tiệc thôi','Giải thích kỹ vậy chắc có tật giật mình','Lo đá cho hay thì đâu ai soi ảnh','Chưa chắc ngày chụp đã đúng đâu']],
+  '3-1':[['Kệ người ta, lo nghỉ ngơi đá trận tới','Im lặng là vàng, sân cỏ sẽ trả lời','Không cần giải thích với anti-fan','Ai hiểu thì hiểu, đúng không số {no}'],
+   ['Im lặng là thừa nhận rồi còn gì','Fan cần lời giải thích mà tắt thông báo luôn','Né tránh kiểu này càng thêm nghi','Cầu thủ chuyên nghiệp phải biết lên tiếng chứ','Bức ảnh vẫn đang lan khắp nơi kìa']],
+  '4-1':[['Hai người lên bìa đẹp đôi quá 😍','Cặp đôi đẹp nhất làng bóng','Mua tạp chí liền để ủng hộ','Hạnh phúc vậy thì đá càng hay'],
+   ['Lên bìa tạp chí rồi, sân cỏ thì sao?','Chuyện tình cảm đem ra làm truyền thông','Sắp vào giai đoạn quan trọng mà còn chụp hình','{who} chắc không thích lên báo đâu']],
+  '5-0':[['Chăm làm vậy là biết lo cho tương lai','Video đẹp quá, xem không chán','Có thương hiệu cá nhân là phải vậy','Hậu trường vui ghê, mong có thêm'],
+   ['Quay quảng cáo nhiều hơn tập luyện','Lịch dày vậy thì lấy sức đâu đá','Người đại diện vắt sức cầu thủ quá','Lo kiếm tiền trước khi có danh hiệu']],
+  '7-0':[['Về tận sân cũ dạy các em, quá đẹp ❤️','Các em nhỏ ở {city} chắc vui lắm','Không quên nguồn cội, thương thật sự','Đây mới là hình mẫu cho thế hệ trẻ','Sau này {city} sẽ có thêm nhiều {p} nữa'],
+   ['Làm từ thiện cũng phải có máy quay đi theo','Chụp hình xong rồi về thôi','Đẹp đó, nhưng trận tới phải đá cho tốt']],
+  '7-1':[['Video kỹ thuật dễ hiểu ghê','Lưu lại cho con xem liền','Bận vậy mà vẫn nhớ tới các em','Kỹ thuật này phải tập thử mới được'],
+   ['Gửi video thì dễ, về tận nơi mới quý','Lại bài đăng câu tương tác','Có mỗi cái video mà cũng lên báo']],
+  // Thử thách 7 điểm trước ống kính: [giữ lời, lỡ hẹn]
+  pledgeKeep:[['Đã hứa là làm, quá đỉnh 🔥','Nói được làm được, fan thật sự','{p} chơi lớn và thắng lớn','Lần sau hứa 8 điểm luôn đi','Áp lực vậy mà vẫn làm được, phục'],
+   ['Gặp may thôi, hứa vậy rủi ro lắm','Đạt 7 điểm thì cũng bình thường mà']],
+  pledgeMiss:[['Không sao, ai cũng có ngày không như ý','Dám hứa đã là đáng khen rồi','Trận sau gỡ lại nha số {no}','Vẫn tin {p}, cố lên'],
+   ['Hứa cho cố rồi giờ sao 🙃','Gáy trước ống kính xong tàng hình','Lần sau bớt hứa, đá nhiều hơn','Mất uy tín rồi đó bạn ơi','Đúng là áp lực làm hỏng cầu thủ']]
+ },
  // Câu bổ sung vào các kho có sẵn. Cấu trúc giống hệt kho gốc, được nối vào khi nạp.
  extra:{
   memes:{

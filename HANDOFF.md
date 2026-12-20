@@ -9,6 +9,7 @@
 - Mẫu câu của `voice199` dùng hàm điền riêng. Biến rỗng được coi là chưa có, và câu còn `{biến}` sẽ bị bỏ. Vì vậy có thể viết câu cần `{coach}` hay `{pos}` mà không lo hỏng bài ở U17. Câu số liệu tiếng Anh chỉ xuất hiện khi chơi ở nước ngoài.
 - `opinion.comments` bỏ câu đã có trong bình luận của 30 bài báo và 30 bài mạng xã hội gần nhất (`voice199.recent()`), khi kho vẫn còn câu khác.
 - `voice199.post(event, v)` chạy sau `feed82.event` trong `publish`, với xác suất 60%. Mỗi ngày tối đa một bài, và không lặp mẫu câu trong 30 bài gần nhất (so sánh sau khi bỏ chữ số). `feed82.notable` có thể chèn một bình luận của tài khoản mới vào hai bình luận đầu. `feed82.kindName` đọc thêm `voice199text.kinds`.
+- `voice199.offPitch(key, [bài, báo], tỉ lệ chê, người, bình luận đầu)` viết 4 bình luận từ `voice199text.offPitch`, với khóa `'câu chuyện-lựa chọn'` theo thứ tự trong `offPitch` (`15-off-pitch.js`), cộng thêm `pledgeKeep` và `pledgeMiss`. Bài đăng được gắn `t184` để `talk184` không thay bằng kho chung. Nếu đổi thứ tự `stories` trong `offPitch`, phải đổi khóa theo.
 - `opinion.sync` nối `50` vào `press` cho tới khi đủ số tòa soạn. `opinion.validate` nhận độ dài từ 6 đến `press81.outlets.length`. Kiểm thử riêng bằng `python3 -m pytest -q -n 0 -k voice199`.
 - Đã biết: `test_rival160_rivalry_meetings_season_race` thỉnh thoảng thất bại từ trước bản này (3/60 lần trên V0.19.8). Khi kình địch ở cùng giải, test tự xóa cầu thủ khỏi đội hình bằng tay, làm lệch mã ô trong số liệu cúp. Vì code mới làm dãy số ngẫu nhiên khác đi, tần suất lỗi có thay đổi.
 

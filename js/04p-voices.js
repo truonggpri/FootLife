@@ -132,5 +132,26 @@ const voice199=(()=>{
   const o=rand(options)
   return {name:opinion.fill(feed82text.accounts[o.acct][0],names()),msg:o.msg,neg:o.kind==='rivalfan',lang:o.lang,verified:true,kind:o.kind,acct:o.acct}
  }
- return {ctx,recent,outlet,article,post,notable,kindName:k=>T.kinds[k],beat,money}
+ // Bình luận đúng chủ đề cho chuyện ngoài sân cỏ. targets: bài mạng xã hội và bài báo vừa đăng.
+ // Bài mạng xã hội được đánh dấu t184 để talk184 không thay bằng câu chung. lead giữ nguyên bình luận đầu của bài đầu tiên.
+ function offPitch(key,targets,negShare,who='',lead=null){
+  const bank=T.offPitch[key];if(!bank)return
+  const v={p:g.name,no:g.no,club:homeClub(),city:g.city,who},seen=recent(),names=talk184.names.vi,shared=new Set()
+  const share=Math.min(.8,Math.max(.1,negShare-opinion.pulse()/400))
+  targets.forEach((t,k)=>{
+   if(!t)return
+   const out=k===0&&lead?[lead]:[],used=new Set(out.map(c=>c.msg)),taken=new Set(out.map(c=>c.name))
+   while(out.length<4){
+    // Ưu tiên câu chưa có ở các bài gần đây và chưa dùng cho bài kia của cùng sự kiện.
+    const neg=Math.random()<share,all=lines(bank[neg?1:0],v).filter(s=>!used.has(s)),fresh=all.filter(s=>!seen.has(s)&&!shared.has(s)),list=fresh.length?fresh:all
+    if(!list.length)break
+    const msg=rand(list),free=names.filter(n=>!taken.has(n)),name=rand(free.length?free:names)
+    used.add(msg);taken.add(name);shared.add(msg)
+    out.push({name,msg,neg,lang:'vi',seg:neg?rand([2,4]):0})
+   }
+   t.comments=out
+  })
+  if(targets[0])targets[0].t184=1
+ }
+ return {ctx,recent,outlet,article,post,notable,offPitch,kindName:k=>T.kinds[k],beat,money}
 })()
