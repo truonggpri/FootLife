@@ -1,4 +1,13 @@
-# Bàn giao FootLife · V0.19.3
+# Bàn giao FootLife · V0.19.4
+
+**V0.19.4** thêm `js/16e-fire.js` (`fire194`), nạp sau `16d-facets.js`. Dữ liệu mới `g.fire194 = {cd, n}` và `L().live.track.fire = 1`.
+
+- Lựa chọn `k = 4` trong `matchEngine.play`: nếu `fire194.ready(a, options)` thì ghi bàn chắc chắn (`shot` trúng đích, `hits` với tiền đạo, `a.gl` với vị trí khác, `s.goals`, bình luận `mineGoal`, `plays.k = 4`, điểm +1,3, HLV +2). Nếu bị khóa thì thành lựa chọn 0.
+- Khóa khi: không phải trận V9, đã rời sân, đã dùng trong trận, `cd > 0`, hoặc pha `save`. `finish()` gọi `fire194.after(a)`: dùng trong trận thì `cd = 2`, không thì `cd − 1`.
+- `buttons()` gắn `data-k` cho nút đặc biệt (3) và nút sút cháy lưới (4). Trực tiếp 2D gọi `act(data-k)` thay vì thứ tự nút. CSS trong `match90.css`.
+- `validate`: `plays.k` nhận 0–4, `track.fire` chỉ là 1, `g.fire194.cd` 0–2. Khóa lưu `FL194-*`, tệp xuất version 194. Bài `test_fire194_guaranteed_goal_cooldown`.
+
+## V0.19.3
 
 **V0.19.3** thêm `js/14c-coach.js` (`coach193`), nạp sau `14b-identity.js`. Dữ liệu mới `W().coach193 = {y, m, h, log}`.
 
@@ -578,6 +587,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `16b-growth.js` | Kinh nghiệm và đặc điểm riêng `growth100` (XP theo loại pha, nuôi chỉ số, lên sao, mở đặc điểm theo cột mốc) |
 | `16c-development.js` | Giáo án tuần, đường cong tuổi và tiềm năng qua lời HLV `dev102` |
 | `16d-facets.js` | Chỉ số con quyết định từng lựa chọn trong trận, Thể lực và tốc độ tụt thể lực (V0.18.8) |
+| `16e-fire.js` | Sút cháy lưới: chắc chắn ghi bàn, 1 lần mỗi 3 trận (V0.19.4) |
 | `17-broadcast.js` | Module `broadcast` (Trực tiếp 2D) |
 | `17a-pitch.js` | Đội hình và đường bóng trên sân 2D theo bản sắc tấn công (V0.19.1) |
 | `18-boot.js` | Lệnh khởi động. Luôn nạp sau cùng |
@@ -635,11 +645,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.19.3 |
+| Thành phần | V0.19.4 |
 |---|---|
-| Khóa trình duyệt | `FL193-0` đến `FL193-4`, ô đang chọn là `FL193-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL193, sau đó FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":193,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL194-0` đến `FL194-4`, ô đang chọn là `FL194-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL194, sau đó FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":194,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 

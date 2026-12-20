@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.19.3
+# FootLife · Football Life V0.19.4
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -34,6 +34,16 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `js/` | 47 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Sút cháy lưới V0.19.4
+
+Pha bóng của bạn có thêm lựa chọn **🔥 Sút cháy lưới**: chắc chắn ghi bàn, dành cho những ngày quá xui.
+
+- Có ở chế độ Thi đấu và Trực tiếp 2D, nút viền cam.
+- Mỗi trận dùng 1 lần. Sau trận đã dùng phải đá thêm 2 trận mới dùng lại (1 lần mỗi 3 trận). Nút ghi rõ "Hồi sau N trận".
+- Không dùng được ở pha cứu thua (bóng đang ở phía khung thành của bạn) hoặc khi đã rời sân.
+- Bàn thắng tính như bàn thắng thường: thống kê, điểm cá nhân, bình luận, báo chí.
+- Khóa lưu mới `FL194-*`, vẫn đọc được bản lưu cũ.
 
 ## HLV mới đổi bản sắc V0.19.3
 

@@ -367,7 +367,7 @@ const broadcast=(()=>{
    const o=matchEngine.options(a)
    show({setup:true,side:g.pos>=2?1:0,action:o,text:'Đến lượt bạn • '+o.prompt},900)
    box.innerHTML=matchEngine.buttons(o,'live')
-   box.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>act(i))
+   box.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>act(b.dataset.k?+b.dataset.k:i))
   }
   function next(){
    if(!mode.auto&&matchEngine.talkDue(a))return halftime()
