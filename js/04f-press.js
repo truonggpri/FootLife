@@ -108,7 +108,7 @@ const press151=(()=>{
  const positionsEn=['striker','midfielder','defender','goalkeeper']
  function week(en,i){
   const last=matches71().slice(-4);if(last.length<2)return false
-  const goals=last.reduce((s,m)=>s+(g.pos===0?m.hits:0),0),ast=last.reduce((s,m)=>s+(m.ast||0),0),avg=(last.reduce((s,m)=>s+m.rating,0)/last.length).toFixed(1)
+  const goals=last.reduce((s,m)=>s+(g.pos===0?m.hits:m.gl||0),0),ast=last.reduce((s,m)=>s+(m.ast||0),0),avg=(last.reduce((s,m)=>s+m.rating,0)/last.length).toFixed(1)
   const hot=+avg>=7.5,cold=+avg<6.3
   post(i,en?'Stats':'Thống kê',en?g.name+' over the last '+last.length+' games: '+(hot?'red hot':cold?'running cold':'steady'):last.length+' trận gần nhất của '+g.name+': '+(hot?'đang rất nóng':cold?'chững lại':'ổn định'),
    en?'Average rating '+avg+'. '+(g.pos===0?goals+' goals, ':'')+ast+' assists, '+last.filter(m=>m.start).length+' starts.':'Điểm trung bình '+avg+'. '+(g.pos===0?goals+' bàn, ':'')+ast+' kiến tạo, '+last.filter(m=>m.start).length+' lần đá chính.',{col:'week'})

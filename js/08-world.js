@@ -127,7 +127,9 @@ function lineupStats(team,scored,conceded,rnd,record,style,best){
  let events=[]
  for(let i=0;i<scored;i++){
   let own=user&&record&&!record.missed&&i<record.hits
-  let shooter=own&&user.pos===0?user:finish[Math.floor(rnd()*finish.length)]
+  // V0.18.6: bàn của tiền vệ (sau các bàn kiến tạo), hậu vệ, thủ môn lưu ở record.gl.
+  const off=user?.pos===1?record?.hits||0:0,mine=user&&record&&!record.missed&&user.pos>0&&i>=off&&i<off+(record.gl||0)
+  let shooter=own&&user.pos===0||mine?user:finish[Math.floor(rnd()*finish.length)]
   // V0.13.2: tiền đạo có số kiến tạo thật từ trận, các bàn tiếp theo sau bàn của bạn là bàn bạn kiến tạo.
   const made=user&&record&&!record.missed&&user.pos===0&&i>=record.hits&&i<record.hits+(record.ast||0)
   let helper=own&&user.pos===1||made?user:rnd()<.77?assist[Math.floor(rnd()*assist.length)]:null

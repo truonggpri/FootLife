@@ -109,7 +109,7 @@ const brand182=(()=>{
  // Sau mỗi trận: cộng thưởng theo đóng góp (bàn, kiến tạo, pha cản phá, cứu thua) và vô địch.
  function match(a,title=false){
   const s=state();if(!s.deals.length)return
-  for(const d of s.deals){d.acc+=d.bonus*(a?.hits||0);if(title)d.acc+=Math.round(d.fee*.1)}
+  for(const d of s.deals){d.acc+=d.bonus*((a?.hits||0)+(a?.gl||0));if(title)d.acc+=Math.round(d.fee*.1)}
   // Nhãn hàng giày đăng bài khi bạn có pha đẹp, tối đa mỗi 7 ngày một bài.
   const boots=dealOf(0)
   if(boots&&a?.hits>=2&&g.day-s.last>=7){

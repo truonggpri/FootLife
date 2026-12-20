@@ -1,4 +1,16 @@
-# Bàn giao FootLife · V0.18.5
+# Bàn giao FootLife · V0.18.6
+
+**V0.18.6** cho tiền vệ, hậu vệ và thủ môn ghi bàn. Bàn của các vị trí này lưu ở trường mới `gl`, tách khỏi `hits`, giống `ast` của tiền đạo.
+
+- `cards`: tiền vệ thêm mã 16–18, hậu vệ 16–17, thủ môn 16, đều kiểu `finish`. `start()` đưa 16–18 (tiền vệ), 16–17 (hậu vệ) vào bộ bài. Mã 16 của thủ môn không vào bộ bài và không vào pha nối tiếp. `card9` trả về 16 khi phút ≥ 88, đội nhà bị dẫn, chưa dùng và seed cho 25%. `advance()` chạy trước khi hiện lựa chọn nên tỷ số lúc hiện và lúc đá khớp nhau.
+- Nhánh `finish` trong `play()`: `hit` chỉ tính cho tiền đạo. Vị trí khác ghi bàn thì `a.gl += 1`. Lựa chọn an toàn của thẻ `finish` ở vị trí ≥ 1 là "Chuyền về giữ nhịp", kiểu `pass`, hỏng thì đối thủ chỉ có xG 12.
+- `gl` đi theo trận: `l.rounds`, `m.player` và `g.cups.log` của cúp, `matches71`, `winter112.weeks`, trận đội tuyển (`nt`). `lineupStats` ghi bạn là người sút cho `gl` bàn, sau các bàn kiến tạo của tiền vệ, nên Thống kê mùa, giải và Kình địch thấy bàn.
+- Thưởng: `settle()`, thưởng cúp, `brand182.match`, `charity183.match` tính `hits + gl`. Hiển thị: hồ sơ, `press151` phong độ, `rival160`, đội tuyển, `nt131.goals()` (tiền vệ trước đây bị đếm kiến tạo thành bàn, giờ dùng `gl`).
+- `rareGoal186(a, team, comp)` trong `04-media.js`: bàn của thủ môn tạo bài báo "Lan truyền" và bài đăng lượt thích ×6. Hậu vệ và tiền vệ có bài đăng nhỏ.
+- `validate`: `gl` như `ast` (0–9) ở trận đang đá, vòng giải và nhật ký cúp. Trận tuyển kiểm tra `gl` 1–9. `deck` nhận mã tới độ dài lớn nhất của `cards` trừ 1, `s.used` tới 2^19 − 1.
+- Khóa lưu `FL186-*`, tệp xuất version 186. Bài `test_goals186_non_forward_goals_corners`.
+
+## V0.18.5
 
 **V0.18.5** thêm 8 tình huống cho mỗi vị trí trong `cards` (`js/16-match-engine.js`), mã 8–15. Mã 7 vẫn là phạt đền (`id === 7`), nên tình huống mới nằm sau nó.
 
@@ -542,11 +554,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.18.5 |
+| Thành phần | V0.18.6 |
 |---|---|
-| Khóa trình duyệt | `FL185-0` đến `FL185-4`, ô đang chọn là `FL185-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL185, sau đó FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":185,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL186-0` đến `FL186-4`, ô đang chọn là `FL186-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL186, sau đó FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":186,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 

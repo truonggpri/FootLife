@@ -44,7 +44,11 @@ const matchEngine=(()=>{
    ['Hậu vệ biên đội nhà chạy chồng biên.','Chuyền theo đà','Tạt chéo từ trung lộ','pass',70,78,24],
    ['Bóng bổng rơi xuống trước vòng cấm đối phương.','Đỡ bóng rồi chuyền ra cánh','Đệm bóng một chạm cho tiền đạo','pass',72,50,25],
    ['Đội nhà đá phạt góc ngắn.','Chuyền ngắn bật lại','Tạt chéo bất ngờ','pass',94,92,20],
-   ['Bạn bị hai tiền vệ đối phương kẹp giữa sân.','Che bóng xoay người','Lách qua khe hẹp','dribble',55,40,22]
+   ['Bạn bị hai tiền vệ đối phương kẹp giữa sân.','Che bóng xoay người','Lách qua khe hẹp','dribble',55,40,22],
+   // V0.18.6: tiền vệ tự dứt điểm, bàn thắng tính riêng vào a.gl.
+   ['Bóng bật ra rìa vòng cấm, bạn đứng đón ở cự ly 20 mét.','Sút căng sệt','Vô lê ngay nhịp đầu','finish',72,55,30],
+   ['Tiền đạo đặt bóng chéo về, bạn băng vào từ tuyến hai.','Đặt lòng góc xa','Sút mu chân cận thành','finish',83,58,40],
+   ['Bạn băng vào cột gần đón quả tạt từ cánh trái.','Đánh đầu cắt mặt','Vô lê nghiêng người','finish',86,40,34]
   ],[
    ['Tiền đạo bứt tốc sát biên.','Ép ra biên','Xoạc bóng đúng nhịp','duel',27,83,25],
    ['Quả tạt rơi ở cột xa.','Đánh đầu phá bóng','Bật cao khống chế','duel',10,32,36],
@@ -61,7 +65,10 @@ const matchEngine=(()=>{
    ['Đối thủ rê bóng tốc độ vào vòng cấm.','Lùi chậm giữ khoảng cách','Tắc bóng quyết đoán','duel',16,55,33],
    ['Đường chuyền dài vượt qua đầu bạn.','Quay người đua tốc độ','Đánh đầu ngược về thủ môn','duel',20,50,34],
    ['Đối thủ đá phạt bên cánh.','Kèm người ở cột xa','Dâng lên bẫy việt vị','duel',14,38,28],
-   ['Bạn bị áp sát ngay trước vòng cấm đội nhà.','Chuyền trả thủ môn','Lừa người rồi phát động','dribble',18,45,24]
+   ['Bạn bị áp sát ngay trước vòng cấm đội nhà.','Chuyền trả thủ môn','Lừa người rồi phát động','dribble',18,45,24],
+   // V0.18.6: hậu vệ dâng lên không chiến ở pha cố định.
+   ['Đội nhà hưởng phạt góc, bạn dâng lên vòng cấm đối phương.','Đánh đầu chéo góc','Bật cao đánh đầu dội đất','finish',91,44,30],
+   ['Quả đá phạt treo vào cột xa, bạn thoát khỏi người kèm.','Đánh đầu ngược về góc gần','Ngả người vô lê','finish',89,36,26]
   ],[
    ['Đối thủ sút xa, bóng nảy trước mặt bạn.','Đẩy bóng ra biên','Bắt dính','save',5,55,16],
    ['Bóng từ quả phạt góc đang xoáy vào cầu môn.','Đấm bóng','Bật cao ôm gọn','duel',9,37,28],
@@ -78,7 +85,9 @@ const matchEngine=(()=>{
    ['Đối thủ lốp bóng từ giữa sân.','Lùi về đẩy bóng qua xà','Bật nhảy bắt dính','save',3,50,30],
    ['Đối thủ đá phạt trực tiếp sát vòng cấm.','Đứng sau hàng rào','Nhích sớm về góc xa','save',4,45,31],
    ['Bóng hỗn loạn trong vòng cấm sau quả phạt góc.','Ôm bóng nằm xuống','Phản xạ đẩy bóng','save',3,48,35],
-   ['Đối thủ sút xa từ 30 mét.','Bắt gọn trước ngực','Đẩy bóng qua xà','save',6,50,12]
+   ['Đối thủ sút xa từ 30 mét.','Bắt gọn trước ngực','Đẩy bóng qua xà','save',6,50,12],
+   // V0.18.6: chỉ xuất hiện khi đội nhà bị dẫn từ phút 88, không nằm trong bộ bài thường.
+   ['Phút bù giờ, đội nhà hưởng phạt góc. HLV ra hiệu cho bạn dâng lên!','Đánh đầu chéo góc','Bay người vô lê','finish',92,46,46]
   ]
  ]
  const cap=(n,min,max)=>Math.max(min,Math.min(max,n))
@@ -170,6 +179,9 @@ const matchEngine=(()=>{
   // V0.18.5: 15 tình huống thường (0–6, 8–15), mã 7 là phạt đền.
   const pool=[0,1,2,3,4,5,6,8,9,10,11,12,13,14,15]
   if(g.pos===1||g.pos===2||roll(12))pool.push(7)
+  // V0.18.6: tiền vệ có thêm 16–18, hậu vệ 16–17 (tự dứt điểm). Mã 16 của thủ môn chỉ đến từ card9.
+  if(g.pos===1)pool.push(16,17,18)
+  if(g.pos===2)pool.push(16,17)
   // V0.16.2: trận có thể tới 10 pha, hết thẻ thì xáo lại bộ thẻ.
   const full=[...pool],deck=a.times.map(()=>{if(!pool.length)pool.push(...full);return pool.splice(Math.floor(Math.random()*pool.length),1)[0]})
   a.track={auto,derby,deck,base:[...a.times],minute:0,teams:[side(),side()],plays:[],change:0,taunt:roll(derby?75:22)?1:-1}
@@ -335,10 +347,13 @@ const matchEngine=(()=>{
  // một tình huống dứt điểm hoặc chuyền quyết định chưa dùng trong trận.
  function card9(a){
   const s=a.track
+  // V0.18.6: thủ môn lên tham gia phạt góc cuối trận khi đội nhà đang bị dẫn.
+  if(g.pos===3&&!(s.used>>16&1)&&a.times[a.i]>=88&&a.us<a.them&&seeded(s.seed+Math.imul(a.i+1,49157))()<.25)return 16
   if(!s.cx.includes(a.i))return s.deck[a.i-s.cx.filter(i=>i<a.i).length]
   const rng=seeded(s.seed+Math.imul(a.i+1,104729)),pool=cards[g.pos]
-  let ids=pool.map((_,i)=>i).filter(i=>i!==7&&!(s.used>>i&1)&&['finish','pass'].includes(pool[i][3]))
-  if(!ids.length)ids=pool.map((_,i)=>i).filter(i=>i!==7&&['finish','pass'].includes(pool[i][3]))
+  const keep=i=>i!==7&&!(g.pos===3&&i===16)&&['finish','pass'].includes(pool[i][3])
+  let ids=pool.map((_,i)=>i).filter(i=>keep(i)&&!(s.used>>i&1))
+  if(!ids.length)ids=pool.map((_,i)=>i).filter(keep)
   return ids[Math.floor(rng()*ids.length)]
  }
  function options(a){
@@ -358,7 +373,7 @@ const matchEngine=(()=>{
   }
   // V0.13.2: tiền đạo có thể nhường cơ hội dứt điểm cho đồng đội đứng tốt hơn.
   const square=nine&&g.pos===0&&kind==='finish'&&!pk
-  const safe=pk?(g.pos===3?'Giữ vị trí giữa khung thành':'Sút chắc vào giữa'):square?'Chuyền cho đồng đội':kind==='save'?'Đẩy ra phạt góc':g.pos>=2?'Phá bóng ra biên':'Chuyền về giữ nhịp'
+  const safe=pk?(g.pos===3?'Giữ vị trí giữa khung thành':'Sút chắc vào giữa'):square?'Chuyền cho đồng đội':kind==='save'?'Đẩy ra phạt góc':kind==='finish'&&g.pos>=1?'Chuyền về giữ nhịp':g.pos>=2?'Phá bóng ra biên':'Chuyền về giữ nhịp'
   if(pk||kind==='save')rates[2]=pk?Math.max(5,rates[0]-12):Math.min(95,rates[0]+7)
   else if(square)rates[2]=cap(skill-4,30,90)
   if(nine){
@@ -399,7 +414,7 @@ const matchEngine=(()=>{
   const {easy,hard,safe,rates,kind,quality,x,y,pk,special,id,trait,square,mate}=options(a)
   if(nine){s.used|=1<<id;if(k===3&&!special)k=1}
   const fancy=k===3;if(fancy)k=1
-  const pass=square&&k===2,simple=k===2&&!pk&&kind!=='save'&&!pass,type=simple||pass?(g.pos>=2?'duel':'pass'):kind
+  const pass=square&&k===2,simple=k===2&&!pk&&kind!=='save'&&!pass,type=simple||pass?(g.pos>=2&&kind!=='finish'?'duel':'pass'):kind
   const ok=roll(fancy?rates[3]:rates[k]),label=fancy?special:[easy,hard,safe][k]
   let msg,hit=false,delta=ok?[.18,.38,.06][k]:[-.22,-.42,-.12][k]
   if(k===1)a.hard=(a.hard||0)+1
@@ -415,7 +430,9 @@ const matchEngine=(()=>{
    }
   }else if(type==='finish'){
    shot(a,0,quality,ok,false,[x,y])
-   hit=ok;msg=ok?'Vào! Bạn ghi bàn.':'Bỏ lỡ cơ hội.'
+   // V0.18.6: chỉ tiền đạo tính bàn vào hits; vị trí khác cộng vào a.gl.
+   hit=ok&&g.pos===0;if(ok&&g.pos)a.gl=(a.gl||0)+1
+   msg=ok?(g.pos===3?'VÀO! Thủ môn ghi bàn!':'Vào! Bạn ghi bàn.'):'Bỏ lỡ cơ hội.'
    delta=ok?(pk?.8:1.12)+(fancy?.15:0):-(quality/100+(k===1?.15:0))
   }else if(type==='save'){
    const rival=s.teams[1],before=rival.corners
@@ -439,7 +456,7 @@ const matchEngine=(()=>{
   }else{
    msg='Mất bóng.'
    if(g.pos>=2||k===1){
-    const xg=g.pos>=2?quality:12,goal=roll(xg)
+    const xg=g.pos>=2&&kind!=='finish'?quality:12,goal=roll(xg)
     shot(a,1,xg,goal)
     msg+=goal?' Đối thủ ghi bàn!':' Đối thủ sút hỏng.'
     if(goal)delta-=.4
@@ -766,7 +783,7 @@ const matchEngine=(()=>{
   function check9(s,live){
    if(!list(s.goals,30)||!s.goals.every(x=>list(x,4)&&x.length===4&&num(x[0],120)&&(x[1]===0||x[1]===1)&&str(x[2])&&str(x[3]))
     ||!list(s.mh,24)||!s.mh.every(x=>int(x,-60,60))||!int(s.ob,-80,80)||!num(s.obn,200))throw Error()
-   if(live&&(!Number.isSafeInteger(s.seed)||s.seed<1||!int(s.mo,-60,60)||!num(s.yc,1)||!num(s.ex,60)||!num(s.used,65535)||!list(s.cx,3)||!s.cx.every((x,j)=>int(x,1,9)&&(!j||x>s.cx[j-1]))||![-1,0,1].includes(s.home)
+   if(live&&(!Number.isSafeInteger(s.seed)||s.seed<1||!int(s.mo,-60,60)||!num(s.yc,1)||!num(s.ex,60)||!num(s.used,524287)||!list(s.cx,3)||!s.cx.every((x,j)=>int(x,1,9)&&(!j||x>s.cx[j-1]))||![-1,0,1].includes(s.home)
     ||!num(s.st0,100)||!num(s.dr,100)||!list(s.tn,2)||s.tn.length!==2||!s.tn.every(str)
     ||!list(s.sq,2)||s.sq.length!==2||s.sq[0].length!==10||s.sq[1].length!==11||!s.sq.every(t=>t.every(x=>list(x,2)&&str(x[0])&&num(x[1],3)))))throw Error()
   }
@@ -792,13 +809,15 @@ const matchEngine=(()=>{
   // V0.13.2: số kiến tạo của tiền đạo trong trận đang đá và các trận đã lưu.
  const ast=x=>x===undefined||int(x,0,9)
  if(a&&!ast(a.ast)||!(p.league?.rounds??[]).every(r=>ast(r?.ast))||!(p.cups?.log??[]).every(x=>ast(x?.ast)))throw Error()
+ // V0.18.6: bàn thắng của tiền vệ, hậu vệ, thủ môn.
+ if(a&&!ast(a.gl)||!(p.league?.rounds??[]).every(r=>ast(r?.gl))||!(p.cups?.log??[]).every(x=>ast(x?.gl)))throw Error()
  if(s){
    check(s)
    // V0.16.2: lịch gốc lưu trong track.base; trận cũ dùng lịch cố định.
    if(s.base!==undefined&&!validBase(s.base,a.start))throw Error()
    const times=s.base??schedule(a.start)
    if(!list(a.events,150)||!a.events.every(str)||![a.us,a.them].every((n,j)=>num(n,s.teams[j].target))||
-      !num(s.minute,a.extra?120:90)||!list(s.deck,10)||s.deck.length!==times.length||!s.deck.every(n=>num(n,cards[0].length-1))||s.plays.length!==a.i||![-1,0,1].includes(s.change)||![-1,1].includes(s.taunt)||typeof s.auto!=='boolean')throw Error()
+      !num(s.minute,a.extra?120:90)||!list(s.deck,10)||s.deck.length!==times.length||!s.deck.every(n=>num(n,Math.max(...cards.map(c=>c.length))-1))||s.plays.length!==a.i||![-1,0,1].includes(s.change)||![-1,1].includes(s.taunt)||typeof s.auto!=='boolean')throw Error()
    // Trận V0.9.0 có thể chèn thêm pha nối tiếp vào lịch, các trận cũ phải đúng lịch gốc.
    if(s.v===9){
     check9(s,true);check91(s);check92(s,false)
