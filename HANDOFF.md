@@ -1,4 +1,15 @@
-# Bàn giao FootLife · V0.15.2
+# Bàn giao FootLife · V0.16.0
+
+**V0.16.0** thêm `js/12a-rivalry.js` (`rival160`), nạp sau `12-honours.js`. CSS ở cuối `css/interface80.css`.
+
+- Trạng thái `g.rival160`: `id`, `name`, `c`, `t`, `since`, `h2h` [thắng, hòa, thua], `duel` [bạn hơn, ngang, họ hơn], `wins` [mùa bạn thắng, mùa họ thắng], `meets` (12 trận gần nhất), `seasons` (20 mùa), `cur` (số liệu mùa đang chạy và hạng thế giới), `heat`, `pre`, `done`, `dm`, `n`, và `end` khi mạch đối đầu cần khép lại.
+- `sync()` chạy trong `render()`: khi năm (`yearNo()`) đổi thì `close()` chốt mùa từ `cur`; tìm kình địch bằng `find(id)` trên `seasonData(c).players` của 9 giải; không thấy hoặc `end` thì `choose()` người mới; đổi `c`/`t` thì đăng tin chuyển CLB; cuối cùng cập nhật `cur`.
+- `choose()` duyệt `star111.rows()`: cùng `pos`, chênh tuổi ≤ 3, không cùng đội, `apps ≥ 60%` số vòng giải của họ, điểm gần `điểm của bạn + 1.5`, cộng ưu tiên cùng giải và 5 giải lớn.
+- `preview()` và `tick()` chạy trong `render()` (chỉ vòng giải, không cúp/tuyển). `match(a, rating, n)` được `mediaMatch` gọi sau `buzz152.match`, dùng `meetingAt(n-1)` và đọc bàn/kiến tạo của kình địch từ `seasonData(pro()).rounds[n-1]` (`notes` của phía họ).
+- Tin nhắn dùng vai `Sao` của V0.15.2 (`ask152` để trả lời nhanh), tối đa một tin mỗi ngày (`dm`).
+- `link()` là thanh trên màn hình chính, `view()` là bảng so kè. `validate(p)` kiểm tra `g.rival160`. Khóa lưu `FL160-*`, tệp xuất version 160. Bài `test_rival160_rivalry_meetings_season_race`.
+
+## V0.15.2
 
 **V0.15.2** thêm `js/04g-buzz.js` (`buzz152`), nạp sau `04f-press.js`. CSS ở cuối `css/interface80.css`.
 
@@ -349,6 +360,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `11e-youth.js` | Ký chuyên nghiệp từ 16 tuổi, học viện nước ngoài, luật dưới 18 tuổi (V0.14.1) |
 | `11d-loan.js` | Cho mượn `loan113` (điều khoản, cam kết đá chính, gọi về, mua đứt) |
 | `12-honours.js` | Quả bóng vàng, Chiếc giày vàng, di sản |
+| `12a-rivalry.js` | Kình địch xuyên mùa: so kè, đại chiến, cuộc đua mùa (V0.16.0) |
 | `13-medical.js` | Chấn thương, thẻ phạt, vắng mặt |
 | `14-coaching.js` | HLV, sơ đồ và chiến thuật |
 | `15-off-pitch.js` | Module `offPitch` |
@@ -413,11 +425,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.15.2 |
+| Thành phần | V0.16.0 |
 |---|---|
-| Khóa trình duyệt | `FL152-0` đến `FL152-4`, ô đang chọn là `FL152-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL152, sau đó FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":152,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL160-0` đến `FL160-4`, ô đang chọn là `FL160-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL160, sau đó FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":160,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 

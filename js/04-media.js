@@ -149,6 +149,7 @@ function mediaMatch(a,rating,line){
  article(title()+' • Vòng '+n,press151.headline(a,rating,n,club,rival),line+'. '+detail,a.events.at(-1))
  press151.report(a,rating,n)
  buzz152.match(a,rating,n,club,rival,line)
+ rival160.match(a,rating,n)
  social('Khán đài '+club,line+'. '+detail,rating>=8?1:loss?-1:0,'result',false,rating>=8?'Màn trình diễn đáng nhớ! Bình chọn cho số '+g.no+'.':loss?'Trận tới phải chắt chiu cơ hội hơn.':'Vẫn còn nhiều điều để chờ đợi ở đội bóng này.')
  m.last={line,swing}
  if(m.promise){

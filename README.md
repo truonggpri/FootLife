@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.15.2
+# FootLife · Football Life V0.16.0
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,21 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 38 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 39 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Kình địch V0.16.0
+
+- Sau vòng đầu tiên ở giải chuyên nghiệp, game chọn một **kình địch**: cầu thủ AI cùng vị trí, chênh tuổi tối đa 3, ra sân thường xuyên, không cùng đội và có điểm xếp hạng thế giới sát bạn (ưu tiên nhỉnh hơn một chút và cùng giải). Báo chí đưa tin "kình địch mới".
+- Thanh **⚔ KÌNH ĐỊCH** trên màn hình chính mở bảng so kè: OVR, hạng thế giới, trận, bàn, kiến tạo, điểm trung bình mùa này; thắng đối đầu, hòa, thắng tay đôi; số mùa thắng cuộc đua; các lần gặp nhau và lịch sử từng mùa. Mức độ căng thẳng: Âm ỉ, Căng thẳng, Nảy lửa.
+- **Đại chiến** khi hai đội gặp nhau ở giải quốc nội:
+  - hôm trước trận, kình địch nhắn tin khiêu khích;
+  - sáng ngày thi đấu có bài nhận định đại chiến (số liệu mùa và thành tích đối đầu);
+  - sau trận: bài báo ai thắng tay đôi (bàn + kiến tạo, bằng nhau thì xét kết quả đội), bài mạng xã hội có hashtag `#TênBạnVsTênKìnhĐịch`, dư luận CĐV nhà và CĐV đối thủ thay đổi, kình địch nhắn tin lại.
+- Kình địch chuyển CLB thì lên báo. Cuối mùa, ai có hạng thế giới cao hơn thắng cuộc đua mùa đó. Nếu một bên bỏ xa bên kia (hạng gấp 3 lần), hoặc kình địch biến mất khỏi dữ liệu, mùa sau sẽ có kình địch mới; lịch sử các mùa vẫn được giữ.
+- Bài báo về kình địch viết tiếng Anh khi bạn chơi ở nước ngoài. Tin nhắn trả lời nhanh giống tin nhắn của cầu thủ khác ở V0.15.2.
+- Bản lưu FL160 / version 160.
 
 ## Mạng xã hội sôi động V0.15.2
 
