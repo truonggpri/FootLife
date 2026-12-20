@@ -221,3 +221,23 @@ progress::-moz-progress-bar{background:var(--fill)}
 .world7 .prestigeTable td:nth-child(2){width:38px}
 .world7 .prestigeTable td:nth-child(3){text-align:left}
 .world7 .prestigeTable td:last-child{white-space:nowrap}
+
+/* V0.19.8 • Lịch sử sự nghiệp */
+#pop:has(.career198){width:min(620px,96vw)}
+.career198 nav{display:flex;gap:5px;margin:14px 0}
+.career198 nav button{flex:1;padding:10px 3px;font-size:13px;background:#18314e}
+.career198 nav [aria-pressed=true]{background:var(--m);color:#082431}
+.career198 table{table-layout:fixed;margin:0 0 12px}
+.career198 th:first-child{width:46%;text-align:left}
+.career198 .team198 th{color:#effaff;font-size:14px}
+.career198 th small{display:block;font-weight:400;font-size:11px;margin-bottom:4px}
+.career198 td,.career198 th{overflow-wrap:anywhere;padding:10px 2px}
+.career198 td[colspan]{text-align:left;padding:4px 2px 10px}
+.career198 tfoot{color:var(--m);font-weight:bold;background:#132f46}
+.fees198{display:grid;grid-template-columns:1fr 1fr;gap:6px;color:#acbed4;font-size:12px;margin-top:5px}
+.fees198 b{display:block;color:var(--m);font-size:13px;margin-top:3px}
+@media(max-width:400px){
+ .career198 nav button,.career198 table th{font-size:11px}
+ .career198 .team198 th,.career198 td{font-size:12px}
+ .fees198,.fees198 b{font-size:11px}
+}

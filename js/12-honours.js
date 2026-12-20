@@ -114,7 +114,7 @@ function awardRow(p,boot){
 function awardsHub(tab=0,year=yearNo()){
  const list=honourSeasons()
  const nav='<div class=wMenu>'+['Quả bóng vàng','Chiếc giày vàng','Di sản'].map((label,i)=>'<button class="wMini '+(tab===i?'selected':'')+'" onclick="awardsHub('+i+','+year+')">'+label+'</button>').join('')+'</div>'
- if(!list.length)return wModal('Giải thưởng',nav+'<p>Chưa có dữ liệu mùa chuyên nghiệp từ V0.7.4.</p>'+choice('Lịch sử thi đấu','Xem các mùa cũ','historyView()'))
+ if(!list.length)return wModal('Giải thưởng',nav+'<p>Chưa có dữ liệu mùa chuyên nghiệp từ V0.7.4.</p>'+choice('Lịch sử sự nghiệp','Xem các mùa cũ','historyView()'))
  if(tab===2)return wModal('Di sản sự nghiệp',nav+legacyPanel(list))
  const s=list.find(v=>v.year===year)||list.at(-1),final=finished()||s.year!==yearNo()
  const rows=tab?s.boot:s.ball,winner=rows[0]
@@ -153,19 +153,26 @@ function legacyPanel(list){
  choice('Việt Nam • '+caps.length+' trận',caps.reduce((n,m)=>n+m.hits,0)+' '+['bàn','kiến tạo','pha cản phá','pha cứu thua'][g.pos]+' • '+ntTitleText(),'ntHub()')+
  '<p class=tag>CỘT MỐC</p>'+milestones.map(([n,label,v])=>'<div class="log row"><span>'+n+' '+label+'</span><b class=mint>'+(v>=n?'Đã đạt ✓':v+' / '+n)+'</b></div>').join('')+
  '<p class=tag>HÀNH TRÌNH TỪNG MÙA</p>'+list.slice().reverse().map(s=>choice(awardYear(s.year)+' • '+cupName(s.me.team)+(finals.includes(s)?'':' • Đang đấu'),s.age+' tuổi • '+s.ovr+' OVR • Hạng '+s.place+' • '+s.me.apps+' trận • '+s.me[stat]+' '+unit,'awardsHub(0,'+s.year+')')).join('')+
- choice('Lịch sử thi đấu','Chuyển nhượng và các mùa trước khi nâng cấp','historyView()')
+ choice('Lịch sử sự nghiệp','Thành tích từng CLB và giá trị lúc chuyển nhượng','historyView()')
 }
 function validateHonours(p){
  if(p.honours==null)return
  const l=p.league,year=Math.floor(l?.opening/364)
  if(!l?.country||!Array.isArray(p.honours)||p.honours.length>40)throw Error()
  const count=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max
- function check(row){
+ function check(row,season){
   const c=cupCountry(row.team)
   if(!allClubs.includes(row.team)||!count(row.id,4100000)||typeof row.name!=='string'||!count(row.pos,3))throw Error()
-  if(!count(row.apps,65)||!count(row.leagueApps,lengthOf(c))||row.played!==lengthOf(c)||row.leagueApps>row.apps||!count(row.clean,row.apps))throw Error()
+  // seasonHonours gộp hai nửa mùa theo số vòng của giải dài hơn.
+  const winter=row.id===0&&p.world?.transfers?.winter?.find(([y,,to])=>y===season+1&&to===row.team)
+  const played=winter?Math.max(lengthOf(c),lengthOf(cupCountry(winter[1]))):lengthOf(c)
+  if(!count(row.apps,65)||!count(row.leagueApps,played)||row.played!==played||row.leagueApps>row.apps||!count(row.clean,row.apps))throw Error()
   if(!count(row.goals,1000)||!count(row.assists,1000)||!count(row.leagueGoals,row.goals)||!count(row.leagueAssists,row.assists))throw Error()
-  if(!Number.isFinite(row.points)||row.points<0||row.points>row.apps*10||!count(row.bonus,6)||row.shoe!==row.leagueGoals*bootWeights[c])throw Error()
+  if(!Number.isFinite(row.points)||row.points<0||row.points>row.apps*10||!count(row.bonus,winter?8:6)||!Number.isFinite(row.shoe))throw Error()
+  // Chiếc giày vàng tính từng bàn theo hệ số giải tại thời điểm ghi bàn.
+  const diff=winter?bootWeights[cupCountry(winter[1])]-bootWeights[c]:0
+  const extra=row.shoe-row.leagueGoals*bootWeights[c]
+  if(diff?!count(extra/diff,row.leagueGoals):extra!==0)throw Error()
   if(row.leagueApps*2>=row.played){
    const expected=ballScore(row)
    if(row.score!==expected||!Number.isFinite(row.rolePoints)||row.rolePoints<0||row.rolePoints>25||!Number.isFinite(row.score)||row.score<0||row.score>96||!count(row.ballRank,3937)||!row.ballRank)throw Error()
@@ -175,13 +182,13 @@ function validateHonours(p){
  for(const [i,s] of p.honours.entries()){
   if(!count(s.year,year)||i&&s.year!==p.honours[i-1].year+1||!count(s.age,40)||!count(s.ovr,99)||!count(s.place,20))throw Error()
   if(s.year===year&&(l.rounds.length!==lengthOf(l.country)||p.nt?.seasons.at(-1)?.games.some(m=>m.called&&m.x==null)))throw Error()
-  check(s.me)
+  check(s.me,s.year)
   if(s.me.id!==0||s.me.name!==p.name||s.me.pos!==p.pos||s.year===year&&s.me.team!==l.country*100+l.team)throw Error()
   for(const [key,order] of [['ball',ballOrder],['boot',bootOrder]]){
    const rows=s[key]
    if(!Array.isArray(rows)||rows.length!==10||new Set(rows.map(r=>r.id)).size!==rows.length)throw Error()
    rows.forEach((row,j)=>{
-    check(row)
+    check(row,s.year)
     if(row[key+'Rank']!==j+1||j&&order(rows[j-1],row)>0)throw Error()
    })
    const rank=s.me[key+'Rank']

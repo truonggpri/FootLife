@@ -32,7 +32,8 @@ const winter112=(()=>{
    games=d.rounds.slice(0,k).map(rs=>rs.map(m=>[m.a,m.b,m.x,m.y]))
   }
   const cups=[...new Set((g.cups?.season===l.opening?g.cups.log:[]).map(x=>x.c))].filter(c=>c===0||c===old.c)
-  l.wi={c:old.c,t:old.t,n,day:g.day,rounds:l.rounds,cups,fee:t.fee}
+  career198.capture(yearNo(),true,value())
+  l.wi={cupCount198:g.cups?.log.length||0,c:old.c,t:old.t,n,day:g.day,rounds:l.rounds,cups,fee:t.fee}
   l.rounds=games.slice(0,k).map(x=>({games:x,missed:reason,start:false,rating:null,hits:0,events:[reason]}))
   l.country=t.c;l.team=t.id
   g.deal=t.deal

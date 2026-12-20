@@ -36,11 +36,11 @@ function strength(id){return worldStrength(pro(),id)}
 
 
 let active=0,batch=false,wall=0
-const storeKey=i=>'FL197-'+i, legacy=i=>i?key+'Europe'+i:key
+const storeKey=i=>'FL198-'+i, legacy=i=>i?key+'Europe'+i:key
 function read(k){try{return localStorage.getItem(k)}catch{return null}}
-function saved(i){try{return JSON.parse(read(storeKey(i))||read('FL196-'+i)||read('FL195-'+i)||read('FL194-'+i)||read('FL193-'+i)||read('FL192-'+i)||read('FL191-'+i)||read('FL190-'+i)||read('FL189-'+i)||read('FL188-'+i)||read('FL187-'+i)||read('FL186-'+i)||read('FL185-'+i)||read('FL184-'+i)||read('FL183-'+i)||read('FL182-'+i)||read('FL181-'+i)||read('FL180-'+i)||read('FL171-'+i)||read('FL170-'+i)||read('FL162-'+i)||read('FL160-'+i)||read('FL152-'+i)||read('FL151-'+i)||read('FL150-'+i)||read('FL141-'+i)||read('FL133-'+i)||read('FL132-'+i)||read('FL131-'+i)||read('FL130-'+i)||read('FL113-'+i)||read('FL112-'+i)||read('FL111-'+i)||read('FL110-'+i)||read('FL102-'+i)||read('FL101-'+i)||read('FL100-'+i)||read('FL92-'+i)||read('FL91-'+i)||read('FL90-'+i)||read('FL84-'+i)||read('FL83-'+i)||read('FL82-'+i)||read('FL81-'+i)||read('FL80-'+i)||read('FL79-'+i)||read('FL78-'+i)||read('FL77-'+i)||read('FL76-'+i)||read('FL75-'+i)||read('FL74-'+i)||read('FL73-'+i)||read('FL72-'+i)||read('FL71-'+i)||read('FL70-'+i)||read('FL60-'+i)||read('FL50-'+i)||read('FL40-'+i)||read('FL30-'+i)||read(legacy(i)))}catch{return null}}
+function saved(i){try{return JSON.parse(read(storeKey(i))||read('FL197-'+i)||read('FL196-'+i)||read('FL195-'+i)||read('FL194-'+i)||read('FL193-'+i)||read('FL192-'+i)||read('FL191-'+i)||read('FL190-'+i)||read('FL189-'+i)||read('FL188-'+i)||read('FL187-'+i)||read('FL186-'+i)||read('FL185-'+i)||read('FL184-'+i)||read('FL183-'+i)||read('FL182-'+i)||read('FL181-'+i)||read('FL180-'+i)||read('FL171-'+i)||read('FL170-'+i)||read('FL162-'+i)||read('FL160-'+i)||read('FL152-'+i)||read('FL151-'+i)||read('FL150-'+i)||read('FL141-'+i)||read('FL133-'+i)||read('FL132-'+i)||read('FL131-'+i)||read('FL130-'+i)||read('FL113-'+i)||read('FL112-'+i)||read('FL111-'+i)||read('FL110-'+i)||read('FL102-'+i)||read('FL101-'+i)||read('FL100-'+i)||read('FL92-'+i)||read('FL91-'+i)||read('FL90-'+i)||read('FL84-'+i)||read('FL83-'+i)||read('FL82-'+i)||read('FL81-'+i)||read('FL80-'+i)||read('FL79-'+i)||read('FL78-'+i)||read('FL77-'+i)||read('FL76-'+i)||read('FL75-'+i)||read('FL74-'+i)||read('FL73-'+i)||read('FL72-'+i)||read('FL71-'+i)||read('FL70-'+i)||read('FL60-'+i)||read('FL50-'+i)||read('FL40-'+i)||read('FL30-'+i)||read(legacy(i)))}catch{return null}}
 function save(){
- try{localStorage.setItem(storeKey(active),JSON.stringify(g));localStorage.setItem('FL197-current',active);return true}catch{return false}
+ try{localStorage.setItem(storeKey(active),JSON.stringify(g));localStorage.setItem('FL198-current',active);return true}catch{return false}
 }
 function load(i){phonePg=0;active=i;g=saved(i);pop.close();configure();g?render():create()}
 function slots(){
@@ -120,14 +120,14 @@ function profile(){
  let l=L(),w=matches71()
  modal('Thẻ cầu thủ',`<div class=card><div class=row><strong>${ovr()} OVR</strong><b>${codes[g.pos]} • #${g.no}</b></div>${portrait()}<h2>${esc(g.name)}</h2>${g.age} tuổi • ${phase()} • ${styles[g.style]}<br>Chân thuận ‒ ${g.foot}<br>Chân yếu ${g.weak}★ • Kỹ thuật ${g.trick}★</div>
  ${l?`<p>${clubs[l.team]} • ${w.length} trận • ${w.filter(x=>x.start).length} đá chính<br>${w.reduce((a,b)=>a+b.hits,0)} ${['bàn','kiến tạo','pha cản phá','pha cứu thua'][g.pos]}${g.pos===0&&w.some(x=>x.ast!=null)?' • '+w.reduce((a,b)=>a+(b.ast||0),0)+' kiến tạo':''}${g.pos&&w.some(x=>x.gl)?' • '+w.reduce((a,b)=>a+(b.gl||0),0)+' bàn':''} • Phong độ ${w.length?formLevel().toFixed(1):'—'}</p>`:''}
- ${matchEngine.link()}${star111.link()}${honourLink()}${pro()?cupSummary()+choice('Đội tuyển Việt Nam','Lịch và thống kê quốc tế','ntHub()'):''}
+ ${l?choice('Lịch sử sự nghiệp','Từng mùa • Theo CLB • Chuyển nhượng','historyView()'):''}${matchEngine.link()}${star111.link()}${honourLink()}${pro()?cupSummary()+choice('Đội tuyển Việt Nam','Lịch và thống kê quốc tế','ntHub()'):''}
  ${growth100.card()}${dev102.potential()}${dev102.curve()}<p class=tag>42 CHỈ SỐ</p>
  ${groups.map((t,i)=>`<details><summary>${t} · ${mean(g.attr[i]).toFixed(1)}</summary>${facets[i].map((s,j)=>metric(s,Math.round(g.attr[i][j]))).join('')}</details>`).join('')}
  <p>Tập luyện hiệu quả nhất trước tuổi 22. Thể chất bắt đầu giảm từ tuổi 30, kỹ thuật từ 31, tâm lý còn tăng đến 33.</p>
- ${!g.retired?choice('Lối chơi • '+styles[g.style],'Đổi đặc tính thi đấu','styleMenu()'):''}${l?(g.cups?choice('Phòng danh hiệu',g.trophies+' danh hiệu','cupHistory()'):'')+choice('Lịch sử thi đấu','Xem từng mùa','historyView()'):''}`)
+ ${!g.retired?choice('Lối chơi • '+styles[g.style],'Đổi đặc tính thi đấu','styleMenu()'):''}${l&&g.cups?choice('Phòng danh hiệu',g.trophies+' danh hiệu','cupHistory()'):''}`)
 }
 function styleMenu(){modal('Chọn lối chơi',styles.map((n,i)=>choice(n,['Giảm 3 điểm niềm tin cần để đá chính','Tăng 2% khả năng xử lý bóng','Giữ thêm 8 năng lượng sau trận'][i],'g.style='+i+';render();profile()')).join(''))}
-function historyView(){modal('Lịch sử thi đấu',honourLink()+moveHistory(0)+(g.cups?choice('Phòng danh hiệu',g.trophies+' danh hiệu','cupHistory()'):'')+(L().history.map((h,i)=>`<div class=log>Mùa ${i+1} • ${h.club||'Mùa cũ'} • Hạng ${h.rank} • ${h.pts} điểm<br><small>${h.detail||''}</small></div>`).reverse().join('')||'<p>Chưa có mùa giải hoàn tất.</p>'))}
+function historyView(tab=0){modal('Lịch sử sự nghiệp',career198.panel(tab)+honourLink()+(g.cups?choice('Phòng danh hiệu',g.trophies+' danh hiệu','cupHistory()'):'')+'<details><summary>Kết quả các mùa đã qua</summary>'+(L().history.map((h,i)=>`<div class=log>Mùa ${i+1} • ${esc(h.club||'Mùa cũ')} • Hạng ${h.rank} • ${h.pts} điểm<br><small>${esc(h.detail||'')}</small></div>`).reverse().join('')||'<p>Chưa có mùa giải hoàn tất.</p>')+'</details>')}
 function portrait(){
  let kit=$('kit').getAttribute('fill')
  return `<svg viewBox="0 0 120 125" width="87" style="float:right;margin:6px -8px 2px 4px;border-radius:35% 35% 12% 12%;background:#9cffec18">
@@ -242,15 +242,17 @@ function negotiate(i,term){
  d.neg=ok?'CLB đồng ý điều khoản mới.':'CLB giữ nguyên đề nghị.';save();discuss(i)
 }
 function archive(){
- syncHonours();archiveWorld();cupArchive()
+ syncHonours();archiveWorld();cupArchive();career198.archive()
  let l=L(),w=matches71()
  l.history.push({rank:rank(),pts:table()[rank()-1].pts,club:(l.wi?teams[l.wi.c][l.wi.t]+' → ':'')+clubs[l.team],detail:g.age+' tuổi • '+w.length+' trận • '+w.reduce((a,b)=>a+b.hits,0)+' đóng góp • '+ovr()+' OVR'})
 }
 function nextYear(i){
  if(!finished()||g.retired||i>=0&&deal110.withdrawn(L().offers?.[i]))return
  let oldCity=here(),previous=homeClub(),l=L(),d=i<0?null:l.offers[i],years=!pro()&&d?Math.max(1,youth141.target(d)-g.age):1
+ const before=pro()&&d?value():null
  archive();worth195.close()
  for(let step=1;step<=years;step++)closeWindow(yearNo()+step,step===years?d:null)
+ if(before!=null&&transferData().windows.at(-1)?.moves.some(m=>m[0]===0))career198.capture(yearNo()+years,false,before)
  if(pro())bank((52-total())*g.deal.wage,(52-total())+' tuần nghỉ giữa hai mùa')
  monthly(l.opening+364*years+1);ageUp(years);g.deal=d?{country:d.country,id:d.id,role:d.role,years:d.years,wage:d.wage,bonus:d.bonus,cup:d.cup,...(d.parent?{parent:d.parent}:{}),...(d.ln?{ln:d.ln}:{}),...(d.rc?{rc:d.rc}:{}),...(d.yt?{yt:{day:0,r:0}}:{})}:null
  let same=d&&pro()===d.country&&l.team===d.id

@@ -221,7 +221,7 @@ function validateTransfers(p){
   for(const m of w.moves){
    const [id,other,from,to,fee,kind]=m
    if(!Array.isArray(m)||m.length!==(id===0?6:5)||!allClubs.includes(from)||!allClubs.includes(to)||from===to||!amount(fee))throw Error()
-   if(id===0&&(!Object.hasOwn(dealKinds,kind)||typeof kind!=='string'||(kind==='transfer')!==(fee>0)))throw Error()
+   if(id===0&&(!Object.hasOwn(dealKinds,kind)||typeof kind!=='string'||kind!=='loan'&&(kind==='transfer')!==(fee>0)))throw Error()
    if(id===0?other!==null:active.get(id)!==from||active.get(other)!==to||id===other)throw Error()
    if(id!==0){active.set(id,to);active.set(other,from)}
    if(used.has(id)||used.has(other))throw Error()

@@ -1,4 +1,15 @@
-# Bàn giao FootLife · V0.19.7
+# Bàn giao FootLife · V0.19.8
+
+## V0.19.8
+
+`js/12c-career-history.js` cung cấp `career198`, nạp sau `12b-gala.js`. Mở `historyView(tab)` từ Hồ sơ, Di sản hoặc sau khi giải nghệ. CSS ở cuối `css/interface80.css`.
+
+- `g.career198.seasons` lưu mỗi mùa chuyên nghiệp đã chốt dưới dạng `{y, rows}`. Mỗi dòng có `id, apps, goals, assists, titles`. `archive()` ghi trước khi thay đổi hợp đồng hoặc giải nghệ. Mùa hiện tại tính trực tiếp từ kết quả thi đấu. Dữ liệu mới được ưu tiên hơn `g.honours` cùng năm.
+- `winter112.shift()` giữ các vòng cũ trong `L().wi.rounds` và ghi thêm `cupCount198` để tách nhật ký cúp. Với bản cũ đang giữa mùa, dùng ngày đổi đội và danh sách cúp đã thi đấu. Bỏ các vòng vắng mặt, kể cả vòng tạo sẵn ở giải mới. Danh hiệu cúp thuộc đội vô địch nếu cầu thủ được ghi nhận trong nhật ký hoặc `absentTitles`. Danh hiệu giải thuộc đội kết mùa đứng đầu. Không cộng thành tích đội tuyển.
+- `g.career198.prices` lưu giá trị theo bảng Anh. Khóa bằng năm mùa giải × 2, cộng 1 nếu là kỳ đông. Hè lấy `value()` trước `archive()`, chỉ ghi khi `closeWindow` thực sự tạo giao dịch của cầu thủ. Đông lấy ngay trước khi đổi đội. Phí lấy từ `world.transfers.windows` và `winter`. Kỳ đông ghi năm của kỳ hè kế tiếp nên phải trừ 1 khi tra mùa.
+- Bản cũ dùng `g.honours` và `world.past`. Nếu chỉ còn số liệu gộp của hai CLB, hiển thị một tổng cho cả mùa, không chia ước lượng. Không suy ra giá thị trường từ phí.
+- `validateTransfers` nhận phí mượn. `validateHonours` kiểm tra số vòng và điểm Chiếc giày vàng theo cả hai giải khi có chuyển nhượng mùa đông. Kiểm thử riêng bằng `python3 -m pytest -q -n 0 -k career198`.
+
 
 ## V0.19.7
 
@@ -610,6 +621,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `12-honours.js` | Quả bóng vàng, Chiếc giày vàng, di sản |
 | `12a-rivalry.js` | Kình địch xuyên mùa: so kè, đại chiến, cuộc đua mùa (V0.16.0) |
 | `12b-gala.js` | Lễ trao giải cuối mùa: đề cử, phát biểu, đội hình tiêu biểu (V0.17.0) |
+| `12c-career-history.js` | Lịch sử theo mùa, CLB và thương vụ (V0.19.8) |
 | `13-medical.js` | Chấn thương, thẻ phạt, vắng mặt |
 | `14-coaching.js` | HLV, sơ đồ và chiến thuật |
 | `14a-setpiece.js` | Vai trò đá phạt đền, đá phạt trực tiếp, phạt góc (V0.18.7) |
@@ -680,11 +692,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.19.7 |
+| Thành phần | V0.19.8 |
 |---|---|
-| Khóa trình duyệt | `FL197-0` đến `FL197-4`, ô đang chọn là `FL197-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL197, sau đó FL196, FL195, FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":197,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL198-0` đến `FL198-4`, ô đang chọn là `FL198-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL198, sau đó FL197, FL196, FL195, FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":198,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
