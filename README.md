@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.15.1
+# FootLife · Football Life V0.15.2
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,19 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 37 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 38 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Mạng xã hội sôi động V0.15.2
+
+- **Tài khoản thế giới**: khi bản tin nóng có tin mới, sao AI hoặc CLB đăng bài lên bảng tin (có dấu tích xanh). Cầu thủ lập hat-trick, cán mốc ghi bàn hay lên số 1 thế giới tự đăng bài cảm ơn. CLB đăng kết quả trận đậm, trận địa chấn, ngôi đầu bảng, chức vô địch và lời chào tân binh bom tấn. Mỗi lần đọc tin chỉ đăng 1 bài (tin nóng nhất) để bảng tin không bị ngập.
+- **Hashtag thế giới**: mỗi tin nóng tạo hoặc hâm nóng một hashtag, ví dụ `#JuventusRoma`, `#AlavésShock`, `#WelcomeTênCầuThủ`. Hàng **THẾ GIỚI ĐANG BÀN** nằm dưới xu hướng của bạn, chạm vào để xem các bài dùng hashtag. Hashtag nguội dần 8 điểm mỗi ngày, giữ tối đa 6.
+- **Thread trận đấu**: sau mỗi trận giải có thread kèm các khoảnh khắc thật của trận, điểm của bạn và phản ứng của CĐV theo kết quả.
+- **Meme**: trận có hat-trick, cách biệt từ 3 bàn hoặc hòa 0-0 có một meme với tranh riêng. Meme điểm cao/thấp vẫn do hệ thống dư luận cũ đăng, không trùng trong cùng ngày.
+- **Tin nhắn từ cầu thủ khác**: ngôi sao của CLB đang hỏi mua bạn nhắn rủ về đội. Sau trận bạn chơi hay (từ 8 điểm hoặc 2 bàn), cầu thủ giỏi nhất đội đối thủ nhắn chúc mừng. Tối đa 1 tin mỗi 2 tuần. Trả lời thân thiện (gắn bó +3) hoặc đá xoáy (tự tin +2).
+- Tài khoản ở giải nước ngoài viết tiếng Anh, tài khoản V.League viết tiếng Việt. Bảng tin lưu 40 bài (trước là 24).
+- Bản lưu FL152 / version 152.
 
 ## Báo chí năng nổ V0.15.1
 

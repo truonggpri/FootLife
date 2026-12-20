@@ -29,7 +29,7 @@ const wire150=(()=>{
  }
  function text(k,v){
   const l=lang(),[h,b]=T[k][l](v),n=[...(v.t||'')+(v.o||'')].reduce((x,ch)=>x+ch.charCodeAt(0),0)%3
-  return {lang:l,h,b:n&&alt[k]?alt[k][l](v)[n-1]:b}
+  return {lang:l,h,b:n&&alt[k]?alt[k][l](v)[n-1]:b,v:{p:v.p,t:v.t,o:v.o,s:v.s}}
  }
  // Ứng viên tin từ một vòng của giải c.
  function round150(d,c,r,out,week){
@@ -89,7 +89,9 @@ const wire150=(()=>{
   const weeks=new Map()
   for(const x of out){const k=x.week;if(!weeks.has(k))weeks.set(k,[]);weeks.get(k).push(x)}
   const picked=[...weeks.values()].flatMap(pick)
-  for(const x of picked){delete x.week;s.items.unshift(x)}
+  // V0.15.2: tài khoản thế giới đăng bài và tạo hashtag từ tin vừa chọn.
+  buzz152.world(picked)
+  for(const x of picked){delete x.week;delete x.v;s.items.unshift(x)}
   s.items.sort((a,b)=>b.day-a.day||b.heat-a.heat)
   s.items.length=Math.min(keepItems,s.items.length)
  }

@@ -125,7 +125,7 @@ function messages(){
  modal('Tin nhắn',(wait?'<p class=tag>'+wait+' NGƯỜI ĐANG CHỜ BẠN TRẢ LỜI</p>':'')+choice('Hộp thư đội bóng',g.read?'Đã đọc':'Lịch học viện và lời mời hôm nay','teamMail()')+r.all.filter(p=>p.chat.length).sort((a,b)=>Number(b.unread)-Number(a.unread)||b.sent-a.sent).map(p=>contact(p,true)).join(''))
 }
 function directory(tab=0){
- let r=R(),items=r.all.filter(p=>tab===0?p.role!=='team'&&p.role!=='Nhóm'&&p.role!=='Đại diện'&&(p.role!=='date'||p===partner()):tab===1?p.role==='date':p.role==='team')
+ let r=R(),items=r.all.filter(p=>tab===0?p.role!=='team'&&p.role!=='Nhóm'&&p.role!=='Sao'&&p.role!=='Đại diện'&&(p.role!=='date'||p===partner()):tab===1?p.role==='date':p.role==='team')
  if(tab===3)return diary()
  let intro=tab===0?'Gia cảnh '+['khó khăn','ổn định','khá giả'][r.level]+' • '+g.city+'<br>Nuôi con '+pounds(childBill())+'/tháng':tab===1?g.age<18?'Mở khi tròn 18 tuổi.':'Mỗi người có công việc và sở thích riêng. Hãy dành thời gian tìm hiểu nhau.':'Ăn ý '+change(chemistry())+' điểm % khi thi đấu • Cần ăn ý từ 0 để đeo băng đội trưởng.'
  if(tab===2)items.sort((a,b)=>Number(b.club===homeClub())-Number(a.club===homeClub())||b.bond-a.bond)
@@ -137,8 +137,8 @@ function diary(){
 function chatWith(id){
  let p=person(id);p.unread=false;render()
  modal(esc(p.name),'<div class=thread>'+p.chat.slice(-12).map(([dt,s,mine])=>`<div class="${mine?'minechat':'theirs'}">${p.role==='Nhóm'&&!mine&&s.includes(': ')?'<b>'+esc(s.slice(0,s.indexOf(': ')))+'</b><br>'+esc(s.slice(s.indexOf(': ')+2)):esc(s)}<small>${dt} • ${mine?'Đã xem':'Đã đọc'}</small></div>`).join('')+'</div>'+
- (p.block?'<p>Đã chặn liên lạc • Còn '+(p.block-g.day)+' ngày</p>':g.retired||busy()?'':inbox83.quick(p)+(p.role==='Nhóm'?'':[['Hỏi thăm','Quan tâm'],['Hẹn gặp','Mời đi chơi'],['Xin lỗi','Làm lành'],['Đừng làm phiền nữa','Có thể bị chặn']].map(([s,t],i)=>choice(s,t,'textFriend('+id+','+i+')',p.textDay===g.day)).join('')))+
- (p.role==='Nhóm'?'':choice('Mở hồ sơ','Gọi điện, gặp mặt, tặng quà','visit('+id+')'))+choice('← Tin nhắn','Xem hội thoại khác','messages()'))
+ (p.block?'<p>Đã chặn liên lạc • Còn '+(p.block-g.day)+' ngày</p>':g.retired||busy()?'':(p.role==='Sao'?buzz152.quick(p):inbox83.quick(p))+(p.role==='Nhóm'||p.role==='Sao'?'':[['Hỏi thăm','Quan tâm'],['Hẹn gặp','Mời đi chơi'],['Xin lỗi','Làm lành'],['Đừng làm phiền nữa','Có thể bị chặn']].map(([s,t],i)=>choice(s,t,'textFriend('+id+','+i+')',p.textDay===g.day)).join('')))+
+ (p.role==='Nhóm'||p.role==='Sao'?'':choice('Mở hồ sơ','Gọi điện, gặp mặt, tặng quà','visit('+id+')'))+choice('← Tin nhắn','Xem hội thoại khác','messages()'))
  let thread=pop.querySelector('.thread');thread.scrollTop=thread.scrollHeight
 }
 const busy=()=>!!L()?.live||(!L()&&g.day===7&&g.stage<3)

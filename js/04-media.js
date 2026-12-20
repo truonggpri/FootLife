@@ -106,7 +106,7 @@ function social(author,text,tone=0,art='',mine=false,feature=''){
   return {name:fanNames[(id+i*3)%10],msg,neg}
  })
  m.feed.unshift({id,author,text,tone,art,mine,likes,comments,liked:false,date:stamp(),club:homeClub(),colour:L()?paint[L().team]:colors[g.color],no:g.no})
- m.feed[0].day=g.day;addVoices(m.feed[0]);m.feed.length=Math.min(24,m.feed.length);m.unread[0]=true
+ m.feed[0].day=g.day;addVoices(m.feed[0]);m.feed.length=Math.min(buzz152.feedCap,m.feed.length);m.unread[0]=true
 }
 function question(type,tag,text,extra={}){
  let m=M()
@@ -148,6 +148,7 @@ function mediaMatch(a,rating,line){
  press151.column(n)
  article(title()+' • Vòng '+n,press151.headline(a,rating,n,club,rival),line+'. '+detail,a.events.at(-1))
  press151.report(a,rating,n)
+ buzz152.match(a,rating,n,club,rival,line)
  social('Khán đài '+club,line+'. '+detail,rating>=8?1:loss?-1:0,'result',false,rating>=8?'Màn trình diễn đáng nhớ! Bình chọn cho số '+g.no+'.':loss?'Trận tới phải chắt chiu cơ hội hơn.':'Vẫn còn nhiều điều để chờ đợi ở đội bóng này.')
  m.last={line,swing}
  if(m.promise){
@@ -408,7 +409,7 @@ function sendReply(id,i,k){
  feed82.replied(p,c,k)
  render();comments(id)
 }
-function graphic(p){if(Number.isInteger(p.asset)&&goods[p.asset]&&Number.isInteger(p.paint))return artItem(p.asset,p.paint);
+function graphic(p){if(p.meme152)return buzz152.memeArt(p);if(Number.isInteger(p.asset)&&goods[p.asset]&&Number.isInteger(p.paint))return artItem(p.asset,p.paint);
  if(!p.art)return ''
  let kit=p.art==='kit'
  return `<div class="poster ${kit?'jersey':''}"><svg viewBox="0 0 360 135" width="100%" role="img" aria-label="Minh họa ${kit?'áo đấu':'sân vận động'}">
@@ -440,7 +441,7 @@ function pressDesk(){
 function hub(tab=0,msg=''){
  let m=M();m.unread[tab]=false;render()
  let contents
- if(tab===0)contents=(g.retired?'':`<button class=cta onclick="compose()" ${postLimit()?'disabled':''}>${postLimit()||'＋ Đăng bài mới'}</button>`)+feed82.strip()+m.feed.map(p=>postCard(p)).join('')
+ if(tab===0)contents=(g.retired?'':`<button class=cta onclick="compose()" ${postLimit()?'disabled':''}>${postLimit()||'＋ Đăng bài mới'}</button>`)+feed82.strip()+buzz152.strip()+m.feed.map(p=>postCard(p)).join('')
  if(tab===1)contents='<div class=filter81>'+[['','Tất cả'],['vi','Trong nước'],['en','Quốc tế']].map(([k,s])=>'<button class="'+(newsLang81===k?'current':'')+'" onclick="newsLang81=\''+k+'\';press151.reset();hub(1)">'+s+'</button>').join('')+'</div>'+(press151.list(m.news.filter(p=>!newsLang81||(p.lang||'vi')===newsLang81))||'<p>Chưa có bài viết nào.</p>')
  if(tab===2)contents=pressDesk()
  if(tab===3)contents=g.retired?'<p>Thu nhập quảng cáo • '+pounds(m.paid)+'</p>':ads()
