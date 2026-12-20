@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.18.1
+# FootLife · Football Life V0.18.2
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,29 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 44 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 45 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Nhãn hàng đại sứ V0.18.2
+
+- Ngoài chiến dịch quảng cáo ngắn, mở **Mạng XH → Quảng cáo → 💼 Nhãn hàng đại sứ** để nhận hợp đồng dài hạn, mỗi ngành một nhãn hàng: 👟 giày, ⌚ đồng hồ, ⚡ nước tăng lực, 🚗 xe hơi. Tên nhãn hàng là hư cấu.
+- Ba cấp nhãn hàng:
+
+  | Cấp | Người theo dõi | Uy tín | Tranh cãi |
+  |---|---|---|---|
+  | Việt Nam | 20K | 40 | dưới 70 |
+  | Châu Á | 200K | 55 | dưới 65 |
+  | Toàn cầu | 1 triệu | 65 | dưới 60 |
+
+- Lời mời đến khi bạn đủ điều kiện, hoặc khi lên được cấp cao hơn hợp đồng đang có. Mỗi lời mời có hạn 14 ngày. Từ chối thì ngành đó 30 ngày sau mới có lời mời mới.
+- Phí năm tăng theo người theo dõi (tối đa ×21), hình ảnh công chúng, người đại diện và hạng thế giới (top 10 ×2, top 50 ×1,4). Ví dụ: 6 triệu người theo dõi, nhãn giày toàn cầu khoảng £23 triệu/năm.
+- Phí năm trả 2 đợt: khi ký hoặc đầu mùa, và giữa mùa. Mỗi đóng góp (bàn, kiến tạo, pha cản phá, cứu thua) có thưởng; vô địch thưởng thêm 10% phí năm. Thưởng trả cuối mùa.
+- **Đàm phán thêm 15%**: cơ hội phụ thuộc người đại diện và uy tín; thất bại thì nhãn hàng rút lời mời.
+- **Điều khoản đạo đức**: tranh cãi từ 80 thì mọi nhãn hàng chấm dứt hợp đồng, mất 5 uy tín.
+- **Giày signature**: hợp đồng giày toàn cầu kèm 5 triệu người theo dõi hoặc top 10 thế giới thì nhãn hàng ra mắt giày mang tên bạn. Có bài lan truyền, thêm tiền bản quyền mỗi mùa bằng 30% phí năm.
+- Nhãn hàng giày đăng bài khi bạn có từ 2 đóng góp trong một trận. Trang cá nhân hiện dòng "Đại sứ" dưới tiểu sử và thêm huy hiệu đại sứ, giày signature.
+- Bản lưu FL182 / version 182.
 
 ## Ăn mừng bàn thắng V0.18.1
 

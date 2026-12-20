@@ -198,3 +198,10 @@ progress::-moz-progress-bar{background:var(--fill)}
 #bio180{width:100%;padding:10px;border-radius:10px;margin:6px 0 10px}
 .bio180 .edit180{display:inline-block;width:auto;min-height:0;padding:2px 8px;margin-left:6px;font-size:12px;border-radius:8px;background:#ffffff14}
 .nav180 button{width:auto;min-height:0}
+/* V0.18.2 • Nhãn hàng đại sứ */
+.card182{display:flex;gap:12px;align-items:center;padding:12px;margin:8px 0;border-radius:14px;background:linear-gradient(135deg,#ffffff10,#ffffff05)}
+.card182>span{font-size:28px}
+.card182 b{display:block}
+.card182 small{display:block;opacity:.8;font-size:12px;margin-top:2px}
+.offer182{border:1px solid #a597ff66}
+.amb180{color:#fcd34d}

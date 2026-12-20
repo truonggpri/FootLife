@@ -62,6 +62,8 @@ const profile180=(()=>{
    note('📈 Trang cá nhân của bạn vừa cán mốc '+label+' người theo dõi.'+(x>=1000000?' Các nhãn hàng lớn bắt đầu để ý tới bạn.':''))
   }
  }
+ // Số gọn cho hàng đếm trên trang cá nhân: 6,1 tr • 61,2K.
+ const compact=n=>n>=1e6?(n/1e6).toFixed(n>=1e8?0:1).replace('.',',')+' tr':n>=1e4?(n/1e3).toFixed(n>=1e5?0:1).replace('.',',')+'K':digits(n)
  const short=n=>n>=1e6?(n/1e6)+' triệu':n>=1e3?(n/1e3)+'K':String(n)
  // ---------- Dữ liệu cho trang ----------
  const verified=()=>M().fans>=100000||M().rep>=75
@@ -85,6 +87,8 @@ const profile180=(()=>{
   add('🗳️','Bàn thắng đẹp nhất vòng',g.goal171?.all??0)
   add('🎬','Clip highlight',g.goal171?.n??0)
   add('📈','Cột mốc người theo dõi',state().ms)
+  if(g.brand182?.deals?.length)add('💼','Đại sứ nhãn hàng',g.brand182.deals.length)
+  if(g.brand182?.deals?.some(d=>d.sig))add('👟','Giày signature',1)
   if(g.celeb181?.sig>=0)add(celeb181.list[g.celeb181.sig][2],'Ăn mừng thương hiệu: '+celeb181.list[g.celeb181.sig][0],1)
   if(verified())out.unshift(['✔️','Tài khoản xác minh',1])
   return out
@@ -110,8 +114,8 @@ const profile180=(()=>{
   return '<div class=prof180><div class=cover180 style="background:linear-gradient(135deg,'+club+',#0b1020)"><small>'+esc(L()?homeClub():'Football Life')+'</small></div>'+
    '<div class=id180><button class=av180 style="background:linear-gradient(135deg,'+a+','+b+')" onclick="profile180.frame()" aria-label="Đổi khung avatar"><b>'+esc(init)+'</b><i>'+esc(g.no)+'</i></button>'+
    '<div><h2>'+esc(g.name)+(verified()?' <span class=tick180 title="Tài khoản xác minh">✔</span>':'')+'</h2><small>'+esc(handle())+'</small></div></div>'+
-   '<p class=bio180>'+esc(bio())+' <button class=edit180 onclick="profile180.edit()">✏️ Sửa</button></p>'+
-   '<div class=count180><div><b>'+digits(m.fans)+'</b><small>Người theo dõi</small></div><div><b>'+digits(following())+'</b><small>Đang theo dõi</small></div><div><b>'+digits(likes())+'</b><small>Lượt thích</small></div><div><b>'+m.posts+'</b><small>Bài viết</small></div></div></div>'
+   '<p class=bio180>'+esc(bio())+(g.brand182?.deals?.length?'<br><small class=amb180>Đại sứ: '+esc(brand182.ambassador().join(' • '))+'</small>':'')+' <button class=edit180 onclick="profile180.edit()">✏️ Sửa</button></p>'+
+   '<div class=count180><div><b title="'+digits(m.fans)+'">'+compact(m.fans)+'</b><small>Người theo dõi</small></div><div><b>'+compact(following())+'</b><small>Đang theo dõi</small></div><div><b>'+compact(likes())+'</b><small>Lượt thích</small></div><div><b>'+m.posts+'</b><small>Bài viết</small></div></div></div>'
  }
  const tabs=['Bài viết','Khoảnh khắc','Được gắn thẻ','Thống kê','Huy hiệu','Ăn mừng']
  function open(tab=0){

@@ -1,4 +1,16 @@
-# Bàn giao FootLife · V0.18.1
+# Bàn giao FootLife · V0.18.2
+
+**V0.18.2** thêm `js/04k-brands.js` (`brand182`), nạp sau `04j-celebrate.js`. CSS `.card182` ở cuối `css/interface80.css`. Chiến dịch quảng cáo cũ (`networks`, `m.ad`) giữ nguyên.
+
+- `tierFor()` trả cấp cao nhất theo `need = [[20000,40,70],[200000,55,65],[1000000,65,60]]` (người theo dõi, uy tín, tranh cãi tối đa), -1 khi chưa đủ hoặc chưa chuyên nghiệp. `feeOf(c, t) = base[c][t] × (1 + min(20, fans/1e6)) × fx84.sponsor() × (1 + agentBonus/100) × hạng (top 10 ×2, top 50 ×1.4)`, làm tròn nghìn.
+- `offer()` tạo lời mời cho ngành chưa có hợp đồng hoặc có hợp đồng cấp thấp hơn, bỏ qua ngành đang `cool` (30 ngày sau khi từ chối, đàm phán hỏng hoặc hết hạn lời mời 14 ngày). Thưởng mỗi đóng góp `= fee × 0.004`.
+- `sync()` chạy trong `render()` sau `profile180.sync()`: sang năm thì trả `acc`, bản quyền signature (30% phí), trừ `left`, hết hạn hoặc trả đợt 1; tranh cãi ≥ 80 chấm dứt mọi hợp đồng; giữa mùa (`round() ≥ total()/2`) trả đợt 2 một lần (bỏ qua hợp đồng vừa ký cùng ngày); tạo lời mời; mở giày signature khi có giày toàn cầu và 5 triệu người theo dõi hoặc top 10.
+- `match(a, title)` gọi trong `mediaMatch` và `cupMedia`: cộng `bonus × a.hits` và 10% phí khi vô địch vào `acc`; nhãn giày đăng bài khi `hits ≥ 2`, cách nhau ít nhất 7 ngày.
+- `accept(i)` thay hợp đồng cùng ngành nếu có, trả đợt 1, đăng bài chào mừng (`brand182: 1`), bài báo và cộng người theo dõi theo cấp. `haggle(i)` dùng `api.dice(chance)` (để kiểm thử cố định được), `chance = 45 + agentBonus×2 + (uy tín−50)/2`. Tiền đi qua `bank()` và cộng vào `M().paid`.
+- Lối vào: lựa chọn đầu `ads()` (tab Quảng cáo). `profile180` hiện dòng `.amb180` và huy hiệu đại sứ, giày signature.
+- Trạng thái `g.brand182 = {y, mid, offers, deals: [{c, t, b, fee, yrs, left, bonus, acc, since, sig, y0, got}], past, got, n, last, cool: [4]}`. `validate(p)` chạy khi nhập JSON (mỗi ngành tối đa một hợp đồng). Khóa lưu `FL182-*`, tệp xuất version 182. Bài `test_brand182_ambassador_deals`.
+
+## V0.18.1
 
 **V0.18.1** thêm `js/04j-celebrate.js` (`celeb181`), nạp sau `04i-profile.js`.
 
@@ -406,6 +418,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `04h-goals.js` | Mạng xã hội bàn tán từng pha: kiểu bàn, điểm đẹp, clip highlight, bình chọn vòng (V0.17.1) |
 | `04i-profile.js` | Trang cá nhân mạng xã hội và báo chí kéo người theo dõi (V0.18.0) |
 | `04j-celebrate.js` | Ăn mừng bàn thắng: lựa chọn, bối cảnh, thương hiệu, ảnh sau trận (V0.18.1) |
+| `04k-brands.js` | Nhãn hàng đại sứ dài hạn, đàm phán, điều khoản đạo đức, giày signature (V0.18.2) |
 | `04d-social.js` | Module `feed82`: lượt xem, lan truyền, xu hướng, tài khoản nổi bật, trả lời bình luận |
 | `05-career-file.js` | `exportCareer`, `importCareer`, `restoreCareer` |
 | `06-life.js` | Tài chính, mua sắm, tài sản, chứng khoán, giải trí (`life()`) |
@@ -491,11 +504,11 @@ Quy tắc khi sửa:
 
 ## Bản lưu và tương thích
 
-| Thành phần | V0.18.1 |
+| Thành phần | V0.18.2 |
 |---|---|
-| Khóa trình duyệt | `FL181-0` đến `FL181-4`, ô đang chọn là `FL181-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL181, sau đó FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":181,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL182-0` đến `FL182-4`, ô đang chọn là `FL182-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL182, sau đó FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":182,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
