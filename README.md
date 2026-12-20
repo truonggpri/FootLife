@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.20.1
+# FootLife · Football Life V0.20.2
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,21 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 62 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 64 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Khủng hoảng truyền thông, kình địch khịa, xu hướng tuần V0.20.2
+
+- **Khủng hoảng truyền thông**: tranh cãi lớn (từ 50 trở lên) mở một khủng hoảng kéo dài tối đa 4 ngày, có hashtag riêng và dải cảnh báo đỏ ở Bảng tin. Mỗi sáng không xử lý, khủng hoảng lên một cấp: bắt đầu, lan rộng (hashtag lên xu hướng), rồi đỉnh điểm (nhà tài trợ lên tiếng). Bạn chọn một trong bốn cách:
+  - **Xin lỗi công khai**: giảm mạnh tranh cãi. Xin lỗi khi đã tới đỉnh điểm thì bị coi là muộn.
+  - **Im lặng chờ bão qua**: hết 4 ngày, khủng hoảng có thể tự lắng xuống, cũng có thể bùng lại.
+  - **Phản bác mạnh mẽ**: đánh cược. Uy tín càng cao càng dễ thành công.
+  - **Nhờ CLB ra thông cáo**: giảm tranh cãi nhưng mất niềm tin HLV.
+  Trả lời câu hỏi "Xử lý tranh cãi" ở phòng họp báo cũng tính là đã xử lý. Sau mỗi khủng hoảng có 7 ngày yên tĩnh.
+- **Kình địch khịa công khai**: sau trận tệ, trận rất hay hoặc trận gặp nhau, kình địch có thể đăng bài khịa bạn, kèm hashtag đối đầu. Mỗi 5 ngày tối đa một bài. Mở bình luận để đáp trả (cuộc đua nóng hơn), phớt lờ hoặc khen lại lịch sự.
+- **Bảng xu hướng tuần**: mỗi 7 ngày, Bảng tin chốt 6 chủ đề được bàn nhiều nhất từ các bài trong tuần (trận đấu, meme, tin đồn, kình địch, khủng hoảng, khẩu chiến...) cùng vài chủ đề chung. Mũi tên cho biết chủ đề lên hay xuống so với tuần trước. Khi có chủ đề của bạn trên bảng, báo viết bài tổng kết tuần. Đứng đầu bảng được thêm người theo dõi.
+- Khóa lưu `FL202-*` đọc được các bản cũ.
 
 ## Tin nóng, tin đồn và khẩu chiến V0.20.1
 

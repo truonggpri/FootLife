@@ -153,6 +153,7 @@ function controversy(reason){
  opinion.scandal()
  article('Tranh cãi','Số '+g.no+' chịu sức ép từ khán đài',reason+' HLV yêu cầu một lời giải thích trước buổi tập tiếp theo.')
  question('crisis','Xử lý tranh cãi',reason+' Bạn muốn phản hồi thế nào?')
+ storm202.crisis(reason)
 }
 function mediaMatch(a,rating,line){
  delete M().absent
@@ -192,6 +193,7 @@ function mediaMatch(a,rating,line){
  m.last.swing=m.fans-openingFans
  afterQuestion(line,rating)
  opinion.match({kind:'league',rating,won:victory,lost:loss,hits:a.hits,start:a.start,rival,line,comp:title(),title:finished()&&rank()===1,derby:!!pro()&&town(pro(),opponent(n-1))===here()})
+ storm202.match(a,rating,n)
  heat201.match({rival,line,won:victory,lost:loss,derby:!!pro()&&town(pro(),opponent(n-1))===here(),rating,hits:a.hits})
  if(m.ad&&m.ad.end<=n)expireAd()
  m.unread[3]=m.ad?true:m.dealDate<=n&&m.heat<65&&!finished()
@@ -348,6 +350,7 @@ function answer(index,i){
  if(i===2&&kind==='bench'&&formLevel()<7)controversy('Phát biểu của bạn khiến phòng thay đồ chia rẽ.')
  }
  offPitch.shift(i===0?-4:i===1?4:9,i===0?1:3)
+ if(q.type==='crisis')storm202.press(i)
  opinion.answered(i)
  if(kind==='romance')romanceQuote(i);if(q.type==='post')mates().forEach(p=>bond(p,i===0?2:i===3||i===4?-4:0,0));m.answers.unshift([q.tag,s]);m.answers.length=Math.min(m.answers.length,10)
  note('Đã trả lời phỏng vấn • '+q.tag)
@@ -430,7 +433,7 @@ function likeIt(id,one=false){
 }
 function comments(id){
  let p=M().feed.find(x=>x.id===id);if(!p)return
- modal('Bình luận',postCard(p,true)+p.comments.map((c,i)=>`<div class=log><small class="${c.neg?'warm':'mint'}">${esc(c.name)}${c.verified?' <i class=tick82>✓</i>':''} • ${c.side?({buy:'CĐV muốn mua',home:'CĐV nhà',neutral:'Trung lập'})[c.side]:Number.isInteger(c.seg)?press81.segments[c.seg][0]:c.verified?feed82.kindName(c.kind):c.neg?'Chỉ trích':'Ủng hộ'}</small><div>${esc(c.msg)}</div>${c.reply?'<p class=response>Bạn • '+esc(c.reply)+'</p>':g.retired||p.replied||L()?.live?'':'<button class="tiny response" onclick="replyTo('+id+','+i+')">Phản hồi</button>'}</div>`).join('')+heat201.html(p)+back(0))
+ modal('Bình luận',postCard(p,true)+p.comments.map((c,i)=>`<div class=log><small class="${c.neg?'warm':'mint'}">${esc(c.name)}${c.verified?' <i class=tick82>✓</i>':''} • ${c.side?({buy:'CĐV muốn mua',home:'CĐV nhà',neutral:'Trung lập'})[c.side]:Number.isInteger(c.seg)?press81.segments[c.seg][0]:c.verified?feed82.kindName(c.kind):c.neg?'Chỉ trích':'Ủng hộ'}</small><div>${esc(c.msg)}</div>${c.reply?'<p class=response>Bạn • '+esc(c.reply)+'</p>':g.retired||p.replied||L()?.live?'':'<button class="tiny response" onclick="replyTo('+id+','+i+')">Phản hồi</button>'}</div>`).join('')+heat201.html(p)+storm202.html(p)+back(0))
 }
 function replyTo(id,i){
  let c=M().feed.find(x=>x.id===id).comments[i]
@@ -478,7 +481,7 @@ function pressDesk(){
 function hub(tab=0,msg=''){
  let m=M();m.unread[tab]=false;render()
  let contents
- if(tab===0)contents='<button class="prof180btn" onclick="profile180.open()">👤 Trang cá nhân'+(profile180.verified()?' ✔':'')+'</button>'+(g.retired?'':`<button class=cta onclick="compose()" ${postLimit()?'disabled':''}>${postLimit()||'＋ Đăng bài mới'}</button>`)+feed82.strip()+buzz152.strip()+m.feed.map(p=>postCard(p)).join('')
+ if(tab===0)contents='<button class="prof180btn" onclick="profile180.open()">👤 Trang cá nhân'+(profile180.verified()?' ✔':'')+'</button>'+(g.retired?'':`<button class=cta onclick="compose()" ${postLimit()?'disabled':''}>${postLimit()||'＋ Đăng bài mới'}</button>`)+storm202.strip()+feed82.strip()+buzz152.strip()+m.feed.map(p=>postCard(p)).join('')
  if(tab===1)contents='<div class=filter81>'+[['','Tất cả'],['vi','Trong nước'],['en','Quốc tế']].map(([k,s])=>'<button class="'+(newsLang81===k?'current':'')+'" onclick="newsLang81=\''+k+'\';press151.reset();hub(1)">'+s+'</button>').join('')+'</div>'+(press151.list(m.news.filter(p=>!newsLang81||(p.lang||'vi')===newsLang81))||'<p>Chưa có bài viết nào.</p>')
  if(tab===2)contents=pressDesk()
  if(tab===3)contents=g.retired?'<p>Thu nhập quảng cáo • '+pounds(m.paid)+'</p>':ads()
