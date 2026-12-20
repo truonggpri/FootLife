@@ -124,7 +124,7 @@ function awardsHub(tab=0,year=yearNo()){
  const hero='<div class=gold74>'+awardArt(tab)+'<small>'+(final?'ĐOẠT GIẢI':'DẪN ĐẦU TẠM THỜI')+'</small><h2>'+(winner?esc(winner.name):'Chờ kết quả')+'</h2>'+(winner?cupName(winner.team)+' • '+(tab?winner.shoe:winner.score)+' điểm':'Chưa có ứng viên')+'</div>'
  wModal(honourNames[tab],nav+select+hero+awardRoll(tab)+'<details><summary>Cách tính điểm</summary><p>'+rules+' Nếu vẫn hòa, ưu tiên ID thấp hơn. Kết quả chốt sau trận cuối mùa, kể cả World Cup.</p></details>'+
  (!rows.some(p=>!p.id)?'<p class=tag>THỨ HẠNG CỦA BẠN</p>'+awardRow(s.me,tab):'')+
- '<p class=tag>TOP 10 • '+awardYear(s.year)+'</p>'+rows.map(p=>awardRow(p,tab)).join('')+choice('Lễ trao giải','Các giải gala và đội hình tiêu biểu qua các mùa','gala170.history()')+pathHome())
+ '<p class=tag>TOP 10 • '+awardYear(s.year)+'</p>'+rows.map(p=>awardRow(p,tab)).join('')+choice('Lễ trao giải','Các giải gala và đội hình tiêu biểu qua các mùa','gala170.history()')+choice('Pha bóng đẹp nhất mùa','Top 5 pha đẹp nhất và bình chọn Bàn thắng đẹp nhất vòng','goal171.view()')+pathHome())
 }
 function legacyPanel(list){
  const sum=key=>list.reduce((n,s)=>n+s.me[key],0)

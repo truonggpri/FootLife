@@ -149,6 +149,7 @@ function mediaMatch(a,rating,line){
  article(title()+' • Vòng '+n,press151.headline(a,rating,n,club,rival),line+'. '+detail,a.events.at(-1))
  press151.report(a,rating,n)
  buzz152.match(a,rating,n,club,rival,line)
+ goal171.after(a,{line,club,comp:title(),big:!!a.track?.derby||finished(),lang:pro()>=1&&pro()<=8?'en':'vi',league:true,n})
  rival160.match(a,rating,n)
  social('Khán đài '+club,line+'. '+detail,rating>=8?1:loss?-1:0,'result',false,rating>=8?'Màn trình diễn đáng nhớ! Bình chọn cho số '+g.no+'.':loss?'Trận tới phải chắt chiu cơ hội hơn.':'Vẫn còn nhiều điều để chờ đợi ở đội bóng này.')
  m.last={line,swing}
@@ -410,7 +411,7 @@ function sendReply(id,i,k){
  feed82.replied(p,c,k)
  render();comments(id)
 }
-function graphic(p){if(p.meme152)return buzz152.memeArt(p);if(Number.isInteger(p.asset)&&goods[p.asset]&&Number.isInteger(p.paint))return artItem(p.asset,p.paint);
+function graphic(p){if(p.meme152)return buzz152.memeArt(p);if(p.clip171)return goal171.art(p);if(Number.isInteger(p.asset)&&goods[p.asset]&&Number.isInteger(p.paint))return artItem(p.asset,p.paint);
  if(!p.art)return ''
  let kit=p.art==='kit'
  return `<div class="poster ${kit?'jersey':''}"><svg viewBox="0 0 360 135" width="100%" role="img" aria-label="Minh họa ${kit?'áo đấu':'sân vận động'}">

@@ -260,6 +260,7 @@ function cupMedia({a,c,r,won,lost,title,rating,outcome,line,label,international=
   article('Lời hứa trước trận',kept?'Số '+g.no+' đã giữ lời':'Lời hẹn còn dang dở',detail)
   m.promise=null
  }
+ goal171.after(a,{line,club:team,comp:competition,big:!!title||!international&&c===0,lang:!international&&pro()>=1&&pro()<=8?'en':'vi',league:false})
  m.last={line,swing:m.fans-start};afterQuestion(line,rating)
  opinion.match({kind:international?'nt':'cup',rating,won,lost,hits:n,start:a.start,rival:opinion.rivalFrom(line,team),line,comp:competition,title,elite:!international&&c===0})
 }
