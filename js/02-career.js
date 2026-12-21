@@ -118,7 +118,7 @@ function squad(){
 }
 function profile(){
  let l=L(),w=matches71()
- modal('Thẻ cầu thủ',debut.link()+room213.link()+`<div class=card><div class=row><strong>${ovr()} OVR</strong><b>${codes[g.pos]} • #${g.no}</b></div>${portrait()}<h2>${esc(g.name)}</h2>${g.age} tuổi • ${phase()} • ${styles[g.style]}<br>Chân thuận ‒ ${g.foot}<br>Chân yếu ${g.weak}★ • Kỹ thuật ${g.trick}★</div>
+ modal('Thẻ cầu thủ',debut.link()+room213.link()+loyalty215.link()+`<div class=card><div class=row><strong>${ovr()} OVR</strong><b>${codes[g.pos]} • #${g.no}</b></div>${portrait()}<h2>${esc(g.name)}</h2>${g.age} tuổi • ${phase()} • ${styles[g.style]}<br>Chân thuận ‒ ${g.foot}<br>Chân yếu ${g.weak}★ • Kỹ thuật ${g.trick}★</div>
  ${l?`<p>${clubs[l.team]} • ${w.length} trận • ${w.filter(x=>x.start).length} đá chính<br>${w.reduce((a,b)=>a+b.hits,0)} ${['bàn','kiến tạo','pha cản phá','pha cứu thua'][g.pos]}${g.pos===0&&w.some(x=>x.ast!=null)?' • '+w.reduce((a,b)=>a+(b.ast||0),0)+' kiến tạo':''}${g.pos&&w.some(x=>x.gl)?' • '+w.reduce((a,b)=>a+(b.gl||0),0)+' bàn':''} • Phong độ ${w.length?formLevel().toFixed(1):'—'}</p>`:''}
  ${l?choice('Lịch sử sự nghiệp','Từng mùa • Theo CLB • Chuyển nhượng','historyView()'):''}${matchEngine.link()}${star111.link()}${honourLink()}${pro()?cupSummary()+choice('Đội tuyển Việt Nam','Lịch và thống kê quốc tế','ntHub()'):''}
  ${growth100.card()}${dev102.potential()}${dev102.curve()}<p class=tag>42 CHỈ SỐ</p>
@@ -127,7 +127,7 @@ function profile(){
  ${!g.retired?choice('Lối chơi • '+styles[g.style],'Đổi đặc tính thi đấu','styleMenu()'):''}${l&&g.cups?choice('Phòng danh hiệu',g.trophies+' danh hiệu','cupHistory()'):''}`)
 }
 function styleMenu(){modal('Chọn lối chơi',styles.map((n,i)=>choice(n,['Giảm 3 điểm niềm tin cần để đá chính','Tăng 2% khả năng xử lý bóng','Giữ thêm 8 năng lượng sau trận'][i],'g.style='+i+';render();profile()')).join(''))}
-function historyView(tab=0){modal('Lịch sử sự nghiệp',career198.panel(tab)+honourLink()+(g.cups?choice('Phòng danh hiệu',g.trophies+' danh hiệu','cupHistory()'):'')+'<details><summary>Kết quả các mùa đã qua</summary>'+(L().history.map((h,i)=>`<div class=log>Mùa ${i+1} • ${esc(h.club||'Mùa cũ')} • Hạng ${h.rank} • ${h.pts} điểm<br><small>${esc(h.detail||'')}</small></div>`).reverse().join('')||'<p>Chưa có mùa giải hoàn tất.</p>')+'</details>')}
+function historyView(tab=0){modal('Lịch sử sự nghiệp',loyalty215.link()+career198.panel(tab)+honourLink()+(g.cups?choice('Phòng danh hiệu',g.trophies+' danh hiệu','cupHistory()'):'')+'<details><summary>Kết quả các mùa đã qua</summary>'+(L().history.map((h,i)=>`<div class=log>Mùa ${i+1} • ${esc(h.club||'Mùa cũ')} • Hạng ${h.rank} • ${h.pts} điểm<br><small>${esc(h.detail||'')}</small></div>`).reverse().join('')||'<p>Chưa có mùa giải hoàn tất.</p>')+'</details>')}
 function portrait(headOnly=false,kit=$('kit').getAttribute('fill')){
  const body=`<svg viewBox="0 0 120 125" width="87" style="float:right;margin:6px -8px 2px 4px;border-radius:35% 35% 12% 12%;background:#9cffec18">
  <path d="M37 77L44 71V56H76V71L83 77L60 103" fill="#ab513a"/>

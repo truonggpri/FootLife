@@ -76,6 +76,7 @@ const profile180=(()=>{
  function badges(){
   const out=[],add=(icon,name,n)=>{if(n)out.push([icon,name,n])}
   const gl=g.gala170?.past??[],count=k=>gl.filter(x=>x.me.includes(k)).length
+  for(const [id,r] of Object.entries(g.loyalty215?.teams||{}))if(r.legend)add('🏟️','Huyền thoại • '+cupName(+id),1)
   add('🏆','Quả bóng vàng',count('ball'))
   add('👟','Chiếc giày vàng',count('boot'))
   add('🌟','Cầu thủ xuất sắc nhất giải',count('poty'))

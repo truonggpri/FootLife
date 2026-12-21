@@ -233,6 +233,7 @@ function closeCupGame({c,r,m}){
  g.c=clamp(g.c+a.trust+(rating>=8?4:-2));g.e=clamp(g.e-tacticalCost(a)+(g.style===2?8:0)-(m.et?12:0));g.m=clamp(g.m+(won?12:lost?-12:0))
  grow(g.pos,rating>=8?.2:.06);grow(5,.09);sync()
  friendMatch(a,rating,true)
+ loyalty215.match(cupOther(m))
  if(title){g.trophies++;lifeEvent('Vô địch '+cupNames[c]+' • '+homeClub());happy(10)}
  cupMedia({a,c,r,won,lost,title,rating,outcome,line,label})
  note(label+' • '+line+' • '+rating+'/10')

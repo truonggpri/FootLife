@@ -94,7 +94,7 @@ const war197=(()=>{
  }
  const canReply=p=>current(p)&&!postLimit()&&p.war197.k==='reply'&&p.war197.c===cupId()&&active().quiet<active().last
  function button(p){
-  if(canReply(p))return '<button class="tiny response" onclick="war197.loyal('+p.id+')">Cam kết ở lại • HLV +3 • Yên tiếng 6 vòng</button>'
+  if(canReply(p))return '<button class="tiny response" onclick="war197.loyal('+p.id+')">Cam kết ở lại qua kỳ hè tới • HLV +3 • Yên tiếng 6 vòng</button>'
   if(interest(p)&&!active().liked.includes(p.id))return '<small class="warm warHint">Thả tim sẽ làm nóng tin đồn • HLV −3</small>'
   return ''
  }
@@ -104,6 +104,7 @@ const war197=(()=>{
   const s=active()
   s.quiet=round()+6;s.heat={}
   impact(300,0,-5,3);opinion.mood(0,8)
+  loyalty215.promise()
   post('loyal',cupId(),pro()===9?'Tôi ở lại. Trái tim tôi thuộc về '+homeClub()+' ❤️':'I’m staying. My heart belongs to '+homeClub()+' ❤️',seeded(W().seed+id))
   M().lastPost=g.day;M().posts++
   article('Cam kết tương lai',g.name+' cam kết ở lại '+homeClub(),'CĐV nhà hưởng ứng lời khẳng định của số '+g.no+'.')

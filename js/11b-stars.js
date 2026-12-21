@@ -91,7 +91,7 @@ const star111=(()=>{
   if(a.s===0){
    body=choice('Muốn ra đi',a.f?'Điều khoản giải phóng buộc CLB chủ quản nhả người':'CLB chủ quản quyết định có bán hay không','star111.leave()')+
     choice('Dùng lời mời để ép tăng lương','Mở bàn đàm phán gia hạn ngay · Vị thế đàm phán +15% · Ép quá tay, CLB có thể bán bạn','star111.press()')+
-    choice('Từ chối, ở lại trung thành','+8 niềm tin HLV · +5 tinh thần · Người hâm mộ quý bạn hơn','star111.loyal()')
+    choice('Từ chối, ở lại trung thành','+8 niềm tin HLV · +5 tinh thần · Hứa ở lại qua kỳ hè tới','star111.loyal()')
   }else if(a.s===4&&!a.x){
    body=choice('Làm căng để ra đi','Bỏ tập, công khai muốn đi · −20 niềm tin HLV · Có thể vẫn bị giữ','star111.force()')+choice('Chấp nhận ở lại','−5 tinh thần','star111.accept()')
   }else if(a.r&&a.r.t&&a.r.t.s!==1&&a.r.t.s!==3&&a.s===0){
@@ -121,6 +121,7 @@ const star111=(()=>{
   const a=g.ap;if(!pending())return
   a.s=3;g.c=clamp(g.c+8);g.m=clamp(g.m+5)
   if(opinion.state())opinion.publish('loyal',opinion.vars({rival:club(a.c,a.id)}))
+  loyalty215.promise()
   note('Từ chối '+club(a.c,a.id)+', ở lại trung thành');save();open()
  }
  // Gia hạn ngay giữa mùa với vị thế mạnh hơn nhờ lời mời.
@@ -139,7 +140,7 @@ const star111=(()=>{
   Object.assign(d,{wage:r.wage,bonus:r.bonus,cup:r.cup,years:r.years,role:r.role})
   if(r.rc)d.rc=r.rc
   if(r.sb)bank(r.sb,'Phí gia hạn • '+homeClub())
-  a.s=2;r.neg='Đã gia hạn giữa mùa.'
+  a.s=2;r.neg='Đã gia hạn giữa mùa.';loyalty215.renew()
   note('Gia hạn với '+homeClub()+' • '+pounds(d.wage)+'/tuần');save();open()
  }
  function sold(){

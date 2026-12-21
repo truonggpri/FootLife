@@ -3540,6 +3540,77 @@ class GameTest(unittest.TestCase):
         self.js("g.pos = 3")
         self.assertIsNone(self.js("style190.fit()"))
 
+    def test_loyalty215_rival_and_reconciliation(self):
+        self.no_incidents()
+        self.page.set_viewport_size({'width':320,'height':720})
+        self.js("create(); $('name').value='Minh';sign(2,1);profile()")
+        self.page.locator('dialog button[onclick="loyalty215.open()"]').click(timeout=2500)
+        self.page.locator('dialog button[onclick="loyalty215.commit()"]').click(timeout=2500)
+        self.js("loyalty215.commit();render();loyalty215.validate(g)")
+        self.assertEqual(self.js("g.loyalty215.log.length"),1)
+        self.page.reload()
+        self.js("""fast(Math.ceil(total()/2))
+             winter112.shift({c:2,id:0,fee:90000000,deal:contract(2,0,3,1)})
+             loyalty215.open(201)""")
+        self.assertTrue(self.js("pop.scrollWidth<=pop.clientWidth+1"))
+        self.assertEqual(self.js("g.loyalty215.teams[201].scar"),65)
+        self.assertEqual(self.js("g.loyalty215.log[0].k"),"broken")
+        self.assertEqual(self.js("loyalty215.stats(200).r.scar"),0)
+        self.assertTrue(self.js("""() => {
+            const a={events:[],plan:{other:201},track:{tn:['Real Madrid','Barcelona'],cl:'en',cm:[]}}
+            loyalty215.kickoff(a)
+            return a.events[0].includes('la ó')&&a.track.cm[0][1].includes('whistle')
+        }"""))
+        self.js("loyalty215.match(201);loyalty215.match(201)")
+        self.assertEqual(self.js("g.loyalty215.log.filter(e=>e.k==='hostile').length"),1)
+        self.js("""g.day++;celeb181.state().cur={k:'d'+g.day,l:[[30,6,1]]};loyalty215.match(201)""")
+        self.assertEqual(self.js("g.loyalty215.teams[201].scar"),60)
+        self.js("""fast(total());delete g.ap;market()
+             L().offers=[{...contract(2,1,3,1),kind:'Chuyển nhượng',fee:5000}]
+             nextYear(0);loyalty215.forgive()""")
+        self.assertGreater(self.js("g.loyalty215.teams[201].scar"),0)
+        self.assertEqual(self.js("g.loyalty215.log[0].k"),'wary')
+        self.js("fast(7);loyalty215.forgive();loyalty215.forgive();loyalty215.validate(g)")
+        self.assertEqual(self.js("g.loyalty215.teams[201].scar"),0)
+        self.assertEqual(self.js("g.loyalty215.log.filter(e=>e.k==='forgive').length"),1)
+
+    def test_loyalty215_stay_loan_and_old_save(self):
+        self.no_incidents()
+        self.js("""create(); $('name').value='Minh'; sign(1,0);loyalty215.commit();fast(total())
+          delete g.ap;g.deal.years=3;delete L().offers;market();nextYear(0)""")
+        self.assertEqual(self.js("g.loyalty215.log[0].k"),"kept")
+        self.assertEqual(self.js("g.loyalty215.teams[100].bonus"),10)
+        self.js("""loyalty215.commit();fast(total());delete g.ap;g.deal.years=3;delete L().offers;market()
+          const i=getOffers().findIndex(d=>d.ln);nextYear(i)""")
+        self.assertEqual(self.js("g.loyalty215.teams[100].scar"),0)
+        self.assertFalse(self.js("g.loyalty215.log.some(e=>['broken','rival'].includes(e.k))"))
+        self.js("delete g.loyalty215;loyalty215.validate(g);loyalty215.open(100)")
+        self.assertEqual(self.js("loyalty215.stats(100).years"),2)
+        self.assertEqual(self.js("loyalty215.stats(100).apps"),self.js("career198.data().clubs.find(x=>x.id===100).apps"))
+
+    def test_loyalty215_legend_and_reactions(self):
+        self.js("""create();$('name').value='Minh';sign(9,0)
+          L().opening=5*364;g.day=L().opening+1
+          g.career198={prices:{},seasons:Array.from({length:5},(_,y)=>({y,rows:[{id:900,apps:24,titles:1,goals:2,assists:0}]}))}
+          loyalty215.match(901);loyalty215.match(902);loyalty215.validate(g)""")
+        self.assertTrue(self.js("loyalty215.stats(900).legend"))
+        self.assertTrue(self.js("profile180.badges().some(b=>b[1].includes('Huyền thoại'))"))
+        self.assertEqual(self.js("g.loyalty215.log.filter(e=>e.k==='legend').length"),1)
+        self.assertTrue(self.js("""() => {
+          const all=Object.values(loyaltyText215).flatMap(pair=>pair.flatMap(b=>b.split('|')))
+          return all.length===224&&new Set(all).size===224
+        }"""))
+        self.js("""g.career198.seasons[0].rows.push({id:901,apps:2,titles:0,goals:0,assists:0})
+          for(let i=0;i<3;i++){g.day++;loyalty215.match(901)}
+          loyalty215.validate(g)""")
+        lines=self.js("g.loyalty215.log.filter(e=>e.k==='reunion').reverse().flatMap(e=>e.lines)")
+        self.assertEqual(len(lines),9)
+        self.assertEqual(len(set(lines[:8])),8)
+        self.assertTrue(self.js("""() => {
+          const p=structuredClone(g);p.loyalty215.teams[900].scar=-10
+          try{loyalty215.validate(p);return false}catch{return true}
+        }"""))
+
     def test_personal214_rotation_and_tag(self):
         self.js("create(); $('name').value='Minh'; sign(9,0);compose()")
         self.assertTrue(self.js("""() => {
