@@ -20,10 +20,12 @@ const broadcast=(()=>{
    </defs>
    <g class="pitch214">
    <rect width="720" height="456" fill="url(#turf79)"/><rect width="720" height="456" fill="url(#stripe79)"/>
+   <rect class="tint215" width="720" height="456" opacity="0"/>
    <g stroke="#e3fff0" stroke-width="2" fill="none"><rect x="24" y="24" width="672" height="408"/><path d="M360 24V432"/><circle cx="360" cy="228" r="58"/><circle cx="360" cy="228" r="3" fill="white"/></g>
    <use href="#end79"/><use href="#end79" transform="translate(720 0) scale(-1 1)"/>
    <g class="sides79"></g>
    </g>
+   <g class="air215" pointer-events="none"></g>
    <g class="names120" stroke="#041927" stroke-width="4" paint-order="stroke"></g>
    <polyline class="trail210" fill="none" stroke="#fff7bb" stroke-width="5" stroke-linecap="round" opacity=".55"/>
    <ellipse class="shade79" rx="9" ry="5" fill="#041927" opacity=".45"/>
@@ -69,6 +71,7 @@ const broadcast=(()=>{
   const shirts=nodes.map(node=>node.querySelector('text'))
   let lastTurn
   const s=a.track
+  const atmosphere=stadium215.attach(svg,s.park215)
   const slotOf=()=>formation(a.plan?.us??0).slice(0,11).lastIndexOf(g.pos)
   // Tên theo ô trên sân: đội bạn bỏ ô của bạn trong s.sq[0].
   function nameAt(i,slot){
@@ -212,6 +215,7 @@ const broadcast=(()=>{
    }
    function place({pos,phase},t,replay,slow=false,celebrating=false){
     const {turn,box:view}=camera214.frame({scene,sign,t,slow,celebrating,hero:pos[shooter],kick:motion.kick,flight,narrow:svg.clientWidth<560})
+    atmosphere(view,celebrating?1-phase:t,side,celebrating||scene.goal&&t>.9,reduced.matches)
     if(lastTurn!==turn){
      lastTurn=turn
      const directions=turn===1?['↓','↑']:turn===-1?['↑','↓']:['→','←']
@@ -337,7 +341,7 @@ const broadcast=(()=>{
   modal('Trực tiếp 2D',`<section id="live79">
    <div class="row top79"><span>${esc(stage)}</span><b id="minute79"></b></div>
    <div class="score79"><b>${esc(names[0])}</b><strong id="score79"></strong><b>${esc(names[1])}</b></div>
-   ${field()}
+   ${stadium215.stands(s.park215)}${field()}
    <div class="row key79"><span><span id="role79"></span> <span class="dir214">→</span></span><span id="rating79"></span></div>
    <div id="mo90"></div>
    <div id="ord91"></div>
@@ -354,7 +358,7 @@ const broadcast=(()=>{
    <details><summary>Thống kê trực tiếp</summary><div id="stats79"></div></details>
    <details><summary>Diễn biến chính</summary><div id="events79"></div></details>
   </section>`)
-  const root=$('live79'),make=director(root.querySelector('svg'),a)
+  const root=$('live79'),make=director(root.querySelector('.field79'),a)
   const pause=$('pause79'),auto=$('auto79'),box=$('decide79')
   const due=()=>a.times[a.i]===s.minute
   let paused=false,waiting=false,draw,elapsed=0,span=0,stamp=0,frame=0,ended=false

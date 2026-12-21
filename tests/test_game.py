@@ -954,6 +954,82 @@ class GameTest(unittest.TestCase):
         self.assertEqual(self.js("[round(),g.reports78.length]"),[1,1])
         self.assertIn(self.js("g.reports78[0].plays.length"),[6,7,8,9])
 
+    def test_stadium215_preview_live_reload_report_and_legacy(self):
+        self.no_incidents()
+        self.live_clock()
+        self.page.set_viewport_size({"width":320,"height":740})
+        self.js("sign(1,4);rest(matchDay()-g.day);fixture()")
+        preview=self.js("pop.querySelector('.conditions215').textContent")
+        self.assertIn(self.js("venue(round())"),preview)
+        self.js("Math.random=seeded(378);kick(false,false,true);$('auto79').click()")
+        self.js("() => {for(let i=0;i<3000&&!L().live.track.sh.length;i++)frames79(1);save()}")
+        park=self.js("L().live.track.park215")
+        self.assertEqual(park['site'],self.js("L().live.track.home"))
+        self.page.reload()
+        self.live_clock()
+        self.js("fixture();$('review210').click()")
+        self.assertEqual(self.js("pop.querySelector('.conditions215').textContent"),preview)
+        self.assertTrue(self.js("pop.scrollWidth<=pop.clientWidth"))
+        self.js("$('back210').click();$('skip79').click();matchEngine.validate(g)")
+        self.assertEqual(self.js("g.reports78[0].park215"),park)
+        self.js("matchEngine.report();replay210.highlights(0)")
+        self.assertEqual(self.js("pop.querySelector('.conditions215').textContent"),preview)
+        self.assertEqual(self.js("pop.querySelectorAll('.stands215 .side215-0').length"),5+3*park['site'])
+        self.js("$('back210').click();delete g.reports78[0].park215;matchEngine.validate(g);replay210.highlights(0)")
+        self.assertTrue(self.js("!!$('tape210')&&!pop.querySelector('.conditions215')"))
+
+    def test_stadium215_cup_venues_and_climate(self):
+        self.no_incidents()
+        self.js("sign(1,4);rest(matchDay()-g.day)")
+        result=self.js("""() => {
+            const prev=nextCup, out=[]
+            try{
+                for(const [r,a,b] of [[2,104,101],[2,101,104],[4,104,101],[4,101,104]]){
+                    nextCup=()=>({c:1,r,m:{a,b},day:g.day})
+                    const match={times:[10,30,60],start:true,plan:instruction()}
+                    matchEngine.start(match,false)
+                    const p=match.track.park215,holder=document.createElement('div')
+                    holder.innerHTML=stadium215.stands(p)
+                    out.push([p.site,match.track.home,holder.querySelectorAll('.side215-0').length])
+                }
+            }finally{nextCup=prev}
+            return out
+        }""")
+        self.assertEqual(result,[[1,1,8],[-1,-1,2],[0,0,5],[0,0,5]])
+        self.assertTrue(self.js("""() => {
+            const random=Math.random
+            try{
+                Math.random=()=>{throw Error('Match RNG used by weather')}
+                const year=Array.from({length:365},(_,i)=>stadium215.forecast(i+1,1,4,'Berlin'))
+                return new Set(year.map(p=>p.sky)).size===4&&year.every((p,i)=>
+                    stadium215.valid(p)&&(p.sky!==3||p.temp<=2)
+                    &&stadium215.forecast(i+1,-1,4,'Berlin').sky===p.sky
+                    &&stadium215.forecast(i+1,1,9,'Hanoi').sky!==3)
+            }finally{Math.random=random}
+        }"""))
+
+    def test_stadium215_weather_seek_reduced_motion_and_validation(self):
+        self.no_incidents()
+        self.live_clock()
+        self.js("sign(1,4);rest(matchDay()-g.day);kick(false,false,true)")
+        for field,bad in (('site',2),('sky',4),('temp',100)):
+            self.assertTrue(self.js("""([field,bad])=>{
+                const copy=structuredClone(g)
+                copy.league.live.track.park215[field]=bad
+                try{matchEngine.validate(copy);return false}catch{return true}
+            }""",[field,bad]))
+        for sky in (2,3):
+            for reduced in (False,True):
+                self.page.emulate_media(reduced_motion="reduce" if reduced else "no-preference")
+                self.js(f"L().live.track.park215.sky={sky};fixture()")
+                self.js("""window.paint215=broadcast.director(pop.querySelector('.field79'),L().live)(
+                    {side:0,shot:true,goal:true,onTarget:true,review:true,sh:[13,0,72,55,32,2]})
+                    window.fx215=t=>{paint215(t);return ['.air215','.wave215'].map(k=>pop.querySelector(k).getAttribute('transform'))}""")
+                first=self.js("fx215(.42)")
+                later=self.js("fx215(.96)")
+                self.assertEqual(first,self.js("fx215(.42)"))
+                self.assertEqual(first==later,reduced)
+
     def test_camera214_goal_angles_and_ball_framing(self):
         self.no_incidents()
         self.js("sign(1,4);rest(matchDay()-g.day);kick(false)")
@@ -4498,8 +4574,20 @@ class GameTest(unittest.TestCase):
             self.js("touchBall(4, true)")  # đã dùng: thành lựa chọn thường
             self.assertEqual(self.js("[L().live.track.plays.at(-1).k, g.fire194.n]"), [0, 1])
         self.js("matchEngine.validate(g)")
+        def finish_match():
+            # Trận cúp có thể chờ người chơi chọn hướng sút sau hiệp phụ.
+            self.js("""() => {
+                for(let i=0;i<20&&L().live;i++){
+                    const a=L().live
+                    if(a.duel)takeCupPenalty(0)
+                    else if(a.i<a.times.length)touchBall(0,true)
+                    else closeGame()
+                }
+            }""")
+            self.assertIsNone(self.js("L().live"))
+
         # Kết thúc trận: phải chờ 2 trận.
-        self.js("while (L().live) { const a = L().live; if (a.i < a.times.length) touchBall(0, true); else closeGame() }")
+        finish_match()
         self.assertEqual(self.js("g.fire194.cd"), 2)
         for wait in (1, 0):
             self.js("rest(matchDay() - g.day); kick(false); fixture()")
@@ -4507,7 +4595,7 @@ class GameTest(unittest.TestCase):
                 self.assertIn("Hồi sau 2 trận", self.page.locator('dialog button[data-k="4"]').inner_text())
                 self.assertTrue(self.page.locator('dialog button[data-k="4"]').is_disabled())
                 self.assertEqual(self.js("const a = L().live, n = a.us; touchBall(4, true); a.track.fire ?? 0"), 0)  # bị khóa: thành lựa chọn thường
-            self.js("while (L().live) { const a = L().live; if (a.i < a.times.length) touchBall(0, true); else closeGame() }")
+            finish_match()
             self.assertEqual(self.js("g.fire194.cd"), wait)
         self.js("rest(matchDay() - g.day); kick(false); fixture()")
         self.assertFalse(self.page.locator('dialog button[data-k="4"]').is_disabled())

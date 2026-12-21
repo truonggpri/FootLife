@@ -46,7 +46,7 @@ const replay210=(()=>{
   const r=g.reports78[i]
   if(r?.v!==9||!r.sh?.length)return
   const [us,them]=r.styles212??[0,3]
-  const track={sh:r.sh,goals:r.goals,plays:r.plays,out:r.out,sq:r.pr,ids:r.ids212??[-1,-1]}
+  const track={park215:r.park215,sh:r.sh,goals:r.goals,plays:r.plays,out:r.out,sq:r.pr,ids:r.ids212??[-1,-1]}
   const a={track,us:r.score[0],them:r.score[1],plan:{us,them},start:r.start212??true,off:!!r.out||r.off,sentOff:r.off}
   open(pop,a,[r.us,r.them],()=>{},r)
  }
@@ -90,7 +90,7 @@ const replay210=(()=>{
   root.innerHTML=`${report?'<h2 id="title80" class="heading212">Highlight sau trận</h2>':''}<section id="tape210">
    <div class="row"><b id="index210"></b><button id="back210">${report?'Quay lại':'Trở lại trận'}</button></div>
    <div class="clubs210"><b>${esc(names[0])} <span class="dir214">→</span></b><strong id="score210"></strong><b><span class="dir214">←</span> ${esc(names[1])}</b></div>
-   ${broadcast.field()}
+   ${stadium215.stands(s.park215)}${broadcast.field()}
    <div class="row"><b id="result210"></b><strong id="xg210"></strong></div>
    <div id="detail210"></div>
    <input id="seek210" aria-label="Tua pha bóng" type="range" min="0" max="1000">
@@ -112,7 +112,7 @@ const replay210=(()=>{
    <small>Chọn chấm để xem lại · Chấm đặc là bàn thắng, nét đứt là cú sút chệch.${report?' Ô vuông là pha xử lý không có cú sút.':''}</small>
   </section>`
   pop.scrollTop=0
-  const tape=$('tape210'),svg=tape.querySelector('svg'),buttons=[...tape.querySelectorAll('[data-shot]')]
+  const tape=$('tape210'),svg=tape.querySelector('.field79'),buttons=[...tape.querySelectorAll('[data-shot]')]
   const play=$('play210'),seek=$('seek210'),slow=$('slow210')
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
   const series=$('series211'),filter=$('filter211')
