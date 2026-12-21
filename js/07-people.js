@@ -47,7 +47,7 @@ function setupPeople(){
  p.former=false;p.playerId=who?.id
  p.slot=k;p.gen=who?.gen??0;p.club=r.club;p.city=here();p.rival=pos===g.pos;p.mentor=pro()&&who.age>=g.age+6&&!p.rival
  }
- if(joined)say(mates()[0],'Chào mừng tới '+r.club+'! Khi nào rảnh đi ăn cùng đội nhé.')
+ if(joined&&!pro())say(mates()[0],'Chào mừng tới '+r.club+'! Khi nào rảnh đi ăn cùng đội nhé.')
  }
  if(g.age>=18&&!r.created){
  r.created=true
@@ -119,19 +119,19 @@ function face(p){
 }
 function contact(p,chat=false){
  let last=p.chat.at(-1)
- return `<button class=contact onclick="${chat?'chatWith':'visit'}(${p.id})">${face(p)}<span>${p.unread?'● ':''}${esc(p.name)}<small>${esc(chat&&last?last[1]:titleOf(p)+' • '+p.age+' tuổi')}</small></span><b>${chat?(inbox83.pending(p.id)||npc206.pending(p.id)?'↩':'›'):p.bond+' ♥'}</b></button>`
+ return `<button class=contact onclick="${chat?'chatWith':'visit'}(${p.id})">${face(p)}<span>${p.unread?'● ':''}${esc(p.name)}<small>${esc(chat&&last?last[1]:titleOf(p)+' • '+p.age+' tuổi')}</small></span><b>${chat?(room213.pending(p.id)||inbox83.pending(p.id)||npc206.pending(p.id)?'↩':'›'):p.bond+' ♥'}</b></button>`
 }
 function messages(){
  let r=R()
  const wait=inbox83.waiting()+npc206.waiting()
- modal('Tin nhắn',(wait?'<p class=tag>'+wait+' NGƯỜI ĐANG CHỜ BẠN TRẢ LỜI</p>':'')+choice('Hộp thư đội bóng',g.read?'Đã đọc':pro()?'Tin từ CLB hôm nay':'Lịch học viện và lời mời hôm nay','teamMail()')+r.all.filter(p=>p.chat.length).sort((a,b)=>Number(b.unread)-Number(a.unread)||b.sent-a.sent).map(p=>contact(p,true)).join(''))
+ modal('Tin nhắn',(wait?'<p class=tag>'+wait+' NGƯỜI ĐANG CHỜ BẠN TRẢ LỜI</p>':'')+room213.link()+choice('Hộp thư đội bóng',g.read?'Đã đọc':pro()?'Tin từ CLB hôm nay':'Lịch học viện và lời mời hôm nay','teamMail()')+r.all.filter(p=>p.chat.length).sort((a,b)=>Number(b.unread)-Number(a.unread)||b.sent-a.sent).map(p=>contact(p,true)).join(''))
 }
 function directory(tab=0){
  let r=R(),items=r.all.filter(p=>tab===0?p.role!=='team'&&p.role!=='Nhóm'&&p.role!=='Sao'&&p.role!=='Đại diện'&&(p.role!=='date'||p===partner()):tab===1?p.role==='date':p.role==='team')
  if(tab===3)return diary()
  let intro=tab===0?'Gia cảnh '+['khó khăn','ổn định','khá giả'][r.level]+' • '+g.city+'<br>Nuôi con '+pounds(childBill())+'/tháng':tab===1?g.age<18?'Mở khi tròn 18 tuổi.':'Mỗi người có công việc và sở thích riêng. Hãy dành thời gian tìm hiểu nhau.':'Ăn ý '+change(chemistry())+' điểm % khi thi đấu • Cần ăn ý từ 0 để đeo băng đội trưởng.'
  if(tab===2)items.sort((a,b)=>Number(b.club===homeClub())-Number(a.club===homeClub())||b.bond-a.bond)
- modal(['Gia đình','Hẹn hò','Bạn bè','Nhật ký'][tab],`<div class=love>${metric('Hạnh phúc',r.joy)}<small>${intro}</small></div>`+(tab===2&&L()?choice('Đội hình hiện tại','Chiến thuật và suất đá chính','squad()'):'')+(r.baby&&tab===0?'<p>Đang chờ '+esc(r.baby.name)+' • Còn '+(r.baby.due-g.day)+' ngày</p>':'')+items.map(p=>contact(p)).join('')+(tab===2&&!items.length?'<p>Gia nhập CLB để gặp đồng đội.</p>':''))
+ modal(['Gia đình','Hẹn hò','Bạn bè','Nhật ký'][tab],`<div class=love>${metric('Hạnh phúc',r.joy)}<small>${intro}</small></div>`+(tab===2&&L()?room213.link()+choice('Đội hình hiện tại','Chiến thuật và suất đá chính','squad()'):'')+(r.baby&&tab===0?'<p>Đang chờ '+esc(r.baby.name)+' • Còn '+(r.baby.due-g.day)+' ngày</p>':'')+items.map(p=>contact(p)).join('')+(tab===2&&!items.length?'<p>Gia nhập CLB để gặp đồng đội.</p>':''))
 }
 function diary(){
  modal('Nhật ký cuộc đời','<p class=tag>'+esc(g.name)+' • '+g.age+' TUỔI</p>'+R().book.map(([dt,a,t])=>`<div class=memory><small>${esc(dt)} • ${a} tuổi</small><p>${esc(t)}</p></div>`).join('')+choice('Hoạt động gần đây','Xem nhật ký hằng ngày','openApp(5)'))
@@ -139,7 +139,7 @@ function diary(){
 function chatWith(id){
  let p=person(id);p.unread=false;render()
  modal(esc(p.name),'<div class=thread>'+p.chat.slice(-12).map(([dt,s,mine])=>`<div class="${mine?'minechat':'theirs'}">${p.role==='Nhóm'&&!mine&&s.includes(': ')?'<b>'+esc(s.slice(0,s.indexOf(': ')))+'</b><br>'+esc(s.slice(s.indexOf(': ')+2)):esc(s)}<small>${dt} • ${mine?'Đã xem':'Đã đọc'}</small></div>`).join('')+'</div>'+
- (p.block?'<p>Đã chặn liên lạc • Còn '+(p.block-g.day)+' ngày</p>':g.retired||busy()?'':(p.role==='Sao'?buzz152.quick(p):npc206.quick(p)||inbox83.quick(p))+(p.role==='Nhóm'||p.role==='Sao'?'':[['Hỏi thăm','Quan tâm'],['Hẹn gặp','Mời đi chơi'],['Xin lỗi','Làm lành'],['Đừng làm phiền nữa','Có thể bị chặn']].map(([s,t],i)=>choice(s,t,'textFriend('+id+','+i+')',p.textDay===g.day)).join('')))+
+ (p.block?'<p>Đã chặn liên lạc • Còn '+(p.block-g.day)+' ngày</p>':g.retired||busy()?'':(p.role==='Sao'?buzz152.quick(p):room213.quick(p)+(npc206.quick(p)||inbox83.quick(p)))+(p.role==='Nhóm'||p.role==='Sao'?'':[['Hỏi thăm','Quan tâm'],['Hẹn gặp','Mời đi chơi'],['Xin lỗi','Làm lành'],['Đừng làm phiền nữa','Có thể bị chặn']].map(([s,t],i)=>choice(s,t,'textFriend('+id+','+i+')',p.textDay===g.day)).join('')))+
  (p.role==='Nhóm'||p.role==='Sao'?'':choice('Mở hồ sơ','Gọi điện, gặp mặt, tặng quà','visit('+id+')'))+choice('← Tin nhắn','Xem hội thoại khác','messages()'))
  let thread=pop.querySelector('.thread');thread.scrollTop=thread.scrollHeight
 }
@@ -314,6 +314,7 @@ function relocate(i,k){
 function friendMatch(a,rating,cup=false){
  offPitch.result(rating)
  if(!R())return
+ room213.after(rating)
  for(let p of mates())bond(p,p.rival&&rating>=9?-1:a.us>a.them&&rating>=8?1:0,0)
  if(rating>=9)happy(2)
  if(rating<6)happy(-2)

@@ -3540,6 +3540,66 @@ class GameTest(unittest.TestCase):
         self.js("g.pos = 3")
         self.assertIsNone(self.js("style190.fit()"))
 
+    def test_room213_arrival_challenge_and_reload(self):
+        self.no_incidents()
+        self.page.set_viewport_size({"width":320,"height":700})
+        self.js("""create(); $('name').value='Minh'; $('pos').selectedIndex=3; sign(1,0);messages()""")
+        asks=self.js("g.room213.asks")
+        self.assertEqual([a["k"] for a in asks],["captain","rival","buddy"])
+        self.assertEqual(self.js("person(g.room213.asks[1].id).playerId"),self.js("selection().rival.id"))
+        self.page.locator('dialog button[onclick="room213.open()"]').click(timeout=2500)
+        self.assertTrue(self.js("pop.scrollWidth<=pop.clientWidth+1"))
+        self.assertTrue(all(a['en'] for a in asks))
+        captain,rival,buddy=[a['id'] for a in asks]
+        before=self.js(f"person({captain}).bond")
+        self.page.locator(f'dialog button[onclick="chatWith({captain})"]').first.click(timeout=2500)
+        self.page.locator(f'dialog button[onclick="room213.reply({captain},0)"]').click(timeout=2500)
+        self.js(f"room213.reply({captain},0)")
+        self.assertEqual(self.js(f"person({captain}).bond"),before+6)
+        self.js(f"room213.reply({rival},1);render();render()")
+        self.page.reload()
+        self.assertEqual(self.js("g.room213.bet.id"),rival)
+        self.assertEqual(self.js("g.room213.asks.length"),1)
+        self.js("room213.after(8);room213.after(6);render();room213.validate(g)")
+        self.assertIsNone(self.js("g.room213.bet"))
+        self.assertEqual(self.js("g.room213.asks.at(-1).k"),"poor")
+        self.assertEqual(self.js("g.room213.log.filter(x=>x[1].includes('HLV +3')).length"),1)
+        self.js("room213.meet(0);room213.meet(1)")
+        self.assertEqual(self.js("g.room213.log.length"),4)
+        self.js("g.day+=7;render();room213.meet(1)")
+        self.assertEqual(self.js("g.room213.log.length"),5)
+        self.assertFalse(self.js(f"!!room213.pending({buddy})"))
+
+    def test_room213_skip_match_and_rotate(self):
+        self.no_incidents()
+        self.js("create(); $('name').value='Test'; sign(9,0)")
+        self.assertTrue(self.js("g.room213.asks.every(a=>!a.en)"))
+        self.js("room213.reply(g.room213.asks[1].id,1);rest(matchDay()-g.day);missedFixture('Nghỉ thi đấu')")
+        self.assertIsNotNone(self.js("g.room213.bet"))
+        self.js("fast(2);room213.validate(g)")
+        self.assertIsNone(self.js("g.room213.bet"))
+        self.assertTrue(self.js("""() => [roomText,roomEnglish].every(bank=>{
+          const rows=Object.values(bank).flat()
+          return rows.length===24 && rows.every(s=>s.split('|').length===4) &&
+            new Set(rows.flatMap(s=>s.split('|'))).size===96
+        })"""))
+
+    def test_room213_window_and_legacy(self):
+        self.no_incidents()
+        self.js("""create(); $('name').value='Minh'; sign(1,6); fast(Math.ceil(total()/2))
+            delete g.room213; render();room213.validate(g)""")
+        self.assertEqual(self.js("g.room213.asks.length"),0)
+        self.js("winter112.shift({c:9,id:4,fee:123456,deal:contract(9,4,2,1)})")
+        self.assertEqual(self.js("g.room213.club"),904)
+        self.assertTrue(self.js("g.room213.asks.length===3&&g.room213.asks.every(a=>mates().includes(person(a.id)))"))
+        self.js("room213.reply(g.room213.asks[1].id,1);room213.after(5);room213.validate(g)")
+        self.assertIn("HLV −1",self.js("g.room213.log[0][1]"))
+        self.assertTrue(self.js("""() => {
+          const p=structuredClone(g)
+          p.room213.asks[0].id=0
+          try{room213.validate(p);return false}catch{return true}
+        }"""))
+
     def test_debut_derby_press_and_save(self):
         self.no_incidents()
         self.page.set_viewport_size({"width": 320, "height": 740})
