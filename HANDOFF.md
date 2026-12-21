@@ -1,4 +1,11 @@
-# Bàn giao FootLife · V0.20.12
+# Bàn giao FootLife · V0.20.13
+
+## V0.20.13
+
+- `room213.sync()` chạy sau khi cập nhật danh bạ và lễ ra mắt. Tìm đối thủ bằng `selection().rival.id` và `playerId`. Khi người chơi chưa là đội trưởng, đồng đội đầu tiên khác vị trí đại diện đội. Quy tắc này cũng dùng trong sinh hoạt hằng ngày.
+- `g.room213` lưu lời nhắn chờ 7 ngày, thử thách, mốc hoạt động và 8 dòng nhật ký gần nhất. Đổi CLB hoặc sang mùa mới đặt lại trạng thái, giữ chỉ số mẫu tin. Quan hệ vẫn nằm trong `g.people`.
+- `friendMatch()` chấm thử thách theo lần ra sân kế tiếp ở giải hoặc cúp CLB. Đạt 7 điểm khi OVR thấp hơn đối thủ hoặc 7,5 nếu ngang hay cao hơn. Niềm tin HLV tăng 3 nếu đạt, giảm 1 nếu trượt. Mỗi 2 lần ra sân có thể có tin mới, mỗi 6 lần ưu tiên thử thách.
+- Kiểm tra bằng `python3 -m unittest discover -s tests -k room213`.
 
 ## V0.20.12
 
@@ -856,6 +863,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `07c-npc-text.js` | Chữ cho `npc206`: 12 mạch hội thoại đời thường, ngày Tết 2028–2050 (V0.20.6), 3 mạch tài chính CLB (V0.20.7) |
 | `07d-npc.js` | Module `npc206`: tin nhắn NPC theo lịch và hoàn cảnh, nhiều lượt, NPC nhớ câu trả lời (V0.20.6) |
 | `07e-family-text.js` | Chữ cho `family208`: 15 mạch cột mốc gia đình, tên vợ/chồng của anh chị em (V0.20.8) |
+| `07g-room-text.js`, `07h-room.js` | Phòng thay đồ và tin nhắn đồng đội bằng tiếng Việt, tiếng Anh |
 | `07f-family.js` | Module `family208`: cột mốc bố mẹ, anh chị em, con, kỷ niệm cưới, tiền gửi hằng tháng (V0.20.8) |
 | `08-world.js` | `registerLeague`, `ensureWorld`, mô phỏng giải, tra cứu cầu thủ (`W()`) |
 | `08a-stats.js` | Bảng thống kê mùa: giải và toàn cầu (V0.16.1) |

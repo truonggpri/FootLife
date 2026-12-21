@@ -106,7 +106,7 @@ const daily205=(()=>{
   if(c.hurt&&pool.some(m=>m.when==='hurt'))pool=pool.filter(m=>m.when==='hurt')
   let roll=rand()*pool.reduce((a,m)=>a+m.w,0),pickM=pool[0]
   for(const m of pool){roll-=m.w;if(roll<0){pickM=m;break}}
-  const who=pickM.who==='mate'?mate(41):pickM.who==='captain'?mates()[0]:null
+  const who=pickM.who==='mate'?mate(41):pickM.who==='captain'?room213.skipper():null
   s.mail={day:g.day,k:pickM.key,p:who?who.id:-1}
   s.last=pickM.key
   return s.mail

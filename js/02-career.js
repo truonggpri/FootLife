@@ -118,7 +118,7 @@ function squad(){
 }
 function profile(){
  let l=L(),w=matches71()
- modal('Thẻ cầu thủ',debut.link()+`<div class=card><div class=row><strong>${ovr()} OVR</strong><b>${codes[g.pos]} • #${g.no}</b></div>${portrait()}<h2>${esc(g.name)}</h2>${g.age} tuổi • ${phase()} • ${styles[g.style]}<br>Chân thuận ‒ ${g.foot}<br>Chân yếu ${g.weak}★ • Kỹ thuật ${g.trick}★</div>
+ modal('Thẻ cầu thủ',debut.link()+room213.link()+`<div class=card><div class=row><strong>${ovr()} OVR</strong><b>${codes[g.pos]} • #${g.no}</b></div>${portrait()}<h2>${esc(g.name)}</h2>${g.age} tuổi • ${phase()} • ${styles[g.style]}<br>Chân thuận ‒ ${g.foot}<br>Chân yếu ${g.weak}★ • Kỹ thuật ${g.trick}★</div>
  ${l?`<p>${clubs[l.team]} • ${w.length} trận • ${w.filter(x=>x.start).length} đá chính<br>${w.reduce((a,b)=>a+b.hits,0)} ${['bàn','kiến tạo','pha cản phá','pha cứu thua'][g.pos]}${g.pos===0&&w.some(x=>x.ast!=null)?' • '+w.reduce((a,b)=>a+(b.ast||0),0)+' kiến tạo':''}${g.pos&&w.some(x=>x.gl)?' • '+w.reduce((a,b)=>a+(b.gl||0),0)+' bàn':''} • Phong độ ${w.length?formLevel().toFixed(1):'—'}</p>`:''}
  ${l?choice('Lịch sử sự nghiệp','Từng mùa • Theo CLB • Chuyển nhượng','historyView()'):''}${matchEngine.link()}${star111.link()}${honourLink()}${pro()?cupSummary()+choice('Đội tuyển Việt Nam','Lịch và thống kê quốc tế','ntHub()'):''}
  ${growth100.card()}${dev102.potential()}${dev102.curve()}<p class=tag>42 CHỈ SỐ</p>

@@ -1,4 +1,6 @@
-# FootLife · Football Life V0.20.12
+# FootLife · Football Life V0.20.13
+
+**Phòng thay đồ** · Mở từ Tin nhắn, Thẻ cầu thủ, Bạn bè hoặc trang CLB của bạn. Trả lời đội trưởng và đồng đội trong 7 ngày. Nhận thử thách từ người cạnh tranh vị trí để chứng minh mình ở lần ra sân kế tiếp cho CLB. Mỗi 7 ngày, chọn ăn cùng đội hoặc xem băng với người cạnh tranh.
 
 **Lễ ra mắt** · Trong 7 ngày đầu ở CLB, vào Thẻ cầu thủ hoặc mục phỏng vấn để chọn số áo, chụp ảnh cùng HLV và trả lời 3 câu hỏi. Đóng giữa chừng vẫn giữ tiến độ. Mở lại Thẻ cầu thủ để xem ảnh và phát biểu của lần ra mắt gần nhất.
 
@@ -35,7 +37,7 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 77 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 79 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
 
