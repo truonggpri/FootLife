@@ -4574,8 +4574,20 @@ class GameTest(unittest.TestCase):
             self.js("touchBall(4, true)")  # đã dùng: thành lựa chọn thường
             self.assertEqual(self.js("[L().live.track.plays.at(-1).k, g.fire194.n]"), [0, 1])
         self.js("matchEngine.validate(g)")
+        def finish_match():
+            # Trận cúp có thể chờ người chơi chọn hướng sút sau hiệp phụ.
+            self.js("""() => {
+                for(let i=0;i<20&&L().live;i++){
+                    const a=L().live
+                    if(a.duel)takeCupPenalty(0)
+                    else if(a.i<a.times.length)touchBall(0,true)
+                    else closeGame()
+                }
+            }""")
+            self.assertIsNone(self.js("L().live"))
+
         # Kết thúc trận: phải chờ 2 trận.
-        self.js("while (L().live) { const a = L().live; if (a.i < a.times.length) touchBall(0, true); else closeGame() }")
+        finish_match()
         self.assertEqual(self.js("g.fire194.cd"), 2)
         for wait in (1, 0):
             self.js("rest(matchDay() - g.day); kick(false); fixture()")
@@ -4583,7 +4595,7 @@ class GameTest(unittest.TestCase):
                 self.assertIn("Hồi sau 2 trận", self.page.locator('dialog button[data-k="4"]').inner_text())
                 self.assertTrue(self.page.locator('dialog button[data-k="4"]').is_disabled())
                 self.assertEqual(self.js("const a = L().live, n = a.us; touchBall(4, true); a.track.fire ?? 0"), 0)  # bị khóa: thành lựa chọn thường
-            self.js("while (L().live) { const a = L().live; if (a.i < a.times.length) touchBall(0, true); else closeGame() }")
+            finish_match()
             self.assertEqual(self.js("g.fire194.cd"), wait)
         self.js("rest(matchDay() - g.day); kick(false); fixture()")
         self.assertFalse(self.page.locator('dialog button[data-k="4"]').is_disabled())
