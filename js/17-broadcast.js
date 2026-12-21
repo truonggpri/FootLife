@@ -25,6 +25,7 @@ const broadcast=(()=>{
    <use href="#end79"/><use href="#end79" transform="translate(720 0) scale(-1 1)"/>
    <g class="sides79"></g>
    <g class="names120" stroke="#041927" stroke-width="4" paint-order="stroke"></g>
+   <polyline class="trail210" fill="none" stroke="#fff7bb" stroke-width="5" stroke-linecap="round" opacity=".55"/>
    <ellipse class="shade79" rx="9" ry="5" fill="#041927" opacity=".45"/>
    <text class="banner120" text-anchor="middle" x="360" y="68"></text>
    <g class="ball79"><circle r="9" fill="white" stroke="#142332" stroke-width="2"/><path d="M0 -5L5 -1L3 4H-3L-5 -1Z" fill="#142332"/></g>
@@ -46,7 +47,7 @@ const broadcast=(()=>{
  const short=n=>String(n||'').split(' ').filter(Boolean).at(-1)||''
  // V0.12.0 • Đạo diễn sân 2D: đội hình theo thế trận, pha bóng theo kịch bản, tên người chạm bóng,
  // phát lại bàn thắng và camera theo bóng. Chỉ đọc kết quả đã tính, không gọi Math.random.
- function director(svg,a){
+ function director(svg,a,initial){
   const group=svg.querySelector('.sides79'),ball=svg.querySelector('.ball79'),shadow=svg.querySelector('.shade79')
   const tags=svg.querySelector('.names120'),banner=svg.querySelector('.banner120')
   const numbers=[1,2,4,5,3,6,8,10,7,9,11,12].filter(n=>n!==+g.no)
@@ -57,7 +58,7 @@ const broadcast=(()=>{
   group.innerHTML=players.join('')
   tags.innerHTML=Array.from({length:22},()=>'<text text-anchor="middle" font-size="15" font-weight="bold"></text>').join('')
   const nodes=[...group.children],labels=[...tags.children]
-  let previous,origin=center,view=[0,0,720,456]
+  let previous=initial?.previous,origin=initial?.origin??center,view=[0,0,720,456]
   const s=a.track
   const slotOf=()=>formation(a.plan?.us??0).slice(0,11).lastIndexOf(g.pos)
   // Tên theo ô trên sân: đội bạn bỏ ô của bạn trong s.sq[0].
@@ -178,28 +179,38 @@ const broadcast=(()=>{
    const from=previous||points.map(([x,y],i)=>[x+(i%11===0?0:i<11?-20:20),y])
    const high=scene.shot||p?.type==='pass'
    const segs=route.length-1
+   function flight(t){
+    const k=Math.min(segs-1,Math.floor(t*segs)),v=t*segs-k
+    const [x,y]=pen&&k===0?route[0]:mix(route[k],route[k+1],1-(1-v)**1.2)
+    const last=scene.shot&&k===segs-1
+    return [x,y,Math.sin(Math.PI*v)*(lift?lift[k]??3:high&&(last||k>0)?16:3)]
+   }
    function place(pos,t,replay){
     nodes.forEach((node,i)=>{
      const [x,y]=pos[i]
      node.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+')')
      const tag=labels[i];tag.setAttribute('x',x.toFixed(1));tag.setAttribute('y',(y+33).toFixed(1))
     })
-    const k=Math.min(segs-1,Math.floor(t*segs)),v=t*segs-k
-    const [x,y]=pen&&k===0?route[0]:mix(route[k],route[k+1],1-(1-v)**1.2)
-    const last=scene.shot&&k===segs-1
-    const h=Math.sin(Math.PI*v)*(lift?lift[k]??3:high&&(last||k>0)?16:3)
+    const [x,y,h]=flight(t)
+    // Lấy mẫu cùng quỹ đạo để vệt bóng vẫn đúng khi tua ngược.
+    const trail=[]
+    if(!reduced.matches&&t>0&&t<1)for(let j=6;j>=0;j--){
+     const [bx,by,bh]=flight(Math.max(0,t-j*.045/segs))
+     trail.push(bx.toFixed(1)+','+(by-bh).toFixed(1))
+    }
+    svg.querySelector('.trail210').setAttribute('points',trail.join(' '))
     shadow.setAttribute('transform','translate('+x.toFixed(1)+' '+(y+5).toFixed(1)+')')
     ball.setAttribute('transform','translate('+x.toFixed(1)+' '+(y-h).toFixed(1)+') rotate('+Math.round(t*660)+') scale('+(1+h/70).toFixed(3)+')')
     banner.textContent=replay
     // Camera: phóng to quanh bóng trên màn hình hẹp.
     const target=camera()?[Math.max(0,Math.min(240,x-240)),Math.max(0,Math.min(152,y-152)),480,304]:[0,0,720,456]
-    view=view.map((n,j)=>n+(target[j]-n)*(reduced.matches?1:.18))
+    view=scene.review?target:view.map((n,j)=>n+(target[j]-n)*(reduced.matches?1:.18))
     svg.setAttribute('viewBox',view.map(n=>n.toFixed(1)).join(' '))
     banner.setAttribute('x',(view[0]+view[2]/2).toFixed(1));banner.setAttribute('y',(view[1]+44).toFixed(1))
    }
    const lerp=u=>points.map((q,i)=>mix(from[i],q,u))
    const draw=t=>{
-    if(scene.goal&&scene.shot){
+    if(scene.goal&&scene.shot&&!scene.review){
      // Bàn thắng: diễn ra, phát lại chậm, rồi ăn mừng.
      if(t<.42){const u=t/.42;place(lerp(ease(clamp01(u*1.55))),u,'')}
      else if(t<.8){const u=(t-.42)/.38;place(lerp(ease(clamp01(u*1.55))),u,'PHÁT LẠI')}
@@ -211,6 +222,7 @@ const broadcast=(()=>{
     if(t===1){previous=points;origin=route.at(-1)}
    }
    // V0.19.1: kiểu đường bóng của cảnh (để kiểm thử và chú thích).
+   draw.initial={previous,origin}
    draw.kind=kind;draw.route=route;draw.lift=lift
    return draw
   }
@@ -277,7 +289,7 @@ const broadcast=(()=>{
     <button id="pause79">Tạm dừng</button>
     ${[1,2,4].map(n=>`<button data-speed="${n}">${n}×</button>`).join('')}
     <button id="skip79">Tua hết</button>
-    <button id="cam120"></button>
+    <div class="studio210"><button id="cam120"></button><button id="review210"></button></div>
    </div>
    <label class="mode79"><input id="auto79" type="checkbox"> Tự động xử lý các pha của tôi</label>
    <div id="decide79"></div>
@@ -288,11 +300,25 @@ const broadcast=(()=>{
   const pause=$('pause79'),auto=$('auto79'),box=$('decide79')
   const due=()=>a.times[a.i]===s.minute
   let paused=false,waiting=false,draw,elapsed=0,span=0,stamp=0,frame=0,ended=false
+  let reviewing=false
+  const review=$('review210')
+  review.onclick=()=>{
+   if(reviewing||!s.sh?.length)return
+   reviewing=true
+   replay210.open(root,a,names,()=>{
+    reviewing=false;stamp=0
+    if(!waiting||elapsed<span)scheduleFrame()
+   })
+  }
   function scheduleFrame(){
-   if(!frame&&!paused&&!ended&&owns(root,a))frame=requestAnimationFrame(tick)
+   if(!reviewing&&!frame&&!paused&&!ended&&owns(root,a))frame=requestAnimationFrame(tick)
   }
   function show(scene,duration){
-   draw=make(scene);elapsed=0;span=duration
+   draw=make(scene)
+   if(scene.sh)replay210.remember(a,scene,draw.initial)
+   review.disabled=!s.sh?.length
+   review.textContent='↺ Xem lại ('+(s.sh?.length??0)+')'
+   elapsed=0;span=duration
    draw(reduced.matches?1:0)
    $('minute79').textContent=s.minute+'′'+(a.extra?' · Hiệp phụ':'')
    $('score79').textContent=a.us+' – '+a.them
@@ -394,6 +420,7 @@ const broadcast=(()=>{
   }
   function tick(now){
    frame=0
+   if(reviewing)return
    if(ended||!owns(root,a))return
    const delta=stamp?Math.min(100,now-stamp):0
    stamp=now

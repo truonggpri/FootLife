@@ -1,4 +1,10 @@
-# Bàn giao FootLife · V0.20.15
+# Bàn giao FootLife · V0.21.0
+
+## V0.21.0
+
+- Trực tiếp 2D có vệt bóng theo quỹ đạo và nút Xem lại. Khi xem, giữ nguyên các nút điều khiển trận trong một DocumentFragment và dừng đồng hồ trận. Trở lại trận khôi phục cả lựa chọn đang chờ và trạng thái tạm dừng.
+- `replay210` dùng WeakMap theo từng phần tử `track.sh` để giữ cảnh và điểm xuất phát trong phiên. Sau khi tải lại, dựng từ tối đa 60 cú sút cùng dữ liệu người ghi bàn và kiến tạo còn trong `track.goals`. Không lưu thêm vào tệp sự nghiệp. Chế độ giảm chuyển động mở ở khung cuối, người chơi vẫn có thể tự phát hoặc tua.
+- Kiểm thử trình duyệt bằng `python3 -m unittest discover -s tests -k replay210`.
 
 ## V0.20.15
 
@@ -919,6 +925,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `16d-facets.js` | Chỉ số con quyết định từng lựa chọn trong trận, Thể lực và tốc độ tụt thể lực (V0.18.8) |
 | `16e-fire.js` | Sút cháy lưới: chắc chắn ghi bàn, 1 lần mỗi 3 trận (V0.19.4) |
 | `17-broadcast.js` | Module `broadcast` (Trực tiếp 2D) |
+| `17b-replay.js` | Phát lại cú sút, bản đồ, dải phút và thanh tua (V0.21.0) |
 | `17a-pitch.js` | Đội hình và đường bóng trên sân 2D theo bản sắc tấn công (V0.19.1) |
 | `18-boot.js` | Lệnh khởi động. Luôn nạp sau cùng |
 

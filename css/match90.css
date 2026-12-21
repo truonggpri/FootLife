@@ -38,3 +38,32 @@
 dialog .st110,.st110{display:inline-block;width:auto;min-width:34px;margin:0;padding:4px 9px;border-radius:9px;border:1px solid #9cffec66;background:#9cffec14;color:inherit;font:inherit}.st110:disabled{opacity:.35}.pat110{color:#ffd36b;letter-spacing:2px}
 /* V0.19.4: nút sút cháy lưới */
 #pop .choice[data-k="4"]:not(:disabled){border-left-color:#ff7a1a;background:linear-gradient(90deg,#ff7a1a22,var(--surface) 60%)}
+
+/* V0.21.0 · Xem lại cú sút */
+.studio210{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;gap:5px}
+.studio210 #cam120{grid-column:auto}
+#pop .studio210 button,#pop #tape210 button{font-size:13px;padding:7px 3px;min-height:36px}
+#pop #back210{width:auto;padding-inline:12px;background:#303452}
+#tape210{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#xg210{color:#62edca}
+#detail210,.clubs210{font-size:14px;margin-top:6px;color:#ccd4e8}
+#seek210{width:100%;margin:4px 0;accent-color:#62edca;cursor:pointer;padding:0;height:32px}
+.controls210,.clubs210{display:grid;gap:6px;grid-template-columns:1fr 2fr 1.4fr 1fr}
+#pop #play210{background:#62edca;color:#0b2230}
+.clubs210{font-size:13px;align-items:center;grid-template-columns:1fr auto 1fr;margin-top:14px;color:#88bfff}
+.clubs210 b:last-child{text-align:right;color:#ff939e}
+.map210{position:relative;margin:14px 12px;aspect-ratio:3;border:1px solid #85bdb2;border-radius:5px;background:linear-gradient(90deg,#0000 49.8%,#85bdb2 50%,#0000 50.2%),#124338}
+.map210:before,.map210:after{content:'';position:absolute;width:15%;height:62%;top:19%;border:1px solid #85bdb2;border-left:none}
+.map210:after{right:0;transform:rotate(180deg)}
+#pop #tape210 .map210 button{position:absolute;z-index:1;transform:translate(-50%,-50%);width:24px;height:24px;min-height:0;padding:0;border:0;background:none;box-shadow:none}
+.map210 button:before{display:block;content:'';width:11px;height:11px;margin:auto;background:#142031;border:2px solid var(--dot);border-radius:50%}
+.team210-0{--dot:#70baff}.team210-1{--dot:#ff8994}
+.map210 .out210-2:before{background:var(--dot);border-color:white}
+.map210 .out210-0:before{border-style:dashed}
+.map210 button[aria-pressed=true]{z-index:2!important;outline:2px solid #ffe879;border-radius:50%}
+#score210{color:white;font-size:19px}
+#pop #prev210,#pop #next210{font:700 23px/1 sans-serif}
+.strip210{display:flex;position:relative;gap:5px;overflow:auto;margin-top:10px;padding-bottom:4px;scrollbar-width:thin}
+#pop #tape210 .strip210 button{flex:none;width:auto;min-width:40px;padding-inline:8px;color:var(--dot);background:#1e2135}
+#pop #tape210 .strip210 button[aria-pressed=true]{outline:2px solid var(--dot);outline-offset:-2px;color:white}
+#pop .studio210 #cam120[aria-pressed=true]{background:#11383f;color:#62edca}
