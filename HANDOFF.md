@@ -1,4 +1,13 @@
-# Bàn giao FootLife · V0.21.3
+# Bàn giao FootLife · V0.21.4
+
+## V0.21.4
+
+### Camera điện ảnh
+
+- Nạp `js/17d-camera.js` sau `17c-motion.js` và trước `18-boot.js`. `camera214.frame()` tính khung hình từ quỹ đạo bóng, thời điểm sút và vị trí người ghi bàn. Lấy mẫu hai bên thời điểm hiện tại để tua ngược về cùng một khung. Không chạy lại trận.
+- Trong `js/17-broadcast.js`, chế độ Điện ảnh thu gần khi sút, đổi góc vào đoạn phát chậm bàn thắng và bám người ghi bàn khi ăn mừng. Trong Xem lại và Highlight, bàn thắng dùng góc sau gôn ngay từ đầu. Đây là góc nhìn từ trên cao của sân 2D. Xoay sân ±90° quanh tâm (360, 228), giữ cầu môn bị tấn công ở dưới, xoay ngược số áo và chiếu riêng tên, bóng, bóng đổ và vệt bóng.
+- `camera214.bind()` dùng chung cho trận trực tiếp và `js/17b-replay.js`. Trong localStorage, `fl-cam` nhận `film` (mặc định), `0` (toàn sân), `1` (theo bóng) và `goal` (sau gôn). Giữ hai lựa chọn cũ. `fl-zoom214` nhận 1, 1.25 hoặc 1.5. Giảm chuyển động dùng toàn sân và giữ nguyên lựa chọn đã lưu. Không đổi bản lưu sự nghiệp.
+- Chạy `python3 tools/build.py` rồi `python3 -m unittest discover -s tests -k camera214 -k motion213 -k broadcast120 -k replay21 -k highlights212 -k live79`. Lặp lại với `FOOTLIFE_HTML=dist/footlife.html`. Kiểm tra hai đầu sân, chữ và bóng khi xoay, tua ngược, đổi zoom trong lúc tạm dừng, trở lại trận và tải lại trang.
 
 ## V0.21.3
 
@@ -992,6 +1001,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `17-broadcast.js` | Module `broadcast` (Trực tiếp 2D) |
 | `17b-replay.js` | Phát lại cú sút, bản đồ, dải phút, thanh tua và highlight (V0.21.2) |
 | `17c-motion.js` | Chạy chỗ, áp sát, theo người, bọc lót và thủ môn đổ người (V0.21.3) |
+| `17d-camera.js` | Góc nhìn, khung hình và mức thu phóng sân 2D (V0.21.4) |
 | `17a-pitch.js` | Đội hình và đường bóng trên sân 2D theo bản sắc tấn công (V0.19.1) |
 | `18-boot.js` | Lệnh khởi động. Luôn nạp sau cùng |
 

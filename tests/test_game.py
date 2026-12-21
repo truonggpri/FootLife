@@ -954,6 +954,86 @@ class GameTest(unittest.TestCase):
         self.assertEqual(self.js("[round(),g.reports78.length]"),[1,1])
         self.assertIn(self.js("g.reports78[0].plays.length"),[6,7,8,9])
 
+    def test_camera214_goal_angles_and_ball_framing(self):
+        self.no_incidents()
+        self.js("sign(1,4);rest(matchDay()-g.day);kick(false)")
+        result=self.js("""() => {
+            const a=L().live, state=JSON.stringify(a), checks=[]
+            const host=document.createElement('div')
+            host.innerHTML=broadcast.field()
+            document.body.append(host)
+            const svg=host.querySelector('svg'),pitch=svg.querySelector('.pitch214')
+            const ball=svg.querySelector('.ball79')
+            const width=()=>svg.viewBox.baseVal.width
+            for(const side of [0,1]){
+                const scene={side,goal:true,shot:true,onTarget:true,scorer:'Test Striker',
+                    sh:[20,side,side?21:79,43,48,2]}
+                const draw=broadcast.director(svg,a)(scene)
+                draw(.01)
+                const wide=width()
+                draw(.41)
+                const close=width()
+                draw(.79)
+                const angle=pitch.transform.baseVal.getItem(0).angle
+                const shirt=svg.querySelector('.player79 text')
+                const upright=shirt.getScreenCTM().a>0&&Math.abs(shirt.getScreenCTM().b)<.001
+                draw(1)
+                const scorer=svg.querySelector('.subject214').textContent
+                const replay=broadcast.director(svg,a)({...scene,review:true})
+                replay(.82)
+                const ref=svg.outerHTML
+                for(let k=0;k<=40;k++){
+                    replay(k/40)
+                    const box=svg.getBoundingClientRect(),b=ball.getScreenCTM()
+                    if(b.e<box.left||b.f<box.top||b.e>box.right||b.f>box.bottom)
+                        throw Error('Ball outside frame '+[side,k])
+                }
+                replay(.82)
+                checks.push({wide,close,angle,upright,scorer,stable:ref===svg.outerHTML})
+            }
+            host.remove()
+            if(state!==JSON.stringify(a))throw Error('Match changed')
+            return checks
+        }""")
+        for side,row in enumerate(result):
+            self.assertLess(row['close'],row['wide'])
+            self.assertEqual(row['angle'],-90 if side else 90)
+            self.assertTrue(row['upright'] and row['stable'])
+            self.assertEqual(row['scorer'],'Striker')
+
+    def test_camera214_controls_paused_review_and_storage(self):
+        self.no_incidents()
+        self.live_clock()
+        self.page.set_viewport_size({"width":320,"height":740})
+        self.js("""sign(1,4);rest(matchDay()-g.day);Math.random=seeded(378);kick(false,false,true)
+            $('auto79').click()
+            for(let i=0;i<3000&&!L().live.track.goals.length;i++)frames79(1)
+            $('pause79').click()""")
+        state=self.js("L().live")
+        self.js("$('cam120').click()")
+        self.assertEqual(self.js("pop.querySelector('.field79').viewBox.baseVal.width"),720)
+        self.assertTrue(self.js("pop.querySelector('.zoom214').disabled"))
+        self.js("$('cam120').click();pop.querySelector('.zoom214').click()")
+        self.assertEqual(self.js("pop.querySelector('.field79').viewBox.baseVal.width"),384)
+        self.js("$('review210').click();$('seek210').value=880;$('seek210').oninput()")
+        self.js("pop.querySelector('.angle214').click();pop.querySelector('.zoom214').click();frames79(10)")
+        self.assertEqual(self.js("$('seek210').value"),'880')
+        self.assertEqual(self.js("pop.querySelector('.field79').viewBox.baseVal.width"),300)
+        self.assertTrue(self.js("pop.scrollWidth<=pop.clientWidth"))
+        self.js("$('back210').click();frames79(50)")
+        self.assertEqual(self.js("$('cam120').textContent"),'Sau gôn')
+        self.assertEqual(self.js("L().live"),state)
+        self.js("save()")
+        self.page.reload()
+        self.live_clock()
+        self.js("fixture()")
+        self.assertEqual(self.js("$('cam120').textContent"),'Sau gôn')
+        self.assertEqual(self.js("pop.querySelector('.field79').viewBox.baseVal.width"),300)
+        self.page.emulate_media(reduced_motion="reduce")
+        self.js("$('review210').click()")
+        self.assertEqual(self.js("pop.querySelector('.field79').viewBox.baseVal.width"),720)
+        self.assertTrue(self.js("pop.querySelector('.angle214').disabled && pop.querySelector('.zoom214').disabled"))
+
     def test_motion213_runs_pressure_and_cover(self):
         data=self.js("""() => {
             const points=Array.from({length:22},(_,i)=>[i<11?150:440,45+i%11*33])

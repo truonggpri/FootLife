@@ -89,7 +89,7 @@ const replay210=(()=>{
    `<button data-shot="${i}" class="team210-${team} ${out<0?'action212':'out210-'+out}" style="left:${x}%;top:${y}%" aria-label="Cú ${i+1}, phút ${m}, ${esc(names[team])}, ${results[out]??'Xử lý cá nhân'}"></button>`).join('')
   root.innerHTML=`${report?'<h2 id="title80" class="heading212">Highlight sau trận</h2>':''}<section id="tape210">
    <div class="row"><b id="index210"></b><button id="back210">${report?'Quay lại':'Trở lại trận'}</button></div>
-   <div class="clubs210"><b>${esc(names[0])} →</b><strong id="score210"></strong><b>← ${esc(names[1])}</b></div>
+   <div class="clubs210"><b>${esc(names[0])} <span class="dir214">→</span></b><strong id="score210"></strong><b><span class="dir214">←</span> ${esc(names[1])}</b></div>
    ${broadcast.field()}
    <div class="row"><b id="result210"></b><strong id="xg210"></strong></div>
    <div id="detail210"></div>
@@ -99,6 +99,7 @@ const replay210=(()=>{
     <button id="play210"></button><button id="slow210" aria-label="Tốc độ phát"></button>
     <button id="next210" aria-label="Cú sút sau">›</button>
    </div>
+   <div class="camera214"><button class="angle214"></button><button class="zoom214"></button></div>
    <div class="filters211">
     <select id="filter211" aria-label="${report?'Lọc highlight':'Lọc cú sút'}">${groups.map(({label,ids},i)=>
      `<option value="${i}" ${ids.length?'':'disabled'}>${esc(label)} (${ids.length})</option>`).join('')}</select>
@@ -227,6 +228,7 @@ const replay210=(()=>{
    pop.scrollTop=scroll
    back()
   }
+  camera214.bind(tape,()=>draw(time))
   rate()
   if(report&&!reduced.matches&&shots.length>1)setSeries(true)
   select(report?0:shots.length-1)
