@@ -1,4 +1,10 @@
-# FootLife · Football Life V0.21.1
+# FootLife · Football Life V0.21.2
+
+**Highlight sau trận** · Chọn **Highlight sau trận** trên màn hình kết quả, hoặc vào **Phân tích trận đấu** và chọn một trong năm trận gần nhất. Các pha tự phát theo thứ tự. Nếu đã bật giảm chuyển động, bấm **Phát chuỗi** để bắt đầu. Lọc theo bàn thắng, pha của bạn, cứu thua, cơ hội bỏ lỡ từ 0,30 xG hoặc từng đội.
+
+Chọn **☆ Bình chọn pha hay nhất** để đánh dấu một pha trong trận. Ngôi sao trên dải phút cho biết pha đã chọn. Bấm lại để bỏ chọn hoặc chọn pha khác để đổi phiếu. Bình chọn được lưu trong sự nghiệp khi báo cáo còn trong lịch sử.
+
+Các pha có nhãn **Tái dựng** dùng dữ liệu báo cáo. Đường bóng và vị trí cầu thủ có thể khác lúc thi đấu. Báo cáo cũ thiếu lịch sử sút sẽ không có nút highlight.
 
 **Phát chuỗi cú sút** · Trong Trực tiếp 2D, mở Xem lại và chọn đội, Bàn thắng, Trúng đích hoặc Chệch đích. Bản đồ và dải phút chỉ hiện các pha phù hợp. Bấm Phát chuỗi để xem từ pha đầu đến pha cuối trong danh sách. Dừng để tạm nghỉ và Phát để tiếp tục. Dừng chuỗi để xem từng pha. Tỷ số vẫn tính mọi bàn của cả hai đội.
 

@@ -954,6 +954,63 @@ class GameTest(unittest.TestCase):
         self.assertEqual(self.js("[round(),g.reports78.length]"),[1,1])
         self.assertIn(self.js("g.reports78[0].plays.length"),[6,7,8,9])
 
+    def test_highlights212_postmatch_vote_reload(self):
+        self.no_incidents()
+        self.live_clock()
+        self.js("""sign(1,4);rest(matchDay()-g.day);Math.random=seeded(378);kick(false,false,true)
+                   $('auto79').click();document.querySelector('[data-speed="4"]').click();frames79(1100)
+                   matchEngine.validate(g)""")
+        self.page.locator('button[onclick="replay210.highlights(0)"]').click()
+        self.assertEqual(self.js("$('series211').getAttribute('aria-pressed')"),'true')
+        self.js("frames79(60)")
+        self.assertIn("Pha 2 /",self.js("$('index210').textContent"))
+        self.js("$('play210').click();$('vote212').click();matchEngine.validate(g)")
+        self.assertEqual(self.js("saved(active).reports78[0].vote212"),1)
+        self.js("$('back210').click();frames79(5)")
+        self.assertTrue(self.js("!!pop.querySelector('button[onclick=\"matchEngine.report()\"]')"))
+        self.page.reload()
+        self.page.emulate_media(reduced_motion="reduce")
+        self.js("matchEngine.report();replay210.highlights(0);$('next210').click()")
+        self.assertEqual(self.js("$('vote212').getAttribute('aria-pressed')"),"true")
+        self.assertEqual(self.js("$('seek210').value"),"1000")
+        self.js("$('prev210').click();$('vote212').click()")
+        self.assertEqual(self.js("saved(active).reports78[0].vote212"),0)
+        self.js("$('vote212').click();$('back210').click()")
+        self.assertTrue(self.js("saved(active).reports78[0].vote212===undefined"))
+        self.assertEqual(self.js("$('title80').textContent"),'Phân tích trận đấu')
+
+    def test_highlights212_filters_tied_minutes_and_legacy(self):
+        self.no_incidents()
+        self.page.set_viewport_size({"width":320,"height":740})
+        self.page.emulate_media(reduced_motion="reduce")
+        self.js("""sign(1,4);rest(matchDay()-g.day);kick(false,false,true);$('skip79').click()""")
+        self.page.wait_for_function("!!g.reports78?.length")
+        self.js("""window.r212=structuredClone(g.reports78[0]);g.reports78.push(r212)
+            Object.assign(r212,{score:[1,1],goals:[[7,1,'B',''],[7,0,'A',g.name]],
+                sh:[[7,1,12,50,30,2],[7,0,88,50,55,2],[18,1,15,50,40,1],[51,0,85,60,29,0]],
+                plays:[{minute:7,x:66,y:54,type:'dribble',label:'Rê bóng',ok:true,delta:0.2,msg:'Qua người',before212:1,shot212:false},
+                       {minute:7,x:76,y:45,type:'pass',label:'Chuyền',ok:true,delta:0.5,msg:'Kiến tạo',before212:1,shot212:true}]})
+            r212.teams.forEach(t=>t.shots=2)
+            matchEngine.report(1);replay210.highlights(1)
+            window.group212=label=>{const f=$('filter211');f.value=[...f.options].find(o=>o.text.startsWith(label)).value;f.onchange()}
+            group212('Pha của bạn')""")
+        self.assertEqual(self.js("$('index210').textContent"),'Pha 1 / 2')
+        self.assertEqual(self.js("$('score210').textContent"),'0 – 1')
+        self.assertEqual(self.js("$('xg210').textContent"),'')
+        self.js("$('next210').click()")
+        self.assertIn("Kiến tạo",self.js("$('detail210').textContent"))
+        self.assertEqual(self.js("$('score210').textContent"),'1 – 1')
+        self.js("group212('Bàn thắng')")
+        self.assertEqual(self.js("$('index210').textContent"),'Pha 2 / 2')
+        for group in ('Cứu thua','Bỏ lỡ'):
+            self.js(f"group212('{group}')")
+            self.assertEqual(self.js("$('xg210').textContent"),'0.40 xG')
+            self.assertTrue(self.js("pop.scrollWidth<=pop.clientWidth && $('series211').disabled"))
+        self.js("$('vote212').click();$('back210').click()")
+        self.assertTrue(self.js("g.reports78[0].vote212===undefined && r212.vote212===3"))
+        self.js("delete r212.sh;matchEngine.report(1)")
+        self.assertNotIn('Highlight sau trận',self.js("pop.textContent"))
+
     def test_replay211_filtered_series(self):
         self.no_incidents()
         self.page.set_viewport_size({"width":320,"height":740})
@@ -5782,7 +5839,9 @@ class GameTest(unittest.TestCase):
         keys = [d["k"] for d in days]
         self.assertTrue(all(a != b for a, b in zip(keys, keys[1:])))
         self.assertGreaterEqual(len(set(keys)), 6)
-        self.assertTrue(all("Tuấn" not in d["text"] and "ký túc xá" not in d["text"] for d in days))
+        # Tên thật của đồng đội có thể chứa Tuấn. Chỉ loại các mẫu thư U17.
+        youth_messages = self.js("mail.filter(m=>m[0]==='Tuấn').map(m=>m[1])")
+        self.assertTrue(all(msg not in d["text"] for d in days for msg in youth_messages))
         self.assertTrue(all("Bản dịch" in d["text"] for d in days))
         self.js("() => { daily205.state().lang.en = 60; daily205.state().mail = null; while (gameDay()) fast(1); inbox() }")
         self.assertNotIn("Bản dịch", self.js("pop.textContent"))
