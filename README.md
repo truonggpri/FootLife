@@ -1,4 +1,6 @@
-# FootLife · Football Life V0.21.0
+# FootLife · Football Life V0.21.1
+
+**Phát chuỗi cú sút** · Trong Trực tiếp 2D, mở Xem lại và chọn đội, Bàn thắng, Trúng đích hoặc Chệch đích. Bản đồ và dải phút chỉ hiện các pha phù hợp. Bấm Phát chuỗi để xem từ pha đầu đến pha cuối trong danh sách. Dừng để tạm nghỉ và Phát để tiếp tục. Dừng chuỗi để xem từng pha. Tỷ số vẫn tính mọi bàn của cả hai đội.
 
 **Xem lại cú sút** · Trong Trực tiếp 2D, bấm Xem lại sau cú sút đầu tiên. Chọn chấm trên bản đồ hoặc chọn phút để xem tỷ số lúc đó, xG và kết quả. Kéo thanh tua hoặc phát ở tốc độ 0,25×, 0,5× và 1×. Bấm Trở lại trận để tiếp tục đúng pha đang chơi. Sau khi tải lại game, nhãn Tái dựng cho biết đường bóng được mô phỏng từ dữ liệu đã lưu.
 
