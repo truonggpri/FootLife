@@ -1,6 +1,17 @@
-# Bàn giao FootLife · V0.20.8
+# Bàn giao FootLife · V0.20.9
 
 > Kế hoạch [tài chính CLB](docs/V0.19.9-club-finance-plan.md) đã triển khai ở V0.20.4 và V0.20.7 (trả góp, nợ, đổi chủ). Khoản giữ chỗ H không cần: game chưa có hợp đồng ký trước, lời mời được thực hiện ngay khi chấp nhận.
+
+## V0.20.9
+
+Tiềm năng của cầu thủ người chơi cố định ở 99.
+
+- `create` đặt `g.pot = 99`, thay cho `max(kỹ năng, 79 + ngẫu nhiên 0–20)`.
+- `load(i)` và `restoreCareer` đặt lại `g.pot = 99` cho bản cũ.
+- `newInjury` (`js/13-medical.js`) không còn trừ `g.pot` khi chấn thương nặng.
+- `grow`, `growth100` và `dev102.estimate` vẫn đọc `g.pot`, nên giới hạn thực tế là 99 (cũng là trần của `limit`). Khoảng tiềm năng HLV ước lượng vẫn hẹp dần như cũ.
+- Tiềm năng cầu thủ AI (`identity().pot`) không đổi.
+- Kiểm thử riêng bằng `python3 -m pytest -q -n 0 -k pot209`.
 
 ## V0.20.8
 
@@ -914,9 +925,9 @@ Quy tắc khi sửa:
 
 | Thành phần | V0.20.3 |
 |---|---|
-| Khóa trình duyệt | `FL208-0` đến `FL208-4`, ô đang chọn là `FL208-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL208, sau đó FL207, FL206, FL205, FL204, FL203, FL202, FL201, FL200, FL198, FL197, FL196, FL195, FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":208,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 200, 201, 202, 203, 204, 205, 206, 207, 208, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL209-0` đến `FL209-4`, ô đang chọn là `FL209-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL209, sau đó FL208, FL207, FL206, FL205, FL204, FL203, FL202, FL201, FL200, FL198, FL197, FL196, FL195, FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":209,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 

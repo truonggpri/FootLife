@@ -51,10 +51,10 @@ function newInjury(type,source){
  medical().injuries.push(p)
  if(type>=2){
   g.attr[4]=g.attr[4].map(x=>limit(x-(type===3?4:2)))
-  g.pot=Math.max(1,g.pot-(type===3?2:1));sync()
+  sync() // V0.20.9: tiềm năng luôn là 99, chấn thương không còn trừ.
   g.c=clamp(g.c-18)
  }
- const text=name+' • Nghỉ '+(days-fast)+' ngày'+(fast?' (gia đình giúp nhanh hơn '+fast+' ngày)':'')+(type>=2?' • Giảm thể chất, tiềm năng và 18 điểm HLV':'')
+ const text=name+' • Nghỉ '+(days-fast)+' ngày'+(fast?' (gia đình giúp nhanh hơn '+fast+' ngày)':'')+(type>=2?' • Giảm thể chất và 18 điểm HLV':'')
  note(text);lifeEvent(text)
  inbox83.event('injury')
  article('Y tế',g.name+' gặp chấn thương',name+' ('+severity.toLowerCase()+'). Dự kiến trở lại ngày '+healthDate(p.until)+'.')

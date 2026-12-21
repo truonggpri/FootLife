@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.20.8
+# FootLife · Football Life V0.20.9
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -34,6 +34,16 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `js/` | 74 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Tiềm năng 99 V0.20.9
+
+Cầu thủ của bạn luôn có tiềm năng 99. Trước đây tiềm năng ẩn được bốc ngẫu nhiên từ 79 đến 99, mỗi chấn thương nặng còn trừ 1–2 điểm, và mọi nguồn tăng chỉ số đều dừng ở mức đó.
+
+- Tập luyện, tập chuyên sâu, kinh nghiệm trận đấu và tăng theo tuổi giờ đều có thể đưa chỉ số lên tới 99.
+- Tốc độ tăng không đổi: vẫn phụ thuộc tuổi và phong độ, và từ 85 trở lên chỉ tăng bằng nửa tốc độ.
+- Chấn thương nặng vẫn trừ thể chất và niềm tin HLV, nhưng không trừ tiềm năng.
+- Bản lưu cũ được nâng tiềm năng lên 99 khi tải hoặc nhập.
+- Khóa lưu `FL209-*` đọc được các bản cũ.
 
 ## Gia đình theo thời gian V0.20.8
 
