@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.20.7
+# FootLife · Football Life V0.20.8
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,30 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 72 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 74 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Gia đình theo thời gian V0.20.8
+
+Người thân giờ thay đổi theo năm tháng. Mỗi cột mốc đến qua tin nhắn, có lựa chọn và hệ quả.
+
+- **Bố mẹ**:
+  - **Nghỉ hưu** (bố 60, mẹ 58 tuổi): thu nhập giảm. Bạn có thể gửi tiền hằng tháng, tặng chuyến du lịch hoặc chỉ chúc mừng.
+  - **Ốm nặng** khi từ 55 tuổi: anh chị em báo tin. Bạn chọn về ngay (HLV bớt tin), lo viện phí bệnh viện tốt nhất (sức khỏe hồi nhiều) hoặc gọi video (áp lực tăng).
+  - **Sang thăm** khi bạn đá ở nước ngoài, một lần mỗi CLB.
+- **Anh chị em**:
+  - Em gái nhận **kết quả đại học**. Khả năng đỗ cao hơn nếu trước kỳ thi bạn động viên hoặc gửi tiền học thêm. Trượt mà bạn lo phí ôn thi thì năm sau em thi lại và đỗ.
+  - Có thể **lo học phí** đến 22 tuổi.
+  - **Tốt nghiệp**, **đám cưới**, hai năm sau **có con**.
+- **Con**:
+  - Gọi "bố" lần đầu, vào lớp 1, sinh nhật hằng năm (con từ 5 tuổi tự nhắn).
+  - Xin đến sân xem bố đá hoặc xin áo ký tặng cho cả lớp.
+  - Con đang học học viện thì 12 tuổi được gọi **thử việc** ở học viện CLB của bạn. Kết quả có sau 7 ngày, dựa trên năng khiếu.
+  - Vào học viện mà từ 17 tuổi năng khiếu đạt 72 thì con **ký hợp đồng chuyên nghiệp**, lên báo.
+- **Vợ**: nhắc **kỷ niệm ngày cưới**. Quên thì năm sau bị nhắc lại.
+- **Tiền gửi hằng tháng** trừ cùng chi phí nuôi con. Mở trang người thân để xem hoặc ngừng (gắn bó −4).
+- Khóa lưu `FL208-*` đọc được các bản cũ.
 
 ## Trả góp, nợ và đổi chủ V0.20.7
 

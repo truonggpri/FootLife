@@ -1,6 +1,38 @@
-# Bàn giao FootLife · V0.20.7
+# Bàn giao FootLife · V0.20.8
 
 > Kế hoạch [tài chính CLB](docs/V0.19.9-club-finance-plan.md) đã triển khai ở V0.20.4 và V0.20.7 (trả góp, nợ, đổi chủ). Khoản giữ chỗ H không cần: game chưa có hợp đồng ký trước, lời mời được thực hiện ngay khi chấp nhận.
+
+## V0.20.8
+
+`js/07e-family-text.js` (`family208text`, chỉ có dữ liệu) và `js/07f-family.js` (`family208`) nạp sau `07d-npc.js`. Các mạch hội thoại dùng khung của `npc206`: `family208text.threads` được gộp vào `npc206text.threads` khi nạp.
+
+- **Điểm nối.**
+  - `morning()` gọi `family208.tick()` trước `npc206.tick()`.
+  - `npc206.candidates()` gộp `family208.candidates()`. `npc206.open()` gọi `family208.opened(k, p, x)`. `npc206.apply()` gọi `family208.effect(e, p, t, price)`.
+  - `familyBill()` trừ `family208.bill()` với nhãn "Gửi tiền cho gia đình".
+  - `visit(id)` hiển thị `family208.line(p)` (tiền gửi và nút ngừng).
+  - `marry()` lưu `R().wedDay`. Bản cũ đã cưới được gán ngày hôm nay ở lần `tick` đầu.
+  - `restoreCareer` gọi `family208.validate(p)`.
+- **npc206 mở rộng.**
+  - `who: 'child'` xưng con/bố, luôn tiếng Việt.
+  - Biến `{kid}`, `{age}` (tuổi sắp tròn của con x), `{spouse}`. `{who}` cũng dùng cho `sick`.
+  - Chữ `again` dùng khi `mem[k]` là `no` hoặc `forgot`, và cho `uniYes` sau khi `mem.uniNo = 'retry'`.
+  - Hint thêm `allow`, `heal`, `kid`. Mạch `exam` lưu `mem.exam` (`cheer`, `paid`).
+- **Trạng thái.** `g.family208 = {done, allow, trial}`, tạo khi cần.
+  - `done`: mã → 1 hoặc năm. `r<id>` nghỉ hưu, `s<id>` ốm (năm), `u<id>`/`u2<id>` đại học, `g<id>` tốt nghiệp, `m<id>` cưới, `v<CLB>` thăm, `fw<id>` gọi bố, `sc<id>` vào lớp 1, `kb<id>` sinh nhật (năm), `tr<id>` thử việc, `pro<id>` hợp đồng, `km` ngày xin xem trận, `an` kỷ niệm (năm).
+  - `allow`: tối đa 12 mục `[pid, £/tháng, đến tuổi | null]`, mỗi người một mục. Tự xóa khi người đó qua tuổi.
+  - `trial = {pid, day}`: kết quả thử việc. Đỗ khi năng khiếu ≥ 58, đặt `kid.youth`.
+- **Thay đổi trên NPC.**
+  - Nghỉ hưu: `job = 'Đã nghỉ hưu'`, `income × 0,6`.
+  - Đỗ đại học: `job = 'Sinh viên'`.
+  - Cưới: `spouse`, `wed`. Sau 728 ngày đặt `baby`.
+  - Con: `youth`, `job = 'Cầu thủ chuyên nghiệp'`.
+- **Điều kiện.**
+  - Tuổi cưới của anh chị em là `26 + (id·7) % 6`, mở trong 5 năm từ đó.
+  - Đại học: tháng 7–8, em gái 18–19 tuổi. Đỗ khi `(id·37 + năm·11) % 100 < 60 (+10 cheer, +25 paid)`.
+  - `kidMatch` là mạch ngẫu nhiên (trọng số 2), chờ 60 ngày, con 5–15 tuổi sống cùng thành phố.
+  - Mạch về con do mẹ của bé nhắn (`kid.mother`, trừ khi đã chia tay).
+- Kiểm thử riêng bằng `python3 -m pytest -q -n 0 -k family208`.
 
 ## V0.20.7
 
@@ -785,6 +817,8 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `07b-messages.js` | Module `inbox83`: tin nhắn theo sự kiện, nhóm chat đội, người đại diện, trả lời nhanh |
 | `07c-npc-text.js` | Chữ cho `npc206`: 12 mạch hội thoại đời thường, ngày Tết 2028–2050 (V0.20.6), 3 mạch tài chính CLB (V0.20.7) |
 | `07d-npc.js` | Module `npc206`: tin nhắn NPC theo lịch và hoàn cảnh, nhiều lượt, NPC nhớ câu trả lời (V0.20.6) |
+| `07e-family-text.js` | Chữ cho `family208`: 15 mạch cột mốc gia đình, tên vợ/chồng của anh chị em (V0.20.8) |
+| `07f-family.js` | Module `family208`: cột mốc bố mẹ, anh chị em, con, kỷ niệm cưới, tiền gửi hằng tháng (V0.20.8) |
 | `08-world.js` | `registerLeague`, `ensureWorld`, mô phỏng giải, tra cứu cầu thủ (`W()`) |
 | `08a-stats.js` | Bảng thống kê mùa: giải và toàn cầu (V0.16.1) |
 | `08b-prestige.js` | Danh tiếng CLB, bảng xếp hạng và tin tức (V0.19.6) |
@@ -880,9 +914,9 @@ Quy tắc khi sửa:
 
 | Thành phần | V0.20.3 |
 |---|---|
-| Khóa trình duyệt | `FL207-0` đến `FL207-4`, ô đang chọn là `FL207-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL207, sau đó FL206, FL205, FL204, FL203, FL202, FL201, FL200, FL198, FL197, FL196, FL195, FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":207,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 200, 201, 202, 203, 204, 205, 206, 207, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL208-0` đến `FL208-4`, ô đang chọn là `FL208-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL208, sau đó FL207, FL206, FL205, FL204, FL203, FL202, FL201, FL200, FL198, FL197, FL196, FL195, FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":208,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 200, 201, 202, 203, 204, 205, 206, 207, 208, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
