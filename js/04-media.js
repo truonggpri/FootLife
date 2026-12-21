@@ -207,7 +207,7 @@ function seasonMedia(old,signing){
  article('Chính thức',g.name+(moved?' gia nhập ':' ở lại ')+team,(moved?'Rời '+old+', số '+g.no+' sẽ khoác áo '+team+'. ':'Ban huấn luyện tiếp tục đặt niềm tin vào số '+g.no+'. ')+(g.deal?'Vai trò dự kiến • '+roles[g.deal.role]+'.':'Mục tiêu tiếp theo là suất đá chính.'))
  if(signing)signingPosts(signing.source,signing.kind,signing.fee)
  else social(team,'Mùa mới, mục tiêu mới. Cùng sát cánh với '+g.name+'!',1,'kit')
- question('intro','Mùa mới','Bạn muốn người hâm mộ '+team+' nhớ đến mình vì điều gì?')
+ if(!signing)question('intro','Mùa mới','Bạn muốn người hâm mộ '+team+' nhớ đến mình vì điều gì?')
  opinion.season(old,moved)
 }
 const replies={
@@ -484,7 +484,7 @@ function hub(tab=0,msg=''){
  let contents
  if(tab===0)contents='<button class="prof180btn" onclick="profile180.open()">👤 Trang cá nhân'+(profile180.verified()?' ✔':'')+'</button>'+(g.retired?'':`<button class=cta onclick="compose()" ${postLimit()?'disabled':''}>${postLimit()||'＋ Đăng bài mới'}</button>`)+storm202.strip()+feed82.strip()+buzz152.strip()+m.feed.map(p=>postCard(p)).join('')
  if(tab===1)contents='<div class=filter81>'+[['','Tất cả'],['vi','Trong nước'],['en','Quốc tế']].map(([k,s])=>'<button class="'+(newsLang81===k?'current':'')+'" onclick="newsLang81=\''+k+'\';press151.reset();hub(1)">'+s+'</button>').join('')+'</div>'+(press151.list(m.news.filter(p=>!newsLang81||(p.lang||'vi')===newsLang81))||'<p>Chưa có bài viết nào.</p>')
- if(tab===2)contents=pressDesk()
+ if(tab===2)contents=debut.link()+pressDesk()
  if(tab===3)contents=g.retired?'<p>Thu nhập quảng cáo • '+pounds(m.paid)+'</p>':ads()
  modal(mediaTitles[tab],`<div class=media><div class=buzz><button class=bare onclick="audience()"><b>${digits(m.fans)}</b>Người theo dõi ›</button><div><b>${m.rep}</b>Uy tín</div><div><b class=warm>${m.heat}</b>Tranh cãi</div><button class=bare onclick="opinion.open()"><b class="${opinion.pulse()<0?'warm':''}">${change(opinion.pulse())}</b>Dư luận ›</button></div>
  <nav>${channels.map((s,i)=>`<button class="${tab===i?'current':''}" onclick="hub(${i})">${s}</button>`).join('')}</nav>
@@ -546,4 +546,5 @@ function signingPosts(old,kind,fee){
  }
  post(true,goodbye)
  post(false,welcome+' 👕 Số '+g.no+(!back&&!loan?' • '+terms:''))
+ debut.begin(old,kind,fee)
 }

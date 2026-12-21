@@ -3540,6 +3540,76 @@ class GameTest(unittest.TestCase):
         self.js("g.pos = 3")
         self.assertIsNone(self.js("style190.fit()"))
 
+    def test_debut_derby_press_and_save(self):
+        self.no_incidents()
+        self.page.set_viewport_size({"width": 320, "height": 740})
+        self.js("""create(); $('name').value='Minh'; sign(2,1); fast(Math.ceil(total()/2))
+            winter112.shift({c:2,id:0,fee:90000000,deal:contract(2,0,3,1)})""")
+        self.assertEqual(self.js("M().debut.qs.map(x=>x[0])"), ["reason","rival","fee"])
+        self.page.locator('dialog button[onclick="debut.open()"]').click(timeout=2500)
+        self.assertEqual(self.js("!!$('debutNo').querySelector('[value=\"1\"]')"), False)
+        self.page.select_option('#debutNo', '77', timeout=2000)
+        self.assertTrue(self.js("pop.scrollWidth<=pop.clientWidth+1"))
+        self.page.locator('dialog button.cta').click(timeout=2500)
+        self.assertEqual(self.js("g.no"), '77')
+        self.assertIn("Số 77", self.js("M().feed.find(p=>p.signing&&!p.signing.out).text"))
+        self.page.locator('dialog button.cta').click(timeout=2500)
+        self.page.locator('dialog button.choice').first.click(timeout=2500)
+        self.page.reload()
+        self.js("debut.open()")
+        self.assertEqual(self.js("M().debut.answers"), [0])
+        old = self.js("opinion.state().seg[1][1]")
+        self.page.locator('dialog button.choice').last.click(timeout=2500)
+        self.assertLess(self.js("opinion.state().seg[1][1]"), old)
+        self.js("debut.answer(1,2);debut.open()")
+        self.assertIn('£90,000,000', self.js('pop.innerText'))
+        self.js("debut.answer(2,1);debut.answer(2,1);debut.open();debut.validate(g)")
+        self.assertEqual(self.js("M().debut.answers"), [0,2,1])
+        self.assertEqual(self.js("M().news.filter(p=>p.tag==='Họp báo ra mắt').length"),3)
+        self.assertEqual(self.js("pop.querySelectorAll('.log').length"),3)
+
+    def test_debut_start_summer_and_expiry(self):
+        self.no_incidents()
+        self.js("create(); $('name').value='Minh'; sign(1,0); hub(2)")
+        self.assertIn('Lễ ra mắt',self.js('pop.innerText'))
+        self.js("debut.open();debut.shoot();debut.answer(0,0);debut.answer(1,1);debut.answer(2,1);debut.validate(g)")
+        self.assertTrue(self.js("M().debut.photo"))
+        self.js("fast(total());market();L().offers=[{...contract(2,0,3,1),kind:'Chuyển nhượng',fee:120000}];nextYear(0)")
+        self.assertEqual(self.js("M().debut.old"), "Arsenal")
+        self.assertFalse(self.js("M().debut.photo"))
+        self.assertIn("fee",self.js("M().debut.qs.map(q=>q[0])"))
+        self.js("g.day+=7;profile()")
+        self.assertNotIn('Lễ ra mắt',self.js('pop.innerText'))
+        self.assertTrue(self.js("""() => {
+            const data=structuredClone(g)
+            data.media.debut.qs[0]=['reason',500]
+            try{debut.validate(data);return false}catch{return true}
+        }"""))
+
+    def test_debut_text_and_rotation(self):
+        self.js("create(); $('name').value='Minh'; sign(1,0)")
+        self.assertTrue(self.js("""() => {
+            const rows=Object.values(debutText).flat()
+            const lines=rows.flatMap(s=>s.split('|'))
+            return rows.length===48 && lines.length===192 && new Set(lines).size===192
+        }"""))
+        self.assertTrue(self.js("""() => {
+            const old={club:'Barcelona',country:2,city:'Barcelona'}
+            for(const kind of ['free','buy','return','recall','loan','wloan','transfer','first']){
+                const seen=new Set()
+                for(let i=0;i<4;i++){
+                    debut.begin(old,kind,1000)
+                    const qs=M().debut.qs
+                    if(new Set(qs.map(a=>a[0])).size!==3)return false
+                    for(const [key,j] of qs){
+                        if(seen.has(debutText[key][j]))return false
+                        seen.add(debutText[key][j])
+                    }
+                }
+            }
+            return true
+        }"""))
+
     def test_signing_rotation_across_saves(self):
         self.js("create(); $('name').value='Minh'; sign(1,0)")
         deal = '''() => {

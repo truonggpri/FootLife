@@ -28,7 +28,7 @@ function sign(n,i){
  let p=$('f')?draft():g,skills=p.skills?.slice()||[46,46,46,46]
  if(!p.skills)skills[p.pos]=54
  g={name:p.name,age:Math.max(18,+p.age),city:p.city,pos:p.pos,no:String(+p.no),foot:p.foot,color:p.color,skills,c:65,e:100,m:90,cash:p.cash??250000,day:1,log:[],league:{country:n,team:i,start:true,rounds:[],opening:0,history:[],live:null}}
- configure();morning();note('Gia nhập '+clubs[i]);render()
+ configure();morning();note('Gia nhập '+clubs[i]);render('debut')
 }
 function venue(r){return nextNT()?'Sân trung lập':nextCup()?cupVenue(nextCup()):leagueVenue(r)}
 function leagueVenue(r){return pairs(r).some(([a])=>a===L().team)?'Sân nhà':'Sân khách'}
@@ -118,7 +118,7 @@ function squad(){
 }
 function profile(){
  let l=L(),w=matches71()
- modal('Thẻ cầu thủ',`<div class=card><div class=row><strong>${ovr()} OVR</strong><b>${codes[g.pos]} • #${g.no}</b></div>${portrait()}<h2>${esc(g.name)}</h2>${g.age} tuổi • ${phase()} • ${styles[g.style]}<br>Chân thuận ‒ ${g.foot}<br>Chân yếu ${g.weak}★ • Kỹ thuật ${g.trick}★</div>
+ modal('Thẻ cầu thủ',debut.link()+`<div class=card><div class=row><strong>${ovr()} OVR</strong><b>${codes[g.pos]} • #${g.no}</b></div>${portrait()}<h2>${esc(g.name)}</h2>${g.age} tuổi • ${phase()} • ${styles[g.style]}<br>Chân thuận ‒ ${g.foot}<br>Chân yếu ${g.weak}★ • Kỹ thuật ${g.trick}★</div>
  ${l?`<p>${clubs[l.team]} • ${w.length} trận • ${w.filter(x=>x.start).length} đá chính<br>${w.reduce((a,b)=>a+b.hits,0)} ${['bàn','kiến tạo','pha cản phá','pha cứu thua'][g.pos]}${g.pos===0&&w.some(x=>x.ast!=null)?' • '+w.reduce((a,b)=>a+(b.ast||0),0)+' kiến tạo':''}${g.pos&&w.some(x=>x.gl)?' • '+w.reduce((a,b)=>a+(b.gl||0),0)+' bàn':''} • Phong độ ${w.length?formLevel().toFixed(1):'—'}</p>`:''}
  ${l?choice('Lịch sử sự nghiệp','Từng mùa • Theo CLB • Chuyển nhượng','historyView()'):''}${matchEngine.link()}${star111.link()}${honourLink()}${pro()?cupSummary()+choice('Đội tuyển Việt Nam','Lịch và thống kê quốc tế','ntHub()'):''}
  ${growth100.card()}${dev102.potential()}${dev102.curve()}<p class=tag>42 CHỈ SỐ</p>
@@ -128,9 +128,9 @@ function profile(){
 }
 function styleMenu(){modal('Chọn lối chơi',styles.map((n,i)=>choice(n,['Giảm 3 điểm niềm tin cần để đá chính','Tăng 2% khả năng xử lý bóng','Giữ thêm 8 năng lượng sau trận'][i],'g.style='+i+';render();profile()')).join(''))}
 function historyView(tab=0){modal('Lịch sử sự nghiệp',career198.panel(tab)+honourLink()+(g.cups?choice('Phòng danh hiệu',g.trophies+' danh hiệu','cupHistory()'):'')+'<details><summary>Kết quả các mùa đã qua</summary>'+(L().history.map((h,i)=>`<div class=log>Mùa ${i+1} • ${esc(h.club||'Mùa cũ')} • Hạng ${h.rank} • ${h.pts} điểm<br><small>${esc(h.detail||'')}</small></div>`).reverse().join('')||'<p>Chưa có mùa giải hoàn tất.</p>')+'</details>')}
-function portrait(){
+function portrait(headOnly=false){
  let kit=$('kit').getAttribute('fill')
- return `<svg viewBox="0 0 120 125" width="87" style="float:right;margin:6px -8px 2px 4px;border-radius:35% 35% 12% 12%;background:#9cffec18">
+ const body=`<svg viewBox="0 0 120 125" width="87" style="float:right;margin:6px -8px 2px 4px;border-radius:35% 35% 12% 12%;background:#9cffec18">
  <path d="M37 77L44 71V56H76V71L83 77L60 103" fill="#ab513a"/>
  <path d="M0 125L6 97Q7 91 35 76L43 73Q60 104 77 73L85 76Q114 89 114 97L120 125" fill="${kit}"/>
  <path d="M12 96L33 83M108 96L87 83M37 76Q60 112 83 76" fill="none" stroke="#ffffffaa" stroke-width="4"/>
@@ -138,7 +138,9 @@ function portrait(){
  <path d="M58 76L45 64L42 49L45 28L34 33L37 55L42 66L54 76Z" fill="#bc654d"/>
  <path d="M31 40L27 20L33 22L36 9L41 13L56 3L55 8L72 2L70 8L89 14L85 16L93 23L86 40L82 44L78 25L67 30L65 25L42 30L37 44Z" fill="#071429"/>
  <path d="M41 40L54 42M66 42L79 40M55 62H65" stroke="#542d28" stroke-width="2.5"/><path d="M59 45L56 55L63 56" fill="none" stroke="#b15b3d" stroke-width="2"/>
- <g fill="#16203a"><circle cx="49" cy="47" r="2.5"/><circle cx="71" cy="47" r="2.5"/></g><text x="82" y="114" fill="white" font-weight="bold" font-size="13">${g.no}</text></svg>`
+ <g fill="#16203a"><circle cx="49" cy="47" r="2.5"/><circle cx="71" cy="47" r="2.5"/></g>`
+ if(headOnly)return body.slice(body.indexOf('>')+1)
+ return body+`<text x="82" y="114" fill="white" font-weight="bold" font-size="13">${g.no}</text></svg>`
 }
 
 const agents=[['Tự đại diện',0,0],['Mai Linh',4,10],['Alex Costa',8,22]],roles=['Ngôi sao','Đá chính','Xoay tua'],pounds=n=>'£'+Math.round(n).toLocaleString('en-GB')
