@@ -684,7 +684,8 @@ const matchEngine=(()=>{
  function choose(a,k,auto){
   if(a.i>=a.times.length||![0,1,2,3,fire194.K].includes(k))return
   advance(a,a.times[a.i])
-  if(auto){const r=play(a,k);celeb181.after(a,true);return r}
+  // V0.20.10: auto 'live' = Trực tiếp 2D do người chơi chọn: ghi bàn thì để bàn chờ chọn kiểu ăn mừng.
+  if(auto){const r=play(a,k);celeb181.after(a,auto!=='live');return r}
   const before=grade(a)
   const scene=broadcast.capture(a,()=>play(a,k))
   const p=a.track.plays.at(-1),cheer=celeb181.after(a,false)

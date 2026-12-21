@@ -314,7 +314,7 @@ const broadcast=(()=>{
     if(!matchEngine.leave(a))return
     store();panel()
     $('role79').textContent='Đã rời sân'
-    if(waiting)act(0)
+    if(waiting&&celeb181.state().pend<0)act(0)
    })
   }
   function halftime(){
@@ -353,10 +353,25 @@ const broadcast=(()=>{
   function act(k){
    if(ended||!owns(root,a)||!due())return
    waiting=false;pause.disabled=false;box.replaceChildren()
-   const scene=capture(a,()=>touchBall(k,true))
+   const scene=capture(a,()=>touchBall(k,mode.auto||'live'))
    scene.action=s.plays.at(-1)
    if(!scene.shot&&!scene.action.ok)scene.side=1
    show(scene,scene.goal&&scene.shot?4600:2400)
+   if(!mode.auto&&celeb181.state().pend>=0)cheer()
+   store();scheduleFrame()
+  }
+  // V0.20.10: bạn vừa ghi bàn: dừng để chọn kiểu ăn mừng ngay trên màn hình trực tiếp.
+  function cheer(){
+   waiting=true;pause.disabled=true
+   box.innerHTML=celeb181.prompt(a,'live')
+   box.querySelectorAll('[data-cel]').forEach(b=>b.onclick=()=>celebrate(+b.dataset.cel))
+  }
+  function celebrate(i){
+   if(ended||!owns(root,a)||celeb181.state().pend<0)return
+   celeb181.apply(a,i)
+   waiting=false;pause.disabled=false;box.replaceChildren()
+   const [name,,icon]=celeb181.list[i]
+   show({side:0,text:icon+' '+name+' • '+celeb181.say(i,a)},2200)
    store();scheduleFrame()
   }
   function decision(){
@@ -404,11 +419,13 @@ const broadcast=(()=>{
   auto.checked=mode.auto
   auto.onchange=()=>{
    mode.auto=auto.checked;store()
-   if(mode.auto&&waiting)act(matchEngine.autoChoice(a))
+   if(mode.auto&&waiting)celeb181.state().pend>=0?celebrate(celeb181.auto(a)):act(matchEngine.autoChoice(a))
   }
   for(const b of root.querySelectorAll('[data-speed]'))b.onclick=()=>{setSpeed(+b.dataset.speed);store()}
   setSpeed(mode.speed)
   if(!mode.auto&&matchEngine.talkDue(a)){halftime();scheduleFrame();return}
+  // Mở lại trận khi còn bàn thắng chưa chọn kiểu ăn mừng.
+  if(!mode.auto&&celeb181.state().pend>=0){show({side:0,text:'Bạn vừa ghi bàn!'},800);cheer();scheduleFrame();return}
   if(due())decision()
   else show({side:0,text:a.extra&&s.minute===90?'Tỷ số vẫn cân bằng. Bắt đầu hiệp phụ.':s.minute?'Tiếp tục trận đấu • '+s.minute+'′':undefined},800)
   scheduleFrame()

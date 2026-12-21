@@ -80,10 +80,14 @@ const celeb181=(()=>{
   if(!quiet)save()
  }
  // Màn hình sau bàn thắng: thêm lựa chọn ăn mừng.
- function prompt(a){
+ function prompt(a,mode){
   const c=context(a),s=state()
   const hint=c===1?'<p class=warm>Bạn vừa ghi bàn vào lưới đội bóng cũ.</p>':c===2?'<p class=warm>Trận cầu nóng: mọi hành động đều bị soi.</p>':''
-  return '<p class=tag>BẠN ĂN MỪNG THẾ NÀO?</p>'+hint+list.map(([name,,icon,info],i)=>choice(icon+' '+name+(i===s.sig?' ★':''),info+(i===s.sig?' • Thương hiệu của bạn':''),'celeb181.choose('+i+')')).join('')
+  // V0.20.10: Trực tiếp 2D gắn sự kiện qua data-cel thay cho onclick.
+  return '<p class=tag>BẠN ĂN MỪNG THẾ NÀO?</p>'+hint+list.map(([name,,icon,info],i)=>{
+   const b=choice(icon+' '+name+(i===s.sig?' ★':''),info+(i===s.sig?' • Thương hiệu của bạn':''),mode==='live'?'':'celeb181.choose('+i+')')
+   return mode==='live'?b.replace('<button ','<button data-cel="'+i+'" '):b
+  }).join('')
  }
  function choose(i){
   const a=L()?.live;if(!a)return
@@ -162,5 +166,6 @@ const celeb181=(()=>{
    ||s.man!==undefined&&(!Array.isArray(s.man)||s.man.length!==list.length||!s.man.every(n=>int(n,0,1e6)))||!int(s.sig,-1,TAUNT-1)||!int(s.pend,-1,130)||!int(s.n,0,1e6)||!s.cur||typeof s.cur.k!=='string'||s.cur.k.length>60||!Array.isArray(s.cur.l)||s.cur.l.length>12
    ||!s.cur.l.every(x=>Array.isArray(x)&&x.length===3&&int(x[0],0,130)&&int(x[1],0,list.length-1)&&int(x[2],0,2)))throw Error()
  }
- return {after,apply,prompt,choose,media,view,setDef,toggle,validate,state,context,list,sig}
+ const say=(i,a)=>line(i,context(a),'vi')
+ return {after,apply,prompt,choose,media,view,setDef,toggle,validate,state,context,list,sig,say,auto:auto_}
 })()
