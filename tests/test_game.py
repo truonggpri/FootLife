@@ -954,6 +954,74 @@ class GameTest(unittest.TestCase):
         self.assertEqual(self.js("[round(),g.reports78.length]"),[1,1])
         self.assertIn(self.js("g.reports78[0].plays.length"),[6,7,8,9])
 
+    def test_crowd216_live_replay_and_mute(self):
+        self.no_incidents()
+        self.live_clock()
+        self.js("""sign(1,4);rest(matchDay()-g.day);Math.random=seeded(378)
+                   kick(false,false,true);$('auto79').click()
+                   window.events216=[]
+                   const create=AudioContext.prototype.createBufferSource
+                   AudioContext.prototype.createBufferSource=function(){
+                     const src=create.call(this),start=src.start.bind(src),stop=src.stop.bind(src)
+                     src.start=()=>{events216.push(src.buffer.duration);start()}
+                     src.stop=t=>{if(src.loop)events216.push(-1);stop(t)}
+                     return src
+                   };void 0""")
+        self.assertTrue(self.js("!audioOn&&!ac"))
+        self.page.locator('.toggle216').click()
+        self.assertEqual(self.js("events216"),[6])
+        self.js("""() => {for(let k=0;k<3000&&L().live&&!L().live.track.goals.length;k++)frames79(1)}""")
+        self.js("frames79(30);$('pause79').click()")
+        self.assertIn(3.2,self.js("events216"))
+        self.assertEqual(self.js("events216.at(-1)"),-1)
+        state=self.js("L().live")
+        self.js("""Math.random=()=>{throw Error('Match RNG')};events216.length=0
+                   $('review210').click();frames79(60)""")
+        self.assertEqual(self.js("events216"),[6,.24,3.2])
+        self.js("""$('seek210').value=450;$('seek210').dispatchEvent(new Event('input'));frames79(60)""")
+        self.assertEqual(self.js("events216"),[6,.24,3.2,-1])
+        self.js("""$('back210').click();$('pause79').click()
+                   const slider=document.querySelector('.sound216 input')
+                   slider.value=35;slider.dispatchEvent(new Event('input'))
+                   Object.defineProperty(document,'hidden',{configurable:true,value:true})
+                   document.dispatchEvent(new Event('visibilitychange'))""")
+        self.assertEqual(self.js("events216.slice(-2)"),[6,-1])
+        self.js("""delete document.hidden;document.dispatchEvent(new Event('visibilitychange'))
+                   document.querySelector('.toggle216').click()""")
+        self.assertEqual(self.js("events216.slice(-2)"),[6,-1])
+        self.assertEqual(self.js("L().live"),state)
+        self.js("document.querySelector('.toggle216').click();pop.close()")
+        self.assertEqual(self.js("events216.slice(-2)"),[6,-1])
+        self.page.reload()
+        self.assertTrue(self.js("audioOn&&localStorage.getItem('fl-volume216')==='35'"))
+
+    def test_crowd216_levels_and_samples(self):
+        self.assertTrue(self.js("""() => {
+            const ctx=new OfflineAudioContext(2,16000,16000)
+            Math.random=()=>{throw Error('Match RNG')}
+            for(const kind of ['bed','kick','whistle','goal','save','miss']){
+                const b=crowd216.buffer(ctx,kind)
+                if(b!==crowd216.buffer(ctx,kind))return false
+                for(let ch=0;ch<2;ch++){
+                    const x=b.getChannelData(ch)
+                    if(!x.every(v=>Math.abs(v)<=1)||!x.some(v=>Math.abs(v)>.1))return false
+                }
+            }
+            const goal={shot:true,goal:true,side:0}
+            const mix=(s,site=1,m=30,d=0)=>crowd216.mix(s,site,m,d,0,false)
+            return mix(goal).level>mix(goal,0).level&&mix(goal,0).level>mix({...goal,side:1}).level
+                &&mix(goal,1,89).bed>mix(goal,1,89,3).bed
+                &&mix({shot:true,onTarget:true}).kind==='save'&&mix({shot:true}).kind==='miss'
+        }"""))
+
+    def test_crowd216_without_web_audio(self):
+        self.page.add_init_script("window.AudioContext=window.webkitAudioContext=undefined")
+        self.page.reload()
+        self.no_incidents()
+        self.live_clock()
+        self.js("sign(1,4);rest(matchDay()-g.day);kick(false,false,true);$('auto79').click();frames79(60)")
+        self.assertTrue(self.js("document.querySelector('.toggle216').disabled&&!audioOn&&L().live.track.minute>0"))
+
     def test_stadium215_preview_live_reload_report_and_legacy(self):
         self.no_incidents()
         self.live_clock()

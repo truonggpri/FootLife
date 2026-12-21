@@ -1,4 +1,8 @@
-# FootLife · Football Life V0.21.5
+# FootLife · Football Life V0.21.6
+
+**Âm thanh sân vận động** · Bấm biểu tượng loa hoặc kéo thanh âm lượng dưới sân trong Trực tiếp 2D, Xem lại và Highlight. Âm thanh mặc định tắt. Trình duyệt nhớ lựa chọn của bạn cho lần sau.
+
+Tiếng khán đài lớn dần khi một đội ép sân hoặc khi hai đội chỉ cách nhau tối đa một bàn từ phút 75. Bạn sẽ nghe tiếng sút, tiếng reo khi bóng vào lưới, tiếng vỗ tay khi thủ môn cứu thua và tiếng tiếc nuối khi sút chệch. Khán giả cổ vũ đội chủ nhà lớn hơn. Game tự tạo âm thanh trên máy nên bạn có thể nghe khi chơi ngoại tuyến.
 
 **Khán đài và thời tiết** · Trước giờ bóng lăn, xem đội mình đá sân nhà, sân khách hay sân trung lập cùng nhiệt độ và thời tiết dự kiến. Trên sân 2D, khán giả mặc màu xanh của đội bạn và màu đỏ của đối thủ. Chủ nhà có tám khu cổ động, đội khách có hai. Trên sân trung lập, hai đội chia đều khán đài. Khi có bàn thắng, khu cổ động của đội ghi bàn ăn mừng.
 

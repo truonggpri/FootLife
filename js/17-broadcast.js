@@ -285,6 +285,8 @@ const broadcast=(()=>{
    }
    // V0.19.1: kiểu đường bóng của cảnh (để kiểm thử và chú thích).
    draw.initial={previous,origin}
+   draw.kick216=motion.kick
+   draw.contact216=motion.contact
    draw.kind=kind;draw.route=route;draw.lift=lift
    return draw
   }
@@ -307,12 +309,18 @@ const broadcast=(()=>{
  }
  function clip(a,scene){
   const svg=pop.querySelector('.field79')
-  const draw=director(svg,a)(scene),start=performance.now()
+  const draw=director(svg,a)(scene),sound=crowd216.session(svg,a.track)
+  sound.activate(true)
+  const cue=sound.cue(scene,draw,a.track.minute,a.us-a.them)
+  const start=performance.now()
+  let last=0
   function frame(now){
    if(!owns(svg,a))return
    const t=reduced.matches?1:clamp01((now-start)/1150)
    draw(t)
+   cue(last,t);last=t
    if(t<1)requestAnimationFrame(frame)
+   else sound.tail()
   }
   frame(start)
  }
@@ -341,7 +349,7 @@ const broadcast=(()=>{
   modal('Trực tiếp 2D',`<section id="live79">
    <div class="row top79"><span>${esc(stage)}</span><b id="minute79"></b></div>
    <div class="score79"><b>${esc(names[0])}</b><strong id="score79"></strong><b>${esc(names[1])}</b></div>
-   ${stadium215.stands(s.park215)}${field()}
+   ${stadium215.stands(s.park215)}${field()}${crowd216.controls()}
    <div class="row key79"><span><span id="role79"></span> <span class="dir214">→</span></span><span id="rating79"></span></div>
    <div id="mo90"></div>
    <div id="ord91"></div>
@@ -362,13 +370,17 @@ const broadcast=(()=>{
   const pause=$('pause79'),auto=$('auto79'),box=$('decide79')
   const due=()=>a.times[a.i]===s.minute
   let paused=false,waiting=false,draw,elapsed=0,span=0,stamp=0,frame=0,ended=false
-  let reviewing=false
+  let reviewing=false,cue
+  const sound=crowd216.session(root,s)
+  sound.activate(true)
+  if(!s.minute)sound.whistle()
   const review=$('review210')
   review.onclick=()=>{
    if(reviewing||!s.sh?.length)return
    reviewing=true
    replay210.open(root,a,names,()=>{
     reviewing=false;stamp=0;syncCamera();redrawCamera()
+    sound.activate(!paused)
     if(!waiting||elapsed<span)scheduleFrame()
    })
   }
@@ -377,6 +389,7 @@ const broadcast=(()=>{
   }
   function show(scene,duration){
    draw=make(scene)
+   cue=sound.cue(scene,draw,s.minute,a.us-a.them)
    if(scene.sh)replay210.remember(a,scene,draw.initial)
    review.disabled=!s.sh?.length
    review.textContent='↺ Xem lại ('+(s.sh?.length??0)+')'
@@ -406,6 +419,7 @@ const broadcast=(()=>{
    })
   }
   function halftime(){
+   sound.whistle()
    waiting=true;pause.disabled=true
    show({side:0,text:'Giờ nghỉ • Phòng thay đồ. Bạn muốn nói gì với cả đội?'},900)
    box.innerHTML=matchEngine.talkButtons('live')
@@ -426,7 +440,7 @@ const broadcast=(()=>{
   }
   function finish(skip){
    if(ended||!owns(root,a))return
-   ended=true;cancelAnimationFrame(frame)
+   ended=true;cancelAnimationFrame(frame);sound.activate(false)
    if(skip){
     delete a.live79
     s.auto=true
@@ -488,7 +502,9 @@ const broadcast=(()=>{
    stamp=now
    if(!paused&&!document.hidden){
     if(elapsed<span){
+     const before=elapsed/span
      elapsed=Math.min(span,elapsed+delta*mode.speed)
+     cue(before,elapsed/span)
      if(!reduced.matches)draw(elapsed/span)
     }
     if(elapsed>=span&&!waiting)next()
@@ -497,6 +513,7 @@ const broadcast=(()=>{
   }
   pause.onclick=()=>{
    paused=!paused
+   sound.activate(!paused)
    pause.textContent=paused?'Tiếp tục':'Tạm dừng'
    pause.setAttribute('aria-pressed',String(paused))
    stamp=0;scheduleFrame()

@@ -2,7 +2,12 @@ const $=id=>document.getElementById(id),panel=$('panel'),pop=$('pop'),colors=['#
 let g,shirt=0,audioOn=false,ac
 function icon(d){return '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'}
 function soundIcon(){$('sound').setAttribute('aria-pressed',String(audioOn));$('sound').innerHTML=icon('M3 9H7L12 5V19L7 15H3Z '+(audioOn?'M16 8Q20 12 16 16M19 5Q26 12 19 19':'M16 10L21 15M21 10L16 15'))}
-document.addEventListener('click',()=>{if(audioOn)try{ac??=new AudioContext();let o=ac.createOscillator(),v=ac.createGain();o.frequency.value=640;o.connect(v);v.connect(ac.destination);v.gain.setValueAtTime(.07,ac.currentTime);v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.12);o.start();o.stop(ac.currentTime+.13)}catch{}})
+document.addEventListener('click',e=>{
+ if(!audioOn)return
+ crowd216.unlock()
+ if(!ac||e.target.closest('.sound216,#live79,#tape210')||pop.querySelector('.field79'))return
+ try{let o=ac.createOscillator(),v=ac.createGain();o.frequency.value=640;o.connect(v);v.connect(ac.destination);v.gain.setValueAtTime(.07,ac.currentTime);v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.12);o.start();o.stop(ac.currentTime+.13)}catch{}
+})
 function art(){
  // The stadium is procedural and independent of the match RNG.
  let seed=9,dots='',skyline=''
