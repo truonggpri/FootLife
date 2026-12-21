@@ -33,7 +33,7 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 74 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 75 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
 

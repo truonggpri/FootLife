@@ -837,6 +837,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `04r-heat.js` | Module `heat201`: sóng tin theo ngày, tin đồn và độ tin cậy tòa soạn, khẩu chiến dưới bài kết quả, câu đá xoáy (V0.20.1) |
 | `04s-storm-text.js` | Chữ cho `storm202`: tin và hashtag khủng hoảng theo cấp, kết cục, bài khịa của kình địch, bảng xu hướng tuần (V0.20.2) |
 | `04t-storm.js` | Module `storm202`: khủng hoảng truyền thông, kình địch khịa công khai, bảng xu hướng tuần (V0.20.2) |
+| `04u-signings.js` | 180 mẫu bài và bình luận chuyển nhượng. `g.media.signingLines` lưu vị trí gần nhất của từng nhóm để luân phiên qua các mùa. |
 | `04d-social.js` | Module `feed82`: lượt xem, lan truyền, xu hướng, tài khoản nổi bật, trả lời bình luận |
 | `05-career-file.js` | `exportCareer`, `importCareer`, `restoreCareer` |
 | `06-life.js` | Tài chính, mua sắm, tài sản, chứng khoán, giải trí (`life()`) |

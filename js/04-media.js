@@ -510,45 +510,39 @@ function signingPosts(old,kind,fee){
  const price=fee?pounds(fee):'',term=g.deal.years+' mùa'
  const terms=loan?(kind==='wloan'?'đến hết mùa':'một mùa')+(fee?' • Phí mượn '+price:'')
   :back?'':('Hợp đồng '+term+(first?'':fee?' • Phí chuyển nhượng '+price:' • Chuyển nhượng tự do'))
- const goodbye=loan?name+' sẽ khoác áo '+club+' theo dạng cho mượn '+terms+'. Hẹn ngày trở lại!'
-  :back?'Cảm ơn '+name+'! Thời gian cho mượn đã kết thúc. Chúc bạn thành công khi trở về '+club+'.'
-  :'Cảm ơn '+name+' vì những ngày tháng cùng '+old.club+'! Chúc bạn thành công tại '+club+'.'
- const welcome=back?'Chào mừng '+name+' trở về từ '+old.club+(kind==='recall'?' trước hạn!':'!')
-  :buy?club+' chính thức mua đứt '+name+' từ '+old.club+' sau thời gian cho mượn!'
-  :academy?'Chào mừng '+name+' từ '+old.club+' gia nhập học viện '+club+'!'
-  :'Chào mừng '+name+' đến với '+club+' từ '+old.club+(loan?' theo dạng cho mượn '+terms:'')+'!'
+ const pick=signingPicker({p:name,old:old.club,club,no:g.no,age:g.age,terms,fee:price,
+  form:old.form?.toFixed(1),early:kind==='recall'?' trước hạn':''})
+ const goodbye=pick(loan?'lend':back?'endLoan':'farewell')
+ const welcome=pick(loan?'borrow':back?'return':buy?'buy':academy?'academy':'hello')
  function post(out,text){
   const author=out?old.club:club
   social(author,text,1,'kit')
   const p=M().feed[0],names=talk184.names.vi
   Object.assign(p,{club:author,colour:out?old.colour:p.colour,verified:true,lang:'vi',
    signing:{kind,out},comments:[],views:p.likes*14,shares:Math.round(p.likes*.06)})
-  function fan(msg,neg=false){
-   p.comments.push({name:names[(p.id*7+p.comments.length)%names.length],msg,neg})
+  function fan(key,neg=false){
+   p.comments.push({name:names[(p.id*7+p.comments.length)%names.length],msg:pick(key),neg})
+  }
+  function pair(topic,negative=false){
+   fan(topic+(out?'Out':'In'),negative)
   }
   if(out){
-   fan(loan?'Mong bên '+club+' cho cậu đá chính thường xuyên.':back?'Tiếc quá, muốn giữ cậu ấy thêm một mùa nữa!':
-    academy?'Chúc cậu học hỏi được thật nhiều ở học viện mới!':first?'Từ sân trẻ lên đội chuyên nghiệp rồi, tự hào quá!':'Lần tới gặp lại, khán đài '+author+' vẫn sẽ vỗ tay cho cậu.')
-   if(buy)fan('Thế là hết hy vọng đón cậu ấy về rồi.',true)
-  }else{
-   fan(academy?'Mong sớm thấy cậu được đôn lên đội một!':back?'Cuối cùng cũng được thấy số '+g.no+' trở lại!':buy?'Chờ mãi tin này, giờ thì ký hẳn rồi!':
-    loan?'Mong hết hạn mượn đội mình giữ được cậu ấy.':'Áo số '+g.no+' in tên '+name+' bao giờ mở bán vậy?')
-  }
-  if(derby)fan(out?'Bao nhiêu đội mà lại chọn đối thủ cùng thành phố sao?':'Trận derby tới gặp '+old.club+' sẽ nóng lắm đây!',out)
-  else if(old.country&&old.country===pro()&&!back&&!loan)fan(out?'Lượt tới gặp '+club+' ai kèm cậu ấy đây?':'Quen giải rồi, chắc sẽ bắt nhịp nhanh thôi.')
+   fan(loan?'lendFan':back?'endFan':first?'firstFan':'goodbyeFan')
+   if(buy)fan('soldFan',true)
+  }else fan(academy?'academyFan':back?'returnFan':buy?'buyFan':loan?'borrowFan':'helloFan')
+  if(derby)pair('derby',out)
+  else if(old.country&&old.country===pro()&&!back&&!loan)pair('league',out)
   if(!loan&&!back&&!first){
    const high=fee>old.price*1.2||fee>=80000000
-   if(!fee)fan(out?'Để cậu ấy đi miễn phí, tiếc thật.':'Không mất phí chuyển nhượng, quá hời!',out)
-   else if(high)fan(out?'Thu về '+price+' thì phải đầu tư lại vào đội hình nhé!':price+' cho một cầu thủ, liệu có đáng không?',!out)
-   else fan(out?'Với '+price+' liệu tìm được người thay thế không?':'Với giá '+price+' thì đáng để chờ xem trận ra mắt.',out)
+   pair(!fee?'free':high?'big':'paid',high?!out:out)
   }
-  if(old.form>=7.5)fan(out?'Đang đá hay thế mà phải chia tay!':'Giữ được phong độ '+old.form.toFixed(1)+' điểm gần đây là ngon rồi.',out)
-  else if(old.form!=null&&old.form<6.5)fan(out?'Mong đổi môi trường sẽ giúp cậu tìm lại phong độ.':'Mấy trận gần đây hơi đuối, mong ban huấn luyện có cách.',!out)
-  if(g.age<=23&&g.pot-ovr()>=10)fan(out?'Mới '+g.age+' tuổi, còn tiến xa lắm. Cố lên!':'Cho cậu ấy thời gian nhé, tiềm năng còn lớn lắm.')
-  else if(g.age>=32)fan(out?'Cảm ơn người đàn anh trong phòng thay đồ.':'Kinh nghiệm quý đấy, chỉ lo thể lực khi đá liên tục.',!out)
-  if(old.rep>=75)fan(out?'Sẽ nhớ tiếng cả sân gọi tên '+name+'!':'Có tên tuổi lớn thế này, trận tới chắc kín sân!')
-  fan(ovr()>=80?(out?'Chất lượng như thế, tìm người thay đâu dễ!':'Đẳng cấp này đủ sức cạnh tranh suất đá chính ngay!'):
-   (out?'Hẹn gặp lại trên sân nhé, '+name+'!':'Để xem cậu ấy cạnh tranh vị trí thế nào đã.'),ovr()>=80?out:!out)
+  if(old.form>=7.5)pair('hot',out)
+  else if(old.form!=null&&old.form<6.5)pair('cold',!out)
+  if(g.age<=23&&g.pot-ovr()>=10)pair('young')
+  else if(g.age>=32)pair('veteran',!out)
+  if(old.rep>=75)pair('star')
+  const top=ovr()>=80
+  pair(top?'top':'normal',top?out:!out)
  }
  post(true,goodbye)
  post(false,welcome+' 👕 Số '+g.no+(!back&&!loan?' • '+terms:''))

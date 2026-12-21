@@ -3540,6 +3540,33 @@ class GameTest(unittest.TestCase):
         self.js("g.pos = 3")
         self.assertIsNone(self.js("style190.fit()"))
 
+    def test_signing_rotation_across_saves(self):
+        self.js("create(); $('name').value='Minh'; sign(1,0)")
+        deal = '''() => {
+            const old={...signingContext(),club:'Chelsea',form:8,rep:80}
+            signingPosts(old,'transfer',90000000)
+            const pair=M().feed.slice(0,2)
+            const lines=pair.flatMap(p=>[p.text,...p.comments.map(c=>c.msg)])
+            M().feed=M().feed.filter(p=>!p.signing)
+            save()
+            return lines
+        }'''
+        lines = []
+        for i in range(4):
+            if i == 2:
+                self.page.reload()
+            lines.extend(self.js(deal))
+        self.assertEqual(len(lines), len(set(lines)))
+        self.assertNotRegex(' '.join(lines), r'undefined|[{]')
+        self.assertTrue(self.js('''() => {
+            const pick=signingPicker({})
+            return Object.entries(signingLines).every(([key,bank])=>{
+                const n=bank.split('|').length
+                const samples=Array.from({length:n},()=>pick(key))
+                return n>=4 && new Set(samples).size===n && pick(key)!==samples.at(-1)
+            })
+        }'''))
+
     def test_signing_posts_derby_and_free_transfer(self):
         self.no_incidents()
         self.js('''create(); $('name').value='Minh'; sign(1,0); fast(Math.ceil(total()/2))
