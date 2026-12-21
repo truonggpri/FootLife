@@ -954,6 +954,100 @@ class GameTest(unittest.TestCase):
         self.assertEqual(self.js("[round(),g.reports78.length]"),[1,1])
         self.assertIn(self.js("g.reports78[0].plays.length"),[6,7,8,9])
 
+    def test_motion213_runs_pressure_and_cover(self):
+        data=self.js("""() => {
+            const points=Array.from({length:22},(_,i)=>[i<11?150:440,45+i%11*33])
+            points[9]=[540,200];points[10]=[460,120];points[12]=[590,202]
+            points[0]=[40,228];points[11]=[680,228]
+            const args={points,from:structuredClone(points),side:0,keeper:11,helper:5,shooter:9,
+                route:[[200,150],[320,210],[550,200],[686,254]],scene:{shot:true,onTarget:true},lane:1}
+            const plan=motion213.plan(args),{runner,wide,press,mark,cover}=plan
+            const start=plan.sample(0).pos,end=plan.sample(1).pos,mid=plan.sample(.48).pos
+            const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
+            return {start,end,mid,runner,wide,press,mark,cover,
+                marking:distance(end[runner],end[mark]),block:distance(end[press],end[9]),
+                pen:motion213.plan({...args,pen:true}).sample(1).pos[runner]}
+        }""")
+        r,w,p,c=[data[k] for k in ('runner','wide','press','cover')]
+        self.assertEqual(p,12)
+        self.assertGreater(data['end'][r][0],data['start'][r][0]+70)
+        self.assertLess(data['mid'][r][1],data['start'][r][1])
+        self.assertGreater(data['end'][w][1],228)
+        self.assertLess(data['marking'],55)
+        self.assertLess(data['block'],50)
+        self.assertGreater(data['end'][c][0],data['end'][p][0])
+        self.assertEqual(data['pen'],data['start'][r])
+
+    def test_motion213_live_and_review_agree(self):
+        self.no_incidents()
+        self.js("sign(1,4);rest(matchDay()-g.day);kick(false)")
+        self.js("""() => {
+            const a=L().live, holder=document.createElement('div')
+            holder.innerHTML=broadcast.field()
+            const svg=holder.querySelector('svg'), original=JSON.stringify(a)
+            const pose=()=>[...svg.querySelectorAll('.player79,.ball79,.dive213')].map(n=>n.getAttribute('transform')).join('|')
+            for(const side of [0,1])for(let id=0;id<5;id++)for(const m of [1,12,26,55,76,89,110])for(const result of [0,1,2]){
+                const live={...a,track:{...a.track,minute:m,ids:[id,id]}}
+                const scene={side,shot:true,onTarget:result!==0,goal:result===2,corner:m===55,pen:m===76,
+                    sh:[m,side,side?22:78,m%2?28:75,30,result]}
+                const draw=broadcast.director(svg,live)(scene)
+                draw(.55*(scene.goal ? .42 : 1))
+                const expected=pose()
+                draw(1)
+                const replay=broadcast.director(svg,live,draw.initial)({...scene,review:true})
+                replay(.98);replay(.55)
+                if(expected!==pose()||/NaN|Infinity/.test(pose()))throw Error('Mismatch '+[side,id,m,result])
+            }
+            if(JSON.stringify(a)!==original)throw Error('Match changed during animation')
+        }""")
+
+    def test_motion213_dives_rewind_and_parry(self):
+        self.no_incidents()
+        self.js("sign(1,4);rest(matchDay()-g.day);kick(false)")
+        rows=self.js("""() => {
+            const a=L().live,holder=document.createElement('div'),rows=[]
+            holder.innerHTML=broadcast.field()
+            const svg=holder.querySelector('svg'),rng=Math.random
+            const xy=node=>{const m=node.transform.baseVal.getItem(0).matrix;return [m.e,m.f]}
+            try{
+                Math.random=()=>{throw Error('Animation used RNG')}
+                for(const side of [0,1])for(const mode of ['save','corner','goal','wide','pen']){
+                    const scene={side,shot:true,review:true,goal:mode==='goal',pen:mode==='pen',
+                        corner:mode==='corner',onTarget:mode!=='wide',sh:[28,side,side?18:82,44,40,1]}
+                    const draw=broadcast.director(svg,{...a,track:{...a.track,minute:28,ids:[1,2]}})(scene)
+                    const keeper=svg.querySelectorAll('.player79')[side?0:11],arms=keeper.querySelector('.dive213')
+                    const ball=svg.querySelector('.ball79'),contact=mode==='corner'?1-1/(draw.route.length-1):1
+                    draw(.25)
+                    const early=arms.getAttribute('visibility')
+                    draw(contact-.05)
+                    const before=svg.outerHTML
+                    draw(contact)
+                    const [x,y]=xy(keeper),[bx,by]=xy(ball)
+                    const m=arms.transform.baseVal.getItem(0).matrix
+                    const gap=Math.hypot(x+33*m.a-bx,y+33*m.b-by)
+                    const visible=arms.getAttribute('visibility')
+                    draw(1)
+                    const after=xy(ball)
+                    draw(.1);draw(contact-.05)
+                    rows.push({side,mode,early,visible,gap,after,same:before===svg.outerHTML,
+                        invalid:/NaN|Infinity/.test(svg.outerHTML)})
+                }
+            }finally{Math.random=rng}
+            return rows
+        }""")
+        for row in rows:
+            with self.subTest(side=row['side'],mode=row['mode']):
+                self.assertFalse(row['invalid'])
+                self.assertTrue(row['same'])
+                self.assertEqual(row['early'],'hidden')
+                self.assertEqual(row['visible'],'hidden' if row['mode']=='wide' else 'visible')
+                if row['mode'] in ('save','corner','pen'):
+                    self.assertLess(row['gap'],1)
+                if row['mode']=='goal':
+                    self.assertGreater(row['gap'],25)
+                if row['mode']=='corner':
+                    self.assertGreater(abs(row['after'][1]-228),170)
+
     def test_highlights212_postmatch_vote_reload(self):
         self.no_incidents()
         self.live_clock()

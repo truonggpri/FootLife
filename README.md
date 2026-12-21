@@ -1,4 +1,8 @@
-# FootLife · Football Life V0.21.2
+# FootLife · Football Life V0.21.3
+
+**Chuyển động sân 2D** · Trong Trực tiếp 2D và Highlight sau trận, cầu thủ chạy cắt mặt, mở rộng biên và đón đường chuyền theo từng nhịp. Hậu vệ gần bóng áp sát, đồng đội theo người và bọc lót. Thủ môn chỉnh vị trí trước cú sút, đổ người bắt bóng hoặc đẩy ra phạt góc. Khi đá phạt đền, người sút chạy đà và các cầu thủ khác chờ ngoài vòng cấm.
+
+Có thể tua lại để xem thời điểm bóng chạm găng. Các chuyển động minh họa kết quả đã có của trận đấu. Bản lưu cũ dùng được ngay.
 
 **Highlight sau trận** · Chọn **Highlight sau trận** trên màn hình kết quả, hoặc vào **Phân tích trận đấu** và chọn một trong năm trận gần nhất. Các pha tự phát theo thứ tự. Nếu đã bật giảm chuyển động, bấm **Phát chuỗi** để bắt đầu. Lọc theo bàn thắng, pha của bạn, cứu thua, cơ hội bỏ lỡ từ 0,30 xG hoặc từng đội.
 
