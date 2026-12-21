@@ -1,4 +1,15 @@
-# Bàn giao FootLife · V0.21.5
+# Bàn giao FootLife · V0.21.6
+
+## V0.21.6
+
+### Âm thanh sân vận động
+
+- Nạp `js/17f-crowd.js` sau `17e-stadium.js`. Khi người chơi bật loa, `crowd216` dùng chung AudioContext với tiếng bấm nút. Bộ sinh số riêng tạo sáu đoạn âm thanh stereo 16 kHz, chuẩn bị dần và dùng lại trong phiên chơi. Không cần tệp âm thanh hay mạng.
+- `mix()` điều chỉnh tiếng nền theo derby, thế trận, cú sút và tỷ số sát nút từ phút 75. Địa điểm và bên dứt điểm quyết định cường độ phản ứng. Khi cứu thua, khán giả cổ vũ bên phòng ngự.
+- `cue()` so thời gian trước và sau mỗi bước với `motion.kick` và `motion.contact`. Với bàn thắng trực tiếp, cả hai mốc nằm trong 42% đầu của cảnh. Phát chậm tự động, đổi camera và tua bằng thanh trượt không phát lặp. Người chơi chủ động xem lại thì được nghe lại.
+- Mỗi lần chuyển giữa trận trực tiếp và xem lại chỉ có một phiên phát. Dừng khi tạm dừng, ẩn trang hoặc rời trận. Lúc kết thúc clip, tiếng nền nhỏ dần để người xem nghe hết phản ứng khán đài.
+- Lưu riêng `fl-sound216` và `fl-volume216` trong localStorage, mặc định tắt và 55%. Giữ định dạng bản lưu 210. Trình duyệt thiếu Web Audio vẫn chơi được.
+- Chạy `python3 -m unittest discover -s tests -v -k crowd216` để kiểm tra tín hiệu, mức cổ vũ, thời điểm phát, chuyển màn hình, lưu tùy chọn và trường hợp thiếu Web Audio.
 
 ## V0.21.5
 
@@ -1013,6 +1024,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `17c-motion.js` | Chạy chỗ, áp sát, theo người, bọc lót và thủ môn đổ người (V0.21.3) |
 | `17d-camera.js` | Góc nhìn, khung hình và mức thu phóng sân 2D (V0.21.4) |
 | `17e-stadium.js` | Khán đài, sân nhà và sân khách, thời tiết thi đấu (V0.21.5) |
+| `17f-crowd.js` | Âm thanh sân vận động, phản ứng khán giả và âm lượng (V0.21.6) |
 | `17a-pitch.js` | Đội hình và đường bóng trên sân 2D theo bản sắc tấn công (V0.19.1) |
 | `18-boot.js` | Lệnh khởi động. Luôn nạp sau cùng |
 

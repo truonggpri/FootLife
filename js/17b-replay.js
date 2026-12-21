@@ -90,7 +90,7 @@ const replay210=(()=>{
   root.innerHTML=`${report?'<h2 id="title80" class="heading212">Highlight sau trận</h2>':''}<section id="tape210">
    <div class="row"><b id="index210"></b><button id="back210">${report?'Quay lại':'Trở lại trận'}</button></div>
    <div class="clubs210"><b>${esc(names[0])} <span class="dir214">→</span></b><strong id="score210"></strong><b><span class="dir214">←</span> ${esc(names[1])}</b></div>
-   ${stadium215.stands(s.park215)}${broadcast.field()}
+   ${stadium215.stands(s.park215)}${broadcast.field()}${crowd216.controls()}
    <div class="row"><b id="result210"></b><strong id="xg210"></strong></div>
    <div id="detail210"></div>
    <input id="seek210" aria-label="Tua pha bóng" type="range" min="0" max="1000">
@@ -122,7 +122,8 @@ const replay210=(()=>{
    series.setAttribute('aria-pressed',String(on))
    series.textContent=on?'Dừng chuỗi':'Phát chuỗi'
   }
-  let draw,time,frame=0,last=0,speed=.5,playing=false
+  const sound=crowd216.session(tape,s)
+  let draw,cue,time,frame=0,last=0,speed=.5,playing=false
   function render(t){
    time=t;seek.value=Math.round(t*1000)
    draw(t)
@@ -134,6 +135,7 @@ const replay210=(()=>{
    const dt=last&&!document.hidden?Math.min(100,now-last):0
    last=now
    const t=Math.min(1,time+dt*speed/2400)
+   cue(time,t)
    if(t===1){
     // Giữ khung cuối để người xem thấy bóng vào lưới trước khi chuyển pha.
     if(continuous&&position<ids.length-1){
@@ -144,6 +146,7 @@ const replay210=(()=>{
      return
     }
     playing=false
+    sound.tail()
     setSeries(false)
    }
    render(t)
@@ -151,6 +154,7 @@ const replay210=(()=>{
   }
   function run(on,t){
    last=0;hold=0;playing=on
+   sound.activate(on)
    render(t)
    if(on&&!frame)frame=requestAnimationFrame(tick)
   }
@@ -174,6 +178,7 @@ const replay210=(()=>{
    showVote()
   }
   function select(pos){
+   sound.stop()
    position=pos
    const i=ids[pos]
    const sh=shots[i],[m,side,,,xg,out]=sh,goal=out===2
@@ -188,6 +193,7 @@ const replay210=(()=>{
    $('index210').textContent=(report?'Pha ':'Cú sút ')+(pos+1)+' / '+ids.length
    const score=[a.us,a.them]
    for(const r of shots.slice(i+1))if(r[5]===2)score[r[1]]--
+   cue=sound.cue(scene,draw,m,score[0]-score[1],true)
    $('score210').textContent=score.join(' – ')
    $('result210').textContent=m+'′ · '+(out<0?action.label:report&&out===1?'Cứu thua':results[out])
    $('xg210').textContent=out<0?'':(xg/100).toFixed(2)+' xG'
@@ -216,12 +222,15 @@ const replay210=(()=>{
   buttons.forEach(b=>b.onclick=()=>select(ids.indexOf(+b.dataset.shot)))
   $('prev210').onclick=()=>select(position-1)
   $('next210').onclick=()=>select(position+1)
-  play.onclick=()=>run(!playing,time===1&&!continuous?0:time)
+  play.onclick=()=>{
+   if(time===1&&!continuous)sound.stop()
+   run(!playing,time===1&&!continuous?0:time)
+  }
   seek.oninput=()=>run(false,+seek.value/1000)
   const rate=()=>{slow.textContent=speed+'×'}
   slow.onclick=()=>{speed=speed===1?.25:speed*2;rate()}
   $('back210').onclick=()=>{
-   playing=false;cancelAnimationFrame(frame)
+   playing=false;cancelAnimationFrame(frame);sound.activate(false)
    root.replaceChildren(saved)
    if(report)trigger?.focus({preventScroll:true})
    else $('review210').focus({preventScroll:true})
