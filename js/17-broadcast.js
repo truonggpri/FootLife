@@ -53,7 +53,7 @@ const broadcast=(()=>{
   const numbers=[1,2,4,5,3,6,8,10,7,9,11,12].filter(n=>n!==+g.no)
   const players=Array.from({length:22},(_,i)=>{
    const fill=i===0?'#8752d7':i===11?'#ffad23':i<11?'#115fe6':'#e0414f'
-   return `<g class="player79"><ellipse cy="9" rx="14" ry="9" fill="#05223266"/><circle r="14" stroke="white" stroke-width="2" fill="${fill}"/><text text-anchor="middle" y="6" font-weight="bold" font-size="17" fill="white"></text></g>`
+   return `<g class="player79">${i%11===0?motion213.kit:''}<ellipse cy="9" rx="14" ry="9" fill="#05223266"/><circle r="14" stroke="white" stroke-width="2" fill="${fill}"/><text text-anchor="middle" y="6" font-weight="bold" font-size="17" fill="white"></text></g>`
   })
   group.innerHTML=players.join('')
   tags.innerHTML=Array.from({length:22},()=>'<text text-anchor="middle" font-size="15" font-weight="bold"></text>').join('')
@@ -102,22 +102,31 @@ const broadcast=(()=>{
    // Người chạm bóng: ưu tiên người ghi bàn và kiến tạo thật của trận.
    const pickSide=(base,k)=>side*11+base+k%3
    let shooter=indexOf(side,scene.scorer,slot),helper=indexOf(side,scene.assist,slot)
+   if(scene.shot&&p?.type==='finish'&&side===0&&me>=0&&!scene.scorer)shooter=me
    if(shooter<0)shooter=pickSide(8,m)
    if(shooter===me&&p&&p.type!=='finish'&&!scene.scorer)shooter=pickSide(8,m+1)
    if(helper<0||helper===shooter)helper=pickSide(5,m+1)
    if(helper===shooter)helper=side*11+4
    const at=i=>[points[i][0]+sign*14,points[i][1]+9]
    const goalMouth=[360+sign*344,228+lane*16]
+   const savePoint=[360+sign*326,228+lane*26]
+   const end=scene.goal?goalMouth:scene.onTarget?savePoint:[360+sign*340,228+lane*70]
    let route,actors=[helper,shooter],pen=false,lift=null,kind=''
    const where=scene.sh?spot(scene.sh[2],scene.sh[3]):null
    if(scene.pen&&scene.shot){
     // Phạt đền: mọi người đứng ngoài vòng cấm, thủ môn trên vạch.
     pen=true
     const spotXY=[360+sign*266,228]
-    points.forEach((q,i)=>{if(i!==keeper&&i!==shooter){q[0]=360+sign*(150+(i%5)*14);q[1]=228+((i*37)%220-110)}})
+    let line=0
+    points.forEach((q,i)=>{
+     if(i===keeper||i===shooter||i%11===0)return
+     q[0]=360+sign*(188-40*Math.floor(line/10))
+     q[1]=48+40*(line%10)
+     line++
+    })
     points[shooter]=[spotXY[0]-sign*16,spotXY[1]]
     points[keeper]=[360+sign*328,228]
-    route=[spotXY,spotXY,scene.goal?goalMouth:[360+sign*326,228+lane*10]]
+    route=[spotXY,spotXY,end]
     actors=[shooter,keeper]
    }else if(scene.shot){
     const from=where??[360+sign*(200+(m%5)*18),228+wing*70]
@@ -125,15 +134,12 @@ const broadcast=(()=>{
     // Tạt bóng khi cú sút ở trung lộ gần khung thành, chọc khe khi sút ngoài vòng cấm.
     const cross=Math.abs(from[1]-228)<70&&Math.abs(from[0]-360)>230
     points[helper]=cross?[360+sign*296,228+lane*165]:[from[0]-sign*130,from[1]-lane*60]
-    const end=scene.goal?goalMouth:scene.corner?[360+sign*331,228+lane*198]:scene.onTarget?[360+sign*326,228+lane*8]:[360+sign*340,228+lane*70]
-    if(scene.onTarget&&!scene.goal)points[keeper]=[360+sign*322,228+lane*8]
     const start=scene.counter?[360-sign*150,228-lane*40]:origin
-    route=p?.type==='finish'||p?.type==='save'?[at(shooter),mix(at(shooter),end,.5),end]:[start,at(helper),from,end]
+    route=p?.type==='finish'||p?.type==='save'?[from,from,end]:[start,at(helper),from,end]
     if(!p&&id>=0){
      const plan=pitch191.shot(id,{sign,lane,from,end,start,points,helper,shooter,side,m})
      if(plan)({route,lift,kind}=plan)
     }
-    if(p?.type==='save'&&p.ok&&me>=0)route=[at(shooter),points[me],scene.corner?end:points[me]]
     actors=scene.onTarget?[helper,shooter,keeper]:[helper,shooter]
    }else if(scene.setup){
     route=[origin,at(helper),me>=0?at(me):center]
@@ -147,8 +153,14 @@ const broadcast=(()=>{
     const plan=id>=0?pitch191.build(id,{sign,lane,origin,points,helper,shooter,side,m}):null
     if(plan)({route,lift,kind}=plan)
    }
+   // Đẩy bóng ra biên sau khi găng chạm bóng.
+   if(scene.shot&&scene.corner&&!scene.goal){
+    const corner=[360+sign*331,228+lane*198]
+    if(scene.onTarget)route.push(corner)
+    else route[route.length-1]=corner
+   }
    // Tách các chấm quá gần, không đẩy người đang chạm bóng.
-   const fixed=new Set([me,...(scene.shot?[shooter,keeper]:[])])
+   const fixed=new Set([me,shooter,helper,keeper])
    for(let pass=0;pass<4;pass++)for(let i=0;i<22;i++)for(let j=0;j<i;j++){
     const q=points[i],r=points[j],dx=q[0]-r[0],dy=q[1]-r[1],d=Math.hypot(dx,dy)||1
     if(d>=34)continue
@@ -176,20 +188,27 @@ const broadcast=(()=>{
    })
    const show=new Set(actors.filter(i=>i>=0))
    labels.forEach((t,i)=>{t.textContent=show.has(i)?short(i===me?g.name:names[i]):'';t.setAttribute('fill',i<11?'#d8e8ff':'#ffd9dc')})
-   const from=previous||points.map(([x,y],i)=>[x+(i%11===0?0:i<11?-20:20),y])
+   const from=pen?points.map((q,i)=>i===shooter?[q[0]-sign*42,q[1]+lane*14]:q):previous||points.map(([x,y],i)=>[x+(i%11===0?0:i<11?-20:20),y])
+   const motion=motion213.plan({points,from,side,shooter,helper,keeper,scene,route,kind,pen,lane,hidden:a.sentOff?slot:-1})
+   const gloves=nodes[keeper].querySelector('.dive213')
+   const other=nodes[keeper===0?11:0].querySelector('.dive213')
+   other.setAttribute('visibility','hidden')
    const high=scene.shot||p?.type==='pass'
    const segs=route.length-1
    function flight(t){
     const k=Math.min(segs-1,Math.floor(t*segs)),v=t*segs-k
-    const [x,y]=pen&&k===0?route[0]:mix(route[k],route[k+1],1-(1-v)**1.2)
+    if(route[k]===route[k+1])return [...route[k],0]
+    const [x,y]=mix(route[k],route[k+1],1-(1-v)**1.2)
     const last=scene.shot&&k===segs-1
     return [x,y,Math.sin(Math.PI*v)*(lift?lift[k]??3:high&&(last||k>0)?16:3)]
    }
-   function place(pos,t,replay){
+   function place({pos,phase},t,replay){
+    gloves.setAttribute('visibility',phase>0?'visible':'hidden')
+    gloves.setAttribute('transform','rotate('+motion.angle+') scale('+phase.toFixed(3)+')')
     nodes.forEach((node,i)=>{
      const [x,y]=pos[i]
      node.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+')')
-     const tag=labels[i];tag.setAttribute('x',x.toFixed(1));tag.setAttribute('y',(y+33).toFixed(1))
+     const tag=labels[i];tag.setAttribute('x',x.toFixed(1));tag.setAttribute('y',(i===keeper&&scene.shot?y-lane*43:y+33).toFixed(1))
     })
     const [x,y,h]=flight(t)
     // Lấy mẫu cùng quỹ đạo để vệt bóng vẫn đúng khi tua ngược.
@@ -208,18 +227,21 @@ const broadcast=(()=>{
     svg.setAttribute('viewBox',view.map(n=>n.toFixed(1)).join(' '))
     banner.setAttribute('x',(view[0]+view[2]/2).toFixed(1));banner.setAttribute('y',(view[1]+44).toFixed(1))
    }
-   const lerp=u=>points.map((q,i)=>mix(from[i],q,u))
    const draw=t=>{
     if(scene.goal&&scene.shot&&!scene.review){
-     // Bàn thắng: diễn ra, phát lại chậm, rồi ăn mừng.
-     if(t<.42){const u=t/.42;place(lerp(ease(clamp01(u*1.55))),u,'')}
-     else if(t<.8){const u=(t-.42)/.38;place(lerp(ease(clamp01(u*1.55))),u,'PHÁT LẠI')}
-     else{const u=ease((t-.8)/.2);place(points.map((q,i)=>mix(q,party[i],u)),1,'VÀO!')}
+     // Cùng quỹ đạo khi phát chậm. Ăn mừng từ đúng vị trí khi bóng vào lưới.
+     if(t<.42){const u=t/.42;place(motion.sample(u),u,'')}
+     else if(t<.8){const u=(t-.42)/.38;place(motion.sample(u),u,'PHÁT LẠI')}
+     else{
+      const u=ease((t-.8)/.2),last=motion.sample(1)
+      place({pos:last.pos.map((q,i)=>mix(q,party[i],u)),phase:1-u},1,'VÀO!')
+     }
      if(t===1){previous=party;origin=goalMouth}
      return
     }
-    place(lerp(ease(clamp01(t*1.55))),t,'')
-    if(t===1){previous=points;origin=route.at(-1)}
+    const frame=motion.sample(t)
+    place(frame,t,'')
+    if(t===1){previous=frame.pos;origin=route.at(-1)}
    }
    // V0.19.1: kiểu đường bóng của cảnh (để kiểm thử và chú thích).
    draw.initial={previous,origin}

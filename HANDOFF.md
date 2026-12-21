@@ -1,4 +1,13 @@
-# Bàn giao FootLife · V0.21.2
+# Bàn giao FootLife · V0.21.3
+
+## V0.21.3
+
+### Chuyển động cầu thủ và thủ môn
+
+- `js/17-broadcast.js` dựng đội hình và đường bóng theo `pitch191`, sau đó tạo một kế hoạch chuyển động cho mỗi cảnh. Dùng chung cho trận trực tiếp, phát chậm bàn thắng, replay và highlight. Giữ nguyên số áo và nhãn khi thủ môn đổ người.
+- `js/17c-motion.js` nạp sau `17b-replay.js`, trước `18-boot.js`. Hàm `motion213.plan()` chọn người chạy chỗ, mở biên, áp sát, theo người và bọc lót. `sample(t)` trả về 22 vị trí và độ vươn người của thủ môn, chỉ dựa trên dữ liệu đầu cảnh và thời điểm chuẩn hóa. Giữ nguyên vị trí kết thúc làm điểm xuất phát cho cảnh sau.
+- Khi cứu thua, điểm chạm găng nằm ở đoạn bóng cuối. Nếu bóng bật ra phạt góc sau pha cứu thua, điểm chạm nằm ở cuối đoạn áp chót. Khi phạt đền, hai hàng cầu thủ chờ ngoài vòng cấm. Các kiểu đổ người là minh họa, không tính lại kết quả. Không thay đổi định dạng bản lưu.
+- Chạy `python3 tools/build.py` và `python3 -m unittest discover -s tests -k motion213 -k pitch191 -k replay21 -k highlights212 -k broadcast120 -k live79`. Lặp lại với `FOOTLIFE_HTML=dist/footlife.html`. Kiểm tra hai hướng tấn công, tua ngược về cùng thời điểm, phạt đền, cú sút chệch, cứu thua và phạt góc.
 
 ## V0.21.2
 
@@ -981,7 +990,8 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `16d-facets.js` | Chỉ số con quyết định từng lựa chọn trong trận, Thể lực và tốc độ tụt thể lực (V0.18.8) |
 | `16e-fire.js` | Sút cháy lưới: chắc chắn ghi bàn, 1 lần mỗi 3 trận (V0.19.4) |
 | `17-broadcast.js` | Module `broadcast` (Trực tiếp 2D) |
-| `17b-replay.js` | Phát lại cú sút, bản đồ, dải phút và thanh tua (V0.21.0) |
+| `17b-replay.js` | Phát lại cú sút, bản đồ, dải phút, thanh tua và highlight (V0.21.2) |
+| `17c-motion.js` | Chạy chỗ, áp sát, theo người, bọc lót và thủ môn đổ người (V0.21.3) |
 | `17a-pitch.js` | Đội hình và đường bóng trên sân 2D theo bản sắc tấn công (V0.19.1) |
 | `18-boot.js` | Lệnh khởi động. Luôn nạp sau cùng |
 
