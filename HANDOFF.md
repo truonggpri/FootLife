@@ -1,4 +1,10 @@
-# Bàn giao FootLife · V0.20.11
+# Bàn giao FootLife · V0.20.12
+
+## V0.20.12
+
+- `debut.begin()` chạy khi bắt đầu sự nghiệp chuyên nghiệp trực tiếp hoặc sau cặp bài chuyển đội. Gia hạn không mở lễ mới. Số áo hiện tại được giữ theo quy tắc nhường số ở `08-world.js`.
+- `g.media.debut` lưu CLB, HLV, ngày bắt đầu, khóa câu hỏi, ảnh và lựa chọn. Ảnh SVG dựng lại từ dữ liệu cầu thủ. `debutCursor` luân phiên 48 câu hỏi với 144 câu trả lời. Giữ thứ tự câu cũ khi bổ sung mẫu để đọc đúng bản lưu.
+- Trong 7 ngày, mở từ Thẻ cầu thủ hoặc phỏng vấn. Mỗi câu cập nhật dư luận, tình cảm của fan, uy tín, niềm tin HLV và báo chí. Xem lại không cộng điểm. Chạy thử bằng `python3 -m unittest discover -s tests -k debut`.
 
 ## V0.20.11
 
@@ -837,6 +843,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `04r-heat.js` | Module `heat201`: sóng tin theo ngày, tin đồn và độ tin cậy tòa soạn, khẩu chiến dưới bài kết quả, câu đá xoáy (V0.20.1) |
 | `04s-storm-text.js` | Chữ cho `storm202`: tin và hashtag khủng hoảng theo cấp, kết cục, bài khịa của kình địch, bảng xu hướng tuần (V0.20.2) |
 | `04t-storm.js` | Module `storm202`: khủng hoảng truyền thông, kình địch khịa công khai, bảng xu hướng tuần (V0.20.2) |
+| `04v-debut-text.js`, `04w-debut.js` | Kho phỏng vấn và lễ ra mắt V0.20.12 |
 | `04u-signings.js` | 180 mẫu bài và bình luận chuyển nhượng. `g.media.signingLines` lưu vị trí gần nhất của từng nhóm để luân phiên qua các mùa. |
 | `04d-social.js` | Module `feed82`: lượt xem, lan truyền, xu hướng, tài khoản nổi bật, trả lời bình luận |
 | `05-career-file.js` | `exportCareer`, `importCareer`, `restoreCareer` |
