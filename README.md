@@ -1,4 +1,6 @@
-# FootLife · Football Life V0.20.15
+# FootLife · Football Life V0.21.0
+
+**Xem lại cú sút** · Trong Trực tiếp 2D, bấm Xem lại sau cú sút đầu tiên. Chọn chấm trên bản đồ hoặc chọn phút để xem tỷ số lúc đó, xG và kết quả. Kéo thanh tua hoặc phát ở tốc độ 0,25×, 0,5× và 1×. Bấm Trở lại trận để tiếp tục đúng pha đang chơi. Sau khi tải lại game, nhãn Tái dựng cho biết đường bóng được mô phỏng từ dữ liệu đã lưu.
 
 **Tình cảm CLB** · Mở Thẻ cầu thủ → Tình cảm CLB để xem điểm gắn bó và lời nhắn từ từng khán đài. Hứa ở lại qua kỳ hè kế tiếp, giữ lời để nhận thêm điểm hoặc đối mặt với phản ứng của fan khi ra đi. Chuyển sang kình địch gây rạn nứt. Khi trở về, đá ít nhất 5 trận rồi xin lỗi để làm lành. Huyền thoại cần 5 mùa có ra sân, 120 trận, 80 điểm và không còn rạn nứt. Huy hiệu đã đạt vẫn được giữ.
 
@@ -41,7 +43,7 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 83 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 84 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
 

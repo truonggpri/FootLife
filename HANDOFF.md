@@ -1,4 +1,46 @@
-# Bàn giao FootLife · V0.20.15
+# Bàn giao FootLife · V0.21.0
+
+## V0.21.0
+
+### Xem lại cú sút trong Trực tiếp 2D
+
+Sau cú sút đầu tiên, chọn **Xem lại** để mở pha mới nhất. Chạm vào chấm trên bản đồ hoặc chọn một ô trên dải phút. Nếu hai cú sút cùng phút hoặc cùng vị trí, dùng nút trước và sau để duyệt theo thứ tự. Tỷ số hiển thị là tỷ số ngay sau cú sút được chọn. Kéo thanh tua để dừng ở một khung hình, bấm **Phát** để tiếp tục. Tốc độ mặc định là 0,5×, có thể đổi sang 1× hoặc 0,25×.
+
+### Luồng xử lý và vị trí mã
+
+| Tệp | Trách nhiệm |
+| --- | --- |
+| `js/16-match-engine.js` | Hàm `shot()` ghi kết quả vào `track.sh`. Mỗi phần tử gồm phút, đội (0 là đội bạn), x, y, xG theo phần trăm và kết quả (0 chệch, 1 trúng đích, 2 bàn thắng). |
+| `js/17-broadcast.js` | `capture()` lấy diễn biến đã tính. `show()` chuyển cảnh và vị trí ban đầu cho `replay210.remember()`. `director()` vẽ cầu thủ, bóng và vệt bóng. Cờ `scene.review` bỏ đoạn tự phát lại và ăn mừng khi xem thủ công. |
+| `js/17b-replay.js` | `open()` giữ các phần tử giao diện trận trong `DocumentFragment`. `select()` chọn pha, tính tỷ số bằng cách trừ các bàn về sau và cập nhật bản đồ. `tick()` chỉ điều khiển đồng hồ phát lại. |
+| `css/match90.css`, `index.html` | Giao diện bản đồ, dải phút và nút điều khiển. Nạp `17b-replay.js` sau `17a-pitch.js` và trước `18-boot.js`. |
+
+Khi sửa chuyển động, giữ cho cùng một thời điểm trên thanh tua luôn vẽ ra cùng một khung hình. Tránh gọi `Math.random()` hoặc chạy lại mô phỏng trong lúc xem. Cờ `reviewing` chặn đồng hồ trận. **Trở lại trận** khôi phục giao diện cũ, vị trí cuộn và đặt lại mốc thời gian để trận không nhảy phút.
+
+### Dữ liệu và giới hạn
+
+- Trong phiên, `WeakMap` dùng chính phần tử của `track.sh` làm khóa để tìm lại cảnh và vị trí xuất phát. Sao chép mảng con này sẽ làm mất liên kết với cảnh gốc.
+- Sau khi tải lại, những pha cũ có nhãn **Tái dựng**. Vị trí sút, xG và kết quả lấy từ bản lưu. Đường chuyền và vị trí cầu thủ có thể khác lúc diễn ra pha bóng. Trận giữ tối đa 60 cú sút và 30 bản ghi bàn thắng gần nhất. Tên người ghi bàn và kiến tạo chỉ hiện khi còn dữ liệu.
+- Định dạng tệp sự nghiệp giữ nguyên. Bản lưu thiếu lịch sử sút sẽ không có pha cũ để xem.
+
+### Kiểm tra trước khi merge
+
+Chạy ở thư mục gốc với Python 3, Playwright và Chromium. Nếu dùng Chromium hệ thống, đặt biến môi trường `CHROMIUM_PATH` trỏ tới tệp thực thi.
+
+```sh
+python3 tools/build.py
+python3 -m unittest discover -s tests -k replay210
+FOOTLIFE_HTML=dist/footlife.html python3 -m unittest discover -s tests -k replay210
+```
+
+Hai bài kiểm thử trong `tests/test_game.py` đối chiếu trận trực tiếp có và không xem lại, kiểm tra tải lại, giảm chuyển động và lựa chọn đang chờ. Để chạy nhóm 25 bài đã dùng cho PR #73, thêm `-k live79 -k broadcast120 -k pitch191 -k celeb210 -k match90 -k match91 -k match92` vào cuối mỗi lệnh kiểm thử.
+
+| Thao tác kiểm tra thủ công | Kết quả mong đợi |
+| --- | --- |
+| Mở trận ở kích thước 390 × 844, đợi cú sút đầu tiên | Nút Xem lại chỉ bấm được sau cú sút đầu tiên. Hộp thoại không tràn ngang. |
+| Chọn một bàn thắng rồi tua lùi, đổi tốc độ và xem pha trước | Vệt bóng đi theo quỹ đạo. Tỷ số, phút, xG và chấm đang chọn khớp với pha đang xem. |
+| Mở xem lại lúc trận tạm dừng, lúc chờ xử lý hoặc chờ ăn mừng | Khi trở lại, phút và lựa chọn vẫn giữ nguyên. Trận đang tạm dừng chỉ chạy khi bấm Tiếp tục. |
+| Tải lại trang giữa trận, bật giảm chuyển động rồi xem một pha cũ | Có nhãn Tái dựng. Pha mở ở khung cuối, vẫn có thể tự phát và tua. |
 
 ## V0.20.15
 
@@ -919,6 +961,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `16d-facets.js` | Chỉ số con quyết định từng lựa chọn trong trận, Thể lực và tốc độ tụt thể lực (V0.18.8) |
 | `16e-fire.js` | Sút cháy lưới: chắc chắn ghi bàn, 1 lần mỗi 3 trận (V0.19.4) |
 | `17-broadcast.js` | Module `broadcast` (Trực tiếp 2D) |
+| `17b-replay.js` | Phát lại cú sút, bản đồ, dải phút và thanh tua (V0.21.0) |
 | `17a-pitch.js` | Đội hình và đường bóng trên sân 2D theo bản sắc tấn công (V0.19.1) |
 | `18-boot.js` | Lệnh khởi động. Luôn nạp sau cùng |
 
