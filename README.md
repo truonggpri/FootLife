@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.20.9
+# FootLife · Football Life V0.20.10
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -34,6 +34,16 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `js/` | 74 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Ăn mừng trong Trực tiếp 2D V0.20.10
+
+Trước đây, khi xem trận ở chế độ **Trực tiếp 2D**, mỗi pha bóng của bạn được xử lý như mô phỏng nhanh. Vì vậy ghi bàn xong game tự dùng kiểu ăn mừng mặc định, không hiện menu. Chỉ chế độ xem từng pha mới hỏi bạn.
+
+- Giờ khi bạn ghi bàn trong Trực tiếp 2D, trận tạm dừng. Lựa chọn **Bạn ăn mừng thế nào?** hiện ngay dưới sân, gồm cả gợi ý khi gặp CLB cũ hoặc derby.
+- Chọn xong, bình luận đọc màn ăn mừng rồi trận chạy tiếp. Lựa chọn tính vào kiểu ăn mừng thương hiệu như ở chế độ xem từng pha.
+- Bật **Tự động xử lý các pha của tôi** hoặc **Tua hết** thì vẫn dùng kiểu mặc định như cũ.
+- Đóng rồi mở lại trận khi bàn thắng còn chờ chọn thì lựa chọn hiện lại.
+- Khóa lưu `FL210-*` đọc được các bản cũ.
 
 ## Tiềm năng 99 V0.20.9
 
