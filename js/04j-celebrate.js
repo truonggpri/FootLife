@@ -28,7 +28,7 @@ const celeb181=(()=>{
  function context(a){
   const s=a?.track;if(!s)return 0
   const opp=s.tn?.[1],former=opinion.state()?.former
-  if(former&&opp===former)return 1
+  if(former&&opp===former||loyalty215.former(opp))return 1
   const r=g.rival160&&rival160.find?.(g.rival160.id)
   if(s.derby||r&&r.c===pro()&&clubs[r.t]===opp)return 2
   return 0
@@ -68,8 +68,8 @@ const celeb181=(()=>{
   if(i===2){impact(250*big*x,1,0);mood(3,2)}
   if(i===3){impact(150*big*x,0,0,1);mood(0,1)}
   if(i===4){impact(500*big*x,0,0);mood(4,2)}
-  if(i===TAUNT){const k=c===2?2:1;impact(600*big*x*k,-1,6*k);mood(2,-4*k);mood(4,1);if(c===1)mood(1,-10)}
-  if(i===QUIET){if(c===1){impact(200*big,2,-2);mood(1,6);mood(4,1)}else{impact(-80*big,0,0);mood(0,-1)}}
+  if(i===TAUNT){const k=c===2?2:1;impact(600*big*x*k,-1,6*k);mood(2,-4*k);mood(4,1);if(c===1&&o?.former===a.track?.tn?.[1])mood(1,-10)}
+  if(i===QUIET){if(c===1){impact(200*big,2,-2);if(o?.former===a.track?.tn?.[1])mood(1,6);mood(4,1)}else{impact(-80*big,0,0);mood(0,-1)}}
   // Ăn mừng thương hiệu: kiểu bạn tự chọn nhiều nhất, từ 5 lần, không phải đá xoáy hay không ăn mừng.
   const top=s.man.reduce((b,n,j)=>j<TAUNT&&n>s.man[b]?j:b,0)
   if(s.man[top]>=sigMin&&s.sig!==top&&top<TAUNT){

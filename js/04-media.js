@@ -172,6 +172,7 @@ function mediaMatch(a,rating,line){
  brand182.match(a,finished()&&rank()===1)
  charity183.match(a)
  rareGoal186(a,club,title())
+ if(pro())loyalty215.match(pro()*100+opponent(n-1))
  celeb181.media(a,{line,club,comp:title(),lang:pro()>=1&&pro()<=8?'en':'vi'})
  goal171.after(a,{line,club,comp:title(),big:!!a.track?.derby||finished(),lang:pro()>=1&&pro()<=8?'en':'vi',league:true,n})
  rival160.match(a,rating,n)
@@ -209,6 +210,8 @@ function seasonMedia(old,signing){
  else social(team,'Mùa mới, mục tiêu mới. Cùng sát cánh với '+g.name+'!',1,'kit')
  if(!signing)question('intro','Mùa mới','Bạn muốn người hâm mộ '+team+' nhớ đến mình vì điều gì?')
  opinion.season(old,moved)
+ if(signing)loyalty215.transfer(signing.source,signing.kind)
+ else if(!moved)loyalty215.stay()
 }
 const replies={
  intro:['Tôi muốn được nhớ vì những gì tôi làm cho cả đội.','Tôi muốn chơi thứ bóng đá khiến khán giả đứng dậy.','Tôi sẽ là ngôi sao số một ở đây.'],
@@ -501,6 +504,7 @@ function hub(tab=0,msg=''){
 function signingContext(buy=false){
  const parent=buy?g.deal?.parent:null
  return {
+  id:parent?parent.country*100+parent.id:cupId(),year:yearNo(),
   club:parent?teams[parent.country][parent.id]:homeClub(),
   colour:parent?kits[parent.country][parent.id]:paint[L().team],
   country:parent?.country??pro(),city:parent?town(parent.country,parent.id):here(),

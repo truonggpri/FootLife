@@ -10,8 +10,7 @@ const debut=(()=>{
   return [topic,i]
  }
  function begin(old=null,kind='start',fee=0){
-  const rival=old&&old.country===pro()&&(old.city===here()||
-   [['Real Madrid','Barcelona'],['Manchester United','Liverpool']].some(pair=>pair.includes(old.club)&&pair.includes(homeClub())))
+  const rival=old?.country&&loyalty215.rivals(old.id,cupId())
   const special={loan:'loan',wloan:'loan',recall:'back',return:'back',buy:'buy',free:'free'}[kind]
   const topics=[kind==='buy'?'buy':kind==='return'||kind==='recall'?'back':'reason']
   if(rival)topics.push('rival')

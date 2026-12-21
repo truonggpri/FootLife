@@ -1,4 +1,12 @@
-# Bàn giao FootLife · V0.20.14
+# Bàn giao FootLife · V0.20.15
+
+## V0.20.15
+
+- `loyalty215` dùng `career198.data()` để tính riêng từng CLB. Mỗi mùa có ra sân +6, mỗi 4 lần ra sân +1, mỗi danh hiệu +4. Điểm cộng trung thành tối đa 40. Tiếp tục gắn bó +4 hoặc giữ lời +10. Bản lưu cũ chỉ dùng thành tích xác định được, không phạt hồi tố.
+- Cam kết ở Thẻ cầu thủ, khi từ chối lời mời để ở lại hoặc qua bài cam kết trong cuộc đua chuyển nhượng. Thất hứa −35, sang kình địch −30, hai mức có thể cộng dồn. Kình địch gồm đội cùng thành phố trong một giải và các cặp được khai báo trong `pairs`. Cho mượn, hết hạn mượn và gọi về không bị phạt.
+- Khi tái ngộ, khán đài vỗ tay hoặc la ó. Không ăn mừng giảm rạn nứt 5, khiêu khích tăng 15. Đủ 5 trận sau khi về đội cũ có thể xin lỗi. Huyền thoại cần 5 mùa có thi đấu, 120 trận, 80 điểm và không còn rạn nứt. Huy hiệu đã đạt hiện ở trang cá nhân kể cả sau khi chuyển đi.
+- `g.loyalty215` lưu điểm cộng, rạn nứt, lời hứa, mốc quay lại và huy hiệu theo mã CLB. Nhật ký giữ 36 sự kiện mới nhất. 14 tình huống × 8 mẫu × 2 ngôn ngữ. Chỉ số luân phiên được lưu theo tình huống và ngôn ngữ.
+- Kiểm tra bằng `python3 -m unittest discover -s tests -k loyalty215`.
 
 ## V0.20.14
 
@@ -893,6 +901,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `12-honours.js` | Quả bóng vàng, Chiếc giày vàng, di sản |
 | `12a-rivalry.js` | Kình địch xuyên mùa: so kè, đại chiến, cuộc đua mùa (V0.16.0) |
 | `12b-gala.js` | Lễ trao giải cuối mùa: đề cử, phát biểu, đội hình tiêu biểu (V0.17.0) |
+| `12d-loyalty-text.js`, `12e-loyalty.js` | Fan, lòng trung thành và danh hiệu huyền thoại CLB (V0.20.15) |
 | `12c-career-history.js` | Lịch sử theo mùa, CLB và thương vụ (V0.19.8) |
 | `13-medical.js` | Chấn thương, thẻ phạt, vắng mặt |
 | `13a-hurt-text.js` | Chữ cho `hurt203`: bài cập nhật chấn thương và kho bình luận fan theo nhóm, Việt và Anh (V0.20.3) |

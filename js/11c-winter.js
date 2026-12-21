@@ -51,6 +51,7 @@ const winter112=(()=>{
   article(t.kind?'Cho mượn':'Chính thức',t.head||g.name+' gia nhập '+homeClub()+' giữa mùa',t.body||'Rời '+previous+' ở kỳ chuyển nhượng mùa đông với giá '+pounds(t.fee)+'. Số '+g.no+' ra mắt ngay ở vòng '+(k+1)+'.')
   signingPosts(source,t.kind||(t.fee?'transfer':'free'),t.fee)
   opinion.season(previous,true)
+  loyalty215.transfer(source,t.kind||"winter")
   lifeEvent((t.kind==='recall'?'Trở về ':t.kind?'Đến theo dạng cho mượn ':'Gia nhập ')+homeClub()+' giữa mùa')
   note((t.kind==='recall'?'Gọi về sớm':t.kind?'Cho mượn nửa mùa':'Kỳ chuyển nhượng mùa đông')+' • '+homeClub());save();render();profile()
   return true
