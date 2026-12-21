@@ -45,8 +45,8 @@ const debut=(()=>{
   const taken=new Set(shirtNums.map(n=>n===+g.no?25:n))
   return Array.from({length:99},(_,i)=>i+1).filter(n=>!taken.has(n)||n===+g.no)
  }
- function photo(no){
-  const d=state(),kit=paint[L().team],club=esc(homeClub())
+ function photo(no,snapshot){
+  const d=snapshot||state(),kit=snapshot?.kit??paint[L().team],club=esc(snapshot?.club??homeClub())
   return `<figure style="margin:10px 0 16px;background:#102440;border-radius:16px;overflow:hidden;text-align:center;color:#fff">
   <svg viewBox="0 0 340 206" width="100%" role="img" aria-label="HLV và cầu thủ giơ áo số ${no}" style="display:block">
   <path fill="#183656" d="M0 0H340L0 206Z"/><path fill="#24516a" d="M340 206V55L80 206Z"/>
@@ -58,7 +58,7 @@ const debut=(()=>{
   <path fill="#a9b5c7" d="M55 85L51 58Q60 32 98 40L115 53L110 84L102 59Q82 68 62 61Z"/>
   <g stroke="#182433" stroke-width="2" fill="none"><rect x="60" y="73" width="21" height="12" rx="5"/><rect x="86" y="73" width="21" height="12" rx="5"/><path d="M81 77H86M74 98Q83 104 93 98"/></g>
   <circle cx="71" cy="79" r="2"/><circle cx="96" cy="79" r="2"/>
-  <svg x="182" y="35" width="150" height="160" viewBox="0 0 120 125">${portrait(true)}</svg>
+  <svg x="182" y="35" width="150" height="160" viewBox="0 0 120 125">${portrait(true,kit)}</svg>
   <path d="M142 119L111 125L88 155L116 169L127 156V206H213V156L224 169L252 155L229 125L198 119Q170 142 142 119Z" fill="${kit}" stroke="#f4fbff" stroke-width="2"/>
   <g fill="#f8fcff" stroke="#102440" stroke-width="3" paint-order="stroke" text-anchor="middle" font-weight="bold">
   <text x="170" y="149" font-size="12">${esc(g.name.slice(0,16))}</text><text x="170" y="193" font-size="47">${no}</text></g>
@@ -138,5 +138,5 @@ const debut=(()=>{
    !Array.isArray(d.qs)||d.qs.length!==3||!d.qs.every(a=>Array.isArray(a)&&Array.isArray(debutText[a[0]])&&Number.isInteger(a[1])&&typeof debutText[a[0]][a[1]]==='string')||
    !Array.isArray(d.answers)||(!d.photo&&d.answers.length>0)||d.answers.length>3||!d.answers.every(i=>[0,1,2].includes(i)))throw Error()
  }
- return {begin,link,open,preview,shoot,answer,validate}
+ return {begin,photo,link,open,preview,shoot,answer,validate}
 })()

@@ -1,4 +1,11 @@
-# Bàn giao FootLife · V0.20.13
+# Bàn giao FootLife · V0.20.14
+
+## V0.20.14
+
+- `personal214` thêm 10 chủ đề theo bối cảnh vào trình soạn bài. Các chủ đề dùng lại hiệu ứng tập luyện, tri ân hoặc thách đấu. Bài tài trợ đi theo luồng cũ.
+- `g.media.rotation214` lưu chỉ số mẫu theo chủ đề, ngôn ngữ và sắc thái. Xem trước không tiêu hao mẫu. Mỗi chủ đề có 8 chú thích, 8 bình luận ủng hộ, 8 ý kiến trái chiều và 4 phản hồi đồng đội cho mỗi ngôn ngữ bình luận. Nhóm fan và mức thiện cảm do hệ thống dư luận chọn.
+- `p.personal214` giữ chủ đề, tên người được gắn thẻ và dữ liệu ảnh. Ảnh ra mắt dựng lại theo HLV, màu áo và số tại lúc đăng. Ảnh máy được chuyển thành JPEG trong trình duyệt, giới hạn 18.000 ký tự mỗi ảnh. Tệp xuất chứa cả ảnh. Album đọc từ bảng tin hiện tại.
+- Kiểm tra bằng `python3 -m unittest discover -s tests -k personal214`.
 
 ## V0.20.13
 
@@ -851,6 +858,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `04s-storm-text.js` | Chữ cho `storm202`: tin và hashtag khủng hoảng theo cấp, kết cục, bài khịa của kình địch, bảng xu hướng tuần (V0.20.2) |
 | `04t-storm.js` | Module `storm202`: khủng hoảng truyền thông, kình địch khịa công khai, bảng xu hướng tuần (V0.20.2) |
 | `04v-debut-text.js`, `04w-debut.js` | Kho phỏng vấn và lễ ra mắt V0.20.12 |
+| `04x-post-text.js`, `04y-personal.js` | Mẫu nội dung, gắn thẻ, ảnh và bình luận V0.20.14 |
 | `04u-signings.js` | 180 mẫu bài và bình luận chuyển nhượng. `g.media.signingLines` lưu vị trí gần nhất của từng nhóm để luân phiên qua các mùa. |
 | `04d-social.js` | Module `feed82`: lượt xem, lan truyền, xu hướng, tài khoản nổi bật, trả lời bình luận |
 | `05-career-file.js` | `exportCareer`, `importCareer`, `restoreCareer` |

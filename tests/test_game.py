@@ -3540,6 +3540,88 @@ class GameTest(unittest.TestCase):
         self.js("g.pos = 3")
         self.assertIsNone(self.js("style190.fit()"))
 
+    def test_personal214_rotation_and_tag(self):
+        self.js("create(); $('name').value='Minh'; sign(9,0);compose()")
+        self.assertTrue(self.js("""() => {
+          const groups=Object.values(postText214)
+          const rows=groups.flatMap(t=>['captions','vi','en','doubt','doubts','mate','mates'].flatMap(k=>t[k].split('|')))
+          return groups.length===10 && rows.length===480 && new Set(rows).size===480
+        }"""))
+        self.js("personal214.suggest();pop.close();compose()")
+        self.assertIsNone(self.js("M().rotation214"))
+        posts=[]
+        for i in range(8):
+            if i==4:
+                self.page.reload()
+            post=self.js("""() => {
+              if(M().lastPost===g.day)g.day++
+              render();compose()
+              $('topic').value='team';personal214.changeTopic();$('mate214').selectedIndex=1
+              publish(false)
+              const p=M().feed.find(x=>x.mine)
+              personal214.validate(g)
+              return p
+            }""")
+            posts.append(post)
+            self.assertEqual(post["comments"][0]["name"],post["personal214"]["tag"])
+            self.assertEqual(len(set(c["msg"] for c in post["comments"])),len(post["comments"]))
+        self.assertEqual(len(set(p['text'] for p in posts)),8)
+        self.assertEqual(len(set(p['comments'][0]['msg'] for p in posts[:4])),4)
+        mate=posts[-1]['comments'][0]['mate']
+        before=self.js(f'person({mate}).bond')
+        self.js(f"sendReply({posts[-1]['id']},0,0)")
+        self.assertEqual(self.js(f'person({mate}).bond'),before+3)
+
+    def test_personal214_photo_and_import(self):
+        self.page.set_viewport_size({'width':320,'height':720})
+        self.js("create(); $('name').value='Minh'; sign(1,0);profile180.open()")
+        self.page.locator('dialog button[onclick="compose()"]').click(timeout=2500)
+        self.page.fill('#captionText','Một ngày đáng nhớ')
+        self.page.select_option('#topic','life')
+        self.assertEqual(self.page.input_value('#captionText'),'Một ngày đáng nhớ')
+        self.page.select_option('#pic','local')
+        self.assertTrue(self.page.locator('form .cta').is_disabled())
+        self.page.locator('#file214').set_input_files({'name':'game.png','mimeType':'image/png','buffer':self.page.screenshot()})
+        self.page.locator('#preview214 img').wait_for(timeout=4000)
+        self.assertTrue(self.js("pop.scrollWidth<=pop.clientWidth+1"))
+        self.page.locator('form .cta').click(timeout=3000)
+        self.page.reload()
+        self.js('profile180.open(6)')
+        self.assertTrue(self.js("document.querySelector('.album214 img').src.startsWith('data:image/jpeg;base64,')"))
+        self.page.locator('.album214 button').first.click(timeout=2500)
+        self.assertIn('Một ngày đáng nhớ',self.js('pop.innerText'))
+        self.js("importCareer(new File([JSON.stringify({game:'Football Life',version:210,data:g})],'a.json'))")
+        self.assertEqual(self.js("$('title80').textContent"),"Nhập sự nghiệp")
+        self.assertTrue(self.js("""() => {
+          const bad=structuredClone(g)
+          bad.media.feed.find(p=>p.mine).personal214.photo='https://example.org/abc'
+          try{personal214.validate(bad);return false}catch{return true}
+        }"""))
+
+    def test_personal214_match_and_transfer(self):
+        self.no_incidents()
+        self.js("create(); $('name').value='Minh'; sign(1,0);fast(Math.ceil(total()/2))")
+        self.js("debut.open();compose()")
+        self.assertTrue(self.js("""() => {
+          const f=matchFacts(),k=f.win?'win':f.loss?'loss':'draw'
+          $('topic').value=k;personal214.changeTopic()
+          return $('captionText').value.includes(f.line)
+        }"""))
+        self.js("winter112.shift({c:9,id:4,fee:123456,deal:contract(9,4,2,1)});debut.open();debut.shoot();compose()")
+        self.page.select_option('#topic','arrival')
+        self.assertEqual(self.page.input_value('#pic'),'debut')
+        self.js("publish(false);g.day++;render();compose()")
+        self.page.select_option('#topic','farewell')
+        self.assertIn('Arsenal',self.page.input_value('#captionText'))
+        self.js("$('mate214').selectedIndex=1;publish(false);personal214.validate(g)")
+        self.assertTrue(self.js("person(M().feed.find(p=>p.mine).comments[0].mate).former"))
+        self.assertTrue(self.js("""() => {
+          const p=M().feed.find(p=>p.art==='debut')
+          const before=graphic(p)
+          M().debut.coach='New Manager';g.no='88'
+          return before===graphic(p)&&before.includes(p.personal214.coach)
+        }"""))
+
     def test_room213_arrival_challenge_and_reload(self):
         self.no_incidents()
         self.page.set_viewport_size({"width":320,"height":700})

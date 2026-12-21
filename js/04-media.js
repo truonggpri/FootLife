@@ -405,20 +405,25 @@ function compose(ad=false){
  if(postLimit()||ad&&!M().ad)return
  let text=ad?networks[M().ad.brand][6]:''
  modal(ad?'Bài đăng tài trợ':'Tạo bài viết',`<form onsubmit="event.preventDefault();publish(${ad})">
- <label><p>${esc(g.name)} • ${homeClub()}</p><textarea maxlength="220" required id=captionText rows=4 placeholder="Hôm nay trên sân có gì đáng nhớ?">${text}</textarea></label>
- ${ad?'<b class=mint>#QuảngCáo • '+networks[M().ad.brand][0]+'</b>':'<label>Chủ đề<select id=topic><option>Tập luyện • Tăng niềm tin HLV</option><option>Tri ân CĐV • Tăng uy tín</option><option>Thách đấu • Dễ gây tranh cãi</option></select></label>'}
+ ${ad?'<b class=mint>#QuảngCáo • '+networks[M().ad.brand][0]+'</b>':personal214.fields()}
+ <label><p>${esc(g.name)} • ${esc(homeClub())}</p><textarea maxlength="220" required id=captionText rows=4 placeholder="Hôm nay trên sân có gì đáng nhớ?">${esc(text)}</textarea></label>
  ${!ad&&feed82.tagOptions()?'<label>Gắn hashtag đang thịnh hành<select id=tag82><option value="">Không gắn hashtag</option>'+feed82.tagOptions()+'</select></label>':''}
- <label>Ảnh minh họa<select id=pic><option value="kit">Áo đấu của tôi</option><option value="stands">Sân vận động</option><option value="">Chỉ văn bản</option></select></label>
+ <label>Ảnh minh họa<select id=pic ${ad?'':'onchange="personal214.preview()"'}><option value="kit">Áo đấu của tôi</option><option value="stands">Sân vận động</option><option value="">Chỉ văn bản</option>${ad?'':(personal214.debutNow()?.photo?'<option value="debut">Ảnh ra mắt cùng HLV</option>':'')+'<option value="local">Ảnh từ thiết bị</option>'}</select></label>
+ ${ad?'':personal214.attachments()}
  <small>Mỗi ngày một bài. Nội dung chỉ hiển thị trong game.</small><button class=cta>Đăng bài →</button></form>`+back(ad?3:0))
+ if(!ad)personal214.changeTopic()
 }
 function publish(ad){
  let t=$('captionText').value.trim()
  if(!t){$('captionText').focus();return}
  if(postLimit()||ad&&!M().ad)return
- let m=M(),topic=ad?3:$('topic').selectedIndex,angry=topic===2,start=m.fans,tag=$('tag82')?.value
+ const draft=ad?null:personal214.prepare()
+ if(!ad&&!draft)return
+ let m=M(),topic=ad?3:draft.topic,angry=topic===2,start=m.fans,tag=$('tag82')?.value
  let gain=impact(Math.round((pro()?90:12)*(1+m.rep/100)*[1,1.4,3,.7][topic]),[1,2,-3,-1][topic],[-2,-5,20,3][topic],[2,0,-4,0][topic],1)
  social(g.name,(ad?'#QuảngCáo • '+networks[m.ad.brand][0]+'\n':'')+t,angry?-1:1,$('pic').value,true,['Chờ xem thành quả trên sân nhé!','Cảm ơn vì luôn nhớ đến khán giả.','Hẹn trên sân xem ai hơn ai!','Có mẫu nào dành cho cổ động viên không?'][topic])
- const viral=feed82.afterPost(m.feed[0],topic,tag?+tag:-1)
+ const post=m.feed[0],viral=feed82.afterPost(post,topic,tag?+tag:-1)
+ if(draft)personal214.enrich(post,draft)
  offPitch.shift(angry?10:ad?4:-3,angry?3:1)
  m.lastPost=g.day;m.posts++
  if(angry)controversy('Bài thách đấu của bạn khiến cổ động viên đối phương phản ứng.')
@@ -439,7 +444,7 @@ function comments(id){
 function replyTo(id,i){
  let c=M().feed.find(x=>x.id===id).comments[i]
  const clap=c.neg&&Number.isInteger(c.seg)
- modal('Trả lời '+esc(c.name),'<p class=box>'+esc(c.msg)+'</p>'+choice(esc(feed82.replyText(c,0)),'+1 uy tín • −2 tranh cãi'+(Number.isInteger(c.seg)?' • Nhóm này thêm thiện cảm':''),'sendReply('+id+','+i+',0)')+choice(esc(feed82.replyText(c,1)),'+5 tranh cãi • +2 tinh thần','sendReply('+id+','+i+',1)')+(clap?choice(esc(feed82.replyText(c,2)),'Đá xoáy • +10 tranh cãi • Có thể lan truyền • Nhóm này ác cảm hơn','sendReply('+id+','+i+',2)'):'')+'<p>Mỗi bài cho phép phản hồi một lần.'+(c.lang==='en'?' Bạn trả lời bằng tiếng Anh vì người bình luận là khán giả nước ngoài.':'')+'</p>'+back(0))
+ modal('Trả lời '+esc(c.name),'<p class=box>'+esc(c.msg)+'</p>'+choice(esc(feed82.replyText(c,0)),'+1 uy tín • −2 tranh cãi'+(Number.isInteger(c.seg)?' • Nhóm này thêm thiện cảm':''),'sendReply('+id+','+i+',0)')+choice(esc(feed82.replyText(c,1)),'+5 tranh cãi • +2 tinh thần','sendReply('+id+','+i+',1)')+(clap?choice(esc(feed82.replyText(c,2)),'Đá xoáy • +10 tranh cãi • Có thể lan truyền • Nhóm này ác cảm hơn','sendReply('+id+','+i+',2)'):'')+'<p>Mỗi bài cho phép phản hồi một lần.'+(c.lang==='en'?' Bạn trả lời bằng tiếng Anh theo ngôn ngữ của bình luận.':'')+'</p>'+back(0))
 }
 function sendReply(id,i,k){
  let p=M().feed.find(x=>x.id===id)
@@ -450,7 +455,7 @@ function sendReply(id,i,k){
  feed82.replied(p,c,k)
  render();comments(id)
 }
-function graphic(p){if(p.meme152)return buzz152.memeArt(p);if(p.clip171)return goal171.art(p);if(Number.isInteger(p.asset)&&goods[p.asset]&&Number.isInteger(p.paint))return artItem(p.asset,p.paint);
+function graphic(p){if(p.personal214&&['local','debut'].includes(p.art))return personal214.graphic(p);if(p.meme152)return buzz152.memeArt(p);if(p.clip171)return goal171.art(p);if(Number.isInteger(p.asset)&&goods[p.asset]&&Number.isInteger(p.paint))return artItem(p.asset,p.paint);
  if(!p.art)return ''
  let kit=p.art==='kit'
  return `<div class="poster ${kit?'jersey':''}"><svg viewBox="0 0 360 135" width="100%" role="img" aria-label="Minh họa ${kit?'áo đấu':'sân vận động'}">
@@ -462,7 +467,7 @@ function graphic(p){if(p.meme152)return buzz152.memeArt(p);if(p.clip171)return g
 }
 function postCard(p,single=false){
  return `<article class="post${p.viral?' viral82':''}"><div class=byline><b>${esc(p.author.slice(0,1))}</b><div><b>${esc(p.author)}</b>${feed82.badges(p)}<br><small>${p.date} • ${esc(p.club)}</small></div></div>
- <p>${esc(p.text)}</p>${p.tags?.length?'<p class=tags82>'+p.tags.map(esc).join(' ')+'</p>':''}${graphic(p)}
+ <p>${esc(p.text)}</p>${p.personal214?.tag?'<p class=mint>Với @'+esc(p.personal214.tag)+'</p>':''}${p.tags?.length?'<p class=tags82>'+p.tags.map(esc).join(' ')+'</p>':''}${graphic(p)}
  <div class=tools><button class="${p.liked?'liked':''}" id="heart${p.id}" onclick="likeIt(${p.id})" aria-label="Thích bài viết">${p.liked?'♥':'♡'} ${digits(p.likes+Number(p.liked))}</button>${feed82.stats(p)}${single?'':'<button onclick="comments('+p.id+')">'+(p.comments.length+Number(!!p.replied))+' bình luận ›</button>'}</div>${war197.button(p)}</article>`
 }
 function newsCard(p){

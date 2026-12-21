@@ -118,14 +118,14 @@ const profile180=(()=>{
    '<p class=bio180>'+esc(bio())+(g.brand182?.deals?.length?'<br><small class=amb180>Đại sứ: '+esc(brand182.ambassador().join(' • '))+'</small>':'')+' <button class=edit180 onclick="profile180.edit()">✏️ Sửa</button></p>'+
    '<div class=count180><div><b title="'+digits(m.fans)+'">'+compact(m.fans)+'</b><small>Người theo dõi</small></div><div><b>'+compact(following())+'</b><small>Đang theo dõi</small></div><div><b>'+compact(likes())+'</b><small>Lượt thích</small></div><div><b>'+m.posts+'</b><small>Bài viết</small></div></div></div>'
  }
- const tabs=['Bài viết','Khoảnh khắc','Được gắn thẻ','Thống kê','Huy hiệu','Ăn mừng']
+ const tabs=['Bài viết','Khoảnh khắc','Được gắn thẻ','Thống kê','Huy hiệu','Ăn mừng','Ảnh']
  function open(tab=0){
   if(!M())return
   const s=state()
   let body=''
   if(tab===0){
    const list=mine(),pin=list.find(p=>p.id===s.pin)
-   body=(pin?'<p class=tag>📌 BÀI ĐÃ GHIM</p>'+postCard(pin)+'<button class=tiny onclick="profile180.pinIt(0)">Bỏ ghim</button>':'')+
+   body=(g.retired?'':choice('＋ Tạo bài viết',postLimit()||'Chọn mẫu, ảnh và đồng đội','compose()',!!postLimit())+choice('Ảnh của tôi','Xem ảnh trong các bài gần đây','profile180.open(6)'))+(pin?'<p class=tag>📌 BÀI ĐÃ GHIM</p>'+postCard(pin)+'<button class=tiny onclick="profile180.pinIt(0)">Bỏ ghim</button>':'')+
     (list.filter(p=>p!==pin).map(p=>postCard(p)+'<button class=tiny onclick="profile180.pinIt('+p.id+')">📌 Ghim lên đầu trang</button>').join('')||(pin?'':'<p>Bạn chưa đăng bài nào. Vào Mạng XH để đăng bài đầu tiên.</p>'))
   }
   if(tab===1){
@@ -145,6 +145,7 @@ const profile180=(()=>{
    const b=badges(),next=marks[s.ms]
    body=(b.map(([i,n,c])=>'<div class="badge180"><span>'+i+'</span><b>'+esc(n)+'</b><i>'+(c>1?'×'+c:'')+'</i></div>').join('')||'<p>Chưa có huy hiệu nào.</p>')+(next?'<p class=mint>Cột mốc tiếp theo: '+short(next)+' người theo dõi (còn '+digits(Math.max(0,next-M().fans))+').</p>':'')
   }
+  if(tab===6)body=personal214.gallery(mine())
   if(tab===5)return celeb181.view()
   modal('Trang cá nhân',head()+'<div class=nav180 role=tablist>'+tabs.map((t,i)=>'<button class="'+(tab===i?'current':'')+'" onclick="profile180.open('+i+')">'+t+'</button>').join('')+'</div>'+body+back(0))
  }
