@@ -67,3 +67,9 @@ dialog .st110,.st110{display:inline-block;width:auto;min-width:34px;margin:0;pad
 #pop #tape210 .strip210 button{flex:none;width:auto;min-width:40px;padding-inline:8px;color:var(--dot);background:#1e2135}
 #pop #tape210 .strip210 button[aria-pressed=true]{outline:2px solid var(--dot);outline-offset:-2px;color:white}
 #pop .studio210 #cam120[aria-pressed=true]{background:#11383f;color:#62edca}
+.filters211{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-top:10px}
+#pop .filters211 select,#pop #series211{margin:0;min-width:0;padding:8px;font-size:14px;min-height:42px}
+#pop .filters211 select{width:100%;text-overflow:ellipsis;background:#1e2135;color:white;border:1px solid #555d79;border-radius:10px}
+#pop #series211{background:#303452}
+#pop #series211[aria-pressed=true]{color:#62edca;background:#11383f}
+#pop #tape210 button[hidden]{display:none}

@@ -1,4 +1,13 @@
-# Bàn giao FootLife · V0.21.0
+# Bàn giao FootLife · V0.21.1
+
+## V0.21.1
+
+### Lọc và phát chuỗi cú sút
+
+- `js/17b-replay.js` giữ chỉ số gốc trong `ids` và dùng `position` cho thứ tự sau lọc. Tra cảnh, người ghi bàn và tỷ số theo danh sách gốc. Trúng đích bao gồm bàn thắng. Nhóm trống bị vô hiệu hóa.
+- Đổi bộ lọc giữ pha hiện tại nếu còn trong nhóm, nếu không thì chọn pha đầu. Phát chuỗi cần ít nhất hai pha, luôn bắt đầu từ đầu nhóm và dừng ở cuối. Tua hoặc tạm dừng vẫn giữ chế độ chuỗi. Đổi bộ lọc sẽ thoát chế độ này. Khi bật giảm chuyển động, chỉ phát chuỗi khi người chơi chủ động bấm nút.
+- Khi tái dựng, dùng phút của thẻ 🟥 trong `track.plays` để hiện cầu thủ ở các pha trước khi bị đuổi. Nếu thiếu mốc này, giữ cách xử lý cũ. Định dạng xuất sự nghiệp vẫn là 210.
+- Chạy hai lệnh kiểm thử bên dưới với `-k replay21` để bao gồm cả V0.21.0 và V0.21.1. Kiểm tra thêm trên màn hình 320 px với hai bàn trùng phút, đổi bộ lọc và trở lại trận.
 
 ## V0.21.0
 
