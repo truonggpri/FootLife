@@ -198,14 +198,15 @@ function mediaMatch(a,rating,line){
  if(m.ad&&m.ad.end<=n)expireAd()
  m.unread[3]=m.ad?true:m.dealDate<=n&&m.heat<65&&!finished()
 }
-function seasonMedia(old){
+function seasonMedia(old,signing){
  delete M().absent
  let m=M()
  delete m.cupFacts;m.questions=[];m.before='';m.dealDate=0;m.promise=null;m.last=null
  let team=homeClub(),moved=team!==old
  if(moved)impact(pro()?2200:100,2,-4)
  article('Chính thức',g.name+(moved?' gia nhập ':' ở lại ')+team,(moved?'Rời '+old+', số '+g.no+' sẽ khoác áo '+team+'. ':'Ban huấn luyện tiếp tục đặt niềm tin vào số '+g.no+'. ')+(g.deal?'Vai trò dự kiến • '+roles[g.deal.role]+'.':'Mục tiêu tiếp theo là suất đá chính.'))
- social(team,'Mùa mới, mục tiêu mới. Cùng sát cánh với '+g.name+'!',1,'kit')
+ if(signing)signingPosts(signing.source,signing.kind,signing.fee)
+ else social(team,'Mùa mới, mục tiêu mới. Cùng sát cánh với '+g.name+'!',1,'kit')
  question('intro','Mùa mới','Bạn muốn người hâm mộ '+team+' nhớ đến mình vì điều gì?')
  opinion.season(old,moved)
 }
@@ -490,3 +491,59 @@ function hub(tab=0,msg=''){
  ${msg?'<p class=mint>'+esc(msg)+'</p>':''}${contents}</div>`)
 }
 
+
+// Chụp dữ liệu trước khi đổi giải, xóa lịch đấu và cập nhật danh tiếng.
+function signingContext(buy=false){
+ const parent=buy?g.deal?.parent:null
+ return {
+  club:parent?teams[parent.country][parent.id]:homeClub(),
+  colour:parent?kits[parent.country][parent.id]:paint[L().team],
+  country:parent?.country??pro(),city:parent?town(parent.country,parent.id):here(),
+  form:matches71().length?formLevel():null,rep:M().rep,price:pro()?value():0
+ }
+}
+function signingPosts(old,kind,fee){
+ const club=homeClub(),name=g.name,loan=kind==='loan'||kind==='wloan'
+ const back=kind==='return'||kind==='recall',buy=kind==='buy',first=kind==='first'
+ const derby=old.country&&old.country===pro()&&old.city===here()
+ const academy=first&&g.deal.yt
+ const price=fee?pounds(fee):'',term=g.deal.years+' mùa'
+ const terms=loan?(kind==='wloan'?'đến hết mùa':'một mùa')+(fee?' • Phí mượn '+price:'')
+  :back?'':('Hợp đồng '+term+(first?'':fee?' • Phí chuyển nhượng '+price:' • Chuyển nhượng tự do'))
+ const pick=signingPicker({p:name,old:old.club,club,no:g.no,age:g.age,terms,fee:price,
+  form:old.form?.toFixed(1),early:kind==='recall'?' trước hạn':''})
+ const goodbye=pick(loan?'lend':back?'endLoan':'farewell')
+ const welcome=pick(loan?'borrow':back?'return':buy?'buy':academy?'academy':'hello')
+ function post(out,text){
+  const author=out?old.club:club
+  social(author,text,1,'kit')
+  const p=M().feed[0],names=talk184.names.vi
+  Object.assign(p,{club:author,colour:out?old.colour:p.colour,verified:true,lang:'vi',
+   signing:{kind,out},comments:[],views:p.likes*14,shares:Math.round(p.likes*.06)})
+  function fan(key,neg=false){
+   p.comments.push({name:names[(p.id*7+p.comments.length)%names.length],msg:pick(key),neg})
+  }
+  function pair(topic,negative=false){
+   fan(topic+(out?'Out':'In'),negative)
+  }
+  if(out){
+   fan(loan?'lendFan':back?'endFan':first?'firstFan':'goodbyeFan')
+   if(buy)fan('soldFan',true)
+  }else fan(academy?'academyFan':back?'returnFan':buy?'buyFan':loan?'borrowFan':'helloFan')
+  if(derby)pair('derby',out)
+  else if(old.country&&old.country===pro()&&!back&&!loan)pair('league',out)
+  if(!loan&&!back&&!first){
+   const high=fee>old.price*1.2||fee>=80000000
+   pair(!fee?'free':high?'big':'paid',high?!out:out)
+  }
+  if(old.form>=7.5)pair('hot',out)
+  else if(old.form!=null&&old.form<6.5)pair('cold',!out)
+  if(g.age<=23&&g.pot-ovr()>=10)pair('young')
+  else if(g.age>=32)pair('veteran',!out)
+  if(old.rep>=75)pair('star')
+  const top=ovr()>=80
+  pair(top?'top':'normal',top?out:!out)
+ }
+ post(true,goodbye)
+ post(false,welcome+' 👕 Số '+g.no+(!back&&!loan?' • '+terms:''))
+}

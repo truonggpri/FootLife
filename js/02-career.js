@@ -249,20 +249,24 @@ function archive(){
 function nextYear(i){
  if(!finished()||g.retired||i>=0&&deal110.withdrawn(L().offers?.[i]))return
  let oldCity=here(),previous=homeClub(),l=L(),d=i<0?null:l.offers[i],years=!pro()&&d?Math.max(1,youth141.target(d)-g.age):1
- const before=pro()&&d?value():null
+ const buy=d?.kind==='Mua đứt sau mượn'
+ const source=d?signingContext(buy):null
+ const before=pro()&&d?source.price:null
  archive();worth195.close()
  for(let step=1;step<=years;step++)closeWindow(yearNo()+step,step===years?d:null)
- if(before!=null&&transferData().windows.at(-1)?.moves.some(m=>m[0]===0))career198.capture(yearNo()+years,false,before)
+ const move=before!=null?transferData().windows.at(-1)?.moves.find(m=>m[0]===0):null
+ if(move)career198.capture(yearNo()+years,false,before)
  if(pro())bank((52-total())*g.deal.wage,(52-total())+' tuần nghỉ giữa hai mùa')
  monthly(l.opening+364*years+1);ageUp(years);g.deal=d?{country:d.country,id:d.id,role:d.role,years:d.years,wage:d.wage,bonus:d.bonus,cup:d.cup,...(d.parent?{parent:d.parent}:{}),...(d.ln?{ln:d.ln}:{}),...(d.rc?{rc:d.rc}:{}),...(d.yt?{yt:{day:0,r:0}}:{})}:null
  let same=d&&pro()===d.country&&l.team===d.id
+ const signing=d&&(buy||!same)?{source,kind:buy?"buy":move?.[5]??"first",fee:move?.[4]??0}:null
  l.opening+=364*years;g.day=l.opening+1
  if(d){l.team=d.id;l.country=d.country;g.c=same?g.c:d.yt?40:clamp([85,70,40][d.role]+fit192.trust(d))}
  if(g.deal?.yt&&!g.deal.yt.day)g.deal.yt.day=g.day
  if(d&&!same)prestige196.joined(d.country*100+d.id)
  youth141.signed()
  deal110.paid(d)
- l.rounds=[];l.live=null;delete l.wi;delete l.lo;delete l.offers;delete l.extension;delete l.request;configure();if(oldCity!==here())life().home=-1;morning();g.e=100;marketNews();seasonMedia(previous);lifeEvent((previous===homeClub()?'Ở lại ':'Gia nhập ')+homeClub());loan113.signed(d,previous)
+ l.rounds=[];l.live=null;delete l.wi;delete l.lo;delete l.offers;delete l.extension;delete l.request;configure();if(oldCity!==here())life().home=-1;morning();g.e=100;marketNews();seasonMedia(previous,signing);lifeEvent((previous===homeClub()?'Ở lại ':'Gia nhập ')+homeClub());loan113.signed(d,previous)
  note(g.age+' tuổi • '+clubs[l.team]+' • '+ovr()+' OVR');render();profile()
 }
 function summary(){

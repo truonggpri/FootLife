@@ -96,7 +96,7 @@ const loan113=(()=>{
   const t=contract(x.c,x.id,1,x.role),name=teams[x.c][x.id],from=homeClub()
   const d={country:x.c,id:x.id,role:x.role,years:1,wage:g.deal.wage,bonus:t.bonus,cup:t.cup,parent:{...g.deal,years:Math.max(1,g.deal.years-1),fixed:true},ln:{...x.ln,day:g.day}}
   return winter112.shift({c:x.c,id:x.id,fee:x.ln.fee,deal:d,kind:'wloan',
-   head:g.name+' đến '+name+' theo dạng cho mượn',body:from+' cho mượn đến hết mùa để tìm thời gian thi đấu. '+label(x.ln)+'.',post:'Chào mừng '+g.name+' đến theo dạng cho mượn từ '+from+'!'})
+   head:g.name+' đến '+name+' theo dạng cho mượn',body:from+' cho mượn đến hết mùa để tìm thời gian thi đấu. '+label(x.ln)+'.'})
  }
  // Gọi về sớm ở kỳ đông (chỉ khi có điều khoản). CLB chủ quản đồng ý nếu bạn chơi tốt hoặc CLB mượn không giữ cam kết.
  function broken(s=stats()){return !!g.deal.ln?.min&&s.rounds>=3&&s.starts<g.deal.ln.min*s.rounds-1}
@@ -107,7 +107,7 @@ const loan113=(()=>{
   if(!recallable()||!wants(s)&&!broken(s))return false
   const {fixed,...p}=g.deal.parent,from=homeClub()
   return winter112.shift({c:p.country,id:p.id,fee:0,deal:{...p,years:p.years+1},kind:'recall',
-   head:clubName(p)+' gọi '+g.name+' trở về giữa mùa',body:'Kết thúc sớm hợp đồng mượn ở '+from+' theo điều khoản gọi về. '+(broken(s)?'CLB mượn không giữ cam kết suất đá chính.':'Phong độ '+s.rating.toFixed(1)+' thuyết phục CLB chủ quản.'),post:'Chào mừng '+g.name+' trở về nhà!'})
+   head:clubName(p)+' gọi '+g.name+' trở về giữa mùa',body:'Kết thúc sớm hợp đồng mượn ở '+from+' theo điều khoản gọi về. '+(broken(s)?'CLB mượn không giữ cam kết suất đá chính.':'Phong độ '+s.rating.toFixed(1)+' thuyết phục CLB chủ quản.')})
  }
  function after(){
   const ln=g.deal?.ln
