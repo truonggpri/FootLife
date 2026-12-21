@@ -61,6 +61,8 @@ const goal171=(()=>{
    if(goal){
     st=shots[p.label]??(p.type==='dribble'||p.type==='duel'||/^Động tác kỹ thuật/.test(p.label)?'solo':'shot')
     if(chain&&['shot','place','chip'].includes(st))st='solo'
+    // V0.20.11: pha độc diễn: sút xa 40 mét hoặc solo qua người.
+    if(p.so!=null)st=p.so===1?'long':'solo'
    }else if(assist){
     st=/^Động tác kỹ thuật/.test(p.label)?'trick':passes[p.label]??(p.type==='dribble'?'dribble':'onetouch')
    }else if(g.pos>=2&&p.ok&&defence[p.label]&&(p.k===1||p.type==='save'||defence[p.label]==='pensave'))st=defence[p.label]
@@ -69,7 +71,7 @@ const goal171=(()=>{
    // Phút cuối và quyết định: bàn của đội nhà sau phút 80 trong trận không thua, chênh tối đa 1.
    const late=kind!=='def'&&p.minute>=80&&last&&a.us-a.them<=1&&mine.length&&mine.at(-1)[0]===p.minute
    const noise=seed(t.seed+'-'+i+'-'+st)%13-6
-   const s=Math.max(5,Math.min(99,base[st]+(p.k===1?8:0)+(p.k===3?14:0)+(chain&&kind==='goal'?12:0)+(late?10:0)+(big?5:0)+noise))
+   const s=Math.max(5,Math.min(99,base[st]+(p.k===1?8:0)+(p.k===3?14:0)+(chain&&kind==='goal'?12:0)+(p.so!=null&&kind==='goal'?[16,22,10][p.so]:0)+(late?10:0)+(big?5:0)+noise))
    out.push({st,s,m:p.minute,kind,solo:!!(chain&&kind==='goal'),late:!!late,trick:/^Động tác kỹ thuật (.+)$/.exec(p.label)?.[1]??''})
   })
   return out

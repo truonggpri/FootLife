@@ -215,6 +215,8 @@ const matchEngine=(()=>{
    tn:[nextNT()?'Việt Nam':homeClub(),nextRival()],sq:squads(a,seed),
    // V0.9.2: BLV nước sở tại nói tiếng Anh khi bạn chơi ở giải nước ngoài.
    cl:pro()>=1&&pro()<=8&&!nextNT()?'en':'vi',blv:seed%3,cm:[],sh:[],ids:[own,opp]})
+  // V0.20.11: cơ hội độc diễn của trận (tối đa 1).
+  const so=solo211.plan(deck,id=>cards[g.pos][id]?.[3],seed);if(so)s.so=so
   say(a,'kickoff')
   const intro=style190.kickoff(own,opp,s.tn,s.cl);if(intro)s.cm.push([0,intro])
   if(derby)a.events.push('Derby • Hai đội cùng thành phố, nhịp trận đấu tăng.')
@@ -368,11 +370,14 @@ const matchEngine=(()=>{
   early:['Những phút đầu, hai đội còn thăm dò.'],derby:['Khán đài derby rực lửa.']}
  // Pha theo lịch dùng bộ bài đã xáo lúc bắt đầu trận. Pha nối tiếp (s.cx) chọn theo seed
  // một tình huống dứt điểm hoặc chuyền quyết định chưa dùng trong trận.
+ // Ô trong bộ bài của pha hiện tại (bỏ pha nối tiếp và các bước độc diễn).
+ const slot=a=>a.i-a.track.cx.filter(i=>i<a.i).length-(a.track.sx??[]).filter(i=>i<a.i).length
+ const soloStep=a=>v9(a)&&!!a.track.sx?.includes(a.i)
  function card9(a){
   const s=a.track
   // V0.18.6: thủ môn lên tham gia phạt góc cuối trận khi đội nhà đang bị dẫn.
   if(g.pos===3&&!(s.used>>16&1)&&a.times[a.i]>=88&&a.us<a.them&&seeded(s.seed+Math.imul(a.i+1,49157))()<.25)return 16
-  if(!s.cx.includes(a.i))return s.deck[a.i-s.cx.filter(i=>i<a.i).length]
+  if(!s.cx.includes(a.i))return s.deck[slot(a)]
   const rng=seeded(s.seed+Math.imul(a.i+1,104729)),pool=cards[g.pos]
   // V0.18.9: pha nối tiếp của tiền đạo, tiền vệ 70% là chuyền hoặc rê bóng (hậu vệ luôn vậy), để số cú dứt điểm mỗi trận hợp lý.
   const want=g.pos===2||g.pos<2&&rng()<.7?['pass','dribble']:['finish','pass']
@@ -381,7 +386,15 @@ const matchEngine=(()=>{
   if(!ids.length)ids=pool.map((_,i)=>i).filter(keep)
   return ids[Math.floor(rng()*ids.length)]
  }
+ // V0.20.11: lựa chọn của một bước độc diễn.
+ function soloOptions(a){
+  const s=a.track,kind=s.so[1],n=s.sx.indexOf(a.i)+1,skill=cap(odds()[0]-fatigue(a),32,96)
+  const st=solo211.step(kind,n,skill),name=solo211.KINDS[kind].name
+  return {prompt:'⚡ '+name+' · Bước '+(n+1)+'/'+(solo211.KINDS[kind].steps+1)+' • '+st.prompt,easy:st.easy,hard:st.hard,safe:st.safe,kind:st.kind,x:st.x,y:44+(n*17)%14,
+   quality:st.last?st.rates[0]:30,pk:false,rates:st.rates,facets:st.facets,annoyed:false,special:'',tags:['solo'],id:-1,stamina:stamina(a),trait:-1,square:false,mate:0,step:n,last:st.last,solo:null}
+ }
  function options(a){
+  if(soloStep(a))return soloOptions(a)
   const s=a.track,nine=v9(a),id=nine?card9(a):s.deck[a.i],[text,easy,hard,kind,x,y,baseQuality]=setp187.isSet(id)?setp187.card(id):cards[g.pos][id]
   const pk=id===7&&(g.pos===0||g.pos===3)||id===19
   const tags=nine?situation(a):[],rng=nine?seeded(s.seed+Math.imul(a.i+1,15485863)):null
@@ -428,7 +441,9 @@ const matchEngine=(()=>{
    if(kind==='finish'&&g.weak>=2){special='Dứt điểm bằng chân không thuận';rates[3]=shotCard?cap(Math.round(rates[1]*(.68+g.weak*.07)),3,95):cap(rates[1]-(5-g.weak)*5+4,5,95)}
    else if((kind==='dribble'||kind==='pass')&&g.trick>=2){special='Động tác kỹ thuật '+['đảo chân','xỏ háng','đánh gót','Rabona','Elastico'][Math.min(4,g.trick-1)];rates[3]=cap(rates[1]-(5-g.trick)*5+6,5,95)}
   }
-  const o={prompt,easy,hard,kind,x,y,quality,pk,safe,rates,facets:fl,annoyed,special,tags,id,stamina:stamina(a),trait:-1,square,mate:square?mateChance(quality):0}
+  const o={prompt,easy,hard,kind,x,y,quality,pk,safe,rates,facets:fl,annoyed,special,tags,id,stamina:stamina(a),trait:-1,square,mate:square?mateChance(quality):0,solo:null}
+  // V0.20.11: pha có cơ hội độc diễn.
+  if(nine&&!a.off&&!pk&&s.so?.[2]===0&&!s.cx.includes(a.i)&&slot(a)===s.so[0]&&kind!=='save')o.solo=solo211.offer(s.so[1],skill)
   // V0.10.1: đặc điểm riêng cộng tỉ lệ thành công.
   if(nine&&!a.off)o.trait=growth100.bend(o,a.times[a.i])
   // V0.18.9: bối cảnh và đặc điểm cộng ít hơn cho cú sút xG thấp (sút xa vẫn quanh 11%).
@@ -448,6 +463,9 @@ const matchEngine=(()=>{
    a.i++;return 'Bạn không còn trên sân.'
   }
   const o0=options(a),{easy,hard,safe,rates,kind,quality,x,y,pk,special,id,trait,square,mate}=o0
+  // V0.20.11: pha độc diễn.
+  if(o0.step)return soloPlay(a,k,o0)
+  if(k===solo211.K){if(o0.solo)return soloStart(a,o0);k=0}
   // V0.19.4: sút cháy lưới, chắc chắn ghi bàn.
   if(k===fire194.K){
    if(!fire194.ready(a,o0))k=0
@@ -565,6 +583,84 @@ const matchEngine=(()=>{
   if(minute>=46)g.h=16
   return msg
  }
+ // V0.20.11 • Pha độc diễn. Nút ⚡ mở đầu; mỗi bước tiếp theo là một pha chèn vào cùng phút (a.track.sx).
+ function blv(a,key){const s=a.track;if(s.cm){s.cm.push([s.minute,solo211.talk(key,s.cl)]);if(s.cm.length>80)s.cm.shift()}}
+ function soloLog(a,p){
+  const s=a.track
+  s.plays.push(p)
+  a.events.push(clock(p.minute)+' • '+p.label+' • '+p.msg)
+  a.i++
+  if(p.minute>=46)g.h=16
+  return p.msg
+ }
+ function mine(a,minute){
+  const s=a.track
+  if(g.pos===0)a.hits++;else a.gl=(a.gl||0)+1
+  s.goals.push([minute,0,g.name,'']);nudge(s,-8)
+ }
+ function soloStart(a,o0){
+  const s=a.track,minute=a.times[a.i],kind=s.so[1],n=solo211.KINDS[kind]
+  if(o0.id>=0)s.used|=1<<o0.id
+  if(kind===1){
+   // Sút xa: một cú sút duy nhất.
+   const ok=roll(o0.solo.rate),y=40+Math.round(Math.random()*20),out=shot(a,0,o0.solo.rate,ok,false,[n.x[0],y])
+   s.so[2]=ok?2:3;s.ex=Math.min(60,s.ex+2);a.trust+=ok?3:-2;nudge(s,ok?6:-3)
+   let msg=ok?'Bạn tung cú sút từ 40 mét… VÀOOO! Siêu phẩm!':out?'Bạn sút từ 40 mét, thủ môn bay người cản phá.':'Bạn sút từ 40 mét, bóng đi chệch khung thành.'
+   if(ok){mine(a,minute);msg+=' ⚽ '+g.name}
+   blv(a,ok?'far':'farMiss')
+   return soloLog(a,{minute,x:n.x[0],y,type:'finish',ok,label:o0.solo.label,delta:ok?1.6:-.3,msg,k:solo211.K,so:kind})
+  }
+  s.so[2]=1;s.sx=[a.i+1];a.times.splice(a.i+1,0,minute)
+  blv(a,'start')
+  return soloLog(a,{minute,x:n.x[0],y:50,type:'dribble',ok:true,label:o0.solo.label,delta:.05,msg:n.start[0]+' Bóng vẫn trong chân bạn!',k:solo211.K,so:kind})
+ }
+ function soloPlay(a,k,o){
+  const s=a.track,minute=a.times[a.i],kind=s.so[1],rng=seeded(s.seed+Math.imul(a.i+1,32452843))
+  if(a.off){s.so[2]=3;return soloLog(a,{minute,x:50,y:50,type:'duel',ok:false,label:'Đã rời sân',delta:0,msg:'Bạn không còn trên sân.'})}
+  if(![0,1,2].includes(k))k=0
+  const ok=roll(o.rates[k]),label=[o.easy,o.hard,o.safe][k],{x,y}=o
+  s.ex=Math.min(60,s.ex+(k===1?3:2))
+  if(k===1)a.hard=(a.hard||0)+1
+  let msg,delta,type=o.kind
+  if(o.last){
+   // Bước cuối: dứt điểm.
+   const out=shot(a,0,o.rates[k],ok,false,[x,y])
+   s.so[2]=ok?2:3;a.trust+=ok?3:-2;nudge(s,ok?6:-4)
+   msg=ok?'VÀO! Bạn hoàn tất pha độc diễn bằng một bàn thắng!':out?'Thủ môn cản phá được cú dứt điểm của bạn.':'Bóng đi chệch khung thành.'
+   delta=ok?(kind===0?1.5:1.3)+(k===1?.1:0):-.35
+   if(ok){mine(a,minute);msg+=' ⚽ '+g.name}
+   blv(a,ok?'goal':'miss')
+  }else if(k===2){
+   // Nhả bóng giữa chừng: đồng đội có cơ hội, bạn được tính kiến tạo.
+   type='pass';s.so[2]=4;delta=ok?.06:-.12;nudge(s,ok?3:-3)
+   msg=ok?'Bạn nhả bóng cho đồng đội đang chạy chỗ.':'Đường chuyền bị cắt.'
+   if(ok){
+    const goal=roll(mateChance(40)+(o.step-1)*8)
+    shot(a,0,mateChance(40),goal)
+    if(goal){
+     const [who]=scorer(a,0,rng)
+     s.goals.push([minute,0,who,g.name]);delta+=.6;nudge(s,-8)
+     if(g.pos===0)a.ast=(a.ast||0)+1;else if(g.pos===1)a.hits++
+     msg+=' Đồng đội ghi bàn! ⚽ '+who+' (kiến tạo: '+g.name+')'
+    }else msg+=' Đồng đội dứt điểm không thành công.'
+    blv(a,'share')
+   }
+  }else if(ok){
+   s.sx.push(a.i+1);a.times.splice(a.i+1,0,minute)
+   a.trust+=k===1?2:1;delta=k===1?.22:.12;nudge(s,4)
+   msg=(type==='duel'?'Bạn thắng trong cuộc đua!':'Qua người!')+' Bóng vẫn trong chân bạn!'
+   blv(a,type==='duel'?'race':'pass')
+  }else{
+   // Mất bóng: đối thủ có thể phản công.
+   s.so[2]=3;a.trust-=2;delta=k===1?-.4:-.3;nudge(s,-6)
+   msg='Mất bóng.'
+   const goal=roll(12);shot(a,1,12,goal)
+   if(goal){const [name]=scorer(a,1,rng);s.goals.push([minute,1,name,'']);msg+=' Đối thủ phản công ghi bàn! ⚽ '+name;nudge(s,8)}
+   else msg+=' Đối thủ phản công nhưng sút hỏng.'
+   blv(a,'lose')
+  }
+  return soloLog(a,{minute,x,y,type,ok,label,delta:+delta.toFixed(2),msg,k,so:kind})
+ }
  const autoChoice=a=>{const o=v9(a)&&!a.off&&a.i<a.times.length?options(a):null;return o?.square&&o.mate>o.rates[0]+4&&roll(60)?2:roll(a.us<a.them?48:22)?1:0}
  // V0.9.1 • Đổi vai trò cá nhân, tối đa 8 lần mỗi trận.
  function order(a,r){
@@ -658,10 +754,13 @@ const matchEngine=(()=>{
    <div class=row><small>Thể lực ${st}/100${st<40?' • Đuối sức':''}</small><small>${s.yc?'🟨 Đã có thẻ vàng':''}${a.off?' Đã rời sân':''}</small></div>${warn}</div>`
  }
  function buttons(o,mode){
+  // V0.20.11: bước độc diễn chỉ có 3 lựa chọn của bước đó.
+  if(o.step)return [o.easy,o.hard,o.safe].map((label,k)=>choice(label,o.rates[k]+'% thành công'+(o.last?' · Dứt điểm':k===2?' · Kết thúc độc diễn, đồng đội có cơ hội':' · Hỏng là mất bóng')+facet188.note(o,k),mode==='live'?'':'touchBall('+k+')').replace('<button ','<button data-k="'+k+'" ')).join('')
   return (o.annoyed?'<small class=warm>Đối thủ khiêu khích • Giảm 5 điểm kỹ năng ở pha này.</small>':'')+
    [o.easy,o.hard,o.safe].map((label,k)=>choice(label,o.rates[k]+'% thành công · '+['HLV +1','HLV +3 · Phạt nặng hơn khi hỏng','HLV +0'][k]+(k===1&&o.kind!=='save'&&o.kind!=='finish'&&o.kind!=='pass'&&g.pos>=1?' · Có thể nhận thẻ':'')+facet188.note(o,k),mode==='live'?'':'touchBall('+k+')')).join('')+
    (o.special?choice('★ '+o.special,o.rates[3]+'% thành công · Thưởng thêm điểm khi thành công',mode==='live'?'':'touchBall(3)').replace('<button ','<button data-k="3" '):'')+
-   fire194.button(L()?.live,o,mode)
+   fire194.button(L()?.live,o,mode)+
+   (o.solo?choice(o.solo.label,(o.solo.rate?o.solo.rate+'% vào lưới · ':'')+o.solo.note,mode==='live'?'':'touchBall('+solo211.K+')').replace('<button ','<button class=solo211 data-k="'+solo211.K+'" '):'')
  }
  function controls(a){
   const t=a.track
@@ -682,7 +781,7 @@ const matchEngine=(()=>{
   broadcast.clip(a,{setup:true,action:o,side:g.pos>=2?1:0})
  }
  function choose(a,k,auto){
-  if(a.i>=a.times.length||![0,1,2,3,fire194.K].includes(k))return
+  if(a.i>=a.times.length||![0,1,2,3,fire194.K,solo211.K].includes(k))return
   advance(a,a.times[a.i])
   // V0.20.10: auto 'live' = Trực tiếp 2D do người chơi chọn: ghi bàn thì để bàn chờ chọn kiểu ăn mừng.
   if(auto){const r=play(a,k);celeb181.after(a,auto!=='live');return r}
@@ -724,7 +823,7 @@ const matchEngine=(()=>{
  }
  function finish(a,won,lost,competition,us,them,pk=null){
   if(!a.track)return a.grade??+(5+4*a.hits/a.i+(won?1:lost?0:.5)).toFixed(1)
-  fire194.after(a)
+  fire194.after(a);solo211.after(a)
   const s=a.track
   const result=won ? .4 : lost ? -.3 : 0
   const clean=g.pos>=2&&a.them===0 ? .5 : 0
@@ -833,16 +932,16 @@ const matchEngine=(()=>{
   const list=(x,n)=>Array.isArray(x)&&x.length<=n
   const score=x=>Number.isFinite(x)&&x>=0&&x<=10
   function check(s){
-   if(!list(s.teams,2)||s.teams.length!==2||!list(s.plays,13)||typeof s.derby!=='boolean')throw Error()
+   if(!list(s.teams,2)||s.teams.length!==2||!list(s.plays,17)||typeof s.derby!=='boolean')throw Error()
    for(const t of s.teams)if(!num(t.pos,120)||!num(t.shots,150)||!num(t.target,t.shots)||!num(t.xg,t.shots*100)||!num(t.corners,t.shots))throw Error()
-   for(const z of s.plays)if(!num(z.x,100)||!num(z.y,100)||!num(z.minute,90)||!Object.hasOwn(kinds,z.type)||!str(z.label)||!str(z.msg)||typeof z.ok!=='boolean'||z.k!==undefined&&![0,1,2,3,4].includes(z.k)||!Number.isFinite(z.delta)||Math.abs(z.delta)>2)throw Error()
+   for(const z of s.plays)if(!num(z.x,100)||!num(z.y,100)||!num(z.minute,90)||!Object.hasOwn(kinds,z.type)||!str(z.label)||!str(z.msg)||typeof z.ok!=='boolean'||z.k!==undefined&&![0,1,2,3,4,5].includes(z.k)||z.k===5&&z.so===undefined||z.so!==undefined&&![0,1,2].includes(z.so)||!Number.isFinite(z.delta)||Math.abs(z.delta)>2)throw Error()
   }
   // Trường riêng của V0.9.0, dùng cho cả trận đang đá và báo cáo.
   const int=(x,lo,hi)=>Number.isInteger(x)&&x>=lo&&x<=hi
   function check9(s,live){
    if(!list(s.goals,30)||!s.goals.every(x=>list(x,4)&&x.length===4&&num(x[0],120)&&(x[1]===0||x[1]===1)&&str(x[2])&&str(x[3]))
     ||!list(s.mh,24)||!s.mh.every(x=>int(x,-60,60))||!int(s.ob,-80,80)||!num(s.obn,200))throw Error()
-   if(live&&(!Number.isSafeInteger(s.seed)||s.seed<1||!int(s.mo,-60,60)||!num(s.yc,1)||!num(s.ex,60)||!num(s.used,4194303)||!list(s.cx,3)||!s.cx.every((x,j)=>int(x,1,9)&&(!j||x>s.cx[j-1]))||![-1,0,1].includes(s.home)
+   if(live&&(!Number.isSafeInteger(s.seed)||s.seed<1||!int(s.mo,-60,60)||!num(s.yc,1)||!num(s.ex,60)||!num(s.used,4194303)||!list(s.cx,3)||!s.cx.every((x,j)=>int(x,1,15)&&(!j||x>s.cx[j-1]))||![-1,0,1].includes(s.home)
     ||!num(s.st0,100)||!num(s.dr,100)||!list(s.tn,2)||s.tn.length!==2||!s.tn.every(str)
     ||!list(s.sq,2)||s.sq.length!==2||s.sq[0].length!==10||s.sq[1].length!==11||!s.sq.every(t=>t.every(x=>list(x,2)&&str(x[0])&&num(x[1],3)))))throw Error()
   }
@@ -882,8 +981,10 @@ const matchEngine=(()=>{
     check9(s,true);check91(s);check92(s,false)
     if((s.rl?.at(-1)?.[1]??0)!==role(s)||s.out!=null&&(!a.off||s.out[0]>s.minute)||s.ht!=null&&s.minute<45)throw Error()
     // Bỏ các pha nối tiếp thì phải còn đúng lịch gốc.
-    const base=a.times.filter((_,j)=>!s.cx.includes(j))
-    if(a.times.length!==times.length+s.cx.length||!base.every((n,j)=>n===times[j])||!s.cx.every(j=>a.times[j]===a.times[j-1]))throw Error()
+    // V0.20.11: các bước độc diễn (s.sx) cũng chèn vào cùng phút.
+    solo211.check(s,a.times)
+    const sx=s.sx??[],base=a.times.filter((_,j)=>!s.cx.includes(j)&&!sx.includes(j))
+    if(a.times.length!==times.length+s.cx.length+sx.length||!base.every((n,j)=>n===times[j])||![...s.cx,...sx].every(j=>a.times[j]===a.times[j-1])||s.cx.some(j=>sx.includes(j)))throw Error()
    }else if(s.v!==undefined||!list(a.times,6)||a.times.length!==times.length||!a.times.every((n,j)=>n===times[j]))throw Error()
   }
   if(p.reports78===undefined)return

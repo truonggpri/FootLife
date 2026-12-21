@@ -1,6 +1,44 @@
-# Bàn giao FootLife · V0.20.10
+# Bàn giao FootLife · V0.20.11
 
 > Kế hoạch [tài chính CLB](docs/V0.19.9-club-finance-plan.md) đã triển khai ở V0.20.4 và V0.20.7 (trả góp, nợ, đổi chủ). Khoản giữ chỗ H không cần: game chưa có hợp đồng ký trước, lời mời được thực hiện ngay khi chấp nhận.
+
+## V0.20.11
+
+Pha độc diễn: thêm `js/16f-solo.js` (`solo211`), nạp sau `16e-fire.js`.
+
+- **Cơ hội.**
+  - `matchEngine.start` gọi `solo211.plan(deck, type, seed)` theo seed của trận, không dùng thêm `Math.random`.
+  - Có cơ hội thì lưu `a.track.so = [ô trong bộ bài, kiểu 0–2, giai đoạn]`.
+  - Tỉ lệ trận có cơ hội theo vị trí `CHANCE = [45, 38, 12, 0]`. Chỉ chọn ô có thẻ chuyền hoặc rê bóng, không phải phạt đền hay pha cố định.
+  - Giai đoạn: 0 chưa dùng, 1 đang chạy, 2 ghi bàn, 3 thất bại, 4 nhả bóng cho đồng đội.
+- **Mở khóa.** `solo211.open(k)`: trung bình chỉ số con (`facet188.value`) của kiểu đạt `need` (64, 66, 66). Hậu vệ cộng 10 và không có kiểu 2, thủ môn không có.
+- **Engine.**
+  - `slot(a)` là ô bộ bài của pha hiện tại, đã bỏ `s.cx` (pha nối tiếp) và `s.sx` (bước độc diễn). `card9` dùng nó.
+  - `options` gắn `o.solo` ở đúng ô. Nếu `a.i` nằm trong `s.sx` thì trả về `soloOptions(a)`, có `o.step` và `o.last`.
+  - `buttons` vẽ nút `data-k="5"` (`solo211.K`). Ở bước độc diễn chỉ còn 3 nút, không có ★ và 🔥.
+  - `play` chuyển sang `soloStart` (k = 5) hoặc `soloPlay` (đang ở bước).
+  - Mỗi bước thành công chèn một pha cùng phút vào `a.times` và `s.sx`, như pha nối tiếp.
+  - Bàn thắng ghi `⚽ tên` vào `msg`, nên `celeb181` hiện menu ăn mừng.
+  - Pha có `so` (kiểu) và `k = 5` ở pha mở đầu.
+  - BLV dùng `solo211.talk(key, s.cl)`.
+- **Tỉ lệ.** `solo211.step(kind, n, skill)`.
+  - Bước rê bóng: gốc + (chỉ số con − 65) × 0,7 + (kỹ năng − 76) × 0,3.
+  - Dứt điểm: (gốc + (chỉ số − 65) × 0,45 + (kỹ năng − 76) × 0,2) × hệ số vị trí `[1, .85, .7]`.
+  - Sút xa: `far(skill)`, 2–22%.
+- **Sau trận.** `matchEngine.finish` gọi `solo211.after(a)` một lần (`s.done211`).
+  - Ghi bàn: `article` siêu phẩm hoặc độc diễn, `impact`.
+  - Thất bại: `f++`. Khi `f >= 2`: bài chê ích kỷ, `impact` âm, đồng đội `bond − 2`, một đồng đội nhắn tin.
+  - Nhả bóng: `f − 1`.
+- **Trực tiếp 2D.**
+  - `director` vẽ pha có `so` (không phải cú sút): bóng đi từ phía sau, lướt qua một cầu thủ đối phương (chỉ số 14–16), hoặc dừng ở chân người đó nếu hỏng. Chữ trên sân: `⚡ ĐỘC DIỄN`.
+  - Cú dứt điểm cuối luôn do bạn sút.
+- **`goal171.classify`.** Bàn có `so` là `long` (sút xa) hoặc `solo`, cộng 16/22/10 điểm đẹp.
+- **Bản lưu.**
+  - `g.solo211 = {n, ok, f, sp}`.
+  - `solo211.check` kiểm tra `track.so`, `track.sx`, `track.done211`.
+  - Kiểm tra lịch bỏ cả `cx` và `sx`.
+  - Giới hạn số pha của trận lên 17. Chỉ số trong `cx` lên tối đa 15. `z.k` nhận 5, `z.so` nhận 0–2.
+- Kiểm thử riêng bằng `python3 -m pytest -q -n 0 -k solo211`.
 
 ## V0.20.10
 
@@ -881,6 +919,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `16c-development.js` | Giáo án tuần, đường cong tuổi và tiềm năng qua lời HLV `dev102` |
 | `16d-facets.js` | Chỉ số con quyết định từng lựa chọn trong trận, Thể lực và tốc độ tụt thể lực (V0.18.8) |
 | `16e-fire.js` | Sút cháy lưới: chắc chắn ghi bàn, 1 lần mỗi 3 trận (V0.19.4) |
+| `16f-solo.js` | Pha độc diễn `solo211`: độc diễn từ giữa sân, sút xa 40 mét, bứt tốc qua hậu vệ (V0.20.11) |
 | `17-broadcast.js` | Module `broadcast` (Trực tiếp 2D) |
 | `17a-pitch.js` | Đội hình và đường bóng trên sân 2D theo bản sắc tấn công (V0.19.1) |
 | `18-boot.js` | Lệnh khởi động. Luôn nạp sau cùng |
@@ -940,9 +979,9 @@ Quy tắc khi sửa:
 
 | Thành phần | V0.20.3 |
 |---|---|
-| Khóa trình duyệt | `FL210-0` đến `FL210-4`, ô đang chọn là `FL210-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL210, sau đó FL209, FL208, FL207, FL206, FL205, FL204, FL203, FL202, FL201, FL200, FL198, FL197, FL196, FL195, FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":210,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL211-0` đến `FL211-4`, ô đang chọn là `FL211-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL211, sau đó FL210, FL209, FL208, FL207, FL206, FL205, FL204, FL203, FL202, FL201, FL200, FL198, FL197, FL196, FL195, FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":211,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 

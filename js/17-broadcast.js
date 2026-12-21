@@ -101,7 +101,8 @@ const broadcast=(()=>{
    // Người chạm bóng: ưu tiên người ghi bàn và kiến tạo thật của trận.
    const pickSide=(base,k)=>side*11+base+k%3
    let shooter=indexOf(side,scene.scorer,slot),helper=indexOf(side,scene.assist,slot)
-   if(shooter<0)shooter=pickSide(8,m)
+   // V0.20.11: cú dứt điểm cuối pha độc diễn luôn là của bạn, kể cả khi hỏng.
+   if(shooter<0)shooter=p?.so!=null&&p.type==='finish'&&me>=0&&!side?me:pickSide(8,m)
    if(shooter===me&&p&&p.type!=='finish'&&!scene.scorer)shooter=pickSide(8,m+1)
    if(helper<0||helper===shooter)helper=pickSide(5,m+1)
    if(helper===shooter)helper=side*11+4
@@ -137,6 +138,12 @@ const broadcast=(()=>{
    }else if(scene.setup){
     route=[origin,at(helper),me>=0?at(me):center]
     actors=[helper,me]
+   }else if(p?.so!=null&&me>=0&&!scene.shot){
+    // V0.20.11: độc diễn: bóng dính chân bạn, lướt qua một hậu vệ đối phương. Hỏng thì dừng ở chân hậu vệ.
+    const hero=at(me),from=[hero[0]-130,hero[1]+(p.y>50?-34:34)],gap=mix(from,hero,.55),d=12+(p.x>70?2:p.x>55?3:4)
+    points[d]=[gap[0]+6,gap[1]+(p.ok?26:4)]
+    route=p.ok?[from,[gap[0],gap[1]-8],hero]:[from,gap,at(d)]
+    actors=[me,d]
    }else if(p){
     const hero=me>=0?at(me):center
     route=[hero,mix(hero,at(helper),.46),at(helper)]
@@ -207,7 +214,7 @@ const broadcast=(()=>{
      if(t===1){previous=party;origin=goalMouth}
      return
     }
-    place(lerp(ease(clamp01(t*1.55))),t,'')
+    place(lerp(ease(clamp01(t*1.55))),t,p?.so!=null?'⚡ ĐỘC DIỄN':'')
     if(t===1){previous=points;origin=route.at(-1)}
    }
    // V0.19.1: kiểu đường bóng của cảnh (để kiểm thử và chú thích).

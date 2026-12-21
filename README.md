@@ -1,4 +1,4 @@
-# FootLife · Football Life V0.20.10
+# FootLife · Football Life V0.20.11
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 
@@ -31,9 +31,28 @@ Lệnh ghi ra `dist/footlife.html`. Có thể chép riêng tệp này lên một
 | `index.html` | Khung trang, thứ tự nạp CSS và JS |
 | `css/` | `game.css` (giao diện chính), `fonts.css` (phông chữ và giấy phép), `interface80.css` (giao diện V0.8.0), `shared.css` (menu, báo cáo, trận trực tiếp), `media81.css`, `social82.css`, `fx84.css` (dư luận, mạng xã hội, tác động), `match90.css` (thế trận, chỉ đạo, tường thuật) |
 | `fonts/` | Ba tệp WOFF2 có bộ ký tự tiếng Việt |
-| `js/` | 74 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
+| `js/` | 75 tệp đánh số theo thứ tự nạp, từ `01-core.js` đến `18-boot.js`. Xem [HANDOFF](HANDOFF.md#cấu-trúc-tệp) |
 | `tools/build.py` | Ghép mọi tệp thành `dist/footlife.html` |
 | `tests/` | Kiểm thử trình duyệt bằng Playwright |
+
+## Pha độc diễn V0.20.11
+
+Cầu thủ của bạn giờ có thể tự mình làm nên bàn thắng. Khoảng 1 trong 2–3 trận, một pha chuyền hoặc rê bóng của bạn có thêm nút **⚡ độc diễn**. Có 3 kiểu, mở khóa theo chỉ số con:
+
+- **🌪️ Độc diễn từ giữa sân** (Rê bóng, Nhanh nhẹn, Tăng tốc, Thăng bằng trung bình từ 64). Đi 3 bước: qua người thứ nhất, qua người thứ hai, rồi đối mặt thủ môn và chọn cách dứt điểm (sệt góc xa, lốp bóng, lừa qua thủ môn).
+- **🚀 Sút xa 40 mét** (Sút xa, Lực sút từ 66). Một cú sút, thường chỉ 5–15% vào lưới. Vào là siêu phẩm.
+- **⚡ Bứt tốc qua hậu vệ** (Tăng tốc, Tốc độ từ 66). Đua tốc độ với trung vệ, rồi đệm lòng, cứa lòng hoặc chờ thủ môn đổ người.
+
+Cách chơi:
+
+- Mỗi bước có 3 lựa chọn. Tỉ lệ thành công theo chỉ số con, kỹ năng và thể lực.
+- Ở các bước giữa, có thể nhả bóng cho đồng đội để kết thúc độc diễn. Đồng đội ghi bàn thì bạn có kiến tạo.
+- Hỏng bước nào thì mất bóng ở bước đó, đối thủ có thể phản công. Bạn bị trừ điểm và HLV mất lòng tin.
+- Hỏng 2 lần liên tiếp trở lên thì báo chí chê ích kỷ, đồng đội giảm thiện cảm và nhắn nhắc bạn chuyền bóng.
+- Ghi bàn thì được lên báo, thêm người hâm mộ, hiện menu ăn mừng. Bàn thắng có điểm đẹp rất cao để tranh bàn thắng đẹp nhất mùa.
+- Tiền đạo gặp nhiều nhất. Tiền vệ ít hơn. Hậu vệ hiếm, cần chỉ số cao hơn 10 điểm và không có kiểu bứt tốc. Thủ môn không có.
+- Chơi được ở cả chế độ xem từng pha và Trực tiếp 2D. Trên sân 2D, bóng dính chân bạn lướt qua từng hậu vệ, kèm chữ **⚡ ĐỘC DIỄN**.
+- Khóa lưu `FL211-*` đọc được các bản cũ.
 
 ## Ăn mừng trong Trực tiếp 2D V0.20.10
 
