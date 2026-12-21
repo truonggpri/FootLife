@@ -82,3 +82,12 @@ dialog .st110,.st110{display:inline-block;width:auto;min-width:34px;margin:0;pad
 #pop .angle214:before{content:'';display:inline-block;width:13px;height:10px;margin-right:5px;background:currentColor;clip-path:polygon(0 0,70% 0,70% 35%,100% 10%,100% 90%,70% 65%,70% 100%,0 100%)}
 #pop .zoom214:disabled{opacity:.55}
 .caption214 .banner120{stroke:none;font-size:28px;letter-spacing:1px}
+.conditions215{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:8px 0;padding:6px 9px;background:#121829;color:#e5edf7;border-radius:8px;font-size:13px;font-variant-numeric:tabular-nums}
+.conditions215 b:before{content:'';display:inline-block;width:8px;height:8px;background:#c0c9da;border-radius:50%;margin-right:6px}
+.conditions215[data-site="1"] b:before{background:#65afff}
+.conditions215[data-site="-1"] b:before{background:#ff7b89}
+.conditions215[data-sky="0"] span{color:#ffdb86}
+.conditions215[data-sky="2"] span{color:#89d7ff}
+.stands215{display:block;width:100%;border-radius:10px 10px 0 0}
+.stands215+.field79{margin-top:0;border-radius:0 0 10px 10px}
+.side215-0{color:#388cff}.side215-1{color:#ff5468}

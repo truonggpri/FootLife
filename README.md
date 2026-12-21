@@ -1,4 +1,8 @@
-# FootLife · Football Life V0.21.4
+# FootLife · Football Life V0.21.5
+
+**Khán đài và thời tiết** · Trước giờ bóng lăn, xem đội mình đá sân nhà, sân khách hay sân trung lập cùng nhiệt độ và thời tiết dự kiến. Trên sân 2D, khán giả mặc màu xanh của đội bạn và màu đỏ của đối thủ. Chủ nhà có tám khu cổ động, đội khách có hai. Trên sân trung lập, hai đội chia đều khán đài. Khi có bàn thắng, khu cổ động của đội ghi bàn ăn mừng.
+
+Game mô phỏng nắng, nhiều mây, mưa hoặc tuyết theo mùa và địa điểm. Thời tiết chỉ thay đổi hình ảnh. Báo cáo và highlight giữ điều kiện của trận đã chơi. Bật giảm chuyển động để khán giả, mưa và tuyết đứng yên. Chung kết cúp trên sân trung lập không còn bị tính bất lợi sân khách trong diễn biến thế trận.
 
 **Camera điện ảnh** · Trong Trực tiếp 2D, Xem lại và Highlight sau trận, bấm nút có biểu tượng máy quay để đổi giữa **Điện ảnh**, **Toàn sân**, **Theo bóng** và **Sau gôn**. Ở chế độ Điện ảnh, máy quay thu gần khi dứt điểm, chuyển sang góc sau cầu môn khi phát chậm bàn thắng rồi theo người ghi bàn lúc ăn mừng. Khi xem lại một bàn thắng, góc sau cầu môn được dùng từ đầu pha.
 

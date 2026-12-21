@@ -1,4 +1,14 @@
-# Bàn giao FootLife · V0.21.4
+# Bàn giao FootLife · V0.21.5
+
+## V0.21.5
+
+### Khán đài, thời tiết và địa điểm thi đấu
+
+- Nạp `js/17e-stadium.js` sau `17d-camera.js` và trước `18-boot.js`. `stadium215.upcoming()` dùng `venue(round())`, ngày đấu và đội chủ nhà. Khi đá cúp trên sân khách, lấy quốc gia của đối thủ. U17 dùng khí hậu Việt Nam. Sân trung lập dùng khí hậu giả lập chung vì lịch chưa lưu nước đăng cai.
+- `forecast()` dùng bộ sinh số riêng cho nhiệt độ và thời tiết. Nắng, nhiều mây, mưa và tuyết chỉ ảnh hưởng hình ảnh. `js/16-match-engine.js` chốt `track.park215` lúc bắt đầu, sao chép sang báo cáo và kiểm tra khi nhập. `site` nhận −1 (khách), 0 (trung lập), 1 (nhà). `sky` nhận 0–3 và `temp` là số nguyên theo °C. Giữ định dạng 210. Khi thiếu trường này, trận và báo cáo cũ vẫn mở được, không tự suy diễn thời tiết.
+- `track.home` lấy giá trị `site` cho trận mới. Trước đây chung kết cúp được ghi −1 vì chỉ trận tuyển mới nhận 0. Trận đang chơi giữ nguyên dữ liệu cũ.
+- `stands()` tạo SVG khán đài trước `.field79`. Chọn sân bằng lớp này khi tạo `broadcast.director()`. Màu xanh luôn là đội người chơi. `attach()` cập nhật khu cổ động và lớp thời tiết theo thời điểm phát, độc lập với hướng camera. Khi giảm chuyển động, giữ hiệu ứng tĩnh.
+- Chạy `python3 tools/build.py` và `python3 -m unittest discover -s tests -k stadium215 -k camera214 -k motion213 -k replay21 -k highlights212 -k live79`. Lặp lại với `FOOTLIFE_HTML=dist/footlife.html`. Kiểm tra chung kết cúp ở cả hai thứ tự đội, dự báo trước trận, tua ngược khi mưa hoặc tuyết và tải lại giữa trận.
 
 ## V0.21.4
 
@@ -1002,6 +1012,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `17b-replay.js` | Phát lại cú sút, bản đồ, dải phút, thanh tua và highlight (V0.21.2) |
 | `17c-motion.js` | Chạy chỗ, áp sát, theo người, bọc lót và thủ môn đổ người (V0.21.3) |
 | `17d-camera.js` | Góc nhìn, khung hình và mức thu phóng sân 2D (V0.21.4) |
+| `17e-stadium.js` | Khán đài, sân nhà và sân khách, thời tiết thi đấu (V0.21.5) |
 | `17a-pitch.js` | Đội hình và đường bóng trên sân 2D theo bản sắc tấn công (V0.19.1) |
 | `18-boot.js` | Lệnh khởi động. Luôn nạp sau cùng |
 

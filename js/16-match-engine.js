@@ -207,10 +207,10 @@ const matchEngine=(()=>{
   // V0.18.7: vai trò đá phạt cố định thêm mã 19–21 vào bộ bài trận CLB.
   setp187.inject(deck)
   a.track={auto,derby,deck,base:[...a.times],minute:0,teams:[side(),side()],plays:[],change:0,taunt:roll(derby?75:22)?1:-1}
-  const s=a.track,seed=Math.floor(Math.random()*2147483646)+1
+  const s=a.track,seed=Math.floor(Math.random()*2147483646)+1,park215=stadium215.upcoming()
   // V0.9.0: các trường mới của trận.
   Object.assign(s,{v:9,seed,mo:0,mh:[],goals:[],ob:0,obn:0,yc:0,ex:0,used:0,cx:[],
-   home:nextNT()?0:venue(round())==='Sân nhà'?1:-1,
+   home:park215.site,park215,
    st0:cap(Math.round(g.e*.6+40),40,100),dr:Math.round(((a.plan?.us===0?60:45)+(g.age>=31?8:0))*facet188.drain()),
    tn:[nextNT()?'Việt Nam':homeClub(),nextRival()],sq:squads(a,seed),
    // V0.9.2: BLV nước sở tại nói tiếng Anh khi bạn chơi ở giải nước ngoài.
@@ -687,7 +687,7 @@ const matchEngine=(()=>{
    board(a.us+' – '+a.them)+
    `<div class=row><small>${s.derby?'DERBY · ':''}${a.plan?systems[a.plan.us]:positions[g.pos]}</small><b class=mint>${grade(a).toFixed(1)} / 10</b></div>`+
    msgs.map(t=>'<div class=log>'+esc(t)+'</div>').join('')+pulse(a)+orders(a)+
-   broadcast.field()+'<h3>'+o.prompt+'</h3>'+growth100.hint(o)+buttons(o)+
+   stadium215.stands(a.track.park215)+broadcast.field()+'<h3>'+o.prompt+'</h3>'+growth100.hint(o)+buttons(o)+
    '<details><summary>Thống kê trực tiếp</summary>'+metrics(s)+'</details>')
   broadcast.clip(a,{setup:true,action:o,side:g.pos>=2?1:0})
  }
@@ -700,7 +700,7 @@ const matchEngine=(()=>{
   const scene=broadcast.capture(a,()=>play(a,k))
   const p=a.track.plays.at(-1),cheer=celeb181.after(a,false)
   render()
-  modal(clock(p.minute)+' • '+p.label,board(a.us+' – '+a.them)+broadcast.field()+
+  modal(clock(p.minute)+' • '+p.label,board(a.us+' – '+a.them)+stadium215.stands(a.track.park215)+broadcast.field()+
    `<div class=hero78><small>ĐIỂM CÁ NHÂN</small><h2>${before.toFixed(1)} → ${grade(a).toFixed(1)}</h2>${esc(p.msg)}</div>
    ${cheer?celeb181.prompt(a):`<button class=cta onclick="fixture()">${a.i===a.times.length?'Kết thúc trận':'Pha tiếp theo'} →</button>`}`)
   broadcast.clip(a,{...scene,action:p,side:scene.shot?scene.side:+!p.ok})
@@ -747,7 +747,7 @@ const matchEngine=(()=>{
   reports.unshift({day:g.day,competition,us,them,score:[a.us,a.them],pk,rating,adjustment,star:best??star(a,rating,us,them),
    teams:s.teams,plays:s.plays,events:a.events,extra:!!a.extra,derby:s.derby,
    ...(v9(a)?{v:9,goals:s.goals,mh:s.mh,ob:s.ob,obn:s.obn,st:stamina(a),off:!!a.sentOff,rl:s.rl??[],ht:s.ht??0,out:s.out??null,
-    ...(pr?{pr,sh:s.sh,start212:!!a.start,styles212:[a.plan?.us??0,a.plan?.them??3],ids212:s.ids,cm:s.cm,cl:s.cl,blv:s.blv}:{})}:{})})
+    ...(pr?{pr,sh:s.sh,park215:s.park215,start212:!!a.start,styles212:[a.plan?.us??0,a.plan?.them??3],ids212:s.ids,cm:s.cm,cl:s.cl,blv:s.blv}:{})}:{})})
   reports.length=Math.min(reports.length,5)
   return rating
  }
@@ -774,6 +774,7 @@ const matchEngine=(()=>{
    <div class=score78><b>${esc(r.us)}</b><strong>${r.score.join(' – ')}</strong><b>${esc(r.them)}</b></div>
    ${r.pk?'<p class=mint>Luân lưu · '+r.pk.join(' – ')+'</p>':''}
    ${metrics(r)}<small>xG là tổng xác suất ghi bàn ước tính của các cú sút, không tính loạt luân lưu.</small></div>
+   ${stadium215.summary(r.park215)}
    ${replay210.link(i)}
    <p class=mint>★ Xuất sắc nhất trận · ${esc(r.star[0])} · ${r.star[1]}/10</p>
    ${r.v===9?scorers(r)+moChart(r)+shotMap(r)+lineups(r):''}
@@ -844,6 +845,7 @@ const matchEngine=(()=>{
   const list=(x,n)=>Array.isArray(x)&&x.length<=n
   const score=x=>Number.isFinite(x)&&x>=0&&x<=10
   function check(s){
+   if(s.park215!==undefined&&!stadium215.valid(s.park215))throw Error()
    if(!list(s.teams,2)||s.teams.length!==2||!list(s.plays,13)||typeof s.derby!=='boolean')throw Error()
    for(const t of s.teams)if(!num(t.pos,120)||!num(t.shots,150)||!num(t.target,t.shots)||!num(t.xg,t.shots*100)||!num(t.corners,t.shots))throw Error()
    for(const z of s.plays)if(z.before212!==undefined&&(!num(z.before212,300)||typeof z.shot212!=='boolean'))throw Error()
