@@ -40,7 +40,7 @@ dialog .st110,.st110{display:inline-block;width:auto;min-width:34px;margin:0;pad
 #pop .choice[data-k="4"]:not(:disabled){border-left-color:#ff7a1a;background:linear-gradient(90deg,#ff7a1a22,var(--surface) 60%)}
 
 /* V0.21.0 · Xem lại cú sút */
-.studio210{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;gap:5px}
+.studio210{grid-column:1/-1;display:grid;grid-template-columns:1.1fr .65fr 1.1fr;gap:5px}
 .studio210 #cam120{grid-column:auto}
 #pop .studio210 button,#pop #tape210 button{font-size:13px;padding:7px 3px;min-height:36px}
 #pop #back210{width:auto;padding-inline:12px;background:#303452}
@@ -66,7 +66,6 @@ dialog .st110,.st110{display:inline-block;width:auto;min-width:34px;margin:0;pad
 .strip210{display:flex;position:relative;gap:5px;overflow:auto;margin-top:10px;padding-bottom:4px;scrollbar-width:thin}
 #pop #tape210 .strip210 button{flex:none;width:auto;min-width:40px;padding-inline:8px;color:var(--dot);background:#1e2135}
 #pop #tape210 .strip210 button[aria-pressed=true]{outline:2px solid var(--dot);outline-offset:-2px;color:white}
-#pop .studio210 #cam120[aria-pressed=true]{background:#11383f;color:#62edca}
 .filters211{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-top:10px}
 #pop .filters211 select,#pop #series211{margin:0;min-width:0;padding:8px;font-size:14px;min-height:42px}
 #pop .filters211 select{width:100%;text-overflow:ellipsis;background:#1e2135;color:white;border:1px solid #555d79;border-radius:10px}
@@ -78,3 +77,8 @@ dialog .st110,.st110{display:inline-block;width:auto;min-width:34px;margin:0;pad
 #pop #vote212[aria-pressed=true]{color:#302312;background:#ffda78}
 .strip210 .best212:before{content:'★ ';color:#ffda78}
 .map210 button.action212:before{border-radius:2px;background:#70baff}
+.camera214{display:grid;grid-template-columns:2fr 1fr;gap:6px;margin-top:6px}
+#pop .angle214,#pop .zoom214{background:#163740;color:#7af5d7;min-width:0}
+#pop .angle214:before{content:'';display:inline-block;width:13px;height:10px;margin-right:5px;background:currentColor;clip-path:polygon(0 0,70% 0,70% 35%,100% 10%,100% 90%,70% 65%,70% 100%,0 100%)}
+#pop .zoom214:disabled{opacity:.55}
+.caption214 .banner120{stroke:none;font-size:28px;letter-spacing:1px}

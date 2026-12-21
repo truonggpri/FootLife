@@ -1,4 +1,8 @@
-# FootLife · Football Life V0.21.3
+# FootLife · Football Life V0.21.4
+
+**Camera điện ảnh** · Trong Trực tiếp 2D, Xem lại và Highlight sau trận, bấm nút có biểu tượng máy quay để đổi giữa **Điện ảnh**, **Toàn sân**, **Theo bóng** và **Sau gôn**. Ở chế độ Điện ảnh, máy quay thu gần khi dứt điểm, chuyển sang góc sau cầu môn khi phát chậm bàn thắng rồi theo người ghi bàn lúc ăn mừng. Khi xem lại một bàn thắng, góc sau cầu môn được dùng từ đầu pha.
+
+Nút cạnh máy quay chuyển giữa 1×, 1,25× và 1,5×. Bạn có thể dừng hình để đổi góc hoặc phóng to mà vẫn giữ nguyên thời điểm. Trình duyệt nhớ lựa chọn trên thiết bị. Toàn sân luôn hiện trọn sân. Khi bật giảm chuyển động, trò chơi giữ góc Toàn sân.
 
 **Chuyển động sân 2D** · Trong Trực tiếp 2D và Highlight sau trận, cầu thủ chạy cắt mặt, mở rộng biên và đón đường chuyền theo từng nhịp. Hậu vệ gần bóng áp sát, đồng đội theo người và bọc lót. Thủ môn chỉnh vị trí trước cú sút, đổ người bắt bóng hoặc đẩy ra phạt góc. Khi đá phạt đền, người sút chạy đà và các cầu thủ khác chờ ngoài vòng cấm.
 
