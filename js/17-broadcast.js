@@ -133,7 +133,7 @@ const broadcast=(()=>{
      const plan=pitch191.shot(id,{sign,lane,from,end,start,points,helper,shooter,side,m})
      if(plan)({route,lift,kind}=plan)
     }
-    if(p?.type==='save'&&p.ok)route=[at(shooter),points[me],scene.corner?end:points[me]]
+    if(p?.type==='save'&&p.ok&&me>=0)route=[at(shooter),points[me],scene.corner?end:points[me]]
     actors=scene.onTarget?[helper,shooter,keeper]:[helper,shooter]
    }else if(scene.setup){
     route=[origin,at(helper),me>=0?at(me):center]

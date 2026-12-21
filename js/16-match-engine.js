@@ -448,6 +448,15 @@ const matchEngine=(()=>{
    s.plays.push({minute,x:50,y:50,type:'duel',ok:false,label:'Đã rời sân',delta:0,msg:'Bạn không còn trên sân.'})
    a.i++;return 'Bạn không còn trên sân.'
   }
+  // Thứ tự tuyệt đối để ghép đúng pha khi trùng phút hoặc danh sách đã cắt.
+  const beforeShots=s.teams[0].shots+s.teams[1].shots
+  function logPlay(p){
+   if(s.sh){
+    p.before212=beforeShots
+    p.shot212=s.teams[0].shots+s.teams[1].shots>beforeShots
+   }
+   s.plays.push(p)
+  }
   const o0=options(a),{easy,hard,safe,rates,kind,quality,x,y,pk,special,id,trait,square,mate}=o0
   // V0.19.4: sút cháy lưới, chắc chắn ghi bàn.
   if(k===fire194.K){
@@ -461,7 +470,7 @@ const matchEngine=(()=>{
     let msg='Bạn tung cú sút cháy lưới! ⚽ '+g.name
     s.goals.push([minute,0,g.name,'']);nudge(s,-8);nudge(s,5)
     say(a,'mineGoal',{l:label.toLowerCase(),p:g.name},0)
-    s.plays.push({minute,x,y,type:'finish',ok:true,label,delta:1.3,msg,k:4})
+    logPlay({minute,x,y,type:'finish',ok:true,label,delta:1.3,msg,k:4})
     a.events.push(clock(minute)+' • '+label+' • '+msg)
     a.i++
     if(minute>=46)g.h=16
@@ -560,7 +569,7 @@ const matchEngine=(()=>{
     msg+=' Đội nhà ép sân, bóng lại đến chân bạn!'
    }
   }
-  s.plays.push({minute,x,y,type,ok,label,delta:+delta.toFixed(2),msg,k:fancy?3:k})
+  logPlay({minute,x,y,type,ok,label,delta:+delta.toFixed(2),msg,k:fancy?3:k})
   a.events.push(clock(minute)+' • '+label+' • '+msg)
   a.i++
   if(minute>=46)g.h=16
@@ -738,7 +747,7 @@ const matchEngine=(()=>{
   reports.unshift({day:g.day,competition,us,them,score:[a.us,a.them],pk,rating,adjustment,star:best??star(a,rating,us,them),
    teams:s.teams,plays:s.plays,events:a.events,extra:!!a.extra,derby:s.derby,
    ...(v9(a)?{v:9,goals:s.goals,mh:s.mh,ob:s.ob,obn:s.obn,st:stamina(a),off:!!a.sentOff,rl:s.rl??[],ht:s.ht??0,out:s.out??null,
-    ...(pr?{pr,sh:s.sh,cm:s.cm,cl:s.cl,blv:s.blv}:{})}:{})})
+    ...(pr?{pr,sh:s.sh,start212:!!a.start,styles212:[a.plan?.us??0,a.plan?.them??3],ids212:s.ids,cm:s.cm,cl:s.cl,blv:s.blv}:{})}:{})})
   reports.length=Math.min(reports.length,5)
   return rating
  }
@@ -750,7 +759,7 @@ const matchEngine=(()=>{
    ${s.plays.map(p=>`<circle cx="${p.x*3}" cy="${p.y*1.5}" r="3" fill="#fff"/>`).join('')}</svg>`
  }
  function link(){
-  return g.reports78?.length?choice('Phân tích trận đấu','Thống kê, bản đồ nhiệt và điểm từng pha','matchEngine.report()'):''
+  return g.reports78?.length?replay210.link(0)+choice('Phân tích trận đấu','Thống kê, bản đồ nhiệt và điểm từng pha','matchEngine.report()'):''
  }
  function report(i=0){
   const r=g.reports78[i],failed=r.plays.filter(p=>!p.ok)
@@ -765,6 +774,7 @@ const matchEngine=(()=>{
    <div class=score78><b>${esc(r.us)}</b><strong>${r.score.join(' – ')}</strong><b>${esc(r.them)}</b></div>
    ${r.pk?'<p class=mint>Luân lưu · '+r.pk.join(' – ')+'</p>':''}
    ${metrics(r)}<small>xG là tổng xác suất ghi bàn ước tính của các cú sút, không tính loạt luân lưu.</small></div>
+   ${replay210.link(i)}
    <p class=mint>★ Xuất sắc nhất trận · ${esc(r.star[0])} · ${r.star[1]}/10</p>
    ${r.v===9?scorers(r)+moChart(r)+shotMap(r)+lineups(r):''}
    <div class=row><h3>Điểm cá nhân</h3><b class=mint>${r.rating.toFixed(1)}/10</b></div>
@@ -836,6 +846,7 @@ const matchEngine=(()=>{
   function check(s){
    if(!list(s.teams,2)||s.teams.length!==2||!list(s.plays,13)||typeof s.derby!=='boolean')throw Error()
    for(const t of s.teams)if(!num(t.pos,120)||!num(t.shots,150)||!num(t.target,t.shots)||!num(t.xg,t.shots*100)||!num(t.corners,t.shots))throw Error()
+   for(const z of s.plays)if(z.before212!==undefined&&(!num(z.before212,300)||typeof z.shot212!=='boolean'))throw Error()
    for(const z of s.plays)if(!num(z.x,100)||!num(z.y,100)||!num(z.minute,90)||!Object.hasOwn(kinds,z.type)||!str(z.label)||!str(z.msg)||typeof z.ok!=='boolean'||z.k!==undefined&&![0,1,2,3,4].includes(z.k)||!Number.isFinite(z.delta)||Math.abs(z.delta)>2)throw Error()
   }
   // Trường riêng của V0.9.0, dùng cho cả trận đang đá và báo cáo.
@@ -891,6 +902,10 @@ const matchEngine=(()=>{
   if(!list(p.reports78,5))throw Error()
   for(const r of p.reports78){
    check(r)
+   if(r.start212!==undefined&&typeof r.start212!=='boolean'
+    ||r.styles212!==undefined&&(!list(r.styles212,2)||r.styles212.length!==2||!r.styles212.every(x=>num(x,tactics.length-1)))
+    ||r.ids212!=null&&(!list(r.ids212,2)||r.ids212.length!==2||!r.ids212.every(x=>int(x,-1,4)))
+    ||r.vote212!==undefined&&(!r.sh?.length||!num(r.vote212,r.sh.length+r.plays.length-1)))throw Error()
    if(r.v!==undefined){if(r.v!==9||typeof r.off!=='boolean'||!num(r.st,100))throw Error();check9(r,false);check91(r);check92(r,true)}
    if(r.pk!=null&&(!list(r.pk,2)||r.pk.length!==2||!r.pk.every(n=>num(n,40))||r.pk[0]===r.pk[1]))throw Error()
    if(!Number.isFinite(r.adjustment)||Math.abs(r.adjustment)>2||!num(r.day,p.day)||![r.competition,r.us,r.them].every(str)||!score(r.rating)||!list(r.star,2)||!str(r.star[0])||!score(r.star[1])||!list(r.score,2)||r.score.length!==2||!r.score.every((n,j)=>num(n,r.teams[j].target))||!list(r.events,150)||!r.events.every(str))throw Error()

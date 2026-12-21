@@ -1,4 +1,15 @@
-# Bàn giao FootLife · V0.21.1
+# Bàn giao FootLife · V0.21.2
+
+## V0.21.2
+
+### Highlight sau trận
+
+- `js/16-match-engine.js` thêm lối vào ở kết quả và báo cáo. Năm báo cáo gần nhất dùng chung `replay210.highlights(i)`. Không đưa loạt luân lưu vào tỷ số highlight.
+- Với pha mới, `before212` là tổng số cú sút trước quyết định và `shot212` cho biết quyết định có tạo cú sút hay không. `timeline()` trong `js/17b-replay.js` trừ số cú sút đã bị cắt khỏi danh sách 60 pha, giữ nguyên khóa WeakMap và chèn các pha không sút vào đúng thứ tự. Ký hiệu −1 chỉ dùng trong giao diện, không ghi vào `sh`. Bản cũ có thể thiếu pha cá nhân khi không đủ dữ liệu ghép.
+- `start212`, `styles212` và `ids212` lưu trạng thái đá chính, sơ đồ và lối chơi. Dùng `pr` để lấy tên cầu thủ khi tái dựng. Không chạy mô phỏng lần nữa. Cú trúng đích không thành bàn được tính là cứu thua. Cơ hội bỏ lỡ cần xG từ 0,30.
+- `vote212` là chỉ số bắt đầu từ 0 trong danh sách toàn trận, độc lập với bộ lọc. Chỉ lưu một lựa chọn mỗi báo cáo và khôi phục lựa chọn trước nếu ghi thất bại. Các trường mới là tùy chọn. Tệp sự nghiệp vẫn dùng định dạng 210.
+- Chạy `python3 tools/build.py`, rồi `python3 -m unittest discover -s tests -k highlights212 -k replay21`. Lặp lại với `FOOTLIFE_HTML=dist/footlife.html`. Kiểm tra nút quay lại, giảm chuyển động, pha trùng phút và bình chọn sau khi tải lại.
+- Bài kiểm thử hộp thư chuyên nghiệp kiểm tra hai mẫu tin của Tuấn ở U17 để tránh báo lỗi khi tên đồng đội có chữ Tuấn.
 
 ## V0.21.1
 
