@@ -3540,6 +3540,31 @@ class GameTest(unittest.TestCase):
         self.js("g.pos = 3")
         self.assertIsNone(self.js("style190.fit()"))
 
+    def test_signing_posts_derby_and_free_transfer(self):
+        self.no_incidents()
+        self.js('''create(); $('name').value='Minh'; sign(1,0); fast(Math.ceil(total()/2))
+            winter112.shift({c:1,id:3,fee:90000000,deal:contract(1,3,3,1)})''')
+        posts = "M().feed.filter(p=>p.signing)"
+        pair = self.js(posts)
+        self.assertEqual([p['author'] for p in pair], self.js('[teams[1][3],teams[1][0]]'))
+        self.assertEqual([p['colour'] for p in pair], self.js('[kits[1][3],kits[1][0]]'))
+        for p in pair:
+            self.assertEqual(p['club'], p['author'])
+            self.assertTrue(p['verified'])
+            self.assertEqual(len(set(c['name'] for c in p['comments'])), len(p['comments']))
+        self.assertIn('£90,000,000', pair[0]['text'])
+        self.assertTrue(any('derby' in c['msg'] for c in pair[0]['comments']))
+        self.assertTrue(any('£90,000,000' in c['msg'] and c['neg'] for c in pair[0]['comments']))
+        self.page.reload()
+        self.assertEqual(self.js(posts), pair)
+        self.js('''fast(total()); delete g.ap; g.deal.years=1; delete L().offers; market()
+            L().offers=[{...contract(2,0,2,1),kind:'Chuyển nhượng tự do',fee:0}]; nextYear(0)''')
+        welcome, farewell = self.js(posts + '.slice(0,2)')
+        self.assertIn('Hợp đồng 2 mùa', welcome['text'])
+        self.assertIn('Chuyển nhượng tự do', welcome['text'])
+        self.assertEqual(farewell['author'], pair[0]['author'])
+        self.assertTrue(any('miễn phí' in c['msg'] for c in farewell['comments']))
+
     def test_career198_winter_summer_and_prices(self):
         self.no_incidents()
         self.js("""() => {
@@ -4282,6 +4307,8 @@ class GameTest(unittest.TestCase):
         self.assertEqual(self.js("L().offers[0].role"), 0)
         fee = self.js("L().offers[1].fee")
         self.js("nextYear(1); validateTransfers(g); loan113.validate(g)")
+        self.assertEqual(self.js("M().feed.filter(p=>p.signing?.kind==='buy').map(p=>p.author)"),
+                         [self.js("homeClub()"), "Arsenal"])
         self.assertEqual(self.js("[cupId(), !!g.deal.parent, g.deal.years]"), [offers[0]["c"] * 100 + offers[0]["id"], False, 3])
         self.assertEqual(self.js("transferData().windows.at(-1).moves[0].slice(2)"),
                          [100, offers[0]["c"] * 100 + offers[0]["id"], fee, "transfer"])

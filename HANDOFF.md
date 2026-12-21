@@ -1,4 +1,8 @@
-# Bàn giao FootLife · V0.20.10
+# Bàn giao FootLife · V0.20.11
+
+## V0.20.11
+
+Khi đổi đội, mở mạng xã hội để đọc lời chia tay của CLB cũ và bài chào mừng của CLB mới. Fan bình luận theo từng thương vụ. Khi mua đứt sau cho mượn, CLB chủ quản đăng lời chia tay. Gia hạn tại chỗ không tạo bài chia tay.
 
 > Kế hoạch [tài chính CLB](docs/V0.19.9-club-finance-plan.md) đã triển khai ở V0.20.4 và V0.20.7 (trả góp, nợ, đổi chủ). Khoản giữ chỗ H không cần: game chưa có hợp đồng ký trước, lời mời được thực hiện ngay khi chấp nhận.
 

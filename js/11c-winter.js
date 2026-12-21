@@ -17,7 +17,7 @@ const winter112=(()=>{
   return shift({c:a.c,id:a.id,fee:a.fee,deal:{country:a.c,id:a.id,role:a.role,years:a.years,wage:a.wage,bonus:a.bonus,cup:a.cup}})
  }
  // V0.11.3: dùng chung cho chuyển nhượng, cho mượn nửa mùa (kind 'wloan') và gọi về sớm (kind 'recall').
- // t = {c, id, fee, deal, kind?, head?, body?, post?}
+ // t = {c, id, fee, deal, kind?, head?, body?}
  function shift(t){
   if(!open())return false
   const l=L(),old={c:pro(),t:l.team},from=cupId(),to=t.c*100+t.id,previous=homeClub(),oldCity=here()
@@ -32,7 +32,8 @@ const winter112=(()=>{
    games=d.rounds.slice(0,k).map(rs=>rs.map(m=>[m.a,m.b,m.x,m.y]))
   }
   const cups=[...new Set((g.cups?.season===l.opening?g.cups.log:[]).map(x=>x.c))].filter(c=>c===0||c===old.c)
-  career198.capture(yearNo(),true,value())
+  const source=signingContext()
+  career198.capture(yearNo(),true,source.price)
   l.wi={cupCount198:g.cups?.log.length||0,c:old.c,t:old.t,n,day:g.day,rounds:l.rounds,cups,fee:t.fee}
   l.rounds=games.slice(0,k).map(x=>({games:x,missed:reason,start:false,rating:null,hits:0,events:[reason]}))
   l.country=t.c;l.team=t.id
@@ -48,7 +49,7 @@ const winter112=(()=>{
   impact(2200,2,-4)
   prestige196.joined(to)
   article(t.kind?'Cho mượn':'Chính thức',t.head||g.name+' gia nhập '+homeClub()+' giữa mùa',t.body||'Rời '+previous+' ở kỳ chuyển nhượng mùa đông với giá '+pounds(t.fee)+'. Số '+g.no+' ra mắt ngay ở vòng '+(k+1)+'.')
-  social(homeClub(),t.post||'Chào mừng '+g.name+' đến với đội bóng! Hẹn gặp ở vòng '+(k+1)+'.',1,'kit')
+  signingPosts(source,t.kind||(t.fee?'transfer':'free'),t.fee)
   opinion.season(previous,true)
   lifeEvent((t.kind==='recall'?'Trở về ':t.kind?'Đến theo dạng cho mượn ':'Gia nhập ')+homeClub()+' giữa mùa')
   note((t.kind==='recall'?'Gọi về sớm':t.kind?'Cho mượn nửa mùa':'Kỳ chuyển nhượng mùa đông')+' • '+homeClub());save();render();profile()

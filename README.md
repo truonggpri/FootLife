@@ -1,4 +1,6 @@
-# FootLife · Football Life V0.20.10
+# FootLife · Football Life V0.20.11
+
+Khi đổi đội, mở mạng xã hội để đọc lời chia tay của CLB cũ và bài chào mừng của CLB mới. Fan bình luận theo từng thương vụ. Khi mua đứt sau cho mượn, CLB chủ quản đăng lời chia tay. Gia hạn tại chỗ không tạo bài chia tay.
 
 Game mô phỏng sự nghiệp cầu thủ bóng đá bằng tiếng Việt. Bạn có thể bắt đầu ở học viện U17 hoặc ra mắt ở tuổi 18, tập luyện, thi đấu, chuyển CLB và quản lý cuộc sống ngoài sân cỏ.
 

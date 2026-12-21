@@ -239,6 +239,7 @@ const talk184=(()=>{
   rewrite(p,bank,vars(p),lang)
  }
  function fix(p){
+  if(p.signing)return
   if(!p.comments?.length)return
   if(p.war197){
    const lang=p.lang,k=p.war197.k,home=k==='reply'||k==='loyal'
