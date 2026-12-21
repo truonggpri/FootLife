@@ -1,6 +1,31 @@
-# Bàn giao FootLife · V0.20.6
+# Bàn giao FootLife · V0.20.7
 
-> Kế hoạch [tài chính CLB](docs/V0.19.9-club-finance-plan.md) đã triển khai ở V0.20.4. Còn để ngỏ: khoản giữ chỗ H cho hợp đồng ký trước, nợ, trả góp và chủ sở hữu thay đổi.
+> Kế hoạch [tài chính CLB](docs/V0.19.9-club-finance-plan.md) đã triển khai ở V0.20.4 và V0.20.7 (trả góp, nợ, đổi chủ). Khoản giữ chỗ H không cần: game chưa có hợp đồng ký trước, lời mời được thực hiện ngay khi chấp nhận.
+
+## V0.20.7
+
+Đợt 2 của tài chính CLB, nằm trong `finance204` (`js/11i-finance.js`). Tham số ở `finance204data.plan207` (`js/11h-finance-data.js`).
+
+- **Trạng thái thêm** trong `W().finance204`, tạo khi cần:
+  - `d[id] = [[chu kỳ, thu, trả], ...]`: khoản trả góp đến hạn ở các chu kỳ sau, tối đa 3 mục, chu kỳ trong (y, y+3]. Tổng thu luôn bằng tổng trả.
+  - `o[id] = [O, q%, từ chu kỳ, loại]`: chủ sở hữu đã đổi. Loại 0 bơm tiền, 1 rút vốn, 2 giải cứu. `close` dùng O và q này thay cho `profile`.
+  - `t[id][7]` (C) có thể âm: nợ chuyển từ kỳ trước, tối đa bằng doanh thu.
+- **Trả góp.**
+  - `split(fee, buyer)` trả `[ngay, kỳ sau, kỳ sau nữa]`. Phí từ `min` triệu và từ `share` × doanh thu bên mua thì trả `now` ngay, còn lại chia đều.
+  - `fits(id, fee, S, P, extra)`: phần trả ngay ≤ `avail`, và `owed + extra + phần sau` ≤ `owe` × doanh thu.
+  - `reach(...)`: phí lớn nhất có thể trả, kể cả trả góp.
+  - `book` (kỳ đông) và `pay` trong `planTransfers` chỉ ghi phần trả ngay vào S/P. Phần còn lại vào `schedule`, hoặc vào `plan.later = [[bán, mua, a, b]]` để `close(year, cash, home, later)` lên lịch.
+  - Mở chu kỳ mới: khoản đến hạn được cộng vào S/P của kỳ đó rồi xóa khỏi `d`.
+- **AI.** `planTransfers` dùng `fits` thay cho `cost > budget`. Bản hợp đồng của người chơi giới hạn bằng `reach`. Bên bán đang nợ (`debt(id) > 0`) bỏ quy tắc giữ trụ cột và bán tối đa 4 người.
+- **Nợ.** `sheet().carry` = `max(left, −R)` khi `left < 0`, nếu không thì như cũ. `label(id)` hiện "Đang nợ".
+- **Đổi chủ.** `ownerRoll` chạy trong `close` khi mùa thật kết thúc, hạt giống `W().seed + year·7919 + id·131`.
+  - Xác suất `owner` (bình thường) hoặc `broke` (khi C < 0).
+  - Đang nợ: giải cứu, C = 0, hỗ trợ mới.
+  - Không nợ: `takeover` xác suất bơm tiền (O = max(O cũ, 5–12% R), q + 3). Còn lại là rút vốn: O = 0, q − `cut`, C giảm thêm min(O cũ, R/2).
+  - Tin: một bài tổng hợp tối đa 3 CLB lớn khác, và bài riêng cho CLB của bạn (đổi chủ, rút vốn hoặc mang nợ).
+- **Tin nhắn.** `npc206` có thêm mạch nhóm chat `takeover`, `austerity`, `debt`. Mạch mở theo lịch (trọng số 0) khi `o[cupId()]` đổi ở chu kỳ hiện tại hoặc CLB đang nợ. `mem.fin` giữ chu kỳ đã báo.
+- **Kiểm tra** trong `validate`: cấu trúc `d`, cân bằng thu/trả, chu kỳ hợp lệ, cấu trúc `o`, C trong ±2e9.
+- Kiểm thử riêng bằng `python3 -m pytest -q -n 0 -k finance207`. `test_finance204_cash_flows_star_bid_and_save` và `test_global_market_follow_budget_and_academy` đối chiếu thêm phần trả góp.
 
 ## V0.20.6
 
@@ -758,7 +783,7 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `07-people.js` | Quan hệ, gia đình, tin nhắn, `decide`, `relocate` (`R()`) |
 | `07a-messages-text.js` | `inbox83text`: người nhắn theo sự kiện, câu nhắn tiếng Việt và tiếng Anh, câu trả lời nhanh |
 | `07b-messages.js` | Module `inbox83`: tin nhắn theo sự kiện, nhóm chat đội, người đại diện, trả lời nhanh |
-| `07c-npc-text.js` | Chữ cho `npc206`: 12 mạch hội thoại đời thường, ngày Tết 2028–2050 (V0.20.6) |
+| `07c-npc-text.js` | Chữ cho `npc206`: 12 mạch hội thoại đời thường, ngày Tết 2028–2050 (V0.20.6), 3 mạch tài chính CLB (V0.20.7) |
 | `07d-npc.js` | Module `npc206`: tin nhắn NPC theo lịch và hoàn cảnh, nhiều lượt, NPC nhớ câu trả lời (V0.20.6) |
 | `08-world.js` | `registerLeague`, `ensureWorld`, mô phỏng giải, tra cứu cầu thủ (`W()`) |
 | `08a-stats.js` | Bảng thống kê mùa: giải và toàn cầu (V0.16.1) |
@@ -774,8 +799,8 @@ Các tệp JS là script thường, không phải ES module. Chúng dùng chung 
 | `11e-youth.js` | Ký chuyên nghiệp từ 16 tuổi, học viện nước ngoài, luật dưới 18 tuổi (V0.14.1) |
 | `11f-fit.js` | Độ hợp lối chơi trong lời mời chuyển nhượng (V0.19.2) |
 | `11g-worth.js` | Giá trị theo tài năng trẻ, thành tích và danh tiếng (V0.19.5) |
-| `11h-finance-data.js` | Tham số tài chính CLB: thị trường 9 giải, ghi đè CLB lớn, thưởng Champions League (V0.20.4) |
-| `11i-finance.js` | Module `finance204`: doanh thu, vốn, ba giới hạn chi, dòng tiền hai phía, màn hình ngân sách (V0.20.4) |
+| `11h-finance-data.js` | Tham số tài chính CLB: thị trường 9 giải, ghi đè CLB lớn, thưởng Champions League (V0.20.4), trả góp và đổi chủ `plan207` (V0.20.7) |
+| `11i-finance.js` | Module `finance204`: doanh thu, vốn, ba giới hạn chi, dòng tiền hai phía, màn hình ngân sách (V0.20.4), trả góp, nợ, đổi chủ (V0.20.7) |
 | `11d-loan.js` | Cho mượn `loan113` (điều khoản, cam kết đá chính, gọi về, mua đứt) |
 | `12-honours.js` | Quả bóng vàng, Chiếc giày vàng, di sản |
 | `12a-rivalry.js` | Kình địch xuyên mùa: so kè, đại chiến, cuộc đua mùa (V0.16.0) |
@@ -855,9 +880,9 @@ Quy tắc khi sửa:
 
 | Thành phần | V0.20.3 |
 |---|---|
-| Khóa trình duyệt | `FL206-0` đến `FL206-4`, ô đang chọn là `FL206-current`. Chủ đề dùng `fl-wall`. |
-| Đọc bản cũ | `saved(i)` ưu tiên FL206, sau đó FL205, FL204, FL203, FL202, FL201, FL200, FL198, FL197, FL196, FL195, FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
-| Tệp xuất | `{"game":"Football Life","version":206,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 200, 201, 202, 203, 204, 205, 206, tối đa 2.000.000 byte. |
+| Khóa trình duyệt | `FL207-0` đến `FL207-4`, ô đang chọn là `FL207-current`. Chủ đề dùng `fl-wall`. |
+| Đọc bản cũ | `saved(i)` ưu tiên FL207, sau đó FL206, FL205, FL204, FL203, FL202, FL201, FL200, FL198, FL197, FL196, FL195, FL194, FL193, FL192, FL191, FL190, FL189, FL188, FL187, FL186, FL185, FL184, FL183, FL182, FL181, FL180, FL171, FL170, FL162, FL160, FL152, FL151, FL150, FL141, FL133, FL132, FL131, FL130, FL113, FL112, FL111, FL110, FL102, FL101, FL100, FL92, FL91, FL90, FL84, FL83, FL82, FL81, FL80, FL79, FL78, FL77, FL76, FL75, FL74, FL73, FL72, FL71, FL70, FL60, FL50, FL40, FL30 và khóa đời đầu. |
+| Tệp xuất | `{"game":"Football Life","version":207,"data":{...}}`. Trình nhập nhận các phiên bản số 5, 6, 7, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 90, 91, 92, 100, 101, 102, 110, 111, 112, 113, 130, 131, 132, 133, 141, 150, 151, 152, 160, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 200, 201, 202, 203, 204, 205, 206, 207, tối đa 2.000.000 byte. |
 | Nâng cấp giữa mùa | `syncCups()` tạo dữ liệu cúp khi thiếu và mô phỏng các lượt đã qua. Các trận đó không tính vào thành tích cá nhân. |
 | Dữ liệu ngoài Git | Các ô lưu thuộc trình duyệt và địa chỉ chơi. Đổi địa chỉ cần xuất rồi nhập JSON. Không có đồng bộ đám mây. |
 
