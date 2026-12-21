@@ -239,7 +239,7 @@ const talk184=(()=>{
   rewrite(p,bank,vars(p),lang)
  }
  function fix(p){
-  if(p.signing)return
+  if(p.signing||p.personal214)return
   if(!p.comments?.length)return
   if(p.war197){
    const lang=p.lang,k=p.war197.k,home=k==='reply'||k==='loyal'
@@ -285,6 +285,7 @@ const talk184=(()=>{
  }
  // Bình luận đến muộn (ngày hôm sau) dưới bài của bạn.
  function late(p){
+  if(p.personal214)return personal214.late(p)
   const used=new Set(p.comments.map(c=>c.msg)),seen=recent(p),taken=new Set(p.comments.map(c=>c.name))
   if(p.war197)return {name:who(p.lang,p.id*13+g.day,taken),msg:pick(B.war.home[p.lang],p.id+'late',vars(p),used,seen),lang:p.lang,side:'home',neg:false}
   const msg=pick(p.tone<0?B.late.lateNeg:B.late.vi,p.id+'late'+g.day,vars(p),used,seen)

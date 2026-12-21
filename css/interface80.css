@@ -251,3 +251,15 @@ progress::-moz-progress-bar{background:var(--fill)}
 #pop .fin204t{width:100%;font-size:13px}
 #pop .fin204t td,#pop .fin204t th{text-align:right;white-space:nowrap;padding:2px 4px}
 #pop .fin204t td:first-child,#pop .fin204t th:first-child{text-align:left}
+
+/* V0.20.14 */
+#upload214[hidden],label[hidden]:has(#mate214){display:none}
+#file214{max-width:100%;font-size:13px}
+#preview214:not(:empty){margin:10px 0}
+.album214{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.album214 button{min-width:0;padding:4px;background:#191e30;border-radius:14px}
+.album214 figure{margin:0!important}
+.album214 figcaption{display:none}
+.album214 img,.album214 svg,.tile214{width:100%;height:auto;aspect-ratio:1.35;object-fit:cover!important;border-radius:10px}
+.tile214{display:grid;place-items:center;font-size:32px;color:white;text-shadow:0 1px 6px #000}
+.album214 small{display:block;padding:7px 0;font-size:11px}

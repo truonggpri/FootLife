@@ -128,8 +128,7 @@ function profile(){
 }
 function styleMenu(){modal('Chọn lối chơi',styles.map((n,i)=>choice(n,['Giảm 3 điểm niềm tin cần để đá chính','Tăng 2% khả năng xử lý bóng','Giữ thêm 8 năng lượng sau trận'][i],'g.style='+i+';render();profile()')).join(''))}
 function historyView(tab=0){modal('Lịch sử sự nghiệp',career198.panel(tab)+honourLink()+(g.cups?choice('Phòng danh hiệu',g.trophies+' danh hiệu','cupHistory()'):'')+'<details><summary>Kết quả các mùa đã qua</summary>'+(L().history.map((h,i)=>`<div class=log>Mùa ${i+1} • ${esc(h.club||'Mùa cũ')} • Hạng ${h.rank} • ${h.pts} điểm<br><small>${esc(h.detail||'')}</small></div>`).reverse().join('')||'<p>Chưa có mùa giải hoàn tất.</p>')+'</details>')}
-function portrait(headOnly=false){
- let kit=$('kit').getAttribute('fill')
+function portrait(headOnly=false,kit=$('kit').getAttribute('fill')){
  const body=`<svg viewBox="0 0 120 125" width="87" style="float:right;margin:6px -8px 2px 4px;border-radius:35% 35% 12% 12%;background:#9cffec18">
  <path d="M37 77L44 71V56H76V71L83 77L60 103" fill="#ab513a"/>
  <path d="M0 125L6 97Q7 91 35 76L43 73Q60 104 77 73L85 76Q114 89 114 97L120 125" fill="${kit}"/>
