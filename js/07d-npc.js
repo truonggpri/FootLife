@@ -30,7 +30,7 @@ const npc206=(()=>{
   return list.length?list[(g.day+salt)%list.length]:null
  }
  function langOf(p,who){
-  if(['parent','remind','sister','partner'].includes(who))return 'vi'
+  if(['parent','remind','sister','partner','child'].includes(who))return 'vi'
   return p.lang83||(who==='former'?opinion.state()?.formerLang||'vi':opinion.clubLang())
  }
  // ---------- Lịch ----------
@@ -78,6 +78,7 @@ const npc206=(()=>{
   const grp=pro()&&mates().length>=3&&inbox83.groupContact()
   if(grp&&usable(grp)&&since('banter')>=10)out.push(['banter',grp,mateFor(7)?.id??-1,2])
   if(usable(partner())&&since('partner')>=6)out.push(['partner',partner(),-1,2])
+  out.push(...family208.candidates()) // V0.20.8
   return out.filter(([,p])=>p&&!s.th.some(t=>t.pid===p.id))
  }
  // CLB còn ít nhất 60% giá trị của bạn trong ngân sách, danh tiếng kém không quá 12. Ưu tiên đội cần vị trí của bạn (2 ưu tiên đầu).
@@ -93,10 +94,12 @@ const npc206=(()=>{
  const needs=id=>teamNeeds(seasonData(cupCountry(id)).all[id%100].squad).slice(0,2).some(n=>n.pos===g.pos)
  // ---------- Lời nhắn ----------
  function vars(t,p){
-  const who=T.threads[t.k].who,pr=who==='parent'||who==='remind'?inbox83.pron(p,p.role==='Bố'||p.role==='Mẹ'?'parent':'sib'):who==='sister'?inbox83.pron(p,'sib'):{ta:'mình',mi:'cậu',toi:'mình',ban:'cậu',a:''}
+  const who=T.threads[t.k].who,pr=who==='child'?{ta:'con',mi:'bố',toi:'bố',ban:'con',a:''}:who==='parent'||who==='remind'?inbox83.pron(p,p.role==='Bố'||p.role==='Mẹ'?'parent':'sib'):who==='sister'?inbox83.pron(p,'sib'):{ta:'mình',mi:'cậu',toi:'mình',ban:'cậu',a:''}
   const x=t.x>=0?person(t.x):null,v={...pr,nick:inbox83.nick(),name:p.name,club:homeClub(),town:here(),home:g.city,n:t.x,fine:pounds(price(400)),mate:x?.name||''}
   if(['takeover','austerity','debt'].includes(t.k)){v.mate=mates().filter(usable)[2]?.name||mates()[0]?.name||'';v.fine2=pounds(finance204.debt(cupId()))}
-  if(t.k==='bday')v.who=x?.role==='Mẹ'?'mẹ':'bố'
+  if(t.k==='bday'||t.k==='sick')v.who=x?.role==='Mẹ'?'mẹ':'bố'
+  if(x?.role==='Con'){v.kid=x.name;v.age=x.age+1}
+  if(p.spouse)v.spouse=p.spouse
   if(t.k==='tet')v.n=Math.max(1,tetIn())
   if(t.k==='market'){v.buyer=cupName(t.x);v.budget=pounds(finance204.avail(t.x));v.pos=positions[g.pos].toLowerCase();v.posEn=T.posEn[g.pos];v.mate=''}
   return v
@@ -105,7 +108,7 @@ const npc206=(()=>{
  function step(t){return T.threads[t.k].steps[t.st]}
  function line(t,p){
   const st=step(t),v=vars(t,p),mem=state().mem[t.k]
-  const again=t.st===0&&st.again&&((t.k==='tet'&&mem==='no')||(t.k==='bday'&&mem==='forgot'))
+  const again=t.st===0&&st.again&&(mem==='no'||mem==='forgot'||(t.k==='uniYes'&&state().mem.uniNo==='retry'))
   const pool=again?st.again:t.lang==='en'&&st.en||st.vi
   return fill(pool[t.v%pool.length],v)
  }
@@ -123,6 +126,7 @@ const npc206=(()=>{
   if(k==='bday')s.cd['bday'+x]=year()
   if(k==='welcome'||k==='homesick')s.mem[k]=cupId()
   if(k==='takeover'||k==='austerity'||k==='debt')s.mem.fin=W().finance204.y
+  family208.opened(k,p,x) // V0.20.8
   say(p,line(t,p));p.in206=g.day
  }
  function tick(){
@@ -161,6 +165,9 @@ const npc206=(()=>{
   if(e.coach)out.push('HLV '+change(e.coach))
   if(e.rep)out.push('Uy tín '+change(e.rep))
   if(e.cost)out.push('−'+pounds(price(e.cost)))
+  if(e.allow)out.push(pounds(price(e.allow))+'/tháng'+(e.until?' đến '+e.until+' tuổi':''))
+  if(e.heal)out.push('Sức khỏe +'+e.heal)
+  if(e.kid)out.push('Năng khiếu của con +'+e.kid)
   return out.join(' • ')||'Trả lời ngắn'
  }
  function quick(p){
@@ -181,6 +188,7 @@ const npc206=(()=>{
   if(e.rep||e.fans)impact(e.fans||0,e.rep||0)
   if(e.cost)ledger(T.threads[t.k].label||'Quà và tiền gửi',-price(e.cost))
   if(e.mem)state().mem[t.k]=e.mem
+  family208.effect(e,p,t,price)
   if(who!=='group'&&(e.b||0)>=5)remember(p,'Trò chuyện thân tình qua tin nhắn')
   if(who!=='group'&&(e.b||0)<=-3)remember(p,'Trả lời hờ hững')
  }

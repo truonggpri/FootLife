@@ -66,6 +66,8 @@ function familyBill(){
  let bill=children().reduce((sum,p)=>sum+(m<monthNo(p.born+18*364)?250+(p.school||0)+(p.academy?350:0):0),0)
  if(R().baby&&monthNo(R().baby.due)<=m)bill+=250
  if(bill)ledger('Nuôi con & giáo dục',-bill)
+ const help=family208.bill() // V0.20.8
+ if(help)ledger('Gửi tiền cho gia đình',-help)
 }
 function tickPeople(){
  let r=R();if(!r||r.day===g.day)return
@@ -173,6 +175,7 @@ function visit(id){
  if(dateNPC&&!p.met)return modal(esc(p.name),s+choice('Gửi lời làm quen','Tôn trọng quyết định của đối phương','meet('+id+')',p.retry>g.day||!!partner()))
  if(p.age>=5)s+=choice('Tin nhắn',p.block?'Tạm bị chặn':'Xem trò chuyện','chatWith('+id+')')
  if(p.block)return modal(esc(p.name),s)
+ s+=family208.line(p) // V0.20.8
  const act=(t,sub,key,disabled=false)=>choice(t,sub,'personal('+id+',\''+key+'\')',disabled)
  if(dateNPC&&!partner())s+=act(p.ex?'Đề nghị quay lại':'Tỏ tình','Cần tình cảm và tin tưởng • Có thể bị từ chối','ask',p.retry>g.day)
  if(partnerNow){
@@ -256,7 +259,7 @@ function marry(){
  let p=partner(),r=R(),v=budgets[$('budget6').selectedIndex],place=$('venue6').value,guests=$('guests6').value
  if(v>g.wallet)return modal('Chưa đủ tiền',choice('Đổi ngân sách','Số dư '+pounds(g.wallet),'wedding()'))
  if(!p||r.stage!==2)return
- ledger('Lễ cưới',-v);r.stage=3;p.public=true;r.startWorth=wealth();bond(p,12,12,20)
+ ledger('Lễ cưới',-v);r.stage=3;r.wedDay=g.day;p.public=true;r.startWorth=wealth();bond(p,12,12,20)
  let t='Kết hôn với '+p.name+' • '+place+' • '+guests
  remember(p,t);lifeEvent(t);article('Lễ cưới',g.name+' kết hôn với '+p.name,place+' • '+guests+'.');impact(900,5,-5)
  if(guests!==guestLists[0])mates().forEach(a=>bond(a,4,2))

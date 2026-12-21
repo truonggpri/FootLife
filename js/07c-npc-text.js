@@ -57,8 +57,8 @@ const npc206text={
   exam:{who:'sister',steps:[{
    vi:['Tháng sau em thi đại học rồi, lo quá anh ơi 😭'],
    opts:[
-    ['Em làm được mà, anh tin em',null,'Hì, có anh động viên em đỡ lo hẳn.',null,{b:4,t:3}],
-    ['Anh gửi tiền em đi học thêm',null,'Anh là nhất! Em sẽ cố gắng.',null,{b:6,j:2,cost:600}],
+    ['Em làm được mà, anh tin em',null,'Hì, có anh động viên em đỡ lo hẳn.',null,{b:4,t:3,mem:'cheer'}],
+    ['Anh gửi tiền em đi học thêm',null,'Anh là nhất! Em sẽ cố gắng.',null,{b:6,j:2,cost:600,mem:'paid'}],
     ['Thi trượt thì đi đá bóng như anh 😂',null,'Anh này! 😤 Nhưng mà cười được một chút rồi.',null,{b:1,j:1}]]}]},
   wedding:{who:'former',steps:[{
    vi:['Mình cưới vào cuối tháng. Cậu về dự được không?','Tin vui này: mình sắp cưới! Cậu nhất định phải có mặt đấy.'],
